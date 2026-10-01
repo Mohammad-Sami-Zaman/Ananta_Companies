@@ -52,7 +52,7 @@ def jeans_page(request):
         'jeans': jeans_list
     }
 
-    return render(request, 'Home/jeans.html', context)
+    return render(request, 'Products/jeans.html', context)
 
 
 

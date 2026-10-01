@@ -35,9 +35,9 @@
 
     width: 100%;
 
-    background: var(--white);
+    background: #3B7092;
 
-    color: var(--dark);
+    color: #3B7092;
 
 }
 
@@ -58,9 +58,9 @@
 
     padding: 100px 0 70px;
 
-    background: var(--light-color);
+    background: #3B7092;
 
-    border-bottom: 1px solid var(--border-color);
+    border-bottom: 1px solid #3B7092;
 
 }
 
@@ -92,7 +92,7 @@
 
     text-transform: uppercase;
 
-    color: var(--primary-color);
+    color: #3B7092;
 
 }
 

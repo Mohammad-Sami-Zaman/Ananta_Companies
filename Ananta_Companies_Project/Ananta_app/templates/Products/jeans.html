@@ -1,24 +1,347 @@
 {% extends "master/base.html" %}
 
+{% load static %}
 
-{%block title %}
 
-    long pants
-
+{% block title %}
+    Jeans
 {% endblock title %}
 
 
-{%block css %}
+{% block css %}
 
-    <link rel="stylesheet" href="{% static 'css/jeans.css' %}">
-    <link rel="stylesheet" href="{% static 'css/about.css' %}">
+<link rel="stylesheet" href="{% static 'css/jeans.css' %}">
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
 
 {% endblock css %}
 
 
+{% block body %}
+
+<!-- ========================================================= -->
+<!-- JEANS PAGE -->
+<!-- ========================================================= -->
+
+<section class="jeans-page">
 
 
-{%block body %}
+    <!-- ===================================================== -->
+    <!-- PAGE HERO -->
+    <!-- ===================================================== -->
+
+    <section class="jeans-hero">
+
+        <div class="jeans-hero-container">
+
+            <span class="jeans-hero-label">
+                OUR PRODUCTS
+            </span>
+
+            <h1>
+                Jeans
+            </h1>
+
+            <div class="jeans-hero-line"></div>
+
+            <p>
+                Explore our collection of quality jeans manufactured
+                with attention to comfort, durability, fit, and detail.
+            </p>
+
+        </div>
+
+    </section>
 
 
-{%endblock body %}
+    <!-- ===================================================== -->
+    <!-- JEANS PRODUCTS -->
+    <!-- ===================================================== -->
+
+    <section class="jeans-products">
+
+        <div class="jeans-container">
+
+            {% for item in jeans %}
+
+                <!--
+                    OPPOSITE OF SHORTS
+
+                    First card:
+                    IMAGE | DETAILS
+
+                    Second card:
+                    DETAILS | IMAGE
+
+                    Then continues alternately.
+                -->
+
+                <div class="jeans-card {% cycle '' 'jeans-card-reverse' %}">
+
+
+                    <!-- ================================================= -->
+                    <!-- PRODUCT IMAGE -->
+                    <!-- ================================================= -->
+
+                    <div class="jeans-image">
+
+                        {% if item.image %}
+
+                            <img
+                                src="{{ item.image.url }}"
+                                alt="{{ item.name }}"
+                            >
+
+                        {% else %}
+
+                            <div class="jeans-no-image">
+                                <span>No Image</span>
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- ================================================= -->
+                    <!-- PRODUCT DETAILS -->
+                    <!-- ================================================= -->
+
+                    <div class="jeans-details">
+
+                        <span class="jeans-number">
+
+                            {% if forloop.counter < 10 %}
+                                0{{ forloop.counter }}
+                            {% else %}
+                                {{ forloop.counter }}
+                            {% endif %}
+
+                        </span>
+
+
+                        <h2>
+                            {{ item.name }}
+                        </h2>
+
+
+                        <div class="jeans-line"></div>
+
+
+                        <p>
+                            Quality jeans designed and manufactured
+                            with attention to comfort, construction,
+                            durability, fit, and finishing.
+                        </p>
+
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <!-- ================================================= -->
+                <!-- EMPTY STATE -->
+                <!-- ================================================= -->
+
+                <div class="jeans-empty">
+
+                    <div class="jeans-empty-icon">
+                        +
+                    </div>
+
+                    <h2>
+                        No Jeans Available
+                    </h2>
+
+                    <p>
+                        Jeans products will appear here once they
+                        have been added.
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- FEATURED JEANS SHOWCASE -->
+<!-- ========================================================= -->
+
+<section class="jeans-showcase">
+
+    <div class="jeans-showcase-container">
+
+
+        <!-- ===================================================== -->
+        <!-- SECTION HEADING -->
+        <!-- ===================================================== -->
+
+        <div class="jeans-showcase-heading">
+
+            <span>
+                PRODUCT SHOWCASE
+            </span>
+
+            <h2>
+                Featured Jeans Collection
+            </h2>
+
+            <div class="jeans-showcase-heading-line"></div>
+
+            <p>
+                Discover selected pieces from our jeans collection,
+                presented with attention to quality, comfort,
+                craftsmanship, and modern design.
+            </p>
+
+        </div>
+
+
+        <!-- ===================================================== -->
+        <!-- SHOWCASE PRODUCTS -->
+        <!-- ===================================================== -->
+
+        <div class="jeans-showcase-grid">
+
+            {% for item in jeans %}
+
+                <div class="jeans-showcase-card">
+
+
+                    <!-- Background Text -->
+
+                    <div class="showcase-bg-text">
+                        JEANS
+                    </div>
+
+
+                    <!-- Product Image -->
+
+                    <div class="showcase-product-area">
+
+                        <div class="showcase-circle"></div>
+
+                        {% if item.image %}
+
+                            <img
+                                src="{{ item.image.url }}"
+                                alt="{{ item.name }}"
+                                class="showcase-product-image"
+                            >
+
+                        {% else %}
+
+                            <div class="showcase-no-image">
+                                No Image
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- Product Information -->
+
+                    <div class="showcase-product-info">
+
+                        <span class="showcase-number">
+
+                            {% if forloop.counter < 10 %}
+                                0{{ forloop.counter }}
+                            {% else %}
+                                {{ forloop.counter }}
+                            {% endif %}
+
+                        </span>
+
+
+                        <h3>
+                            {{ item.name }}
+                        </h3>
+
+
+                        <p>
+                            Premium quality jeans manufactured with
+                            attention to comfort, construction,
+                            durability, fit, and finishing.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <div class="showcase-empty">
+
+                    <h3>
+                        No Featured Products
+                    </h3>
+
+                    <p>
+                        Jeans products will appear here once they
+                        are added.
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+
+
+
+
+
+
+<!-- ========================================================= -->
+<!-- CALL TO ACTION -->
+<!-- ========================================================= -->
+
+<section class="about-cta">
+
+    <div class="about-container">
+
+        <div class="cta-content">
+
+            <span>
+                LET'S CONNECT
+            </span>
+
+            <h2>
+                Want to Know More About Us?
+            </h2>
+
+            <p>
+                Get in touch with our team to learn more about
+                our company, products, and services.
+            </p>
+
+            <a href="{% url 'contact' %}" class="about-button">
+                Contact Us
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+{% endblock body %}

@@ -9,10 +9,9 @@
 
 .recognition-page {
     width: 100%;
-    background: var(--white);
-    color: var(--dark);
+    background: #3B7092;
+    color: var(--white);
 }
-
 
 /* ============================================================
    HERO SECTION
@@ -21,7 +20,7 @@
 .recognition-hero {
     width: 100%;
     padding: 120px 20px 90px;
-    background: var(--light-color);
+    background: #3B7092;
     border-bottom: 1px solid var(--border-color);
 }
 
@@ -68,7 +67,7 @@
 
     margin: 0 auto;
 
-    color: var(--text-color);
+    color: #e6e9eb;
 
     font-size: 16px;
     line-height: 1.8;

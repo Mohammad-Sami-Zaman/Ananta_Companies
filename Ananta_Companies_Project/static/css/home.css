@@ -703,8 +703,11 @@
 
 .about-content {
     display: grid;
+
     grid-template-columns: 1fr 1fr;
+
     align-items: stretch;
+
     gap: 60px;
 
     margin-top: 45px;
@@ -718,11 +721,14 @@
 .about-image {
     width: 100%;
     height: 480px;
+
     overflow: hidden;
 
     background: var(--light-color);
+
     border: 1px solid var(--border-color);
 }
+
 
 .about-image img {
     width: 100%;
@@ -733,10 +739,13 @@
     object-fit: cover;
 
     filter: none;
+
     opacity: 1;
 
-    transition: transform 0.6s ease;
+    transition:
+        transform 0.6s ease;
 }
+
 
 .about-image:hover img {
     transform: scale(1.04);
@@ -749,9 +758,12 @@
 
 .about-text {
     display: flex;
+
     flex-direction: column;
+
     justify-content: center;
 }
+
 
 .about-text h3 {
     margin: 0 0 20px;
@@ -759,9 +771,12 @@
     color: var(--dark);
 
     font-size: 32px;
+
     font-weight: 700;
+
     line-height: 1.3;
 }
+
 
 .about-text p {
     margin: 0 0 17px;
@@ -769,6 +784,7 @@
     color: var(--text-color);
 
     font-size: 15px;
+
     line-height: 1.85;
 }
 
@@ -779,22 +795,27 @@
 
 .about-text .brand-button {
     display: inline-flex;
+
     align-items: center;
+
     justify-content: center;
 
     width: fit-content;
 
     margin-top: 10px;
+
     padding: 13px 28px;
 
-    background: var(--primary-color);
+    background: #3B7092;
+
     color: var(--white);
 
-    border: 1px solid var(--primary-color);
+    border: 1px solid #3B7092;
 
     text-decoration: none;
 
     font-size: 14px;
+
     font-weight: 600;
 
     transition:
@@ -804,9 +825,12 @@
         transform var(--transition);
 }
 
+
 .about-text .brand-button:hover {
     background: var(--dark);
+
     border-color: var(--dark);
+
     color: var(--white);
 
     transform: translateY(-2px);
@@ -814,79 +838,268 @@
 
 
 /* ============================================================
-   ABOUT HIGHLIGHTS
+   GRAPHICAL COMPANY STATISTICS
    ============================================================ */
 
-.about-highlights {
+.about-statistics {
     display: grid;
+
     grid-template-columns: repeat(4, 1fr);
 
-    margin-top: 60px;
+    gap: 0;
+
+    margin-top: 65px;
 
     border-top: 1px solid var(--border-color);
+
     border-bottom: 1px solid var(--border-color);
 }
 
 
 /* ============================================================
-   SINGLE HIGHLIGHT
+   STATISTIC CARD
    ============================================================ */
 
-.about-highlight {
-    padding: 28px 20px;
+.about-stat-card {
+    position: relative;
+
+    min-height: 260px;
+
+    padding: 30px 25px;
 
     display: flex;
+
     flex-direction: column;
+
     align-items: center;
+
     justify-content: center;
 
     text-align: center;
 
     border-right: 1px solid var(--border-color);
 
+    overflow: hidden;
+
     transition:
-        background var(--transition);
+        background var(--transition),
+        transform var(--transition);
 }
 
-.about-highlight:last-child {
+
+.about-stat-card:last-child {
     border-right: none;
 }
 
-.about-highlight:hover {
+
+.about-stat-card:hover {
     background: var(--light-color);
 }
 
 
 /* ============================================================
-   HIGHLIGHT NUMBER
+   STATISTIC CIRCLE
    ============================================================ */
 
-.about-highlight-number {
-    display: block;
+.stat-circle {
+    position: relative;
 
-    margin-bottom: 7px;
+    width: 145px;
+    height: 145px;
 
-    color: var(--primary-color);
+    margin-bottom: 20px;
 
-    font-size: 28px;
-    font-weight: 700;
-    line-height: 1.2;
+    transition:
+        transform 0.4s ease;
+}
+
+
+.about-stat-card:hover .stat-circle {
+    transform: scale(1.05);
 }
 
 
 /* ============================================================
-   HIGHLIGHT TITLE
+   SVG
    ============================================================ */
 
-.about-highlight-title {
+.stat-circle svg {
+    width: 100%;
+    height: 100%;
+
     display: block;
+
+    transform: rotate(-90deg);
+}
+
+
+/* ============================================================
+   BACKGROUND RING
+   ============================================================ */
+
+.stat-circle-bg {
+    fill: none;
+
+    stroke: var(--border-color);
+
+    stroke-width: 5;
+}
+
+
+/* ============================================================
+   PROGRESS RING
+   ============================================================ */
+
+.stat-circle-progress {
+    fill: none;
+
+    stroke: #3B7092;
+
+    stroke-width: 5;
+
+    stroke-linecap: round;
+
+    stroke-dasharray: 314;
+
+    stroke-dashoffset: 314;
+
+    transition:
+        stroke-dashoffset 1.5s ease;
+}
+
+
+/* ============================================================
+   GRAPHICAL RING VALUES
+   ============================================================ */
+
+.stat-progress-1 {
+    stroke-dashoffset: 60;
+}
+
+
+.stat-progress-2 {
+    stroke-dashoffset: 95;
+}
+
+
+.stat-progress-3 {
+    stroke-dashoffset: 40;
+}
+
+
+.stat-progress-4 {
+    stroke-dashoffset: 75;
+}
+
+
+/* ============================================================
+   CIRCLE CENTER CONTENT
+   ============================================================ */
+
+.stat-circle-content {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+
+.stat-circle-content strong {
+    display: block;
+
+    color: var(--dark);
+
+    font-size: 25px;
+
+    font-weight: 800;
+
+    line-height: 1.1;
+}
+
+
+.stat-circle-content span {
+    margin-top: 5px;
 
     color: var(--text-color);
 
-    font-size: 13px;
+    font-size: 10px;
+
     font-weight: 600;
-    letter-spacing: 0.5px;
+
+    letter-spacing: 1px;
+
     text-transform: uppercase;
+}
+
+
+/* ============================================================
+   STAT INFORMATION
+   ============================================================ */
+
+.stat-info {
+    width: 100%;
+}
+
+
+.stat-index {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: #3B7092;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+}
+
+
+.stat-info h4 {
+    margin: 0 0 7px;
+
+    color: var(--dark);
+
+    font-size: 17px;
+
+    font-weight: 700;
+
+    line-height: 1.3;
+}
+
+
+.stat-info p {
+    max-width: 210px;
+
+    margin: 0 auto;
+
+    color: var(--text-color);
+
+    font-size: 12px;
+
+    line-height: 1.6;
+}
+
+
+/* ============================================================
+   STATISTIC HOVER
+   ============================================================ */
+
+.about-stat-card:hover .stat-circle-progress {
+    stroke: #3B7092;
 }
 
 
@@ -896,33 +1109,49 @@
 
 @media (max-width: 992px) {
 
+    /* About */
+
     .about-content {
         gap: 35px;
     }
+
 
     .about-image {
         height: 430px;
     }
 
+
     .about-text h3 {
         font-size: 28px;
     }
 
+
     .about-text p {
         font-size: 14px;
+
         line-height: 1.75;
     }
 
-    .about-highlights {
+
+    /* Statistics */
+
+    .about-statistics {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .about-highlight:nth-child(2) {
+
+    .about-stat-card {
+        min-height: 270px;
+    }
+
+
+    .about-stat-card:nth-child(2) {
         border-right: none;
     }
 
-    .about-highlight:nth-child(1),
-    .about-highlight:nth-child(2) {
+
+    .about-stat-card:nth-child(1),
+    .about-stat-card:nth-child(2) {
         border-bottom: 1px solid var(--border-color);
     }
 
@@ -935,6 +1164,8 @@
 
 @media (max-width: 768px) {
 
+    /* About */
+
     .about-content {
         grid-template-columns: 1fr;
 
@@ -943,21 +1174,51 @@
         margin-top: 35px;
     }
 
+
     .about-image {
         height: 360px;
     }
+
 
     .about-text h3 {
         font-size: 27px;
     }
 
+
     .about-text p {
         font-size: 14px;
+
         line-height: 1.8;
     }
 
-    .about-highlights {
-        margin-top: 45px;
+
+    /* Statistics */
+
+    .about-statistics {
+        margin-top: 50px;
+    }
+
+
+    .about-stat-card {
+        min-height: 250px;
+
+        padding: 25px 18px;
+    }
+
+
+    .stat-circle {
+        width: 130px;
+        height: 130px;
+    }
+
+
+    .stat-circle-content strong {
+        font-size: 23px;
+    }
+
+
+    .stat-info h4 {
+        font-size: 16px;
     }
 
 }
@@ -969,36 +1230,112 @@
 
 @media (max-width: 480px) {
 
+    /* About image */
+
     .about-image {
         height: 280px;
     }
+
+
+    /* About text */
 
     .about-text h3 {
         font-size: 24px;
     }
 
+
     .about-text p {
         font-size: 14px;
+
         line-height: 1.75;
     }
+
 
     .about-text .brand-button {
         padding: 12px 24px;
     }
 
-    .about-highlight {
-        padding: 22px 10px;
+
+    /* Statistics */
+
+    .about-statistics {
+        grid-template-columns: 1fr;
+
+        margin-top: 45px;
     }
 
-    .about-highlight-number {
-        font-size: 23px;
+
+    .about-stat-card,
+    .about-stat-card:nth-child(1),
+    .about-stat-card:nth-child(2) {
+
+        min-height: 270px;
+
+        padding: 30px 20px;
+
+        border-right: none;
+
+        border-bottom: 1px solid var(--border-color);
     }
 
-    .about-highlight-title {
-        font-size: 11px;
+
+    .about-stat-card:last-child {
+        border-bottom: none;
+    }
+
+
+    .stat-circle {
+        width: 140px;
+        height: 140px;
+    }
+
+
+    .stat-circle-content strong {
+        font-size: 25px;
+    }
+
+
+    .stat-info h4 {
+        font-size: 17px;
+    }
+
+
+    .stat-info p {
+        font-size: 13px;
     }
 
 }
+
+
+/* ============================================================
+   VERY SMALL MOBILE
+   ============================================================ */
+
+@media (max-width: 365px) {
+
+    .about-image {
+        height: 250px;
+    }
+
+
+    .stat-circle {
+        width: 130px;
+        height: 130px;
+    }
+
+
+    .stat-circle-content strong {
+        font-size: 23px;
+    }
+
+}
+
+
+
+
+
+
+
 
 
 /* ============================================================

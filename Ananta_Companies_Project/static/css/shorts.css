@@ -9,7 +9,7 @@
 
 .shorts-page {
     width: 100%;
-    background: var(--white);
+    background: #3B7092;
     color: var(--dark);
 }
 
@@ -23,7 +23,7 @@
 
     padding: 120px 20px 85px;
 
-    background: var(--light-color);
+    background: #3B7092;
 
     border-bottom: 1px solid var(--border-color);
 }
@@ -76,7 +76,7 @@
 
     margin: 0 auto;
 
-    color: var(--text-color);
+    color: #fafafa;
 
     font-size: 16px;
 
