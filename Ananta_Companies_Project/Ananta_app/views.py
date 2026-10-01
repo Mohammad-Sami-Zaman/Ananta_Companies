@@ -42,3 +42,25 @@ def clients(request):
         'clients': clients
     }
     return render(request, 'Home/clients.html', context)
+
+
+
+def jeans_page(request):
+    jeans_list = jeans.objects.all()
+
+    context = {
+        'jeans': jeans_list
+    }
+
+    return render(request, 'Home/jeans.html', context)
+
+
+
+def shorts_page(request):
+    shorts_list = shorts.objects.all()
+
+    context = {
+        'shorts': shorts_list
+    }
+
+    return render(request, 'Products/shorts.html', context)

@@ -26,3 +26,19 @@ class recognition(models.Model):
 
     def __str__(self):
         return self.name
+    
+
+class jeans(models.Model):
+    name = models.CharField(max_length=100, null=True, blank=True)
+    image = models.ImageField(upload_to='media/jeans_images/', null=True, blank=True)
+
+    def __str__(self):
+        return self.name
+    
+    
+class shorts(models.Model):
+    name = models.CharField(max_length=100, null=True, blank=True)
+    image = models.ImageField(upload_to='media/shorts_images/', null=True, blank=True)
+
+    def __str__(self):
+        return self.name

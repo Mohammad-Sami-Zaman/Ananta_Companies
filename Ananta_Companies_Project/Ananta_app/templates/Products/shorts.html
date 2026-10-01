@@ -1,0 +1,301 @@
+{% extends "master/base.html" %}
+
+{% load static %}
+
+
+{% block title %}
+    Shorts
+{% endblock title %}
+
+
+{% block css %}
+
+<link rel="stylesheet" href="{% static 'css/shorts.css' %}">
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
+
+{% endblock css %}
+
+
+{% block body %}
+
+<!-- ========================================================= -->
+<!-- SHORTS PAGE -->
+<!-- ========================================================= -->
+
+<section class="shorts-page">
+
+
+    <!-- ===================================================== -->
+    <!-- PAGE HERO -->
+    <!-- ===================================================== -->
+
+    <section class="shorts-hero">
+
+        <div class="shorts-hero-container">
+
+            <span class="shorts-hero-label">
+                OUR PRODUCTS
+            </span>
+
+            <h1>
+                Shorts
+            </h1>
+
+            <div class="shorts-hero-line"></div>
+
+            <p>
+                Explore our range of quality shorts manufactured with
+                attention to design, comfort, durability, and detail.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===================================================== -->
+    <!-- SHORTS PRODUCTS -->
+    <!-- ===================================================== -->
+
+    <section class="shorts-products">
+
+        <div class="shorts-container">
+
+            {% for item in shorts %}
+
+                <div class="shorts-card {% cycle '' 'shorts-card-reverse' %}">
+
+
+                    <!-- ================================================= -->
+                    <!-- PRODUCT DETAILS -->
+                    <!-- ================================================= -->
+
+                    <div class="shorts-details">
+
+                        <span class="shorts-number">
+
+                            {% if forloop.counter < 10 %}
+                                0{{ forloop.counter }}
+                            {% else %}
+                                {{ forloop.counter }}
+                            {% endif %}
+
+                        </span>
+
+
+                        <h2>
+                            {{ item.name }}
+                        </h2>
+
+
+                        <div class="shorts-line"></div>
+
+
+                        <p>
+                            Quality shorts designed and manufactured
+                            with attention to comfort, construction,
+                            and finishing.
+                        </p>
+
+
+                        <!-- <a href="#" class="shorts-button">
+                            View Product
+                            <span>↗</span>
+                        </a> -->
+
+                    </div>
+
+
+                    <!-- ================================================= -->
+                    <!-- PRODUCT IMAGE -->
+                    <!-- ================================================= -->
+
+                    <div class="shorts-image">
+
+                        {% if item.image %}
+
+                            <img
+                                src="{{ item.image.url }}"
+                                alt="{{ item.name }}"
+                            >
+
+                        {% else %}
+
+                            <div class="shorts-no-image">
+                                <span>No Image</span>
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <!-- ================================================= -->
+                <!-- EMPTY STATE -->
+                <!-- ================================================= -->
+
+                <div class="shorts-empty">
+
+                    <div class="shorts-empty-icon">
+                        +
+                    </div>
+
+                    <h2>
+                        No Shorts Available
+                    </h2>
+
+                    <p>
+                        Shorts products will appear here once they
+                        have been added.
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</section>
+
+
+
+
+
+
+
+<!-- ========================================================= -->
+<!-- FEATURED PRODUCT SHOWCASE -->
+<!-- ========================================================= -->
+
+<section class="shorts-showcase">
+
+    <div class="shorts-showcase-container">
+
+        <!-- Section Heading -->
+        <div class="shorts-showcase-heading">
+
+            <span>PRODUCT SHOWCASE</span>
+
+            <h2>Featured Shorts Collection</h2>
+
+            <div class="shorts-showcase-heading-line"></div>
+
+            <p>
+                Discover selected pieces from our shorts collection,
+                presented with attention to quality, design, and detail.
+            </p>
+
+        </div>
+
+
+        <!-- Showcase Products -->
+
+        <div class="shorts-showcase-grid">
+
+            {% for item in shorts %}
+
+                <div class="shorts-showcase-card">
+
+                    <!-- Background Text -->
+                    <div class="showcase-bg-text">
+                        SHORTS
+                    </div>
+
+
+                    <!-- Product Image -->
+
+                    <div class="showcase-product-area">
+
+                        <div class="showcase-circle"></div>
+
+                        {% if item.image %}
+
+                            <img
+                                src="{{ item.image.url }}"
+                                alt="{{ item.name }}"
+                                class="showcase-product-image"
+                            >
+
+                        {% else %}
+
+                            <div class="showcase-no-image">
+                                No Image
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- Product Information -->
+
+                    <div class="showcase-product-info">
+
+                        <span class="showcase-number">
+
+                            {% if forloop.counter < 10 %}
+                                0{{ forloop.counter }}
+                            {% else %}
+                                {{ forloop.counter }}
+                            {% endif %}
+
+                        </span>
+
+
+                        <h3>
+                            {{ item.name }}
+                        </h3>
+
+
+                        <p>
+                            Premium quality shorts manufactured with
+                            attention to comfort, construction,
+                            finishing, and contemporary design.
+                        </p>
+
+
+                        <!-- <a href="#" class="showcase-button">
+                            Explore Product
+                            <span>↗</span>
+                        </a> -->
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <div class="showcase-empty">
+
+                    <h3>
+                        No Featured Products
+                    </h3>
+
+                    <p>
+                        Products will appear here once they are added.
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+
+
+
+
+{% endblock body %}

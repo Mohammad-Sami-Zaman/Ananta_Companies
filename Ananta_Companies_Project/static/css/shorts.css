@@ -1,0 +1,1407 @@
+/* ============================================================
+   SHORTS PAGE
+   ============================================================ */
+
+
+/* ============================================================
+   PAGE
+   ============================================================ */
+
+.shorts-page {
+    width: 100%;
+    background: var(--white);
+    color: var(--dark);
+}
+
+
+/* ============================================================
+   HERO SECTION
+   ============================================================ */
+
+.shorts-hero {
+    width: 100%;
+
+    padding: 120px 20px 85px;
+
+    background: var(--light-color);
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.shorts-hero-container {
+    width: 90%;
+    max-width: 1200px;
+
+    margin: auto;
+
+    text-align: center;
+}
+
+.shorts-hero-label {
+    display: inline-block;
+
+    margin-bottom: 15px;
+
+    color: var(--primary-color);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.shorts-hero h1 {
+    margin: 0;
+
+    color: var(--dark);
+
+    font-size: 48px;
+    font-weight: 700;
+
+    line-height: 1.2;
+}
+
+.shorts-hero-line {
+    width: 55px;
+    height: 3px;
+
+    margin: 22px auto;
+
+    background: var(--primary-color);
+}
+
+.shorts-hero p {
+    max-width: 700px;
+
+    margin: 0 auto;
+
+    color: var(--text-color);
+
+    font-size: 16px;
+
+    line-height: 1.8;
+}
+
+
+/* ============================================================
+   PRODUCTS SECTION
+   ============================================================ */
+
+.shorts-products {
+    width: 100%;
+
+    padding: 110px 0;
+
+    background: var(--white);
+}
+
+.shorts-container {
+    width: 90%;
+    max-width: 1100px;
+
+    margin: auto;
+}
+
+
+/* ============================================================
+   PRODUCT CARD
+   ============================================================ */
+
+.shorts-card {
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns: 52% 48%;
+
+    align-items: center;
+
+    height: 300px;
+    min-height: 300px;
+
+    margin: 0 auto 120px;
+
+    background: var(--light-color);
+
+    border: 1px solid var(--border-color);
+
+    box-shadow:
+        8px 12px 30px rgba(31, 41, 51, 0.10);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+
+/* ============================================================
+   CARD HOVER
+   ============================================================ */
+
+.shorts-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        10px 18px 35px rgba(31, 41, 51, 0.14);
+}
+
+
+/* ============================================================
+   PRODUCT DETAILS
+   ============================================================ */
+
+.shorts-details {
+    position: relative;
+
+    z-index: 3;
+
+    padding: 35px 40px;
+}
+
+.shorts-number {
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: var(--primary-color);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+}
+
+.shorts-details h2 {
+    margin: 0;
+
+    color: var(--dark);
+
+    font-size: 30px;
+    font-weight: 700;
+
+    line-height: 1.25;
+}
+
+.shorts-line {
+    width: 50px;
+    height: 3px;
+
+    margin: 16px 0;
+
+    background: var(--primary-color);
+}
+
+.shorts-details p {
+    max-width: 360px;
+
+    margin: 0;
+
+    color: var(--text-color);
+
+    font-size: 14px;
+
+    line-height: 1.7;
+}
+
+
+/* ============================================================
+   PRODUCT BUTTON
+   ============================================================ */
+
+.shorts-button {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    margin-top: 22px;
+
+    padding: 12px 24px;
+
+    background: var(--primary-color);
+
+    color: var(--white);
+
+    border: 1px solid var(--primary-color);
+
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition:
+        background var(--transition),
+        border-color var(--transition),
+        transform var(--transition);
+}
+
+.shorts-button span {
+    font-size: 16px;
+
+    line-height: 1;
+
+    transition: transform var(--transition);
+}
+
+.shorts-button:hover {
+    background: var(--dark);
+
+    border-color: var(--dark);
+
+    color: var(--white);
+
+    transform: translateY(-2px);
+}
+
+.shorts-button:hover span {
+    transform: translate(3px, -3px);
+}
+
+
+/* ============================================================
+   PRODUCT IMAGE
+   ============================================================ */
+
+/*
+    The card is intentionally shorter than the image.
+
+    CARD:
+    300px
+
+    IMAGE:
+    410px
+
+    This allows the image to extend above and below the card.
+*/
+
+.shorts-image {
+    position: absolute;
+
+    top: -55px;
+    right: -45px;
+
+    width: 52%;
+    height: 410px;
+
+    overflow: hidden;
+
+    z-index: 2;
+
+    background: var(--white);
+
+    border: 1px solid var(--border-color);
+
+    box-shadow:
+        8px 12px 25px rgba(31, 41, 51, 0.12);
+}
+
+.shorts-image img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: contain;
+
+    filter: none;
+    opacity: 1;
+
+    transition: transform 0.6s ease;
+}
+
+
+/* ============================================================
+   IMAGE HOVER
+   ============================================================ */
+
+.shorts-card:hover .shorts-image img {
+    transform: scale(1.04);
+}
+
+
+/* ============================================================
+   REVERSE CARD
+   ============================================================ */
+
+/*
+    Normal:
+
+    TEXT | IMAGE
+
+
+    Reverse:
+
+    IMAGE | TEXT
+*/
+
+.shorts-card-reverse {
+    grid-template-columns: 48% 52%;
+}
+
+
+/* Move text to the right */
+
+.shorts-card-reverse .shorts-details {
+    order: 2;
+
+    grid-column: 2;
+}
+
+
+/* Move image to the left */
+
+.shorts-card-reverse .shorts-image {
+    left: -45px;
+    right: auto;
+
+    order: 1;
+}
+
+
+/* ============================================================
+   EMPTY STATE
+   ============================================================ */
+
+.shorts-empty {
+    width: 100%;
+
+    padding: 80px 30px;
+
+    text-align: center;
+
+    background: var(--light-color);
+
+    border: 1px solid var(--border-color);
+}
+
+.shorts-empty-icon {
+    width: 60px;
+    height: 60px;
+
+    margin: 0 auto 20px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--primary-color);
+
+    color: var(--primary-color);
+
+    font-size: 30px;
+}
+
+.shorts-empty h2 {
+    margin: 0 0 12px;
+
+    color: var(--dark);
+
+    font-size: 26px;
+}
+
+.shorts-empty p {
+    margin: 0;
+
+    color: var(--text-color);
+
+    font-size: 15px;
+
+    line-height: 1.7;
+}
+
+
+/* ============================================================
+   LAST CARD
+   ============================================================ */
+
+.shorts-card:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ============================================================
+   LARGE TABLET
+   ============================================================ */
+
+@media (max-width: 992px) {
+
+    .shorts-hero {
+        padding: 110px 20px 75px;
+    }
+
+    .shorts-hero h1 {
+        font-size: 42px;
+    }
+
+    .shorts-products {
+        padding: 90px 0;
+    }
+
+    .shorts-card {
+        height: 280px;
+        min-height: 280px;
+
+        margin-bottom: 100px;
+    }
+
+    .shorts-details {
+        padding: 30px;
+    }
+
+    .shorts-number {
+        font-size: 12px;
+    }
+
+    .shorts-details h2 {
+        font-size: 27px;
+    }
+
+    .shorts-line {
+        margin: 14px 0;
+    }
+
+    .shorts-details p {
+        max-width: 320px;
+
+        font-size: 13px;
+
+        line-height: 1.65;
+    }
+
+    .shorts-button {
+        margin-top: 18px;
+
+        padding: 11px 21px;
+    }
+
+
+    /* Oversized image */
+
+    .shorts-image {
+        top: -45px;
+        right: -35px;
+
+        width: 50%;
+        height: 370px;
+    }
+
+    .shorts-card-reverse .shorts-image {
+        left: -35px;
+        right: auto;
+    }
+
+}
+
+
+/* ============================================================
+   TABLET / MOBILE
+   ============================================================ */
+
+@media (max-width: 768px) {
+
+    .shorts-hero {
+        padding: 100px 20px 65px;
+    }
+
+    .shorts-hero h1 {
+        font-size: 36px;
+    }
+
+    .shorts-hero p {
+        font-size: 15px;
+
+        line-height: 1.75;
+    }
+
+    .shorts-products {
+        padding: 65px 0;
+    }
+
+    .shorts-container {
+        width: 92%;
+    }
+
+
+    /*
+       On mobile the oversized effect is removed.
+
+       This prevents the image from going outside
+       the phone screen.
+    */
+
+    .shorts-card,
+    .shorts-card-reverse {
+
+        display: flex;
+
+        flex-direction: column;
+
+        width: 100%;
+
+        height: auto;
+        min-height: auto;
+
+        margin-bottom: 60px;
+
+        overflow: hidden;
+    }
+
+
+    /* ========================================================
+       MOBILE IMAGE
+       ======================================================== */
+
+    .shorts-card .shorts-image,
+    .shorts-card-reverse .shorts-image {
+
+        position: relative;
+
+        top: auto;
+        left: auto;
+        right: auto;
+
+        order: 1;
+
+        width: 100%;
+        height: 330px;
+
+        box-shadow: none;
+
+        border: none;
+
+        border-bottom: 1px solid var(--border-color);
+    }
+
+
+    /* ========================================================
+       MOBILE DETAILS
+       ======================================================== */
+
+    .shorts-card .shorts-details,
+    .shorts-card-reverse .shorts-details {
+
+        order: 2;
+
+        grid-column: auto;
+
+        width: 100%;
+
+        padding: 35px 30px;
+    }
+
+    .shorts-details h2 {
+        font-size: 27px;
+    }
+
+    .shorts-details p {
+        max-width: none;
+
+        font-size: 14px;
+
+        line-height: 1.75;
+    }
+
+    .shorts-button {
+        margin-top: 22px;
+    }
+
+}
+
+
+/* ============================================================
+   SMALL MOBILE
+   ============================================================ */
+
+@media (max-width: 480px) {
+
+    .shorts-hero {
+        padding: 90px 15px 55px;
+    }
+
+    .shorts-hero-label {
+        font-size: 12px;
+    }
+
+    .shorts-hero h1 {
+        font-size: 30px;
+    }
+
+    .shorts-hero p {
+        font-size: 14px;
+
+        line-height: 1.7;
+    }
+
+
+    .shorts-products {
+        padding: 45px 0;
+    }
+
+    .shorts-container {
+        width: 94%;
+    }
+
+
+    .shorts-card,
+    .shorts-card-reverse {
+        margin-bottom: 45px;
+    }
+
+
+    .shorts-card .shorts-image,
+    .shorts-card-reverse .shorts-image {
+
+        height: 270px;
+    }
+
+
+    .shorts-card .shorts-details,
+    .shorts-card-reverse .shorts-details {
+
+        padding: 30px 22px;
+    }
+
+
+    .shorts-number {
+        font-size: 11px;
+    }
+
+
+    .shorts-details h2 {
+        font-size: 24px;
+    }
+
+
+    .shorts-line {
+        width: 45px;
+
+        margin: 15px 0;
+    }
+
+
+    .shorts-details p {
+        font-size: 14px;
+
+        line-height: 1.75;
+    }
+
+
+    .shorts-button {
+        padding: 11px 20px;
+
+        font-size: 13px;
+    }
+
+}
+
+
+/* ============================================================
+   VERY SMALL DEVICES
+   ============================================================ */
+
+@media (max-width: 365px) {
+
+    .shorts-container {
+        width: 95%;
+    }
+
+    .shorts-card .shorts-image,
+    .shorts-card-reverse .shorts-image {
+        height: 240px;
+    }
+
+    .shorts-card .shorts-details,
+    .shorts-card-reverse .shorts-details {
+        padding: 25px 18px;
+    }
+
+    .shorts-details h2 {
+        font-size: 22px;
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ============================================================
+   FEATURED PRODUCT SHOWCASE
+   ============================================================ */
+
+.shorts-showcase {
+    position: relative;
+
+    width: 100%;
+
+    padding: 120px 0;
+
+    background: var(--light-color);
+
+    overflow: hidden;
+}
+
+
+/* ============================================================
+   SHOWCASE CONTAINER
+   ============================================================ */
+
+.shorts-showcase-container {
+    width: 92%;
+    max-width: 1250px;
+
+    margin: 0 auto;
+}
+
+
+/* ============================================================
+   SHOWCASE HEADING
+   ============================================================ */
+
+.shorts-showcase-heading {
+    max-width: 750px;
+
+    margin: 0 auto 75px;
+
+    text-align: center;
+}
+
+
+.shorts-showcase-heading span {
+    display: inline-block;
+
+    margin-bottom: 14px;
+
+    color: var(--primary-color);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+}
+
+
+.shorts-showcase-heading h2 {
+    margin: 0;
+
+    color: var(--dark);
+
+    font-size: 42px;
+    font-weight: 700;
+
+    line-height: 1.25;
+}
+
+
+.shorts-showcase-heading-line {
+    width: 55px;
+    height: 3px;
+
+    margin: 20px auto;
+
+    background: var(--primary-color);
+}
+
+
+.shorts-showcase-heading p {
+    margin: 0;
+
+    color: var(--text-color);
+
+    font-size: 15px;
+
+    line-height: 1.8;
+}
+
+
+/* ============================================================
+   SHOWCASE GRID
+   ============================================================ */
+
+.shorts-showcase-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 35px;
+}
+
+
+/* ============================================================
+   SHOWCASE CARD
+   ============================================================ */
+
+.shorts-showcase-card {
+    position: relative;
+
+    height: 500px;
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 22px;
+
+    background:
+        radial-gradient(
+            ellipse at right top,
+            rgba(59, 112, 146, 0.32) 0%,
+            var(--white) 48%,
+            var(--white) 100%
+        );
+
+    overflow: hidden;
+
+    transform-style: preserve-3d;
+
+    box-shadow:
+        0 15px 35px rgba(31, 41, 51, 0.08);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        border-color var(--transition);
+}
+
+
+.shorts-showcase-card:hover {
+    transform:
+        translateY(-8px);
+
+    border-color: var(--primary-color);
+
+    box-shadow:
+        0 25px 50px rgba(31, 41, 51, 0.16);
+}
+
+
+/* ============================================================
+   LARGE BACKGROUND TEXT
+   ============================================================ */
+
+.showcase-bg-text {
+    position: absolute;
+
+    top: 25px;
+    left: -8px;
+
+    color: var(--primary-color);
+
+    font-size: 70px;
+    font-weight: 900;
+
+    line-height: 1;
+
+    font-style: italic;
+
+    opacity: 0.035;
+
+    white-space: nowrap;
+
+    pointer-events: none;
+
+    transition:
+        transform 0.5s ease,
+        opacity 0.5s ease;
+}
+
+
+.shorts-showcase-card:hover .showcase-bg-text {
+    transform:
+        translateX(12px);
+
+    opacity: 0.06;
+}
+
+
+/* ============================================================
+   PRODUCT AREA
+   ============================================================ */
+
+.showcase-product-area {
+    position: absolute;
+
+    top: 30px;
+    left: 0;
+
+    width: 100%;
+    height: 290px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    z-index: 2;
+
+    transform-style: preserve-3d;
+}
+
+
+/* ============================================================
+   PRODUCT CIRCLE
+   ============================================================ */
+
+.showcase-circle {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 205px;
+    height: 205px;
+
+    border-radius: 50%;
+
+    background:
+        var(--primary-color);
+
+    transform:
+        translate(-50%, -50%);
+
+    transition:
+        transform 0.5s ease,
+        width 0.5s ease,
+        height 0.5s ease;
+
+    z-index: 1;
+
+    opacity: 0.95;
+}
+
+
+.shorts-showcase-card:hover .showcase-circle {
+    width: 220px;
+    height: 220px;
+
+    transform:
+        translate(-50%, -50%)
+        translateZ(25px);
+}
+
+
+/* ============================================================
+   PRODUCT IMAGE
+   ============================================================ */
+
+.showcase-product-image {
+    position: relative;
+
+    width: 310px;
+    max-width: none;
+
+    height: 250px;
+
+    object-fit: contain;
+
+    z-index: 5;
+
+    transform:
+        translateZ(0)
+        rotate(-6deg);
+
+    transition:
+        transform 0.6s ease;
+}
+
+
+.shorts-showcase-card:hover .showcase-product-image {
+    transform:
+        translateY(-12px)
+        translateZ(65px)
+        rotate(-6deg)
+        scale(1.06);
+}
+
+
+/* ============================================================
+   NO IMAGE
+   ============================================================ */
+
+.showcase-no-image {
+    position: relative;
+
+    z-index: 5;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 205px;
+    height: 205px;
+
+    border-radius: 50%;
+
+    color: var(--white);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+}
+
+
+/* ============================================================
+   PRODUCT INFORMATION
+   ============================================================ */
+
+.showcase-product-info {
+    position: absolute;
+
+    left: 0;
+    bottom: 0;
+
+    width: 100%;
+
+    padding: 25px 30px 30px;
+
+    background:
+        linear-gradient(
+            to top,
+            var(--white) 75%,
+            rgba(255, 255, 255, 0) 100%
+        );
+
+    z-index: 10;
+
+    text-align: center;
+}
+
+
+/* ============================================================
+   PRODUCT NUMBER
+   ============================================================ */
+
+.showcase-number {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--primary-color);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+}
+
+
+/* ============================================================
+   PRODUCT NAME
+   ============================================================ */
+
+.showcase-product-info h3 {
+    margin: 0 0 10px;
+
+    color: var(--dark);
+
+    font-size: 23px;
+    font-weight: 700;
+
+    line-height: 1.3;
+}
+
+
+/* ============================================================
+   PRODUCT DESCRIPTION
+   ============================================================ */
+
+.showcase-product-info p {
+    max-width: 320px;
+
+    margin: 0 auto;
+
+    color: var(--text-color);
+
+    font-size: 13px;
+
+    line-height: 1.65;
+}
+
+
+/* ============================================================
+   SHOWCASE BUTTON
+   ============================================================ */
+
+.showcase-button {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    margin-top: 18px;
+
+    padding: 10px 22px;
+
+    background: var(--primary-color);
+
+    color: var(--white);
+
+    border: 1px solid var(--primary-color);
+
+    border-radius: 30px;
+
+    text-decoration: none;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition:
+        background var(--transition),
+        border-color var(--transition),
+        transform var(--transition);
+}
+
+
+.showcase-button span {
+    font-size: 15px;
+
+    transition:
+        transform var(--transition);
+}
+
+
+.showcase-button:hover {
+    background: var(--dark);
+
+    border-color: var(--dark);
+
+    color: var(--white);
+
+    transform: translateY(-2px);
+}
+
+
+.showcase-button:hover span {
+    transform:
+        translate(3px, -3px);
+}
+
+
+/* ============================================================
+   EMPTY STATE
+   ============================================================ */
+
+.showcase-empty {
+    grid-column: 1 / -1;
+
+    padding: 80px 30px;
+
+    text-align: center;
+
+    background: var(--white);
+
+    border: 1px solid var(--border-color);
+}
+
+
+.showcase-empty h3 {
+    margin: 0 0 10px;
+
+    color: var(--dark);
+
+    font-size: 25px;
+}
+
+
+.showcase-empty p {
+    margin: 0;
+
+    color: var(--text-color);
+
+    font-size: 14px;
+}
+
+
+/* ============================================================
+   TABLET
+   ============================================================ */
+
+@media (max-width: 992px) {
+
+    .shorts-showcase {
+        padding: 90px 0;
+    }
+
+
+    .shorts-showcase-heading {
+        margin-bottom: 60px;
+    }
+
+
+    .shorts-showcase-heading h2 {
+        font-size: 36px;
+    }
+
+
+    .shorts-showcase-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 30px;
+    }
+
+
+    .shorts-showcase-card {
+        height: 490px;
+    }
+
+
+    .showcase-product-image {
+        width: 290px;
+    }
+}
+
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 768px) {
+
+    .shorts-showcase {
+        padding: 75px 0;
+    }
+
+
+    .shorts-showcase-container {
+        width: 92%;
+    }
+
+
+    .shorts-showcase-heading {
+        margin-bottom: 45px;
+    }
+
+
+    .shorts-showcase-heading h2 {
+        font-size: 32px;
+    }
+
+
+    .shorts-showcase-heading p {
+        font-size: 14px;
+    }
+
+
+    .shorts-showcase-grid {
+        grid-template-columns: 1fr;
+
+        max-width: 400px;
+
+        margin: 0 auto;
+
+        gap: 35px;
+    }
+
+
+    .shorts-showcase-card {
+        height: 500px;
+    }
+}
+
+
+/* ============================================================
+   SMALL MOBILE
+   ============================================================ */
+
+@media (max-width: 480px) {
+
+    .shorts-showcase {
+        padding: 60px 0;
+    }
+
+
+    .shorts-showcase-container {
+        width: 94%;
+    }
+
+
+    .shorts-showcase-heading h2 {
+        font-size: 28px;
+    }
+
+
+    .shorts-showcase-heading p {
+        font-size: 13px;
+
+        line-height: 1.7;
+    }
+
+
+    .shorts-showcase-card {
+        height: 470px;
+
+        border-radius: 18px;
+    }
+
+
+    .showcase-product-area {
+        top: 20px;
+
+        height: 270px;
+    }
+
+
+    .showcase-circle {
+        width: 185px;
+        height: 185px;
+    }
+
+
+    .shorts-showcase-card:hover .showcase-circle {
+        width: 195px;
+        height: 195px;
+    }
+
+
+    .showcase-product-image {
+        width: 270px;
+
+        height: 230px;
+    }
+
+
+    .showcase-product-info {
+        padding: 22px 20px 25px;
+    }
+
+
+    .showcase-product-info h3 {
+        font-size: 21px;
+    }
+
+
+    .showcase-product-info p {
+        font-size: 12px;
+    }
+
+
+    .showcase-bg-text {
+        font-size: 55px;
+    }
+}

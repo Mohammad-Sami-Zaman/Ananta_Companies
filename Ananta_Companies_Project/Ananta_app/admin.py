@@ -4,4 +4,4 @@ from django.contrib import admin
 from Ananta_app.models import *
 
 
-admin.site.register([product, client, recognition])
+admin.site.register([product, client, recognition, jeans, shorts])
