@@ -1,0 +1,209 @@
+{% extends "master/base.html" %}
+
+{% load static %}
+
+
+{% block title %}
+
+    Our Clients
+
+{% endblock title %}
+
+
+{% block css %}
+
+    <link rel="stylesheet" href="{% static 'css/clients.css' %}">
+    <link rel="stylesheet" href="{% static 'css/about.css' %}">
+
+{% endblock css %}
+
+
+{% block body %}
+
+
+<!-- =========================================================
+     CLIENTS PAGE
+========================================================= -->
+
+<section class="clients-page">
+
+
+    <!-- =====================================================
+         PAGE HERO
+    ====================================================== -->
+
+    <div class="clients-hero">
+
+        <div class="clients-hero-container">
+
+            <span class="clients-hero-label">
+                OUR CLIENTS
+            </span>
+
+            <h1>
+                Our Trusted Clients
+            </h1>
+
+            <div class="clients-hero-line"></div>
+
+            <p>
+                We are proud to work with trusted organizations and
+                partners who value quality, reliability, and long-term
+                collaboration.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         CLIENTS GRID
+    ====================================================== -->
+
+    <div class="clients-section">
+
+        <div class="clients-container">
+
+
+            <div class="clients-heading">
+
+                <span>
+                    OUR PARTNERS
+                </span>
+
+                <h2>
+                    Trusted By Leading Organizations
+                </h2>
+
+                <p>
+                    Our growing network of clients reflects our
+                    commitment to delivering dependable products
+                    and professional services.
+                </p>
+
+            </div>
+
+
+            <!-- =================================================
+                 CLIENT GRID
+            ================================================== -->
+
+            <div class="clients-grid">
+
+
+                {% for client in clients %}
+
+                    <div class="client-card">
+
+                        <div class="client-card-image">
+
+                            {% if client.image %}
+
+                                <img
+                                    src="{{ client.image.url }}"
+                                    alt="{{ client.name }}"
+                                >
+
+                            {% else %}
+
+                                <div class="client-no-image">
+                                    {{ client.name|first }}
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <div class="client-card-content">
+
+                            <h3>
+                                {{ client.name }}
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                {% empty %}
+
+
+                    <!-- =================================================
+                         EMPTY STATE
+                    ================================================== -->
+
+                    <div class="clients-empty">
+
+                        <div class="clients-empty-icon">
+                            +
+                        </div>
+
+                        <h3>
+                            No Clients Available
+                        </h3>
+
+                        <p>
+                            Client information will be displayed here
+                            once it has been added.
+                        </p>
+
+                    </div>
+
+
+                {% endfor %}
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+
+
+<!-- ========================================================= -->
+<!-- CALL TO ACTION -->
+<!-- ========================================================= -->
+
+<section class="about-cta">
+
+    <div class="about-container">
+
+        <div class="cta-content">
+
+            <span>
+                LET'S CONNECT
+            </span>
+
+            <h2>
+                Want to Know More About Us?
+            </h2>
+
+            <p>
+                Get in touch with our team to learn more about
+                our company, products, and services.
+            </p>
+
+            <a href="{% url 'contact' %}" class="about-button">
+                Contact Us
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock body %}

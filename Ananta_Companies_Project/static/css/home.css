@@ -1,0 +1,1704 @@
+/* ============================================================
+   ANANTA — HOME PAGE
+   Brand Color:
+   Primary: #3B7092
+   Light:   #F3F7FA
+   ============================================================ */
+
+
+/* ============================================================
+   GLOBAL HOME VARIABLES
+   ============================================================ */
+
+:root {
+
+    --primary-color: #3B7092;
+    --light-color: #F3F7FA;
+
+    --white: #FFFFFF;
+    --dark: #1F2933;
+    --text-color: #4B5563;
+    --border-color: #DCE6EC;
+
+    --section-padding: 80px 0;
+
+    --transition: 0.3s ease;
+
+}
+
+
+/* ============================================================
+   GENERAL
+   ============================================================ */
+
+.home-section {
+    padding: var(--section-padding);
+}
+
+.home-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+
+.home-navbar {
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    z-index: 9999;
+
+    background: rgba(255, 255, 255, 0.96);
+
+    border-bottom: 1px solid var(--light-color);
+
+    box-shadow: 0 2px 12px rgba(31, 41, 51, 0.08);
+
+}
+
+.home-navbar-container {
+
+    width: 90%;
+    max-width: 1200px;
+
+    margin: auto;
+
+    min-height: 75px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 30px;
+
+}
+
+
+/* Logo */
+
+.home-logo {
+
+    display: flex;
+
+    align-items: center;
+
+    text-decoration: none;
+
+}
+
+.home-logo img {
+
+    max-height: 82px;
+
+    width: auto;
+
+    display: block;
+
+}
+
+
+/* Navigation */
+
+.home-nav-links {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+}
+
+.home-nav-links a {
+
+    position: relative;
+
+    padding: 27px 15px;
+
+    color: var(--dark);
+
+    text-decoration: none;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    transition: color var(--transition);
+
+}
+
+.home-nav-links a::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 15px;
+
+    right: 15px;
+
+    bottom: 18px;
+
+    height: 2px;
+
+    background: var(--primary-color);
+
+    transform: scaleX(0);
+
+    transform-origin: center;
+
+    transition: transform var(--transition);
+
+}
+
+.home-nav-links a:hover {
+
+    color: var(--primary-color);
+
+}
+
+.home-nav-links a:hover::after {
+
+    transform: scaleX(1);
+
+}
+
+
+
+/* ============================================================
+   PRODUCTS DROPDOWN
+   ============================================================ */
+
+.home-nav-dropdown {
+
+    position: relative;
+
+}
+
+
+/* ============================================================
+   PRODUCTS MAIN LINK
+   ============================================================ */
+
+.home-nav-dropdown-link {
+
+    display: flex !important;
+
+    align-items: center;
+
+    gap: 6px;
+
+}
+
+
+/* ============================================================
+   DROPDOWN ARROW
+   ============================================================ */
+
+.home-dropdown-arrow {
+
+    display: inline-block;
+
+    font-size: 16px;
+
+    line-height: 1;
+
+    color: var(--dark);
+
+    transition: transform var(--transition);
+
+}
+
+
+/* ============================================================
+   DROPDOWN MENU
+   ============================================================ */
+
+.home-dropdown-menu {
+
+    position: absolute;
+
+    top: calc(100% - 5px);
+
+    left: 0;
+
+    min-width: 200px;
+
+    padding: 8px 0;
+
+    background: var(--white);
+
+    border: 1px solid var(--border-color);
+
+    box-shadow:
+        0 8px 25px rgba(31, 41, 51, 0.12);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform: translateY(10px);
+
+    transition:
+        opacity var(--transition),
+        visibility var(--transition),
+        transform var(--transition);
+
+    z-index: 10000;
+
+}
+
+
+/* ============================================================
+   DROPDOWN LINKS
+   ============================================================ */
+
+.home-dropdown-menu a {
+
+    display: block;
+
+    padding: 12px 18px !important;
+
+    color: var(--text-color) !important;
+
+    font-size: 14px !important;
+
+    font-weight: 500 !important;
+
+    text-decoration: none;
+
+    white-space: nowrap;
+
+}
+
+
+/* Remove main navbar underline from dropdown items */
+
+.home-dropdown-menu a::after {
+
+    display: none !important;
+
+}
+
+
+/* ============================================================
+   DROPDOWN HOVER
+   ============================================================ */
+
+.home-dropdown-menu a:hover {
+
+    color: var(--primary-color) !important;
+
+    background: var(--light-color);
+
+}
+
+
+/* ============================================================
+   SHOW DROPDOWN
+   ============================================================ */
+
+.home-nav-dropdown:hover .home-dropdown-menu {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transform: translateY(0);
+
+}
+
+
+/* ============================================================
+   ROTATE ARROW
+   ============================================================ */
+
+.home-nav-dropdown:hover .home-dropdown-arrow {
+
+    transform: rotate(180deg);
+
+    color: var(--primary-color);
+
+}
+
+
+/* ============================================================
+   PRODUCTS LINK HOVER
+   ============================================================ */
+
+.home-nav-dropdown:hover > .home-nav-dropdown-link {
+
+    color: var(--primary-color);
+
+}
+
+
+/* ============================================================
+   PRODUCTS LINK UNDERLINE
+   ============================================================ */
+
+.home-nav-dropdown:hover > .home-nav-dropdown-link::after {
+
+    transform: scaleX(1);
+
+}
+
+
+
+
+
+/* ============================================================
+   HERO
+   ============================================================ */
+
+.home-hero {
+
+    position: relative;
+
+    width: 100%;
+
+    height: 100vh;
+
+    min-height: 600px;
+
+    overflow: hidden;
+
+    margin-top: 75px;
+
+}
+
+
+/* Individual slide */
+
+.hero-slide {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-size: cover;
+
+    background-position: center;
+
+    background-repeat: no-repeat;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform: scale(1.04);
+
+    transition:
+        opacity 1s ease,
+        transform 6s ease;
+
+}
+
+
+/* Active slide */
+
+.hero-slide.active {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transform: scale(1);
+
+}
+
+
+/* Dark/brand overlay */
+
+.hero-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(31, 41, 51, 0.78),
+            rgba(59, 112, 146, 0.45)
+        );
+
+}
+
+
+/* Hero content */
+
+.hero-content {
+
+    position: absolute;
+
+    z-index: 3;
+
+    left: 8%;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    max-width: 700px;
+
+    color: var(--white);
+
+}
+
+.hero-content h1 {
+
+    margin: 0 0 20px;
+
+    color: var(--white);
+
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+
+    line-height: 1.1;
+
+    font-weight: 700;
+
+}
+
+.hero-content p {
+
+    max-width: 600px;
+
+    margin: 0 0 30px;
+
+    color: rgba(255, 255, 255, 0.92);
+
+    font-size: 1.1rem;
+
+    line-height: 1.8;
+
+}
+
+
+/* ============================================================
+   BRAND BUTTON
+   ============================================================ */
+
+.brand-button {
+
+    display: inline-block;
+
+    padding: 12px 28px;
+
+    border: 2px solid var(--primary-color);
+
+    background: var(--primary-color);
+
+    color: var(--white);
+
+    text-decoration: none;
+
+    font-weight: 600;
+
+    border-radius: 3px;
+
+    transition:
+        background var(--transition),
+        color var(--transition),
+        border-color var(--transition),
+        transform var(--transition);
+
+}
+
+.brand-button:hover {
+
+    background: var(--white);
+
+    color: var(--primary-color);
+
+    border-color: var(--white);
+
+    transform: translateY(-2px);
+
+}
+
+
+/* ============================================================
+   HERO CONTROLS
+   ============================================================ */
+
+.hero-prev,
+.hero-next {
+
+    position: absolute;
+
+    z-index: 10;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 48px;
+    height: 48px;
+
+    border: 1px solid rgba(255, 255, 255, 0.5);
+
+    background: rgba(59, 112, 146, 0.65);
+
+    color: var(--white);
+
+    font-size: 25px;
+
+    cursor: pointer;
+
+    transition: all var(--transition);
+
+}
+
+.hero-prev {
+
+    left: 25px;
+
+}
+
+.hero-next {
+
+    right: 25px;
+
+}
+
+.hero-prev:hover,
+.hero-next:hover {
+
+    background: var(--white);
+
+    color: var(--primary-color);
+
+}
+
+
+/* ============================================================
+   HERO DOTS
+   ============================================================ */
+
+.hero-dots {
+
+    position: absolute;
+
+    z-index: 10;
+
+    bottom: 30px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+
+    gap: 10px;
+
+}
+
+.hero-dot {
+
+    width: 11px;
+    height: 11px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.6);
+
+    border: 2px solid var(--white);
+
+    cursor: pointer;
+
+    transition: all var(--transition);
+
+}
+
+.hero-dot.active,
+.hero-dot:hover {
+
+    background: var(--primary-color);
+
+    transform: scale(1.2);
+
+}
+
+
+/* ============================================================
+   SECTION HEADINGS
+   ============================================================ */
+
+.section-heading {
+
+    text-align: center;
+
+    margin-bottom: 50px;
+
+}
+
+.section-heading span {
+
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: var(--primary-color);
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+}
+
+.section-heading h2 {
+
+    margin: 0;
+
+    color: var(--dark);
+
+    font-size: 2.3rem;
+
+}
+
+.heading-line {
+
+    width: 55px;
+
+    height: 3px;
+
+    margin: 15px auto 0;
+
+    background: var(--light-color);
+
+    border-left: 25px solid var(--primary-color);
+
+}
+
+
+/* ============================================================
+   ABOUT SECTION
+   ============================================================ */
+
+.home-about {
+    background: var(--white);
+}
+
+
+/* ============================================================
+   ABOUT CONTENT
+   ============================================================ */
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    gap: 60px;
+
+    margin-top: 45px;
+}
+
+
+/* ============================================================
+   ABOUT IMAGE
+   ============================================================ */
+
+.about-image {
+    width: 100%;
+    height: 480px;
+    overflow: hidden;
+
+    background: var(--light-color);
+    border: 1px solid var(--border-color);
+}
+
+.about-image img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    filter: none;
+    opacity: 1;
+
+    transition: transform 0.6s ease;
+}
+
+.about-image:hover img {
+    transform: scale(1.04);
+}
+
+
+/* ============================================================
+   ABOUT TEXT
+   ============================================================ */
+
+.about-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.about-text h3 {
+    margin: 0 0 20px;
+
+    color: var(--dark);
+
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.about-text p {
+    margin: 0 0 17px;
+
+    color: var(--text-color);
+
+    font-size: 15px;
+    line-height: 1.85;
+}
+
+
+/* ============================================================
+   READ MORE BUTTON
+   ============================================================ */
+
+.about-text .brand-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: fit-content;
+
+    margin-top: 10px;
+    padding: 13px 28px;
+
+    background: var(--primary-color);
+    color: var(--white);
+
+    border: 1px solid var(--primary-color);
+
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition:
+        background var(--transition),
+        color var(--transition),
+        border-color var(--transition),
+        transform var(--transition);
+}
+
+.about-text .brand-button:hover {
+    background: var(--dark);
+    border-color: var(--dark);
+    color: var(--white);
+
+    transform: translateY(-2px);
+}
+
+
+/* ============================================================
+   ABOUT HIGHLIGHTS
+   ============================================================ */
+
+.about-highlights {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    margin-top: 60px;
+
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+
+/* ============================================================
+   SINGLE HIGHLIGHT
+   ============================================================ */
+
+.about-highlight {
+    padding: 28px 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    border-right: 1px solid var(--border-color);
+
+    transition:
+        background var(--transition);
+}
+
+.about-highlight:last-child {
+    border-right: none;
+}
+
+.about-highlight:hover {
+    background: var(--light-color);
+}
+
+
+/* ============================================================
+   HIGHLIGHT NUMBER
+   ============================================================ */
+
+.about-highlight-number {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: var(--primary-color);
+
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+
+/* ============================================================
+   HIGHLIGHT TITLE
+   ============================================================ */
+
+.about-highlight-title {
+    display: block;
+
+    color: var(--text-color);
+
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+
+/* ============================================================
+   TABLET
+   ============================================================ */
+
+@media (max-width: 992px) {
+
+    .about-content {
+        gap: 35px;
+    }
+
+    .about-image {
+        height: 430px;
+    }
+
+    .about-text h3 {
+        font-size: 28px;
+    }
+
+    .about-text p {
+        font-size: 14px;
+        line-height: 1.75;
+    }
+
+    .about-highlights {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-highlight:nth-child(2) {
+        border-right: none;
+    }
+
+    .about-highlight:nth-child(1),
+    .about-highlight:nth-child(2) {
+        border-bottom: 1px solid var(--border-color);
+    }
+
+}
+
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 768px) {
+
+    .about-content {
+        grid-template-columns: 1fr;
+
+        gap: 35px;
+
+        margin-top: 35px;
+    }
+
+    .about-image {
+        height: 360px;
+    }
+
+    .about-text h3 {
+        font-size: 27px;
+    }
+
+    .about-text p {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .about-highlights {
+        margin-top: 45px;
+    }
+
+}
+
+
+/* ============================================================
+   SMALL MOBILE
+   ============================================================ */
+
+@media (max-width: 480px) {
+
+    .about-image {
+        height: 280px;
+    }
+
+    .about-text h3 {
+        font-size: 24px;
+    }
+
+    .about-text p {
+        font-size: 14px;
+        line-height: 1.75;
+    }
+
+    .about-text .brand-button {
+        padding: 12px 24px;
+    }
+
+    .about-highlight {
+        padding: 22px 10px;
+    }
+
+    .about-highlight-number {
+        font-size: 23px;
+    }
+
+    .about-highlight-title {
+        font-size: 11px;
+    }
+
+}
+
+
+/* ============================================================
+   BUSINESS
+   ============================================================ */
+
+.home-business {
+
+    background: var(--light-color);
+
+}
+
+.business-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 25px;
+
+}
+
+.business-card {
+
+    background: var(--white);
+
+    border: 1px solid var(--border-color);
+
+    overflow: hidden;
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        border-color var(--transition);
+
+}
+
+.business-card:hover {
+
+    transform: translateY(-6px);
+
+    border-color: var(--primary-color);
+
+    box-shadow:
+        0 12px 30px rgba(59, 112, 146, 0.15);
+
+}
+
+.business-card > img {
+
+    width: 100%;
+
+    height: 220px;
+
+    object-fit: cover;
+
+    display: block;
+
+}
+
+.business-card-content {
+
+    padding: 25px;
+
+}
+
+.business-card-content h3 {
+
+    margin: 0 0 12px;
+
+    color: var(--primary-color);
+
+}
+
+.business-card-content p {
+
+    color: var(--text-color);
+
+    line-height: 1.7;
+
+}
+
+.card-link {
+
+    color: var(--primary-color);
+
+    text-decoration: none;
+
+    font-weight: 600;
+
+}
+
+.card-link:hover {
+
+    text-decoration: underline;
+
+}
+
+
+/* ============================================================
+   PRODUCTS
+   ============================================================ */
+
+.home-products {
+
+    background: var(--white);
+
+}
+
+
+/*
+    Horizontal product layout.
+
+    This keeps products moving from right to left if your
+    existing JavaScript/slider system is attached.
+*/
+
+.product-slider {
+
+    display: flex;
+
+    gap: 20px;
+
+    overflow: hidden;
+
+}
+
+.product-slide {
+
+    flex: 0 0 380px;
+
+    background: var(--white);
+
+    border: 1px solid var(--light-color);
+
+    transition:
+        transform var(--transition),
+        border-color var(--transition),
+        box-shadow var(--transition);
+
+}
+
+.product-slide:hover {
+
+    transform: translateY(-5px);
+
+    border-color: var(--primary-color);
+
+    box-shadow:
+        0 10px 25px rgba(59, 112, 146, 0.12);
+
+}
+
+.product-slide img {
+
+    width: 100%;
+
+    height: 230px;
+
+    object-fit: cover;
+
+    display: block;
+
+}
+
+.product-caption {
+
+    padding: 28px;
+
+    text-align: center;
+
+    border-top: 1px solid var(--light-color);
+
+}
+
+.product-caption h3 {
+
+    margin: 0;
+
+    color: var(--primary-color);
+
+    font-size: 1.05rem;
+
+}
+
+
+
+
+
+
+
+/* ============================================================
+   CLIENTS
+   ============================================================ */
+
+.home-clients {
+
+    background: var(--light-color);
+
+}
+
+
+/* ============================================================
+   SLIDER WRAPPER
+   ============================================================ */
+
+.client-slider-wrapper {
+
+    width: 100%;
+
+    overflow: hidden;
+
+}
+
+
+/* ============================================================
+   SLIDER
+   ============================================================ */
+
+.client-slider {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 25px;
+
+    width: max-content;
+
+    /*
+       Smooth movement with a short pause after
+       each client position.
+    */
+
+    animation: clientSlide 12s infinite;
+
+}
+
+
+/* ============================================================
+   CLIENT LOGO
+   ============================================================ */
+
+.client-logo {
+
+    flex: 0 0 180px;
+
+    height: 110px;
+
+    padding: 20px;
+
+    background: var(--white);
+
+    border: 1px solid var(--border-color);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition);
+
+}
+
+
+/* ============================================================
+   HOVER EFFECT
+   ============================================================ */
+
+.client-logo:hover {
+
+    border-color: var(--primary-color);
+
+    box-shadow:
+        0 8px 20px rgba(59, 112, 146, 0.12);
+
+}
+
+
+/* ============================================================
+   CLIENT IMAGE
+   ORIGINAL COLORS
+   ============================================================ */
+
+.client-logo img {
+
+    max-width: 100%;
+
+    max-height: 70px;
+
+    object-fit: contain;
+
+    /*
+       Keep original image colors
+    */
+
+    filter: none;
+
+    opacity: 1;
+
+    transition: none;
+
+}
+
+
+/* ============================================================
+   NO COLOR CHANGE ON HOVER
+   ============================================================ */
+
+.client-logo:hover img {
+
+    filter: none;
+
+    opacity: 1;
+
+}
+
+
+/* ============================================================
+   RIGHT → LEFT
+   SMOOTH MOVE + STOP
+   ============================================================ */
+
+@keyframes clientSlide {
+
+    /* Position 1 */
+
+    0% {
+
+        transform: translateX(0);
+
+    }
+
+    8% {
+
+        transform: translateX(0);
+
+    }
+
+
+    /* Move to Position 2 */
+
+    16% {
+
+        transform: translateX(-205px);
+
+    }
+
+    /* Stop */
+
+    24% {
+
+        transform: translateX(-205px);
+
+    }
+
+
+    /* Move to Position 3 */
+
+    32% {
+
+        transform: translateX(-410px);
+
+    }
+
+    /* Stop */
+
+    40% {
+
+        transform: translateX(-410px);
+
+    }
+
+
+    /* Move to Position 4 */
+
+    48% {
+
+        transform: translateX(-615px);
+
+    }
+
+    /* Stop */
+
+    56% {
+
+        transform: translateX(-615px);
+
+    }
+
+
+    /* Move to Position 5 */
+
+    64% {
+
+        transform: translateX(-820px);
+
+    }
+
+    /* Stop */
+
+    72% {
+
+        transform: translateX(-820px);
+
+    }
+
+
+    /* Move to Position 6 */
+
+    80% {
+
+        transform: translateX(-1025px);
+
+    }
+
+    /* Stop */
+
+    88% {
+
+        transform: translateX(-1025px);
+
+    }
+
+
+    /* Move to Position 7 */
+
+    100% {
+
+        transform: translateX(-1230px);
+
+    }
+
+}
+
+
+/* ============================================================
+   SMOOTH ANIMATION
+   ============================================================ */
+
+.client-slider {
+
+    animation-timing-function: ease-in-out;
+
+}
+
+
+
+
+
+
+
+/* ============================================================
+   CONTACT / CTA
+   ============================================================ */
+
+.home-contact {
+
+    padding: 65px 0;
+
+    background: var(--primary-color);
+
+}
+
+.contact-content {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 30px;
+
+}
+
+.contact-content span {
+
+    color: var(--light-color);
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+}
+
+.contact-content h2 {
+
+    margin: 8px 0 12px;
+
+    color: var(--white);
+
+    font-size: 2.2rem;
+
+}
+
+.contact-content p {
+
+    margin: 0;
+
+    color: rgba(255, 255, 255, 0.85);
+
+}
+
+.light-button {
+
+    background: var(--white);
+
+    color: var(--primary-color);
+
+    border-color: var(--white);
+
+    white-space: nowrap;
+
+}
+
+.light-button:hover {
+
+    background: transparent;
+
+    color: var(--white);
+
+    border-color: var(--white);
+
+}
+
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 991px) {
+
+    .home-navbar-container {
+
+        flex-direction: column;
+
+        padding: 12px 0;
+
+    }
+
+    .home-navbar {
+
+        position: relative;
+
+    }
+
+    .home-nav-links {
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+    }
+
+    .home-nav-links a {
+
+        padding: 8px 10px;
+
+    }
+
+    .home-nav-links a::after {
+
+        bottom: 2px;
+
+        left: 10px;
+        right: 10px;
+
+    }
+
+    .home-hero {
+
+        margin-top: 0;
+
+        min-height: 520px;
+
+        height: 75vh;
+
+    }
+
+    .about-content {
+
+        grid-template-columns: 1fr;
+
+        gap: 35px;
+
+    }
+
+    .business-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+    .contact-content {
+
+        flex-direction: column;
+
+        text-align: center;
+
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .home-container {
+
+        width: 92%;
+
+    }
+
+    .home-section {
+
+        padding: 60px 0;
+
+    }
+
+    .home-nav-links {
+
+        gap: 0;
+
+    }
+
+    .home-nav-links a {
+
+        font-size: 13px;
+
+        padding: 7px 8px;
+
+    }
+
+    .hero-content {
+
+        left: 6%;
+
+        right: 6%;
+
+    }
+
+    .hero-content h1 {
+
+        font-size: 2.3rem;
+
+    }
+
+    .hero-content p {
+
+        font-size: 0.95rem;
+
+    }
+
+    .hero-prev,
+    .hero-next {
+
+        width: 38px;
+        height: 38px;
+
+        font-size: 18px;
+
+    }
+
+    .hero-prev {
+
+        left: 10px;
+
+    }
+
+    .hero-next {
+
+        right: 10px;
+
+    }
+
+    .business-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .section-heading h2 {
+
+        font-size: 1.9rem;
+
+    }
+
+}
+
+
+
+
+
+
+
+

@@ -1,0 +1,2074 @@
+/* ============================================================
+   ABOUT PAGE
+   Company Brand Colors
+
+   Primary: #3B7092
+   Light:   #F3F7FA
+   ============================================================ */
+
+
+/* ============================================================
+   BRAND VARIABLES
+   ============================================================ */
+
+:root {
+
+    --primary-color: #3B7092;
+    --light-color: #F3F7FA;
+
+    --white: #FFFFFF;
+    --dark: #1F2933;
+    --text-color: #4B5563;
+    --border-color: #DCE6EC;
+
+    --section-padding: 80px 0;
+
+    --transition: 0.3s ease;
+
+}
+
+
+/* ============================================================
+   GENERAL
+   ============================================================ */
+
+.about-container {
+
+    width: 90%;
+    max-width: 1200px;
+
+    margin: 0 auto;
+
+}
+
+.about-intro,
+.about-values,
+.about-why,
+.about-cta {
+
+    width: 100%;
+
+}
+
+
+/* ============================================================
+   ABOUT HERO
+   ============================================================ */
+
+.about-hero {
+
+    width: 100%;
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+
+/*
+    Main About page image.
+
+    Change this image in HTML:
+
+    {% static 'images/about/about-banner.jpg' %}
+*/
+
+.about-hero-image {
+
+    position: relative;
+
+    min-height: 480px;
+
+    background-size: cover;
+
+    background-position: center;
+
+    background-repeat: no-repeat;
+
+    display: flex;
+
+    align-items: center;
+
+}
+
+
+/* Brand-colored overlay */
+
+.about-hero-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(31, 41, 51, 0.78),
+            rgba(59, 112, 146, 0.50)
+        );
+
+}
+
+
+/* Hero content */
+
+.about-hero-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 90%;
+
+    max-width: 1200px;
+
+    margin: 0 auto;
+
+    color: var(--white);
+
+}
+
+.about-hero-content span {
+
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: var(--light-color);
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+}
+
+.about-hero-content h1 {
+
+    margin: 0;
+
+    color: var(--white);
+
+    font-size: clamp(2.5rem, 5vw, 4rem);
+
+    font-weight: 700;
+
+    line-height: 1.1;
+
+}
+
+.about-hero-line {
+
+    width: 65px;
+
+    height: 3px;
+
+    margin: 18px 0;
+
+    background: var(--light-color);
+
+    border-left: 28px solid var(--primary-color);
+
+}
+
+.about-hero-content p {
+
+    max-width: 600px;
+
+    margin: 0;
+
+    color: rgba(255, 255, 255, 0.9);
+
+    font-size: 1.05rem;
+
+    line-height: 1.8;
+
+}
+
+
+/* ============================================================
+   INTRODUCTION
+   ============================================================ */
+
+.about-intro {
+
+    padding: var(--section-padding);
+
+    background: var(--white);
+
+}
+
+.about-grid {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+
+    gap: 65px;
+
+}
+
+
+/* Image */
+
+.about-image {
+
+    position: relative;
+
+}
+
+.about-image img {
+
+    width: 100%;
+
+    display: block;
+
+    border: 1px solid var(--light-color);
+
+    border-radius: 3px;
+
+    box-shadow:
+        0 10px 30px rgba(31, 41, 51, 0.08);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition);
+
+}
+
+.about-image:hover img {
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 15px 35px rgba(59, 112, 146, 0.15);
+
+}
+
+
+/* Content */
+
+.section-label {
+
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: var(--primary-color);
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+}
+
+.about-content h2,
+.why-content h2 {
+
+    margin: 0;
+
+    color: var(--dark);
+
+    font-size: 2.3rem;
+
+    line-height: 1.2;
+
+}
+
+.section-line {
+
+    width: 60px;
+
+    height: 3px;
+
+    margin: 16px 0 24px;
+
+    background: var(--light-color);
+
+    border-left: 28px solid var(--primary-color);
+
+}
+
+.about-content p {
+
+    color: var(--text-color);
+
+    line-height: 1.8;
+
+    margin-bottom: 16px;
+
+}
+
+
+/* ============================================================
+   SECTION HEADING
+   ============================================================ */
+
+.section-heading {
+
+    text-align: center;
+
+    max-width: 750px;
+
+    margin: 0 auto 50px;
+
+}
+
+.section-heading span {
+
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: var(--primary-color);
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+}
+
+.section-heading h2 {
+
+    margin: 0;
+
+    color: var(--dark);
+
+    font-size: 2.3rem;
+
+    line-height: 1.25;
+
+}
+
+.center-line {
+
+    margin: 16px auto;
+
+}
+
+.section-heading p {
+
+    color: var(--text-color);
+
+    line-height: 1.7;
+
+}
+
+
+/* ============================================================
+   MISSION / VISION / VALUES
+   ============================================================ */
+
+.about-values {
+
+    padding: var(--section-padding);
+
+    background: var(--light-color);
+
+}
+
+.values-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 25px;
+
+}
+
+.value-card {
+
+    padding: 35px 30px;
+
+    background: var(--white);
+
+    border: 1px solid var(--border-color);
+
+    text-align: center;
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        border-color var(--transition);
+
+}
+
+.value-card:hover {
+
+    transform: translateY(-6px);
+
+    border-color: var(--primary-color);
+
+    box-shadow:
+        0 12px 30px rgba(59, 112, 146, 0.13);
+
+}
+
+
+/* Number / icon */
+
+.value-icon {
+
+    width: 55px;
+
+    height: 55px;
+
+    margin: 0 auto 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: var(--primary-color);
+
+    color: var(--white);
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    border-radius: 50%;
+
+}
+
+.value-card h3 {
+
+    margin: 0 0 14px;
+
+    color: var(--primary-color);
+
+    font-size: 1.3rem;
+
+}
+
+.value-card p {
+
+    margin: 0;
+
+    color: var(--text-color);
+
+    line-height: 1.7;
+
+}
+
+
+/* ============================================================
+   WHY CHOOSE US
+   ============================================================ */
+
+.about-why {
+
+    padding: var(--section-padding);
+
+    background: var(--white);
+
+}
+
+.why-grid {
+
+    display: grid;
+
+    grid-template-columns: 0.8fr 1.2fr;
+
+    gap: 70px;
+
+    align-items: start;
+
+}
+
+.why-content p {
+
+    color: var(--text-color);
+
+    line-height: 1.8;
+
+    max-width: 500px;
+
+}
+
+
+/* List */
+
+.why-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 20px;
+
+}
+
+.why-item {
+
+    display: grid;
+
+    grid-template-columns: 55px 1fr;
+
+    gap: 20px;
+
+    padding: 22px;
+
+    background: var(--light-color);
+
+    border-left: 3px solid var(--primary-color);
+
+    transition:
+        transform var(--transition),
+        background var(--transition);
+
+}
+
+.why-item:hover {
+
+    transform: translateX(5px);
+
+    background: #EAF1F5;
+
+}
+
+.why-number {
+
+    color: var(--primary-color);
+
+    font-size: 18px;
+
+    font-weight: 700;
+
+}
+
+.why-item h3 {
+
+    margin: 0 0 7px;
+
+    color: var(--dark);
+
+    font-size: 1.15rem;
+
+}
+
+.why-item p {
+
+    margin: 0;
+
+    color: var(--text-color);
+
+    line-height: 1.6;
+
+}
+
+
+/* ============================================================
+   CALL TO ACTION
+   ============================================================ */
+
+.about-cta {
+
+    padding: 70px 0;
+
+    background: var(--primary-color);
+
+    text-align: center;
+
+}
+
+.cta-content {
+
+    max-width: 750px;
+
+    margin: 0 auto;
+
+}
+
+.cta-content span {
+
+    color: var(--light-color);
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+}
+
+.cta-content h2 {
+
+    margin: 10px 0 15px;
+
+    color: var(--white);
+
+    font-size: 2.3rem;
+
+}
+
+.cta-content p {
+
+    max-width: 650px;
+
+    margin: 0 auto 28px;
+
+    color: rgba(255, 255, 255, 0.88);
+
+    line-height: 1.7;
+
+}
+
+
+/* Button */
+
+.about-button {
+
+    display: inline-block;
+
+    padding: 12px 28px;
+
+    background: var(--white);
+
+    border: 2px solid var(--white);
+
+    color: var(--primary-color);
+
+    text-decoration: none;
+
+    font-weight: 600;
+
+    border-radius: 3px;
+
+    transition:
+        background var(--transition),
+        color var(--transition),
+        transform var(--transition);
+
+}
+
+.about-button:hover {
+
+    background: transparent;
+
+    color: var(--white);
+
+    transform: translateY(-2px);
+
+}
+
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 991px) {
+
+    .about-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 40px;
+
+    }
+
+    .values-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+    .why-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 40px;
+
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .about-container {
+
+        width: 92%;
+
+    }
+
+    .about-hero-image {
+
+        min-height: 400px;
+
+    }
+
+    .about-hero-content h1 {
+
+        font-size: 2.5rem;
+
+    }
+
+    .about-intro,
+    .about-values,
+    .about-why {
+
+        padding: 60px 0;
+
+    }
+
+    .values-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .about-content h2,
+    .why-content h2,
+    .section-heading h2 {
+
+        font-size: 1.9rem;
+
+    }
+
+    .cta-content h2 {
+
+        font-size: 1.9rem;
+
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
+/* ============================================================
+   BOARD OF DIRECTORS
+   ============================================================ */
+
+.board-section {
+
+    padding: var(--section-padding);
+
+    background: var(--white);
+
+}
+
+
+/* Directors Grid */
+
+.directors-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 30px;
+
+}
+
+
+/* Director Card */
+
+.director-card {
+
+    background: var(--white);
+
+    border: 1px solid var(--border-color);
+
+    text-align: center;
+
+    overflow: hidden;
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        border-color var(--transition);
+
+}
+
+
+.director-card:hover {
+
+    transform: translateY(-7px);
+
+    border-color: var(--primary-color);
+
+    box-shadow:
+        0 15px 35px rgba(59, 112, 146, 0.14);
+
+}
+
+
+/* Director Image */
+
+.director-image {
+
+    width: 100%;
+
+    height: 330px;
+
+    overflow: hidden;
+
+    background: var(--light-color);
+
+}
+
+
+.director-image img {
+
+    width: 100%;
+
+    height: 100%;
+
+    display: block;
+
+    object-fit: contain;
+
+    object-position: center;
+
+    transition:
+        transform 0.5s ease;
+
+}
+
+
+.director-card:hover .director-image img {
+
+    transform: scale(1.04);
+
+}
+
+
+/* Director Information */
+
+.director-info {
+
+    padding: 25px 20px 30px;
+
+}
+
+
+/* Name */
+
+.director-info h3 {
+
+    margin: 0 0 8px;
+
+    color: var(--dark);
+
+    font-size: 1.35rem;
+
+    font-weight: 700;
+
+}
+
+
+/* Position */
+
+.director-position {
+
+    display: block;
+
+    margin-bottom: 15px;
+
+    color: var(--primary-color);
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    letter-spacing: 0.5px;
+
+}
+
+
+/* Email */
+
+.director-email {
+
+    display: inline-block;
+
+    color: var(--text-color);
+
+    font-size: 14px;
+
+    text-decoration: none;
+
+    transition:
+        color var(--transition);
+
+}
+
+
+.director-email:hover {
+
+    color: var(--primary-color);
+
+}
+
+
+/* Small line above email */
+
+.director-email::before {
+
+    content: "";
+
+    display: block;
+
+    width: 35px;
+
+    height: 2px;
+
+    margin: 0 auto 12px;
+
+    background: var(--primary-color);
+
+}
+
+
+/* ============================================================
+   BOARD RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 991px) {
+
+    .directors-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .board-section {
+
+        padding: 60px 0;
+
+    }
+
+    .directors-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 25px;
+
+    }
+
+    .director-image {
+
+        height: 350px;
+
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* ============================================================
+   ANANTA — HOME PAGE
+   BRAND COLORS
+   ============================================================ */
+
+:root {
+
+    --primary-color: #3B7092;
+    --light-color: #F3F7FA;
+
+    --white: #FFFFFF;
+    --dark: #1F2933;
+    --text-color: #4B5563;
+    --border-color: #DCE6EC;
+
+    --section-padding: 80px 0;
+
+    --transition: 0.3s ease;
+
+}
+
+
+/* ============================================================
+   DESIGN STUDIO / ACTIVITY SECTION
+   ============================================================ */
+
+.design-studio-section {
+
+    width: 100%;
+
+    background: var(--white);
+
+}
+
+
+/* ============================================================
+   UPPER PART
+   ============================================================ */
+
+.design-studio-upper {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    width: 100%;
+
+    min-height: 500px;
+
+}
+
+
+/* ============================================================
+   UPPER CONTENT
+   ============================================================ */
+
+.design-studio-upper-content {
+
+    padding: 80px 9%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    background: var(--light-color);
+
+}
+
+
+/* ============================================================
+   SECTION LABEL
+   ============================================================ */
+
+.design-studio-label {
+
+    display: inline-block;
+
+    margin-bottom: 18px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    color: var(--primary-color);
+
+}
+
+
+/* ============================================================
+   UPPER HEADING
+   ============================================================ */
+
+.design-studio-upper-content h3 {
+
+    margin: 0 0 22px;
+
+    max-width: 600px;
+
+    font-size: 36px;
+
+    line-height: 1.2;
+
+    font-weight: 700;
+
+    color: var(--dark);
+
+}
+
+
+/* ============================================================
+   UPPER PARAGRAPH
+   ============================================================ */
+
+.design-studio-upper-content p {
+
+    margin: 0;
+
+    max-width: 600px;
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+    color: var(--text-color);
+
+}
+
+
+/* ============================================================
+   ACTIVITY LINK
+   ============================================================ */
+
+.design-studio-trendit-link {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    width: fit-content;
+
+    margin-top: 30px;
+
+    padding-bottom: 6px;
+
+    border-bottom: 2px solid var(--primary-color);
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+
+    color: var(--primary-color);
+
+    transition:
+        color var(--transition),
+        gap var(--transition);
+
+}
+
+
+.design-studio-trendit-link span {
+
+    font-size: 18px;
+
+    line-height: 1;
+
+    transition: transform var(--transition);
+
+}
+
+
+.design-studio-trendit-link:hover {
+
+    color: var(--dark);
+
+    gap: 15px;
+
+}
+
+
+.design-studio-trendit-link:hover span {
+
+    transform: translate(3px, -3px);
+
+}
+
+
+/* ============================================================
+   UPPER IMAGE
+   ============================================================ */
+
+.design-studio-upper-image {
+
+    width: 100%;
+
+    min-height: 500px;
+
+    overflow: hidden;
+
+}
+
+
+.design-studio-upper-image img {
+
+    width: 100%;
+
+    height: 100%;
+
+    min-height: 500px;
+
+    display: block;
+
+    object-fit: cover;
+
+    transition: transform 0.6s ease;
+
+}
+
+
+.design-studio-upper-image:hover img {
+
+    transform: scale(1.04);
+
+}
+
+
+/* ============================================================
+   LOWER PART
+   ============================================================ */
+
+.design-studio-lower {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    width: 100%;
+
+    min-height: 500px;
+
+}
+
+
+/* ============================================================
+   LOWER IMAGE
+   ============================================================ */
+
+.design-studio-lower-image {
+
+    width: 100%;
+
+    min-height: 500px;
+
+    overflow: hidden;
+
+}
+
+
+.design-studio-lower-image img {
+
+    width: 100%;
+
+    height: 100%;
+
+    min-height: 500px;
+
+    display: block;
+
+    object-fit: cover;
+
+    transition: transform 0.6s ease;
+
+}
+
+
+.design-studio-lower-image:hover img {
+
+    transform: scale(1.04);
+
+}
+
+
+/* ============================================================
+   LOWER CONTENT
+   ============================================================ */
+
+.design-studio-lower-content {
+
+    padding: 80px 9%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    background: var(--primary-color);
+
+}
+
+
+/* ============================================================
+   LOWER LABEL
+   ============================================================ */
+
+.design-studio-lower-content .design-studio-label {
+
+    color: var(--white);
+
+    opacity: 0.9;
+
+}
+
+
+/* ============================================================
+   LOWER HEADING
+   ============================================================ */
+
+.design-studio-lower-content h3 {
+
+    margin: 0;
+
+    max-width: 600px;
+
+    font-size: 36px;
+
+    line-height: 1.2;
+
+    font-weight: 700;
+
+    color: var(--white);
+
+}
+
+
+/* ============================================================
+   LOWER LINE
+   ============================================================ */
+
+.design-studio-line {
+
+    width: 55px;
+
+    height: 3px;
+
+    margin: 25px 0;
+
+    background: var(--white);
+
+}
+
+
+/* ============================================================
+   LOWER PARAGRAPH
+   ============================================================ */
+
+.design-studio-lower-content p {
+
+    margin: 0;
+
+    max-width: 620px;
+
+    font-size: 15px;
+
+    line-height: 1.8;
+
+    color: var(--white);
+
+    opacity: 0.92;
+
+}
+
+
+/* ============================================================
+   LEARN MORE BUTTON
+   ============================================================ */
+
+.design-studio-learn-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    width: fit-content;
+
+    margin-top: 30px;
+
+    padding: 13px 22px;
+
+    border: 1px solid var(--white);
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+
+    color: var(--white);
+
+    transition:
+        background var(--transition),
+        color var(--transition),
+        gap var(--transition);
+
+}
+
+
+.design-studio-learn-btn span {
+
+    font-size: 17px;
+
+    transition: transform var(--transition);
+
+}
+
+
+.design-studio-learn-btn:hover {
+
+    background: var(--white);
+
+    color: var(--primary-color);
+
+    gap: 15px;
+
+}
+
+
+.design-studio-learn-btn:hover span {
+
+    transform: translate(3px, -3px);
+
+}
+
+
+/* ============================================================
+   PLANNED EXPANSION SECTION
+   ============================================================ */
+
+.planned-expansion-section {
+
+    width: 100%;
+
+    padding: 90px 0;
+
+    background: var(--light-color);
+
+    border-top: 1px solid var(--border-color);
+
+    border-bottom: 1px solid var(--border-color);
+
+}
+
+
+/* ============================================================
+   CONTAINER
+   ============================================================ */
+
+.planned-expansion-container {
+
+    width: 86%;
+
+    max-width: 1250px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+
+    gap: 80px;
+
+}
+
+
+/* ============================================================
+   CONTENT
+   ============================================================ */
+
+.planned-expansion-content {
+
+    padding-right: 30px;
+
+}
+
+
+/* ============================================================
+   LABEL
+   ============================================================ */
+
+.planned-expansion-label {
+
+    display: block;
+
+    margin-bottom: 18px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    color: var(--primary-color);
+
+}
+
+
+/* ============================================================
+   HEADING
+   ============================================================ */
+
+.planned-expansion-content h2 {
+
+    margin: 0;
+
+    font-size: 46px;
+
+    line-height: 1.15;
+
+    font-weight: 700;
+
+    color: var(--dark);
+
+}
+
+
+/* ============================================================
+   LINE
+   ============================================================ */
+
+.planned-expansion-line {
+
+    width: 60px;
+
+    height: 3px;
+
+    margin: 25px 0;
+
+    background: var(--primary-color);
+
+}
+
+
+/* ============================================================
+   PARAGRAPH
+   ============================================================ */
+
+.planned-expansion-content p {
+
+    max-width: 600px;
+
+    margin: 0;
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+    color: var(--text-color);
+
+}
+
+
+/* ============================================================
+   RIGHT NUMBER AREA
+   ============================================================ */
+
+.planned-expansion-number {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 280px;
+
+    padding: 40px;
+
+    background: var(--white);
+
+    border: 1px solid var(--border-color);
+
+    text-align: center;
+
+    transition:
+        border-color var(--transition),
+        transform var(--transition);
+
+}
+
+
+.planned-expansion-number:hover {
+
+    border-color: var(--primary-color);
+
+    transform: translateY(-5px);
+
+}
+
+
+/* ============================================================
+   LARGE NUMBER
+   ============================================================ */
+
+.expansion-number {
+
+    display: block;
+
+    font-size: 110px;
+
+    line-height: 0.9;
+
+    font-weight: 800;
+
+    color: var(--primary-color);
+
+}
+
+
+/* ============================================================
+   UNIT
+   ============================================================ */
+
+.expansion-unit {
+
+    display: block;
+
+    margin-top: 18px;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    letter-spacing: 4px;
+
+    color: var(--dark);
+
+}
+
+
+/* ============================================================
+   LOCATION
+   ============================================================ */
+
+.expansion-location {
+
+    display: block;
+
+    margin-top: 12px;
+
+    font-size: 14px;
+
+    color: var(--text-color);
+
+}
+
+
+/* ============================================================
+   OUR EMPLOYEES SECTION
+   ============================================================ */
+
+.our-employees-section {
+
+    width: 100%;
+
+    padding: 100px 0;
+
+    background: var(--white);
+
+}
+
+
+/* ============================================================
+   CONTAINER
+   ============================================================ */
+
+.our-employees-container {
+
+    width: 86%;
+
+    max-width: 1250px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+
+    gap: 80px;
+
+}
+
+
+/* ============================================================
+   IMAGE WRAPPER
+   ============================================================ */
+
+.our-employees-image-wrapper {
+
+    width: 100%;
+
+    height: 500px;
+
+    overflow: hidden;
+
+    background: var(--light-color);
+
+}
+
+
+.our-employees-image {
+
+    width: 100%;
+
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    transition: transform 0.6s ease;
+
+}
+
+
+.our-employees-image-wrapper:hover .our-employees-image {
+
+    transform: scale(1.04);
+
+}
+
+
+/* ============================================================
+   CONTENT
+   ============================================================ */
+
+.our-employees-content {
+
+    padding-right: 20px;
+
+}
+
+
+/* ============================================================
+   LABEL
+   ============================================================ */
+
+.our-employees-label {
+
+    display: block;
+
+    margin-bottom: 18px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    color: var(--primary-color);
+
+}
+
+
+/* ============================================================
+   HEADING
+   ============================================================ */
+
+.our-employees-content h2 {
+
+    margin: 0;
+
+    font-size: 46px;
+
+    line-height: 1.15;
+
+    font-weight: 700;
+
+    color: var(--dark);
+
+}
+
+
+/* ============================================================
+   LINE
+   ============================================================ */
+
+.our-employees-line {
+
+    width: 60px;
+
+    height: 3px;
+
+    margin: 25px 0;
+
+    background: var(--primary-color);
+
+}
+
+
+/* ============================================================
+   PARAGRAPHS
+   ============================================================ */
+
+.our-employees-content p {
+
+    margin: 0 0 18px;
+
+    max-width: 600px;
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+    color: var(--text-color);
+
+}
+
+
+.our-employees-content p:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+/* ============================================================
+   TABLET RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 992px) {
+
+    .design-studio-upper,
+    .design-studio-lower {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .design-studio-upper-image,
+    .design-studio-lower-image {
+
+        min-height: 400px;
+
+    }
+
+
+    .design-studio-upper-image img,
+    .design-studio-lower-image img {
+
+        min-height: 400px;
+
+    }
+
+
+    .design-studio-lower {
+
+        display: flex;
+
+        flex-direction: column-reverse;
+
+    }
+
+
+    .planned-expansion-container,
+    .our-employees-container {
+
+        grid-template-columns: 1fr;
+
+        gap: 50px;
+
+    }
+
+
+    .planned-expansion-content,
+    .our-employees-content {
+
+        padding-right: 0;
+
+    }
+
+
+    .our-employees-image-wrapper {
+
+        height: 450px;
+
+    }
+
+}
+
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 768px) {
+
+    /* --------------------------------------------------------
+       GENERAL
+       -------------------------------------------------------- */
+
+    .design-studio-upper-content,
+    .design-studio-lower-content {
+
+        padding: 60px 7%;
+
+    }
+
+
+    .design-studio-upper-content h3,
+    .design-studio-lower-content h3 {
+
+        font-size: 30px;
+
+    }
+
+
+    .design-studio-upper-image,
+    .design-studio-lower-image {
+
+        min-height: 320px;
+
+    }
+
+
+    .design-studio-upper-image img,
+    .design-studio-lower-image img {
+
+        min-height: 320px;
+
+    }
+
+
+    /* --------------------------------------------------------
+       EXPANSION
+       -------------------------------------------------------- */
+
+    .planned-expansion-section {
+
+        padding: 70px 0;
+
+    }
+
+
+    .planned-expansion-container,
+    .our-employees-container {
+
+        width: 88%;
+
+    }
+
+
+    .planned-expansion-content h2,
+    .our-employees-content h2 {
+
+        font-size: 36px;
+
+    }
+
+
+    .expansion-number {
+
+        font-size: 85px;
+
+    }
+
+
+    .planned-expansion-number {
+
+        min-height: 230px;
+
+    }
+
+
+    /* --------------------------------------------------------
+       EMPLOYEES
+       -------------------------------------------------------- */
+
+    .our-employees-section {
+
+        padding: 70px 0;
+
+    }
+
+
+    .our-employees-image-wrapper {
+
+        height: 350px;
+
+    }
+
+}
+
+
+/* ============================================================
+   SMALL MOBILE
+   ============================================================ */
+
+@media (max-width: 480px) {
+
+    .design-studio-upper-content,
+    .design-studio-lower-content {
+
+        padding: 50px 6%;
+
+    }
+
+
+    .design-studio-upper-content h3,
+    .design-studio-lower-content h3 {
+
+        font-size: 27px;
+
+    }
+
+
+    .design-studio-upper-content p,
+    .design-studio-lower-content p,
+    .planned-expansion-content p,
+    .our-employees-content p {
+
+        font-size: 14px;
+
+        line-height: 1.75;
+
+    }
+
+
+    .planned-expansion-content h2,
+    .our-employees-content h2 {
+
+        font-size: 32px;
+
+    }
+
+
+    .expansion-number {
+
+        font-size: 70px;
+
+    }
+
+
+    .our-employees-image-wrapper {
+
+        height: 300px;
+
+    }
+
+}

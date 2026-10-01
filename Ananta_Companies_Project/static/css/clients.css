@@ -1,0 +1,699 @@
+ /* ============================================================
+    ANANTA — CLIENTS PAGE
+    Brand Color:
+    Primary: #3B7092
+    Light:   #F3F7FA
+    ============================================================ */
+
+
+/* ============================================================
+   GLOBAL HOME VARIABLES
+   ============================================================ */
+
+:root {
+
+    --primary-color: #3B7092;
+    --light-color: #F3F7FA;
+
+    --white: #FFFFFF;
+    --dark: #1F2933;
+    --text-color: #4B5563;
+    --border-color: #DCE6EC;
+
+    --section-padding: 80px 0;
+
+    --transition: 0.3s ease;
+
+}
+
+
+/* ============================================================
+   CLIENTS PAGE
+   ============================================================ */
+
+.clients-page {
+
+    width: 100%;
+
+    background: var(--white);
+
+    color: var(--dark);
+
+}
+
+
+/* ============================================================
+   HERO SECTION
+   ============================================================ */
+
+.clients-hero {
+
+    width: 100%;
+
+    min-height: 380px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 100px 0 70px;
+
+    background: var(--light-color);
+
+    border-bottom: 1px solid var(--border-color);
+
+}
+
+
+/* ============================================================
+   HERO CONTAINER
+   ============================================================ */
+
+.clients-hero-container {
+
+    width: 86%;
+
+    max-width: 1100px;
+
+    margin: 0 auto;
+
+    text-align: center;
+
+}
+
+
+/* ============================================================
+   HERO LABEL
+   ============================================================ */
+
+.clients-hero-label {
+
+    display: block;
+
+    margin-bottom: 18px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+    text-transform: uppercase;
+
+    color: var(--primary-color);
+
+}
+
+
+/* ============================================================
+   HERO TITLE
+   ============================================================ */
+
+.clients-hero h1 {
+
+    margin: 0;
+
+    font-size: 52px;
+
+    line-height: 1.15;
+
+    font-weight: 700;
+
+    color: var(--dark);
+
+}
+
+
+/* ============================================================
+   HERO LINE
+   ============================================================ */
+
+.clients-hero-line {
+
+    width: 65px;
+
+    height: 3px;
+
+    margin: 25px auto;
+
+    background: var(--primary-color);
+
+}
+
+
+/* ============================================================
+   HERO DESCRIPTION
+   ============================================================ */
+
+.clients-hero p {
+
+    max-width: 700px;
+
+    margin: 0 auto;
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+    color: var(--text-color);
+
+}
+
+
+/* ============================================================
+   CLIENTS SECTION
+   ============================================================ */
+
+.clients-section {
+
+    width: 100%;
+
+    padding: 90px 0 100px;
+
+    background: var(--white);
+
+}
+
+
+/* ============================================================
+   CLIENTS CONTAINER
+   ============================================================ */
+
+.clients-container {
+
+    width: 86%;
+
+    max-width: 1250px;
+
+    margin: 0 auto;
+
+}
+
+
+/* ============================================================
+   SECTION HEADING
+   ============================================================ */
+
+.clients-heading {
+
+    max-width: 750px;
+
+    margin: 0 auto 55px;
+
+    text-align: center;
+
+}
+
+
+/* ============================================================
+   HEADING LABEL
+   ============================================================ */
+
+.clients-heading span {
+
+    display: block;
+
+    margin-bottom: 15px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    color: var(--primary-color);
+
+}
+
+
+/* ============================================================
+   HEADING TITLE
+   ============================================================ */
+
+.clients-heading h2 {
+
+    margin: 0 0 18px;
+
+    font-size: 38px;
+
+    line-height: 1.25;
+
+    font-weight: 700;
+
+    color: var(--dark);
+
+}
+
+
+/* ============================================================
+   HEADING DESCRIPTION
+   ============================================================ */
+
+.clients-heading p {
+
+    margin: 0;
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+    color: var(--text-color);
+
+}
+
+
+/* ============================================================
+   CLIENT GRID
+   ============================================================ */
+
+.clients-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 25px;
+
+}
+
+
+/* ============================================================
+   CLIENT CARD
+   ============================================================ */
+
+.client-card {
+
+    min-height: 230px;
+
+    background: var(--white);
+
+    border: 1px solid var(--border-color);
+
+    display: flex;
+
+    flex-direction: column;
+
+    transition:
+        transform var(--transition),
+        border-color var(--transition),
+        box-shadow var(--transition);
+
+}
+
+
+/* ============================================================
+   CARD HOVER
+   ============================================================ */
+
+.client-card:hover {
+
+    transform: translateY(-6px);
+
+    border-color: var(--primary-color);
+
+    box-shadow:
+        0 12px 30px rgba(31, 41, 51, 0.10);
+
+}
+
+
+/* ============================================================
+   CLIENT IMAGE AREA
+   ============================================================ */
+
+.client-card-image {
+
+    height: 170px;
+
+    padding: 25px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: var(--light-color);
+
+}
+
+
+/* ============================================================
+   CLIENT IMAGE
+   ============================================================ */
+
+.client-card-image img {
+
+    max-width: 100%;
+
+    max-height: 110px;
+
+    width: auto;
+
+    height: auto;
+
+    object-fit: contain;
+
+    display: block;
+
+    /*
+       Keep original client logo colors
+    */
+
+    filter: none;
+
+    opacity: 1;
+
+    transition: transform var(--transition);
+
+}
+
+
+/* ============================================================
+   IMAGE HOVER
+   ============================================================ */
+
+.client-card:hover .client-card-image img {
+
+    transform: scale(1.05);
+
+}
+
+
+/* ============================================================
+   CLIENT NAME
+   ============================================================ */
+
+.client-card-content {
+
+    min-height: 60px;
+
+    padding: 15px 18px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    border-top: 1px solid var(--border-color);
+
+    background: var(--white);
+
+}
+
+
+.client-card-content h3 {
+
+    margin: 0;
+
+    font-size: 15px;
+
+    line-height: 1.4;
+
+    font-weight: 600;
+
+    color: var(--dark);
+
+}
+
+
+/* ============================================================
+   NO IMAGE
+   ============================================================ */
+
+.client-no-image {
+
+    width: 75px;
+
+    height: 75px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border: 2px solid var(--primary-color);
+
+    border-radius: 50%;
+
+    font-size: 30px;
+
+    font-weight: 700;
+
+    color: var(--primary-color);
+
+    background: var(--white);
+
+}
+
+
+/* ============================================================
+   EMPTY STATE
+   ============================================================ */
+
+.clients-empty {
+
+    grid-column: 1 / -1;
+
+    padding: 70px 30px;
+
+    text-align: center;
+
+    background: var(--light-color);
+
+    border: 1px solid var(--border-color);
+
+}
+
+
+/* ============================================================
+   EMPTY ICON
+   ============================================================ */
+
+.clients-empty-icon {
+
+    width: 55px;
+
+    height: 55px;
+
+    margin: 0 auto 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--primary-color);
+
+    color: var(--white);
+
+    font-size: 28px;
+
+}
+
+
+/* ============================================================
+   EMPTY TITLE
+   ============================================================ */
+
+.clients-empty h3 {
+
+    margin: 0 0 10px;
+
+    font-size: 22px;
+
+    color: var(--dark);
+
+}
+
+
+/* ============================================================
+   EMPTY TEXT
+   ============================================================ */
+
+.clients-empty p {
+
+    margin: 0;
+
+    font-size: 15px;
+
+    color: var(--text-color);
+
+}
+
+
+/* ============================================================
+   TABLET
+   ============================================================ */
+
+@media (max-width: 1100px) {
+
+    .clients-grid {
+
+        grid-template-columns:
+            repeat(3, 1fr);
+
+    }
+
+}
+
+
+/* ============================================================
+   SMALL TABLET
+   ============================================================ */
+
+@media (max-width: 800px) {
+
+    .clients-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+
+    .clients-hero h1 {
+
+        font-size: 44px;
+
+    }
+
+
+    .clients-heading h2 {
+
+        font-size: 34px;
+
+    }
+
+}
+
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 550px) {
+
+    .clients-hero {
+
+        min-height: 320px;
+
+        padding: 100px 0 60px;
+
+    }
+
+
+    .clients-hero-container,
+    .clients-container {
+
+        width: 88%;
+
+    }
+
+
+    .clients-hero h1 {
+
+        font-size: 36px;
+
+    }
+
+
+    .clients-hero p {
+
+        font-size: 14px;
+
+    }
+
+
+    .clients-section {
+
+        padding: 70px 0;
+
+    }
+
+
+    .clients-heading {
+
+        margin-bottom: 40px;
+
+    }
+
+
+    .clients-heading h2 {
+
+        font-size: 30px;
+
+    }
+
+
+    .clients-heading p {
+
+        font-size: 14px;
+
+    }
+
+
+    .clients-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+
+    }
+
+
+    .client-card {
+
+        min-height: 220px;
+
+    }
+
+
+    .client-card-image {
+
+        height: 160px;
+
+    }
+
+}
+
+
+/* ============================================================
+   VERY SMALL MOBILE
+   ============================================================ */
+
+@media (max-width: 380px) {
+
+    .clients-hero h1 {
+
+        font-size: 31px;
+
+    }
+
+
+    .clients-heading h2 {
+
+        font-size: 27px;
+
+    }
+
+
+    .client-card-image {
+
+        height: 150px;
+
+    }
+
+}

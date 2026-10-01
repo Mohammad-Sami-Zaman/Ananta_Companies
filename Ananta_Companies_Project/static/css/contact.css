@@ -1,0 +1,776 @@
+/* ============================================================
+   ANANTA — CONTACT PAGE
+   Brand Color:
+   Primary: #3B7092
+   Light:   #F3F7FA
+   ============================================================ */
+
+
+/* ============================================================
+   GLOBAL HOME VARIABLES
+   ============================================================ */
+
+:root {
+
+    --primary-color: #3B7092;
+    --light-color: #F3F7FA;
+
+    --white: #FFFFFF;
+    --dark: #1F2933;
+    --text-color: #4B5563;
+    --border-color: #DCE6EC;
+
+    --section-padding: 80px 0;
+
+    --transition: 0.3s ease;
+
+}
+
+
+/* ============================================================
+   CONTACT PAGE
+   ============================================================ */
+
+.contact-page {
+
+    width: 100%;
+
+    background: var(--white);
+
+    color: var(--dark);
+
+}
+
+
+/* ============================================================
+   HERO
+   ============================================================ */
+
+.contact-hero {
+
+    min-height: 390px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 100px 0 70px;
+
+    background: var(--light-color);
+
+    border-bottom: 1px solid var(--border-color);
+
+}
+
+
+.contact-hero-container {
+
+    width: 86%;
+
+    max-width: 1000px;
+
+    margin: 0 auto;
+
+    text-align: center;
+
+}
+
+
+.contact-hero-label {
+
+    display: block;
+
+    margin-bottom: 18px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+    text-transform: uppercase;
+
+    color: var(--primary-color);
+
+}
+
+
+.contact-hero h1 {
+
+    margin: 0;
+
+    font-size: 52px;
+
+    line-height: 1.15;
+
+    font-weight: 700;
+
+    color: var(--dark);
+
+}
+
+
+.contact-hero-line {
+
+    width: 65px;
+
+    height: 3px;
+
+    margin: 25px auto;
+
+    background: var(--primary-color);
+
+}
+
+
+.contact-hero p {
+
+    max-width: 680px;
+
+    margin: 0 auto;
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+    color: var(--text-color);
+
+}
+
+
+/* ============================================================
+   GENERAL CONTAINER
+   ============================================================ */
+
+.contact-container {
+
+    width: 86%;
+
+    max-width: 1250px;
+
+    margin: 0 auto;
+
+}
+
+
+/* ============================================================
+   BANGLADESH OFFICES SECTION
+   ============================================================ */
+
+.contact-offices-section {
+
+    padding: 90px 0 100px;
+
+    background: var(--white);
+
+}
+
+
+/* ============================================================
+   SECTION HEADING
+   ============================================================ */
+
+.contact-section-heading {
+
+    max-width: 750px;
+
+    margin: 0 auto 55px;
+
+    text-align: center;
+
+}
+
+
+.contact-section-heading > span {
+
+    display: block;
+
+    margin-bottom: 15px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    color: var(--primary-color);
+
+}
+
+
+.contact-section-heading h2 {
+
+    margin: 0;
+
+    font-size: 40px;
+
+    line-height: 1.2;
+
+    color: var(--dark);
+
+}
+
+
+.contact-heading-line {
+
+    width: 60px;
+
+    height: 3px;
+
+    margin: 23px 0;
+
+    background: var(--primary-color);
+
+}
+
+
+/* Center line in Bangladesh heading */
+
+.contact-section-heading .contact-heading-line {
+
+    margin: 23px auto;
+
+}
+
+
+/* ============================================================
+   BANGLADESH OFFICE GRID
+   ============================================================ */
+
+.bangladesh-offices {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 30px;
+
+}
+
+
+/* ============================================================
+   OFFICE CARD
+   ============================================================ */
+
+.office-card {
+
+    padding: 40px;
+
+    background: var(--light-color);
+
+    border: 1px solid var(--border-color);
+
+    transition:
+        transform var(--transition),
+        border-color var(--transition),
+        box-shadow var(--transition);
+
+}
+
+
+.office-card:hover {
+
+    transform: translateY(-6px);
+
+    border-color: var(--primary-color);
+
+    box-shadow:
+        0 12px 30px rgba(31, 41, 51, 0.09);
+
+}
+
+
+/* ============================================================
+   OFFICE CARD TOP
+   ============================================================ */
+
+.office-card-top {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    padding-bottom: 25px;
+
+    margin-bottom: 25px;
+
+    border-bottom: 1px solid var(--border-color);
+
+}
+
+
+/* ============================================================
+   OFFICE ICON
+   ============================================================ */
+
+.office-icon {
+
+    width: 52px;
+
+    height: 52px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: var(--primary-color);
+
+    color: var(--white);
+
+    font-size: 21px;
+
+    font-weight: 700;
+
+}
+
+
+/* ============================================================
+   COUNTRY
+   ============================================================ */
+
+.office-country {
+
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    color: var(--primary-color);
+
+}
+
+
+/* ============================================================
+   OFFICE TITLE
+   ============================================================ */
+
+.office-card h3 {
+
+    margin: 0;
+
+    font-size: 23px;
+
+    line-height: 1.3;
+
+    color: var(--dark);
+
+}
+
+
+/* ============================================================
+   OFFICE DETAILS
+   ============================================================ */
+
+.office-details {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 20px;
+
+}
+
+
+.office-detail {
+
+    display: block;
+
+}
+
+
+/* ============================================================
+   DETAIL LABEL
+   ============================================================ */
+
+.detail-label {
+
+    display: block;
+
+    margin-bottom: 5px;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+    text-transform: uppercase;
+
+    color: var(--primary-color);
+
+}
+
+
+/* ============================================================
+   DETAIL TEXT
+   ============================================================ */
+
+.office-detail p {
+
+    margin: 0;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    color: var(--text-color);
+
+}
+
+
+/* ============================================================
+   LINKS
+   ============================================================ */
+
+.office-detail a {
+
+    color: var(--text-color);
+
+    text-decoration: none;
+
+    border-bottom: 1px solid transparent;
+
+    transition:
+        color var(--transition),
+        border-color var(--transition);
+
+}
+
+
+.office-detail a:hover {
+
+    color: var(--primary-color);
+
+    border-color: var(--primary-color);
+
+}
+
+
+/* ============================================================
+   USA OFFICE SECTION
+   ============================================================ */
+
+.usa-office-section {
+
+    padding: 90px 0;
+
+    background: var(--light-color);
+
+    border-top: 1px solid var(--border-color);
+
+}
+
+
+/* ============================================================
+   USA OFFICE CARD
+   ============================================================ */
+
+.usa-office-card {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 70px;
+
+    padding: 60px;
+
+    background: var(--white);
+
+    border: 1px solid var(--border-color);
+
+}
+
+
+/* ============================================================
+   USA CONTENT
+   ============================================================ */
+
+.usa-office-content {
+
+    padding-right: 30px;
+
+    border-right: 1px solid var(--border-color);
+
+}
+
+
+.usa-office-content h2 {
+
+    margin: 0;
+
+    font-size: 42px;
+
+    line-height: 1.2;
+
+    color: var(--dark);
+
+}
+
+
+.usa-office-content h3 {
+
+    margin: 25px 0 5px;
+
+    font-size: 22px;
+
+    color: var(--dark);
+
+}
+
+
+.usa-subtitle {
+
+    margin: 0;
+
+    font-size: 15px;
+
+    color: var(--text-color);
+
+}
+
+
+/* ============================================================
+   CONTACT PERSON
+   ============================================================ */
+
+.usa-contact-person {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+    margin-top: 25px;
+
+    padding-left: 15px;
+
+    border-left: 3px solid var(--primary-color);
+
+}
+
+
+.usa-contact-person strong {
+
+    font-size: 15px;
+
+    color: var(--dark);
+
+}
+
+
+.usa-contact-person span {
+
+    font-size: 13px;
+
+    color: var(--text-color);
+
+}
+
+
+/* ============================================================
+   USA DETAILS
+   ============================================================ */
+
+.usa-office-details {
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    gap: 25px;
+
+}
+
+
+/* ============================================================
+   TABLET
+   ============================================================ */
+
+@media (max-width: 900px) {
+
+    .bangladesh-offices {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .usa-office-card {
+
+        grid-template-columns: 1fr;
+
+        gap: 40px;
+
+    }
+
+
+    .usa-office-content {
+
+        padding-right: 0;
+
+        padding-bottom: 35px;
+
+        border-right: none;
+
+        border-bottom: 1px solid var(--border-color);
+
+    }
+
+}
+
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 600px) {
+
+    .contact-hero {
+
+        min-height: 330px;
+
+        padding: 100px 0 60px;
+
+    }
+
+
+    .contact-hero-container,
+    .contact-container {
+
+        width: 88%;
+
+    }
+
+
+    .contact-hero h1 {
+
+        font-size: 38px;
+
+    }
+
+
+    .contact-hero p {
+
+        font-size: 14px;
+
+    }
+
+
+    .contact-offices-section,
+    .usa-office-section {
+
+        padding: 70px 0;
+
+    }
+
+
+    .contact-section-heading {
+
+        margin-bottom: 40px;
+
+    }
+
+
+    .contact-section-heading h2 {
+
+        font-size: 32px;
+
+    }
+
+
+    .office-card {
+
+        padding: 28px 24px;
+
+    }
+
+
+    .office-card h3 {
+
+        font-size: 20px;
+
+    }
+
+
+    .usa-office-card {
+
+        padding: 35px 25px;
+
+    }
+
+
+    .usa-office-content h2 {
+
+        font-size: 34px;
+
+    }
+
+}
+
+
+/* ============================================================
+   SMALL MOBILE
+   ============================================================ */
+
+@media (max-width: 400px) {
+
+    .contact-hero h1 {
+
+        font-size: 34px;
+
+    }
+
+
+    .contact-section-heading h2 {
+
+        font-size: 28px;
+
+    }
+
+
+    .office-card {
+
+        padding: 25px 20px;
+
+    }
+
+
+    .office-card-top {
+
+        align-items: flex-start;
+
+    }
+
+
+    .office-icon {
+
+        width: 45px;
+
+        height: 45px;
+
+    }
+
+}

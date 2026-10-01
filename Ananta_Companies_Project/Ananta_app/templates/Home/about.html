@@ -1,0 +1,803 @@
+{% extends "master/base.html" %}
+{% load static %}
+
+{% block title %}
+    About Us
+{% endblock title %}
+
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
+{% endblock css %}
+
+
+{% block body %}
+
+<!-- ========================================================= -->
+<!-- ABOUT HERO -->
+<!-- ========================================================= -->
+
+<section class="about-hero">
+
+    <!--
+        MANUALLY SELECT YOUR ABOUT PAGE IMAGE
+
+        Put your image inside:
+        static/images/about/
+
+        Example:
+        static/images/about/about-banner.jpg
+    -->
+
+    <div class="about-hero-image"
+         style="background-image: url('{% static 'images/about/about-banner.jpg' %}');">
+
+        <div class="about-hero-overlay"></div>
+
+        <div class="about-hero-content">
+
+            <span>WHO WE ARE</span>
+
+            <h1>
+                About Us
+            </h1>
+
+            <div class="about-hero-line"></div>
+
+            <p>
+                Discover our company, our values, and our commitment
+                to delivering quality and innovative solutions.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- COMPANY INTRODUCTION -->
+<!-- ========================================================= -->
+
+<section class="about-intro">
+
+    <div class="about-container">
+
+        <div class="about-grid">
+
+            <!-- Image -->
+
+            <div class="about-image">
+
+                <img
+                    src="{% static 'images/home/garment.jpg' %}"
+                    alt="Our Company"
+                >
+
+            </div>
+
+
+            <!-- Content -->
+
+            <div class="about-content">
+
+                <span class="section-label">
+                    ABOUT OUR COMPANY
+                </span>
+
+                <h2>
+                    Building Trust Through Quality
+                </h2>
+
+                <div class="section-line"></div>
+
+                <p>
+                    We are committed to providing reliable,
+                    innovative, and high-quality products and
+                    services to our customers.
+                </p>
+
+                <p>
+                    Our approach combines experience, technology,
+                    dedication, and a strong commitment to customer
+                    satisfaction.
+                </p>
+
+                <p>
+                    We continuously work to improve our solutions
+                    and create long-term value for our customers
+                    and business partners.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- MISSION / VISION / VALUES -->
+<!-- ========================================================= -->
+
+<section class="about-values">
+
+    <div class="about-container">
+
+        <div class="section-heading">
+
+            <span>
+                WHAT DRIVES US
+            </span>
+
+            <h2>
+                Our Mission, Vision & Values
+            </h2>
+
+            <div class="section-line center-line"></div>
+
+            <p>
+                The principles that guide our organization.
+            </p>
+
+        </div>
+
+
+        <div class="values-grid">
+
+            <!-- Mission -->
+
+            <div class="value-card">
+
+                <div class="value-icon">
+                    01
+                </div>
+
+                <h3>
+                    Our Mission
+                </h3>
+
+                <p>
+                    To provide dependable and innovative
+                    solutions that meet the needs of our
+                    customers while maintaining high standards
+                    of quality.
+                </p>
+
+            </div>
+
+
+            <!-- Vision -->
+
+            <div class="value-card">
+
+                <div class="value-icon">
+                    02
+                </div>
+
+                <h3>
+                    Our Vision
+                </h3>
+
+                <p>
+                    To build a trusted and forward-thinking
+                    organization that creates sustainable value
+                    through innovation and excellence.
+                </p>
+
+            </div>
+
+
+            <!-- Values -->
+
+            <div class="value-card">
+
+                <div class="value-icon">
+                    03
+                </div>
+
+                <h3>
+                    Our Values
+                </h3>
+
+                <p>
+                    Integrity, quality, innovation, teamwork,
+                    customer satisfaction, and continuous
+                    improvement are at the heart of our work.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+
+
+<!-- ========================================================= -->
+<!-- BOARD OF DIRECTORS -->
+<!-- ========================================================= -->
+
+<section class="board-section">
+
+    <div class="about-container">
+
+        <!-- Section Heading -->
+
+        <div class="section-heading">
+
+            <span>
+                OUR LEADERSHIP
+            </span>
+
+            <h2>
+                Board of Directors
+            </h2>
+
+            <div class="section-line center-line"></div>
+
+            <p>
+                Meet the leadership team guiding our organization
+                toward continued growth and excellence.
+            </p>
+
+        </div>
+
+
+        <!-- Directors -->
+
+        <div class="directors-grid">
+
+
+            <!-- ================================================= -->
+            <!-- DIRECTOR 01 -->
+            <!-- ================================================= -->
+
+            <div class="director-card">
+
+                <div class="director-image">
+
+                    <!--
+                        CHANGE IMAGE HERE
+
+                        Put image inside:
+                        static/images/about/directors/
+
+                        Example:
+                        director-1.jpg
+                    -->
+
+                    <img
+                        src="{% static 'images/directors/chairman_Aminul_Haq_Khan.jpg' %}"
+                        alt="Director 1"
+                    >
+
+                </div>
+
+
+                <div class="director-info">
+
+                    <!-- Change name here -->
+
+                    <h3>
+                        Aminul Haq Khan
+                    </h3>
+
+                    <!-- Change position here -->
+
+                    <span class="director-position">
+                        Chairman
+                    </span>
+
+
+                    <!-- Change email here -->
+
+                    <a
+                        href="#"
+                        class="director-email"
+                    >
+                        amin@ananta.com.bd
+                        <br>
+                        amin@bimpex.com
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- DIRECTOR 02 -->
+            <!-- ================================================= -->
+
+            <div class="director-card">
+
+                <div class="director-image">
+
+                    <!-- Change image here -->
+
+                    <img
+                        src="{% static 'images/directors/md_Inamul_Haq_Khan.jpg' %}"
+                        alt="Director 2"
+                    >
+
+                </div>
+
+
+                <div class="director-info">
+
+                    <!-- Change name here -->
+
+                    <h3>
+                       Inamul Haque Khan
+                    </h3>
+
+                    <!-- Change position here -->
+
+                    <span class="director-position">
+                        Managing Director
+                    </span>
+
+
+                    <!-- Change email here -->
+
+                    <a
+                        href="#"
+                        class="director-email"
+                    >
+                        inam@ananta.com.bd
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- DIRECTOR 03 -->
+            <!-- ================================================= -->
+
+            <div class="director-card">
+
+                <div class="director-image">
+
+                    <!-- Change image here -->
+
+                    <img
+                        src="{% static 'images/directors/dmd_M_Sajedul_Karim.jpg' %}"
+                        alt="Director 3"
+                    >
+
+                </div>
+
+
+                <div class="director-info">
+
+                    <!-- Change name here -->
+
+                    <h3>
+                        M Sajedul Karim
+                    </h3>
+
+                    <!-- Change position here -->
+
+                    <span class="director-position">
+                        Deputy Managing Director
+                    </span>
+
+
+                    <!-- Change email here -->
+
+                    <a
+                        href="#"
+                        class="director-email"
+                    >
+                        sajed@ananta.com.bd
+                    </a>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- ========================================================= -->
+<!-- WHY CHOOSE US -->
+<!-- ========================================================= -->
+
+<section class="about-why">
+
+    <div class="about-container">
+
+        <div class="why-grid">
+
+            <div class="why-content">
+
+                <span class="section-label">
+                    WHY CHOOSE US
+                </span>
+
+                <h2>
+                    What Makes Us Different
+                </h2>
+
+                <div class="section-line"></div>
+
+                <p>
+                    We focus on combining quality, experience,
+                    innovation, and customer-focused service to
+                    deliver dependable results.
+                </p>
+
+            </div>
+
+
+            <div class="why-list">
+
+                <div class="why-item">
+
+                    <div class="why-number">
+                        01
+                    </div>
+
+                    <div>
+                        <h3>
+                            Quality
+                        </h3>
+
+                        <p>
+                            We maintain a strong focus on quality
+                            throughout our products and services.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="why-item">
+
+                    <div class="why-number">
+                        02
+                    </div>
+
+                    <div>
+                        <h3>
+                            Innovation
+                        </h3>
+
+                        <p>
+                            We continuously explore better ways
+                            to improve our solutions.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="why-item">
+
+                    <div class="why-number">
+                        03
+                    </div>
+
+                    <div>
+                        <h3>
+                            Reliability
+                        </h3>
+
+                        <p>
+                            We aim to build dependable and lasting
+                            relationships with our customers.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+
+
+
+<!-- =========================================================
+     DESIGN STUDIO / TRENDIT SECTION
+========================================================= -->
+
+<section class="design-studio-section">
+
+    <!-- UPPER PART -->
+    <div class="design-studio-upper">
+
+        <!-- LEFT -->
+        <div class="design-studio-upper-content">
+
+            <span class="design-studio-label">
+               Activity
+            </span>
+
+            <h3>
+                A steering committee on PWD meeting
+                
+            </h3>
+
+            <p>
+               A steering committee on PWD meeting was held at Ananta Garments Ltd. 
+               to work out the development plan for the persons with disability. 
+               There were discussions on building awareness on disabilities and making 
+               barrier free access with equal rights in the company for them. The meeting 
+               decided to make an advanced guideline & work plan for the betterment of 
+               PWD in the company. 
+            </p>
+
+            <a href="#"
+               class="design-studio-trendit-link"
+               rel="noopener noreferrer">
+
+                Activity
+
+                <span>↗</span>
+
+            </a>
+
+        </div>
+
+
+        <!-- RIGHT IMAGE -->
+        <div class="design-studio-upper-image">
+
+            <img
+                src="{% static 'images/home/design2.jpg' %}"
+                alt="Ananta Design Studio"
+            >
+
+        </div>
+
+    </div>
+
+
+    <!-- LOWER PART -->
+    <div class="design-studio-lower">
+
+        <!-- LEFT IMAGE -->
+        <div class="design-studio-lower-image">
+
+            <img
+                src="{% static 'images/home/design1.jpg' %}"
+                alt="Ananta Design Studio Team"
+            >
+
+        </div>
+
+
+        <!-- RIGHT CONTENT -->
+        <div class="design-studio-lower-content">
+
+            <span class="design-studio-label">
+                OUR DESIGN STUDIO
+            </span>
+
+            <h3 style="color: white;">
+                Amraoi Pari-Pre School for under preveliaged children.
+            </h3>
+
+            <div class="design-studio-line"></div>
+
+            <p>
+                **Amrao Pari** is a charity pre-school in RK Bagan Bari, Nishchintopur, Ashulia, 
+                managed by the **Lions Club of Dhaka**. Established in **2008**, the school provides 
+                basic pre-primary education to children from underprivileged families. <br>
+
+                Starting with 25 students, it has educated more than **250 children** and 
+                currently supports around **40 students**. Books, school dresses, and breakfast are 
+                provided **free of cost**, helping disadvantaged children access education and build a better future.
+            </p>
+
+            <a href="#"
+               class="design-studio-learn-btn"
+               rel="noopener noreferrer">
+
+                Learn More
+
+                <span>↗</span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+<!-- =========================================================
+     PLANNED EXPANSION SECTION
+========================================================= -->
+
+<section class="planned-expansion-section">
+
+    <div class="planned-expansion-container">
+
+        <!-- LEFT SIDE -->
+        <div class="planned-expansion-content">
+
+            <span class="planned-expansion-label">
+                PLANNED EXPANSION
+            </span>
+
+            <h2>
+                Ananta Economic Zone
+            </h2>
+
+            <div class="planned-expansion-line"></div>
+
+            <p>
+                In 2021, Ananta will set up its own integrated textile
+                and apparel industrial park. It will be located on
+                150 acres in Mirsarai, Chittagong.
+            </p>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="planned-expansion-number">
+
+            <span class="expansion-number">150</span>
+
+            <span class="expansion-unit">
+                ACRES
+            </span>
+
+            <span class="expansion-location">
+                Mirsarai, Chittagong
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+
+<!-- =========================================================
+     OUR EMPLOYEES SECTION
+========================================================= -->
+
+<section class="our-employees-section">
+
+    <div class="our-employees-container">
+
+        <!-- LEFT: IMAGE -->
+        <div class="our-employees-image-wrapper">
+
+            <img
+                src="{% static 'images/home/worker.jpg' %}"
+                alt="Ananta Group Employees"
+                class="our-employees-image"
+            >
+
+        </div>
+
+
+        <!-- RIGHT: CONTENT -->
+        <div class="our-employees-content">
+
+            <span class="our-employees-label">
+                OUR PEOPLE
+            </span>
+
+            <h2>
+                Our Employees
+            </h2>
+
+            <div class="our-employees-line"></div>
+
+            <p>
+                Our employees are our most significant and essential
+                resources. We believe it to be our most basic duty to
+                treat every employee fairly, equally, impartially, and
+                respectfully.
+            </p>
+
+            <p>
+                Using tools such as audits and inspections, we strive
+                to ensure our employees’ rights are upheld without
+                exception. And established mechanisms are used to
+                enable and encourage all employees in every one of our
+                locations to address and communicate with management
+                regarding any issue.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ========================================================= -->
+<!-- CALL TO ACTION -->
+<!-- ========================================================= -->
+
+<section class="about-cta">
+
+    <div class="about-container">
+
+        <div class="cta-content">
+
+            <span>
+                LET'S CONNECT
+            </span>
+
+            <h2>
+                Want to Know More About Us?
+            </h2>
+
+            <p>
+                Get in touch with our team to learn more about
+                our company, products, and services.
+            </p>
+
+            <a href="{% url 'contact' %}" class="about-button">
+                Contact Us
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+{% endblock body %}

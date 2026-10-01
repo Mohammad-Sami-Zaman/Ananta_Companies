@@ -1,0 +1,190 @@
+{% extends "master/base.html" %}
+
+{% load static %}
+
+{% block title %}
+    Recognition
+{% endblock title %}
+
+
+{% block css %}
+
+<link rel="stylesheet" href="{% static 'css/recognation.css' %}">
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
+
+{% endblock css %}
+
+
+{% block body %}
+
+<!-- ========================================================= -->
+<!-- RECOGNITION PAGE -->
+<!-- ========================================================= -->
+
+<section class="recognition-page">
+
+    <!-- ===================================================== -->
+    <!-- HERO SECTION -->
+    <!-- ===================================================== -->
+
+    <div class="recognition-hero">
+
+        <div class="recognition-hero-container">
+
+            <span class="recognition-label">
+                OUR ACHIEVEMENTS
+            </span>
+
+            <h1>
+                Recognition
+            </h1>
+
+            <div class="recognition-hero-line"></div>
+
+            <p>
+                Our commitment to quality, excellence and responsible
+                business practices has been recognized through various
+                awards and achievements.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- RECOGNITION SHOWCASE -->
+    <!-- ===================================================== -->
+
+    <section class="recognition-showcase">
+
+        <div class="recognition-container">
+
+            {% for recognition in recognitions %}
+
+                <div class="recognition-row {% cycle '' 'reverse' %}">
+
+                    <!-- IMAGE -->
+                    <div class="recognition-image-wrapper">
+
+                        {% if recognition.image %}
+
+                            <img
+                                src="{{ recognition.image.url }}"
+                                alt="{{ recognition.name }}"
+                                class="recognition-image"
+                            >
+
+                        {% else %}
+
+                            <div class="recognition-no-image">
+                                <span>Recognition</span>
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- CONTENT -->
+                    <div class="recognition-content">
+
+                        <span class="recognition-number">
+                            {% if forloop.counter < 10 %}
+                                0{{ forloop.counter }}
+                            {% else %}
+                                {{ forloop.counter }}
+                            {% endif %}
+                        </span>
+
+                        <h2>
+                            {{ recognition.name }}
+                        </h2>
+
+                        <div class="recognition-line"></div>
+
+                        <p>
+                            {{ recognition.description }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <!-- ================================================= -->
+                <!-- EMPTY STATE -->
+                <!-- ================================================= -->
+
+                <div class="recognition-empty">
+
+                    <div class="recognition-empty-icon">
+                        +
+                    </div>
+
+                    <h2>
+                        No Recognition Available
+                    </h2>
+
+                    <p>
+                        Recognition and achievement information will
+                        appear here once it has been added.
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ========================================================= -->
+<!-- CALL TO ACTION -->
+<!-- ========================================================= -->
+
+<section class="about-cta">
+
+    <div class="about-container">
+
+        <div class="cta-content">
+
+            <span>
+                LET'S CONNECT
+            </span>
+
+            <h2>
+                Want to Know More About Us?
+            </h2>
+
+            <p>
+                Get in touch with our team to learn more about
+                our company, products, and services.
+            </p>
+
+            <a href="{% url 'contact' %}" class="about-button">
+                Contact Us
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+{% endblock body %}

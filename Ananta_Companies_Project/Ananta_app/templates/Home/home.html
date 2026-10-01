@@ -1,0 +1,714 @@
+{% extends "master/base.html" %}
+{% load static %}
+
+{% block title %}
+    Home
+{% endblock title %}
+
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock css %}
+
+
+{% block body %}
+
+
+
+
+<!-- ========================================================= -->
+<!-- HERO SLIDESHOW -->
+<!-- ========================================================= -->
+
+<section id="home" class="home-hero">
+
+    <!--
+        =====================================================
+        MANUALLY SELECT YOUR BACKGROUND IMAGES HERE
+        =====================================================
+
+        Change only the image path.
+
+        Example:
+        {% static 'images/home/hero1.jpg' %}
+
+        Your images should be inside:
+
+        static/
+            images/
+                home/
+                    hero1.jpg
+                    hero2.jpg
+                    hero3.jpg
+    -->
+
+    <div class="hero-slide active"
+         style="background-image: url('{% static 'images/intro_pic.jpg' %}');">
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+
+            <h1>
+                Welcome to Ananta Companies
+            </h1>
+
+            <p>
+                Creating innovative solutions with quality,
+                experience, and dedication.
+            </p>
+
+            <a href="{% url 'about' %}" class="brand-button">
+                Discover More
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-slide"
+         style="background-image: url('{% static 'images/kids/heading_kid.webp' %}');">
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+
+            <h1>
+                Innovation & Excellence
+            </h1>
+
+            <p>
+                Delivering reliable solutions for a better future.
+            </p>
+
+            <a href="#products" class="brand-button">
+                Our Products
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-slide"
+         style="background-image: url('{% static 'images/about_us.jfif' %}');">
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+
+            <h1>
+                Quality You Can Trust
+            </h1>
+
+            <p>
+                We are committed to creating value for our
+                customers and partners.
+            </p>
+
+            <a href="{% url 'contact' %}" class="brand-button">
+                Contact Us
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- Previous / Next Buttons -->
+
+    <button class="hero-prev" onclick="changeHeroSlide(-1)">
+        &#10094;
+    </button>
+
+    <button class="hero-next" onclick="changeHeroSlide(1)">
+        &#10095;
+    </button>
+
+
+    <!-- Slide Indicators -->
+
+    <div class="hero-dots">
+
+        <span class="hero-dot active"
+              onclick="showHeroSlide(0)">
+        </span>
+
+        <span class="hero-dot"
+              onclick="showHeroSlide(1)">
+        </span>
+
+        <span class="hero-dot"
+              onclick="showHeroSlide(2)">
+        </span>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- ABOUT / INTRO -->
+<!-- ========================================================= -->
+
+<section id="about" class="home-section home-about">
+
+    <div class="home-container">
+
+        <!-- Section Heading -->
+        <div class="section-heading">
+
+            <span>
+                ABOUT ANANTA
+            </span>
+
+            <h2>
+                Who We Are
+            </h2>
+
+            <div class="heading-line"></div>
+
+        </div>
+
+
+        <!-- About Content -->
+        <div class="about-content">
+
+            <!-- Image -->
+            <div class="about-image">
+
+                <img
+                    src="{% static 'images/home/garment2.jpg' %}"
+                    alt="Ananta Garment Factory"
+                >
+
+            </div>
+
+
+            <!-- Text -->
+            <div class="about-text">
+
+                <h3>
+                    Building Excellence Since 1992
+                </h3>
+
+                <p>
+                    In 1992, Ananta started its voyage on Elephant Road,
+                    Dhaka, with a vision to embrace the spirit of global
+                    trade. The name “Ananta”, meaning infinite or unlimited
+                    in Bengali, reflects our commitment to continuous growth
+                    and excellence.
+                </p>
+
+                <p>
+                    Today, Ananta is dedicated to excellence in merchandising,
+                    product development, production, and logistics. We have
+                    earned a reputation throughout the global apparel industry
+                    for our commitment to quality, timely delivery, and total
+                    value. Our extensive sourcing network enables us to
+                    effectively procure high-quality materials and provide
+                    dependable service to our customers.
+                </p>
+
+                <p>
+                    In 2005, Ananta shifted its operations to Ashulia with
+                    broader facilities and capabilities. Our factories are
+                    equipped with modern facilities including dedicated power
+                    supply, open grounds, dormitories, medical centers,
+                    workshops, water supply, and trained security teams.
+                </p>
+
+                <a href="{% url 'about' %}" class="brand-button">
+                    Read More
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Company Highlights -->
+        <div class="about-highlights">
+
+            <div class="about-highlight">
+
+                <span class="about-highlight-number">
+                    1992
+                </span>
+
+                <span class="about-highlight-title">
+                    Established
+                </span>
+
+            </div>
+
+
+            <div class="about-highlight">
+
+                <span class="about-highlight-number">
+                    7,000+
+                </span>
+
+                <span class="about-highlight-title">
+                    Modern Machines
+                </span>
+
+            </div>
+
+
+            <div class="about-highlight">
+
+                <span class="about-highlight-number">
+                    2.5M
+                </span>
+
+                <span class="about-highlight-title">
+                    Garments / Month
+                </span>
+
+            </div>
+
+
+            <div class="about-highlight">
+
+                <span class="about-highlight-number">
+                    15,000
+                </span>
+
+                <span class="about-highlight-title">
+                    Employees
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- BUSINESS / MEMBERS -->
+<!-- ========================================================= -->
+
+<section id="business" class="home-section home-business">
+
+    <div class="home-container">
+
+        <div class="section-heading">
+
+            <span>
+                OUR BUSINESS
+            </span>
+
+            <h2>
+                What We Do
+            </h2>
+
+            <div class="heading-line"></div>
+
+        </div>
+
+
+        <div class="business-grid">
+
+            <!-- Business 1 -->
+
+            <div class="business-card">
+
+                <!-- <img
+                    src="{% static 'images/home/business1.jpg' %}"
+                    alt="Business Unit"
+                > -->
+
+                <div class="business-card-content">
+
+                    <h3>
+                        Ananta Jeanswear Limited
+                    </h3>
+
+                    <p>
+                        Ananta Jeanswear Ltd. is a rising project of the company. 
+                        At present 20 sewing lines have been operated. Keeping 
+                        conformity with our tradition this factory has been built 
+                        under close supervision of the in house ingineers in colaboration 
+                        with external experts. Having the company Chairman as the Chief
+                         Architect of the factory complex we have been able to provice 
+                         the employees here with another compliant and purpose built 
+                         factory complex.
+                    </p>
+
+                    <a href="#" class="card-link">
+                        Learn More →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Business 2 -->
+
+            <div class="business-card">
+
+                <!-- <img
+                    src="{% static 'images/home/business2.jpg' %}"
+                    alt="Business Unit"
+                > -->
+
+                <div class="business-card-content">
+
+                    <h3>
+                        Ananta Garments Limited and Ananta Sportswear Limited
+                    </h3>
+
+                    <p>
+                        Ananta Garments Ltd. & Ananta Sportswear Ltd. 
+                        are housed in a state of the art building, 
+                        having nine production floors each floor with 
+                        an area of 42,000 square feet. The building is 
+                        built on a land area of 8 acres, to accommodate 
+                        current needs & future growth. The structural 
+                        compliance of the building has been certified 
+                        by number of foreign and local organizations 
+                        including ACCORD & ALLIANCE.
+                    </p>
+
+                    <a href="#" class="card-link">
+                        Learn More →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Business 3 -->
+
+            <div class="business-card">
+
+                <!-- <img
+                    src="{% static 'images/home/business3.jpg' %}"
+                    alt="Business Unit"
+                > -->
+
+                <div class="business-card-content">
+
+                    <h3>
+                        Paradise Washing Plant Limited
+                    </h3>
+
+                    <p>
+                        PWPL is one of the sister concerns of Ananta. 
+                        It started iourney in the year 2001 and Ananta 
+                        has taken over it in the year 2009.  Since then,  
+                        the plant has been expanded and upgraded rapidly 
+                        in its equipment and facilities. The company is 
+                        enhancing its technical, structural capability to 
+                        a huge extent. It has a fully functional  ETP. It 
+                        has a group of expert personnel to handle the most 
+                        critical washes required in the industry. As a result, 
+                        today PWPL is recognized as a pioneer wash plant in this arena. 
+                    </p>
+
+                    <a href="#" class="card-link">
+                        Learn More →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- PRODUCTS -->
+<!-- ========================================================= -->
+
+<section id="products" class="home-section home-products">
+
+    <div class="home-container">
+
+        <div class="section-heading">
+
+            <span>
+                OUR PRODUCTS
+            </span>
+
+            <h2>
+                Featured Products
+            </h2>
+
+            <div class="heading-line"></div>
+
+        </div>
+
+
+        <!--
+            Keep your existing Django product context here.
+
+            If your view uses:
+                products
+
+            then this loop will work directly.
+        -->
+
+        <div class="product-slider">
+
+            {% for product in products %}
+
+                <div class="product-slide">
+
+                    <img
+                        src="{{ product.image.url }}"
+                        alt="{{ product.name }}"
+                    >
+
+                    <div class="product-caption">
+
+                        <h3>
+                            {{ product.name }}
+                        </h3>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <!-- Temporary fallback -->
+
+                <div class="product-slide">
+
+                    <img
+                        src="{% static 'images/home/product1.jpg' %}"
+                        alt="Product"
+                    >
+
+                    <div class="product-caption">
+
+                        <h3>
+                            Our Product
+                        </h3>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+
+<!-- ========================================================= -->
+<!-- CLIENTS -->
+<!-- ========================================================= -->
+
+<section id="clients" class="home-section home-clients">
+
+    <div class="home-container">
+
+        <div class="section-heading">
+
+            <span>
+                OUR CLIENTS
+            </span>
+
+            <h2>
+                Our Trusted Clients
+            </h2>
+
+            <div class="heading-line"></div>
+
+        </div>
+
+
+        <div class="client-slider-wrapper">
+
+            <div class="client-slider">
+
+                {% for client in clients %}
+
+                    <div class="client-logo">
+
+                        <img
+                            src="{{ client.image.url }}"
+                            alt="{{ client.name }}"
+                        >
+
+                    </div>
+
+                {% empty %}
+
+                    <div class="client-logo">
+
+                        <img
+                            src="{% static 'images/home/client1.png' %}"
+                            alt="Client"
+                        >
+
+                    </div>
+
+                {% endfor %}
+
+
+                <!-- DUPLICATE CLIENTS FOR INFINITE LOOP -->
+
+                {% for client in clients %}
+
+                    <div class="client-logo">
+
+                        <img
+                            src="{{ client.image.url }}"
+                            alt="{{ client.name }}"
+                        >
+
+                    </div>
+
+                {% empty %}
+
+                    <div class="client-logo">
+
+                        <img
+                            src="{% static 'images/home/client1.png' %}"
+                            alt="Client"
+                        >
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ========================================================= -->
+<!-- CONTACT / CTA -->
+<!-- ========================================================= -->
+
+<section id="contact" class="home-contact">
+
+    <div class="home-container">
+
+        <div class="contact-content">
+
+            <div>
+
+                <span>
+                    GET IN TOUCH
+                </span>
+
+                <h2>
+                    Let's Work Together
+                </h2>
+
+                <p>
+                    Have a question or want to learn more
+                    about our products and services?
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <a href="{% url 'contact' %}" class="brand-button light-button">
+                    Contact Us
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- HERO SLIDER JAVASCRIPT -->
+<!-- ========================================================= -->
+
+<script>
+
+let currentHeroSlide = 0;
+
+const heroSlides = document.querySelectorAll(".hero-slide");
+const heroDots = document.querySelectorAll(".hero-dot");
+
+function showHeroSlide(index) {
+
+    if (index >= heroSlides.length) {
+        currentHeroSlide = 0;
+    }
+    else if (index < 0) {
+        currentHeroSlide = heroSlides.length - 1;
+    }
+    else {
+        currentHeroSlide = index;
+    }
+
+    heroSlides.forEach(function(slide) {
+        slide.classList.remove("active");
+    });
+
+    heroDots.forEach(function(dot) {
+        dot.classList.remove("active");
+    });
+
+    heroSlides[currentHeroSlide].classList.add("active");
+    heroDots[currentHeroSlide].classList.add("active");
+}
+
+
+function changeHeroSlide(direction) {
+
+    showHeroSlide(currentHeroSlide + direction);
+
+}
+
+
+/* Automatic slideshow */
+
+setInterval(function() {
+
+    changeHeroSlide(1);
+
+}, 5000);
+
+</script>
+
+
+{% endblock body %}
