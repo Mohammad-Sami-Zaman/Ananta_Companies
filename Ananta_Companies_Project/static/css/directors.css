@@ -1,4 +1,3 @@
-
 /* ============================================================
    ANANTA GROUP — BOARD OF DIRECTORS
    Brand Colors:
@@ -31,6 +30,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
+
+    box-sizing: border-box;
 
     background: #3B7092;
     border-bottom: 1px solid #DCE6EC;
@@ -107,6 +108,7 @@
 .directors-section-heading {
     max-width: 760px;
     margin: 0 auto 60px;
+
     text-align: center;
 }
 
@@ -167,6 +169,7 @@
 
 .director-card {
     min-width: 0;
+
     display: flex;
     flex-direction: column;
 
@@ -189,20 +192,23 @@
 
 
 /* ============================================================
-   DIRECTOR IMAGE
+   DIRECTOR CARD IMAGE
    ============================================================ */
 
 .director-image {
     position: relative;
+
     width: 100%;
     height: 350px;
 
     overflow: hidden;
+
     background: #DCE6EC;
 }
 
 .director-image img {
     display: block;
+
     width: 100%;
     height: 100%;
 
@@ -223,6 +229,7 @@
 
 .director-number {
     position: absolute;
+
     right: 16px;
     bottom: 16px;
 
@@ -248,6 +255,7 @@
 
 .director-info {
     flex: 1;
+
     padding: 30px 27px 32px;
 
     display: flex;
@@ -260,10 +268,12 @@
     margin-bottom: 12px;
 
     color: #3B7092;
+
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 1.5px;
     line-height: 1.6;
+
     text-transform: uppercase;
 }
 
@@ -271,6 +281,7 @@
     margin: 0;
 
     color: #1F2933;
+
     font-size: 23px;
     font-weight: 700;
     line-height: 1.4;
@@ -286,6 +297,7 @@
 .director-card-line {
     width: 45px;
     height: 3px;
+
     margin: 19px 0;
 
     background: #3B7092;
@@ -312,13 +324,15 @@
 
 .director-email-group a {
     display: inline-block;
+
     max-width: 100%;
 
     color: #4B5563;
+
     font-size: 13px;
     line-height: 1.7;
-    text-decoration: none;
 
+    text-decoration: none;
     overflow-wrap: anywhere;
 
     transition: color 0.3s ease;
@@ -330,7 +344,298 @@
 
 
 /* ============================================================
-   TABLET
+   DIRECTOR PROFILE SECTIONS
+   ============================================================ */
+
+.director-profile-section {
+    width: 100%;
+
+    padding: 105px 0;
+
+    border-top: 1px solid #DCE6EC;
+}
+
+.chairman-profile {
+    background: #FFFFFF;
+}
+
+.md-profile {
+    background: #F3F7FA;
+}
+
+.sajid-profile {
+    background: #FFFFFF;
+}
+
+
+/* ============================================================
+   PROFILE CONTAINER
+   ============================================================ */
+
+.director-profile-container {
+    width: 88%;
+    max-width: 1250px;
+
+    margin: 0 auto;
+}
+
+
+/* ============================================================
+   PROFILE HEADER
+   ============================================================ */
+
+.director-profile-header {
+    width: 100%;
+
+    margin-bottom: 65px;
+}
+
+
+/* ============================================================
+   PROFILE TOP
+   LEFT  = TEXT
+   RIGHT = IMAGE
+   ============================================================ */
+
+.director-profile-top {
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 230px;
+
+    gap: 55px;
+
+    align-items: start;
+}
+
+
+/* ============================================================
+   PROFILE HEADING
+   ============================================================ */
+
+.director-profile-heading {
+    min-width: 0;
+
+    max-width: 850px;
+
+    padding-top: 5px;
+}
+
+.director-profile-label {
+    display: block;
+
+    margin-bottom: 15px;
+
+    color: #3B7092;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+
+    text-transform: uppercase;
+}
+
+.director-profile-heading h2 {
+    margin: 0;
+
+    color: #1F2933;
+
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 1.2;
+
+    letter-spacing: -0.8px;
+}
+
+
+/* ============================================================
+   PROFILE HEADING LINE
+   ============================================================ */
+
+.director-profile-line {
+    width: 60px;
+    height: 3px;
+
+    margin: 23px 0 27px;
+
+    background: #3B7092;
+}
+
+
+/* ============================================================
+   PROFILE INTRO
+   ============================================================ */
+
+.director-profile-intro {
+    max-width: 850px;
+
+    margin: 0;
+
+    color: #4B5563;
+
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+
+/* ============================================================
+   PROFILE IMAGE
+   TOP RIGHT
+   ============================================================ */
+
+.director-profile-image {
+    width: 230px;
+    height: 280px;
+
+    margin-left: auto;
+
+    overflow: hidden;
+
+    background: #F3F7FA;
+
+    border: 1px solid #DCE6EC;
+}
+
+.director-profile-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center top;
+
+    transition: transform 0.5s ease;
+}
+
+.director-profile-image:hover img {
+    transform: scale(1.04);
+}
+
+
+/* ============================================================
+   PROFILE CONTENT GRID
+   ============================================================ */
+
+.director-profile-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 25px;
+}
+
+
+/* ============================================================
+   PROFILE CONTENT CARD
+   ============================================================ */
+
+.director-profile-content {
+    min-width: 0;
+
+    padding: 40px 38px;
+
+    background: #F3F7FA;
+
+    border: 1px solid #DCE6EC;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.director-profile-content:hover {
+    transform: translateY(-5px);
+
+    border-color: #3B7092;
+
+    box-shadow: 0 15px 35px rgba(31, 41, 51, 0.08);
+}
+
+
+/* White cards inside white profile sections */
+
+.chairman-profile .director-profile-content,
+.sajid-profile .director-profile-content {
+    background: #F3F7FA;
+}
+
+
+/* White cards inside light profile section */
+
+.md-profile .director-profile-content {
+    background: #FFFFFF;
+}
+
+
+/* ============================================================
+   PROFILE CONTENT LABEL
+   ============================================================ */
+
+.director-content-label {
+    display: block;
+
+    margin-bottom: 13px;
+
+    color: #3B7092;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 1.6;
+
+    text-transform: uppercase;
+}
+
+
+/* ============================================================
+   PROFILE CONTENT HEADING
+   ============================================================ */
+
+.director-profile-content h3 {
+    margin: 0 0 20px;
+
+    color: #1F2933;
+
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+
+/* ============================================================
+   PROFILE CONTENT PARAGRAPH
+   ============================================================ */
+
+.director-profile-content p {
+    margin: 0 0 18px;
+
+    color: #4B5563;
+
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.director-profile-content p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ============================================================
+   FULL WIDTH PROFILE CARD
+   ============================================================ */
+
+.director-profile-wide {
+    grid-column: 1 / -1;
+
+    width: 100%;
+    box-sizing: border-box;
+}
+
+
+/* ============================================================
+   TABLET — 1050px
    ============================================================ */
 
 @media (max-width: 1050px) {
@@ -354,11 +659,34 @@
     .director-info h3 {
         font-size: 21px;
     }
+
+
+    /* Profile */
+
+    .director-profile-container {
+        width: 92%;
+    }
+
+    .director-profile-top {
+        grid-template-columns: minmax(0, 1fr) 210px;
+
+        gap: 40px;
+    }
+
+    .director-profile-image {
+        width: 210px;
+        height: 260px;
+    }
+
+    .director-profile-heading h2 {
+        font-size: 42px;
+    }
+
 }
 
 
 /* ============================================================
-   SMALL TABLET
+   SMALL TABLET — 850px
    ============================================================ */
 
 @media (max-width: 850px) {
@@ -382,23 +710,63 @@
 
     .directors-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+
         gap: 25px;
     }
 
     .director-image {
         height: 340px;
     }
+
+
+    /* Profile */
+
+    .director-profile-section {
+        padding: 85px 0;
+    }
+
+    .director-profile-top {
+        grid-template-columns: minmax(0, 1fr) 190px;
+
+        gap: 35px;
+    }
+
+    .director-profile-image {
+        width: 190px;
+        height: 240px;
+    }
+
+    .director-profile-heading h2 {
+        font-size: 38px;
+    }
+
+    .director-profile-intro {
+        font-size: 16px;
+        line-height: 1.85;
+    }
+
+    .director-profile-header {
+        margin-bottom: 50px;
+    }
+
+    .director-profile-content {
+        padding: 35px;
+    }
+
 }
 
 
 /* ============================================================
-   MOBILE
+   MOBILE — 600px
    ============================================================ */
 
 @media (max-width: 600px) {
 
+    /* Hero */
+
     .directors-hero {
         min-height: 310px;
+
         padding: 95px 18px 65px;
     }
 
@@ -420,6 +788,9 @@
         font-size: 14px;
         line-height: 1.8;
     }
+
+
+    /* Directors */
 
     .directors-section {
         padding: 60px 0 70px;
@@ -443,8 +814,11 @@
 
     .directors-grid {
         grid-template-columns: 1fr;
+
         gap: 28px;
+
         max-width: 420px;
+
         margin: 0 auto;
     }
 
@@ -459,11 +833,108 @@
     .director-info h3 {
         font-size: 23px;
     }
+
+
+    /* Profile */
+
+    .director-profile-section {
+        padding: 70px 0;
+    }
+
+    .director-profile-container {
+        width: 90%;
+    }
+
+    /*
+       Mobile:
+       Image appears first and stays on the right.
+    */
+
+    .director-profile-top {
+        display: flex;
+
+        flex-direction: column-reverse;
+
+        gap: 30px;
+    }
+
+    .director-profile-image {
+        width: 180px;
+        height: 220px;
+
+        margin-left: auto;
+    }
+
+    .director-profile-heading {
+        width: 100%;
+
+        max-width: none;
+    }
+
+    .director-profile-label {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .director-profile-heading h2 {
+        font-size: 32px;
+
+        letter-spacing: 0;
+    }
+
+    .director-profile-line {
+        width: 50px;
+        height: 3px;
+
+        margin: 20px 0 23px;
+    }
+
+    .director-profile-intro {
+        font-size: 14px;
+
+        line-height: 1.85;
+    }
+
+    .director-profile-header {
+        margin-bottom: 40px;
+    }
+
+    .director-profile-grid {
+        grid-template-columns: 1fr;
+
+        gap: 16px;
+    }
+
+    .director-profile-wide {
+        grid-column: auto;
+    }
+
+    .director-profile-content {
+        padding: 30px 25px;
+    }
+
+    .director-content-label {
+        font-size: 10px;
+        letter-spacing: 1.7px;
+    }
+
+    .director-profile-content h3 {
+        font-size: 21px;
+
+        margin-bottom: 17px;
+    }
+
+    .director-profile-content p {
+        font-size: 13px;
+
+        line-height: 1.8;
+    }
+
 }
 
 
 /* ============================================================
-   SMALL MOBILE
+   SMALL MOBILE — 380px
    ============================================================ */
 
 @media (max-width: 380px) {
@@ -491,477 +962,41 @@
     .director-info h3 {
         font-size: 21px;
     }
-}
 
 
+    /* Profile */
 
+    .director-profile-section {
+        padding: 60px 0;
+    }
 
-
-
-
-
-
-
-
-/* ============================================================
-   DIRECTOR INFORMATION SECTIONS
-   ============================================================ */
-
-
-/* ============================================================
-   GENERAL INFORMATION SECTION
-   ============================================================ */
-
-.director-info-section {
-
-    width: 100%;
-
-    padding: 90px 0;
-
-}
-
-
-.director-info-container {
-
-    width: 88%;
-
-    max-width: 1250px;
-
-    margin: 0 auto;
-
-    display: grid;
-
-    grid-template-columns: 1.4fr 0.8fr;
-
-    gap: 80px;
-
-    align-items: center;
-
-}
-
-
-/* ============================================================
-   ALTERNATING BACKGROUNDS
-   ============================================================ */
-
-.director-philosophy {
-
-    background: #FFFFFF;
-
-}
-
-
-.director-expertise {
-
-    background: #F3F7FA;
-
-}
-
-
-.director-governance {
-
-    background: #FFFFFF;
-
-}
-
-
-/* ============================================================
-   INFORMATION CONTENT
-   ============================================================ */
-
-.director-info-content {
-
-    max-width: 720px;
-
-}
-
-
-.director-info-label {
-
-    display: block;
-
-    margin-bottom: 15px;
-
-    color: #3B7092;
-
-    font-size: 12px;
-
-    font-weight: 700;
-
-    letter-spacing: 2.5px;
-
-    text-transform: uppercase;
-
-}
-
-
-.director-info-content h2 {
-
-    margin: 0;
-
-    color: #1F2933;
-
-    font-size: 40px;
-
-    font-weight: 700;
-
-    line-height: 1.25;
-
-}
-
-
-.director-info-line {
-
-    width: 60px;
-
-    height: 3px;
-
-    margin: 22px 0 25px;
-
-    background: #3B7092;
-
-}
-
-
-.director-info-content p {
-
-    margin: 0 0 18px;
-
-    color: #4B5563;
-
-    font-size: 15px;
-
-    line-height: 1.9;
-
-}
-
-
-.director-info-content p:last-child {
-
-    margin-bottom: 0;
-
-}
-
-
-/* ============================================================
-   HIGHLIGHT CARD
-   ============================================================ */
-
-.director-info-highlight {
-
-    padding: 45px 40px;
-
-    background: #F3F7FA;
-
-    border: 1px solid #DCE6EC;
-
-    position: relative;
-
-    transition:
-        transform 0.3s ease,
-        box-shadow 0.3s ease,
-        border-color 0.3s ease;
-
-}
-
-
-.director-info-highlight:hover {
-
-    transform: translateY(-5px);
-
-    border-color: #3B7092;
-
-    box-shadow:
-        0 15px 35px rgba(31, 41, 51, 0.08);
-
-}
-
-
-/* ============================================================
-   NUMBER
-   ============================================================ */
-
-.highlight-number {
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    width: 48px;
-
-    height: 48px;
-
-    margin-bottom: 25px;
-
-    background: #3B7092;
-
-    color: #FFFFFF;
-
-    font-size: 13px;
-
-    font-weight: 700;
-
-    letter-spacing: 1px;
-
-}
-
-
-.director-info-highlight h3 {
-
-    margin: 0 0 12px;
-
-    color: #1F2933;
-
-    font-size: 23px;
-
-    line-height: 1.3;
-
-}
-
-
-.director-info-highlight p {
-
-    margin: 0;
-
-    color: #4B5563;
-
-    font-size: 14px;
-
-    line-height: 1.8;
-
-}
-
-
-/* ============================================================
-   COMMITMENT LIST
-   ============================================================ */
-
-.director-commitment-list {
-
-    display: flex;
-
-    flex-direction: column;
-
-    gap: 18px;
-
-}
-
-
-.commitment-item {
-
-    display: grid;
-
-    grid-template-columns: 48px 1fr;
-
-    gap: 18px;
-
-    padding: 22px;
-
-    background: #F3F7FA;
-
-    border: 1px solid #DCE6EC;
-
-    transition:
-        transform 0.3s ease,
-        border-color 0.3s ease;
-
-}
-
-
-.commitment-item:hover {
-
-    transform: translateX(5px);
-
-    border-color: #3B7092;
-
-}
-
-
-.commitment-item > span {
-
-    width: 42px;
-
-    height: 42px;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    background: #3B7092;
-
-    color: #FFFFFF;
-
-    font-size: 11px;
-
-    font-weight: 700;
-
-}
-
-
-.commitment-item h3 {
-
-    margin: 0 0 5px;
-
-    color: #1F2933;
-
-    font-size: 17px;
-
-    line-height: 1.4;
-
-}
-
-
-.commitment-item p {
-
-    margin: 0;
-
-    color: #4B5563;
-
-    font-size: 13px;
-
-    line-height: 1.7;
-
-}
-
-
-/* ============================================================
-   EXPERTISE SECTION
-
-   Reverse the visual order
-   ============================================================ */
-
-.director-expertise .director-info-container {
-
-    grid-template-columns: 0.8fr 1.4fr;
-
-}
-
-
-/* ============================================================
-   TABLET
-   ============================================================ */
-
-@media (max-width: 900px) {
-
-    .director-info-container {
-
+    .director-profile-container {
         width: 92%;
-
-        grid-template-columns: 1fr;
-
-        gap: 45px;
-
     }
 
-
-    .director-expertise .director-info-container {
-
-        grid-template-columns: 1fr;
-
+    .director-profile-image {
+        width: 160px;
+        height: 200px;
     }
 
-
-    .director-info-content {
-
-        max-width: 100%;
-
+    .director-profile-heading h2 {
+        font-size: 29px;
     }
 
-
-    .director-info-highlight {
-
-        max-width: 600px;
-
-    }
-
-}
-
-
-/* ============================================================
-   MOBILE
-   ============================================================ */
-
-@media (max-width: 600px) {
-
-    .director-info-section {
-
-        padding: 65px 0;
-
-    }
-
-
-    .director-info-container {
-
-        width: 90%;
-
-        gap: 35px;
-
-    }
-
-
-    .director-info-content h2 {
-
-        font-size: 31px;
-
-    }
-
-
-    .director-info-content p {
-
-        font-size: 14px;
-
-        line-height: 1.8;
-
-    }
-
-
-    .director-info-highlight {
-
-        padding: 32px 25px;
-
-    }
-
-
-    .director-info-highlight h3 {
-
-        font-size: 21px;
-
-    }
-
-
-    .director-commitment-list {
-
-        gap: 14px;
-
-    }
-
-
-    .commitment-item {
-
-        grid-template-columns: 42px 1fr;
-
-        gap: 14px;
-
-        padding: 18px;
-
-    }
-
-
-    .commitment-item h3 {
-
-        font-size: 16px;
-
-    }
-
-
-    .commitment-item p {
-
+    .director-profile-intro {
         font-size: 13px;
+    }
 
+    .director-profile-content {
+        padding: 27px 21px;
+    }
+
+    .director-profile-content h3 {
+        font-size: 20px;
+    }
+
+    .director-profile-content p {
+        font-size: 13px;
     }
 
 }

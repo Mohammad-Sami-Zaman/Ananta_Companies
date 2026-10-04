@@ -1,0 +1,339 @@
+{% extends "master/base.html" %}
+
+{% load static %}
+
+
+{% block title %}
+    Kids Wear
+{% endblock title %}
+
+
+{% block css %}
+
+<link rel="stylesheet" href="{% static 'css/kids.css' %}">
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
+
+{% endblock css %}
+
+
+{% block body %}
+
+<!-- ========================================================= -->
+<!-- KIDS WEAR PAGE -->
+<!-- ========================================================= -->
+
+<section class="kids-page">
+
+
+    <!-- ===================================================== -->
+    <!-- PAGE HERO -->
+    <!-- ===================================================== -->
+
+    <section class="kids-hero">
+
+        <div class="kids-hero-container">
+
+            <span class="kids-hero-label">
+                OUR PRODUCTS
+            </span>
+
+            <h1>
+                Kids Wear
+            </h1>
+
+            <div class="kids-hero-line"></div>
+
+            <p>
+                Explore our collection of kids wear designed and
+                manufactured with comfort, quality, durability,
+                and attention to detail.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===================================================== -->
+    <!-- KIDS PRODUCTS -->
+    <!-- ===================================================== -->
+
+    <section class="kids-products">
+
+        <div class="kids-container">
+
+            {% for item in kids %}
+
+                <!--
+                    ALTERNATING PRODUCT LAYOUT
+
+                    First:
+                    IMAGE | DETAILS
+
+                    Second:
+                    DETAILS | IMAGE
+
+                    Continues alternately.
+                -->
+
+                <div class="kids-card {% cycle '' 'kids-card-reverse' %}">
+
+
+                    <!-- ================================================= -->
+                    <!-- PRODUCT IMAGE -->
+                    <!-- ================================================= -->
+
+                    <div class="kids-image">
+
+                        {% if item.image %}
+
+                            <img
+                                src="{{ item.image.url }}"
+                                alt="{{ item.name }}"
+                            >
+
+                        {% else %}
+
+                            <div class="kids-no-image">
+                                <span>No Image</span>
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- ================================================= -->
+                    <!-- PRODUCT DETAILS -->
+                    <!-- ================================================= -->
+
+                    <div class="kids-details">
+
+                        <span class="kids-number">
+
+                            {% if forloop.counter < 10 %}
+                                0{{ forloop.counter }}
+                            {% else %}
+                                {{ forloop.counter }}
+                            {% endif %}
+
+                        </span>
+
+
+                        <h2>
+                            {{ item.name }}
+                        </h2>
+
+
+                        <div class="kids-line"></div>
+
+
+                        <p>
+                            Quality kids wear manufactured with
+                            careful attention to comfort, fit,
+                            durability, construction, and finishing.
+                        </p>
+
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <!-- ================================================= -->
+                <!-- EMPTY STATE -->
+                <!-- ================================================= -->
+
+                <div class="kids-empty">
+
+                    <div class="kids-empty-icon">
+                        +
+                    </div>
+
+                    <h2>
+                        No Kids Wear Available
+                    </h2>
+
+                    <p>
+                        Kids wear products will appear here once
+                        they have been added.
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- FEATURED KIDS WEAR SHOWCASE -->
+<!-- ========================================================= -->
+
+<section class="kids-showcase">
+
+    <div class="kids-showcase-container">
+
+
+        <!-- ===================================================== -->
+        <!-- SECTION HEADING -->
+        <!-- ===================================================== -->
+
+        <div class="kids-showcase-heading">
+
+            <span>
+                PRODUCT SHOWCASE
+            </span>
+
+            <h2>
+                Featured Kids Wear Collection
+            </h2>
+
+            <div class="kids-showcase-heading-line"></div>
+
+            <p>
+                Discover selected pieces from our kids wear
+                collection, developed with a focus on comfort,
+                quality, craftsmanship, and modern style.
+            </p>
+
+        </div>
+
+
+        <!-- ===================================================== -->
+        <!-- SHOWCASE PRODUCTS -->
+        <!-- ===================================================== -->
+
+        <div class="kids-showcase-grid">
+
+            {% for item in kids %}
+
+                <div class="kids-showcase-card">
+
+
+                    <!-- Background Text -->
+
+                    <div class="showcase-bg-text">
+                        KIDS
+                    </div>
+
+
+                    <!-- Product Image -->
+
+                    <div class="showcase-product-area">
+
+                        <div class="showcase-circle"></div>
+
+                        {% if item.image %}
+
+                            <img
+                                src="{{ item.image.url }}"
+                                alt="{{ item.name }}"
+                                class="showcase-product-image"
+                            >
+
+                        {% else %}
+
+                            <div class="showcase-no-image">
+                                No Image
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- Product Information -->
+
+                    <div class="showcase-product-info">
+
+                        <span class="showcase-number">
+
+                            {% if forloop.counter < 10 %}
+                                0{{ forloop.counter }}
+                            {% else %}
+                                {{ forloop.counter }}
+                            {% endif %}
+
+                        </span>
+
+
+                        <h3>
+                            {{ item.name }}
+                        </h3>
+
+
+                        <p>
+                            Quality kids wear manufactured with
+                            attention to comfort, fit, durability,
+                            construction, and finishing.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <div class="showcase-empty">
+
+                    <h3>
+                        No Featured Products
+                    </h3>
+
+                    <p>
+                        Kids wear products will appear here once
+                        they are added.
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- CALL TO ACTION -->
+<!-- ========================================================= -->
+
+<section class="about-cta">
+
+    <div class="about-container">
+
+        <div class="cta-content">
+
+            <span>
+                LET'S CONNECT
+            </span>
+
+            <h2>
+                Want to Know More About Us?
+            </h2>
+
+            <p>
+                Get in touch with our team to learn more about
+                our company, products, and services.
+            </p>
+
+            <a href="{% url 'contact' %}" class="about-button">
+                Contact Us
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+{% endblock body %}

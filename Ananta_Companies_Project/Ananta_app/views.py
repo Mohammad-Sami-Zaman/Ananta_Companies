@@ -67,11 +67,32 @@ def shorts_page(request):
 
 
 
+def kids_page(request):
+    kids_list = kids.objects.all()
+
+    context = {
+        'kids': kids_list
+    }
+
+    return render(request, 'Products/kids.html', context)
+
 
 
 def directors_page(request):
     
 
     return render(request, 'Home/directors.html')
+
+
+
+
+def activities_page(request):
+    activities_list = activities.objects.all()
+
+    context = {
+        'activities': activities_list
+    }
+
+    return render(request, 'Home/activities.html', context)
 
 

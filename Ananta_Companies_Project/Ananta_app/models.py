@@ -42,3 +42,21 @@ class shorts(models.Model):
 
     def __str__(self):
         return self.name
+    
+
+class kids(models.Model):
+    name = models.CharField(max_length=100, null=True, blank=True)
+    image = models.ImageField(upload_to='media/kids_images/', null=True, blank=True)
+
+    def __str__(self):
+        return self.name
+    
+    
+
+class activities(models.Model):
+    name = models.CharField(max_length=100, null=True, blank=True)
+    description = models.TextField(null=True, blank=True)
+    image = models.ImageField(upload_to='media/activities_images/', null=True, blank=True)
+
+    def __str__(self):
+        return self.name

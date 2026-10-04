@@ -1,0 +1,198 @@
+{% extends "master/base.html" %}
+
+{% load static %}
+
+{% block title %}
+    Activities
+{% endblock title %}
+
+
+{% block css %}
+
+<link rel="stylesheet" href="{% static 'css/activities.css' %}">
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
+
+{% endblock css %}
+
+
+{% block body %}
+
+<!-- ========================================================= -->
+<!-- ACTIVITIES PAGE -->
+<!-- ========================================================= -->
+
+<section class="activities-page">
+
+    <!-- ===================================================== -->
+    <!-- HERO SECTION -->
+    <!-- ===================================================== -->
+
+    <div class="activities-hero">
+
+        <div class="activities-hero-container">
+
+            <h1>
+                Activities
+            </h1>
+
+            <div class="activities-hero-line"></div>
+
+            <p>
+                Discover the activities, initiatives and programs
+                that reflect our commitment to our people, community,
+                workplace and responsible business practices.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- ACTIVITIES SHOWCASE -->
+    <!-- ===================================================== -->
+
+    <section class="activities-showcase">
+
+        <div class="activities-container">
+
+            {% for activity in activities %}
+
+                <div class="activities-row {% cycle '' 'reverse' %}">
+
+                    <!-- ================================================= -->
+                    <!-- IMAGE -->
+                    <!-- ================================================= -->
+
+                    <div class="activities-image-wrapper">
+
+                        {% if activity.image %}
+
+                            <img
+                                src="{{ activity.image.url }}"
+                                alt="{{ activity.name }}"
+                                class="activities-image"
+                            >
+
+                        {% else %}
+
+                            <div class="activities-no-image">
+                                <span>Activity</span>
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- ================================================= -->
+                    <!-- CONTENT -->
+                    <!-- ================================================= -->
+
+                    <div class="activities-content">
+
+                        <span class="activities-number">
+
+                            {% if forloop.counter < 10 %}
+                                0{{ forloop.counter }}
+                            {% else %}
+                                {{ forloop.counter }}
+                            {% endif %}
+
+                        </span>
+
+
+                        <h2>
+                            {{ activity.name }}
+                        </h2>
+
+
+                        <div class="activities-line"></div>
+
+
+                        {% if activity.description %}
+
+                            <p>
+                                {{ activity.description }}
+                            </p>
+
+                        {% else %}
+
+                            <p>
+                                Information about this activity
+                                will be available soon.
+                            </p>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <!-- ================================================= -->
+                <!-- EMPTY STATE -->
+                <!-- ================================================= -->
+
+                <div class="activities-empty">
+
+                    <div class="activities-empty-icon">
+                        +
+                    </div>
+
+                    <h2>
+                        No Activities Available
+                    </h2>
+
+                    <p>
+                        Activity information will appear here once
+                        it has been added.
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- CALL TO ACTION -->
+<!-- ========================================================= -->
+
+<section class="about-cta">
+
+    <div class="about-container">
+
+        <div class="cta-content">
+
+            <span>
+                LET'S CONNECT
+            </span>
+
+            <h2>
+                Want to Know More About Us?
+            </h2>
+
+            <p>
+                Get in touch with our team to learn more about
+                our company, activities, products, and services.
+            </p>
+
+            <a href="{% url 'contact' %}" class="about-button">
+                Contact Us
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+{% endblock body %}

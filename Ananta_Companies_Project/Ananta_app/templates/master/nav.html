@@ -36,7 +36,8 @@
                     About
 
                     <span class="home-dropdown-arrow">
-                        ⌄
+                        <!-- ⌄ -->
+                         ^
                     </span>
 
                 </a>
@@ -51,6 +52,10 @@
 
                     <a href="{% url 'directors' %}">
                         Board of Directors
+                    </a>
+
+                    <a href="{% url 'activities' %}">
+                        Activities
                     </a>
 
                 </div>
@@ -72,12 +77,12 @@
 
             <div class="home-nav-dropdown">
 
-                <a href="#products" class="home-nav-dropdown-link">
+                <a href="#" class="home-nav-dropdown-link">
 
                     Products
 
                     <span class="home-dropdown-arrow">
-                        ⌄
+                        ^
                     </span>
 
                 </a>
@@ -85,9 +90,6 @@
 
                 <div class="home-dropdown-menu">
 
-                    <a href="#products">
-                        All Products
-                    </a>
 
                     <a href="{% url 'jeans' %}">
                         Long Pants
@@ -97,7 +99,7 @@
                         Shorts
                     </a>
 
-                    <a href="#kids-wear">
+                    <a href="{% url 'kids' %}">
                         Kids Wear
                     </a>
 

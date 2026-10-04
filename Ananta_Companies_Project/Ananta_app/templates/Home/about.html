@@ -30,7 +30,7 @@
     -->
 
     <div class="about-hero-image"
-         style="background-image: url('{% static 'images/about/about-banner.jpg' %}');">
+         style="background-image: url('{% static 'images/overview.jpg' %}');">
 
         <div class="about-hero-overlay"></div>
 
@@ -64,51 +64,136 @@
 
     <div class="about-container">
 
-        <div class="about-grid">
+        <!-- Section Label -->
+        <div class="about-intro-label">
+            ABOUT ANANTA Companies
+        </div>
 
-            <!-- Image -->
 
-            <div class="about-image">
+        <!-- Main Introduction -->
+        <div class="about-intro-main">
 
-                <img
-                    src="{% static 'images/home/garment.jpg' %}"
-                    alt="Our Company"
-                >
+            <!-- Heading -->
+            <div class="about-intro-heading">
+
+                <h2>
+                    Built on Experience.
+                    <span>Driven by Excellence.</span>
+                </h2>
 
             </div>
 
 
-            <!-- Content -->
+            <!-- Description -->
 
-            <div class="about-content">
+            <div class="about-intro-text">
 
-                <span class="section-label">
-                    ABOUT OUR COMPANY
+                <p class="about-intro-lead">
+                    Since 1992, Ananta has grown from a modest beginning
+                    at Elephant Road, Dhaka, into an established name in
+                    Bangladesh's apparel industry, driven by quality,
+                    innovation, and a commitment to excellence.
+                </p>
+
+                <p>
+                    In 2005, Ananta expanded its operations to Ashulia,
+                    developing modern manufacturing facilities supported by
+                    dedicated infrastructure, advanced technology, and a
+                    skilled workforce. Our capabilities span product
+                    development, sourcing, production, and logistics,
+                    enabling us to serve the requirements of international
+                    customers with consistency and efficiency.
+                </p>
+
+                <p>
+                    With thousands of modern machines, extensive production
+                    capacity, and a workforce of over 15,000 people, Ananta
+                    remains focused on delivering quality woven apparel and
+                    leather products while building long-term partnerships
+                    with customers around the world.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Image -->
+        <div class="about-intro-image">
+
+            <img
+                src="{% static 'images/home/garment.jpg' %}"
+                alt="Ananta Group Garment Manufacturing"
+            >
+
+            <div class="about-image-caption">
+                <span>ANANTA GROUP</span>
+                <strong>Manufacturing with Purpose</strong>
+            </div>
+
+        </div>
+
+
+        <!-- Company Highlights -->
+        <div class="about-highlights">
+
+            <div class="about-highlight">
+
+                <span class="highlight-number">
+                    1992
                 </span>
 
-                <h3>
-                    Building Trust Through Quality
-                </h3>
+                <div>
+                    <h4>
+                        Our Beginning
+                    </h4>
 
-                <!-- <div class="section-line"></div> -->
+                    <p>
+                        Founded in Bangladesh with a vision
+                        for quality manufacturing.
+                    </p>
+                </div>
 
-                <p>
-                    We are committed to providing reliable,
-                    innovative, and high-quality products and
-                    services to our customers.
-                </p>
+            </div>
 
-                <p>
-                    Our approach combines experience, technology,
-                    dedication, and a strong commitment to customer
-                    satisfaction.
-                </p>
 
-                <p>
-                    We continuously work to improve our solutions
-                    and create long-term value for our customers
-                    and business partners.
-                </p>
+            <div class="about-highlight">
+
+                <span class="highlight-number">
+                    30+
+                </span>
+
+                <div>
+                    <h4>
+                        Years of Experience
+                    </h4>
+
+                    <p>
+                        Decades of experience in apparel
+                        manufacturing and global business.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="about-highlight">
+
+                <span class="highlight-number">
+                    GLOBAL
+                </span>
+
+                <div>
+                    <h4>
+                        International Reach
+                    </h4>
+
+                    <p>
+                        Building trusted partnerships with
+                        customers across international markets.
+                    </p>
+
+                </div>
 
             </div>
 
@@ -117,6 +202,16 @@
     </div>
 
 </section>
+
+
+
+
+
+
+
+
+
+
 
 
 <!-- ========================================================= -->
@@ -366,7 +461,7 @@
                PWD in the company. 
             </p>
 
-            <a href="#"
+            <a href="{% url 'activities' %}"
                class="design-studio-trendit-link"
                rel="noopener noreferrer">
 
@@ -425,7 +520,7 @@
                 provided **free of cost**, helping disadvantaged children access education and build a better future.
             </p>
 
-            <a href="#"
+            <a href="{% url 'activities' %}"
                class="design-studio-learn-btn"
                rel="noopener noreferrer">
 
