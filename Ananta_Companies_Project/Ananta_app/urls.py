@@ -16,4 +16,5 @@ urlpatterns = [
     path('kids/', kids_page, name='kids'),
     path('directors/', directors_page, name='directors'),
     path('activities/', activities_page, name='activities'),
+    path('csr/', csr_page, name='csr'),
 ]  + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

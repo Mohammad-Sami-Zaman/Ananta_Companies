@@ -96,3 +96,9 @@ def activities_page(request):
     return render(request, 'Home/activities.html', context)
 
 
+
+def csr_page(request):
+    
+    return render(request, 'Home/csr.html')
+
+
