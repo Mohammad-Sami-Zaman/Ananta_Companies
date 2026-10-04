@@ -102,3 +102,70 @@ def csr_page(request):
     return render(request, 'Home/csr.html')
 
 
+
+def sub_bus_page(request):
+
+    return render(request, 'Home/sub_bus.html')
+
+
+
+
+
+def ananta_garments(request):
+    return render(
+        request,
+        "Home/sub_bus.html",
+        {
+            "show_business": "garments"
+        }
+    )
+
+
+def ananta_sportswear(request):
+    return render(
+        request,
+        "Home/sub_bus.html",
+        {
+            "show_business": "sportswear"
+        }
+    )
+
+
+def ananta_jeanswear(request):
+    return render(
+        request,
+        "Home/sub_bus.html",
+        {
+            "show_business": "jeanswear"
+        }
+    )
+
+
+def abm_fashions(request):
+    return render(
+        request,
+        "Home/sub_bus.html",
+        {
+            "show_business": "abm"
+        }
+    )
+
+
+def paradise_washing(request):
+    return render(
+        request,
+        "Home/sub_bus.html",
+        {
+            "show_business": "pwpl"
+        }
+    )
+
+
+def ananta_overseas(request):
+    return render(
+        request,
+        "Home/sub_bus.html",
+        {
+            "show_business": "overseas"
+        }
+    )

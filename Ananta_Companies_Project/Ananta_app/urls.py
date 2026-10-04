@@ -17,4 +17,15 @@ urlpatterns = [
     path('directors/', directors_page, name='directors'),
     path('activities/', activities_page, name='activities'),
     path('csr/', csr_page, name='csr'),
+    
+    path('sub-business/', sub_bus_page, name='sub_business'),
+    
+    
+    
+    path('ananta_garments/', ananta_garments, name='ananta_garments'),
+    path('ananta_sportswear/', ananta_sportswear, name='ananta_sportswear'),
+    path('ananta_jeanswear/', ananta_jeanswear, name='ananta_jeanswear'),
+    path('abm_fashions/', abm_fashions, name='abm_fashions'),
+    path('paradise_washing/', paradise_washing, name='paradise_washing'),
+    path('ananta_overseas/', ananta_overseas, name='ananta_overseas'),
 ]  + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

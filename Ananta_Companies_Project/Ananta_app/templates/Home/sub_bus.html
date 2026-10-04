@@ -1,0 +1,2577 @@
+{% extends "master/base.html" %}
+{% load static %}
+
+{% block title %}
+    Strategic Business Units
+{% endblock title %}
+
+
+{% block css %}
+
+<link rel="stylesheet" href="{% static 'css/sub_bus.css' %}">
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
+
+{% endblock css %}
+
+
+{% block body %}
+
+<div class="sub-business-page">
+
+
+    <!-- ========================================================= -->
+    <!-- HERO SECTION -->
+    <!-- ========================================================= -->
+
+    <section class="business-hero">
+
+        <div class="business-hero-overlay">
+
+            <div class="business-hero-content">
+
+                <span class="business-eyebrow">
+                    ANANTA COMPANIES
+                </span>
+
+                <h1>
+                    Strategic Business Units
+                </h1>
+
+                <div class="business-hero-line"></div>
+
+                <p>
+                    Integrated manufacturing capabilities, advanced production
+                    facilities and a commitment to delivering quality apparel
+                    and leather products to global markets.
+                </p>
+
+                <a
+                    href="#business-introduction"
+                    class="business-hero-button"
+                >
+                    Discover Our Businesses
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ========================================================= -->
+    <!-- BUSINESS INTRODUCTION -->
+    <!-- ========================================================= -->
+
+    <section
+        class="business-introduction"
+        id="business-introduction"
+    >
+
+        <div class="business-container">
+
+            <!-- SECTION HEADING -->
+
+            <div class="business-section-heading">
+
+                <span>
+                    OUR BUSINESS
+                </span>
+
+                <h2>
+                    Strategic Business Units
+                </h2>
+
+                <div class="business-heading-line"></div>
+
+            </div>
+
+
+
+            <!-- INTRODUCTION CONTENT -->
+
+            <div class="business-intro-grid">
+
+
+                <!-- TEXT -->
+
+                <div class="business-intro-content">
+
+                    <h3>
+                        Manufacturing Excellence Across Multiple Facilities
+                    </h3>
+
+                    <p>
+                        Ananta Companies operates four cut-to-pack ready-made
+                        garment production plants, one garment washing plant
+                        and one leather goods factory. Our integrated
+                        manufacturing capabilities enable us to serve
+                        international clients with a wide range of products.
+                    </p>
+
+                    <p>
+                        Our sewing plants are equipped with more than 5,000
+                        modern machines, with a total production capacity
+                        exceeding 2.4 million pieces per month, depending on
+                        product types, specifications and styling requirements.
+                    </p>
+
+                    <p>
+                        Specializing primarily in woven garments, we remain
+                        committed to quality, operational efficiency and
+                        achieving our clients' business objectives.
+                    </p>
+
+                </div>
+
+
+
+                <!-- IMAGE -->
+
+                <div class="business-intro-image">
+
+                    <img
+                        src="{% static 'images/buildings/image3.jfif' %}"
+                        alt="Ananta Companies garment manufacturing facility"
+                    >
+
+                    <div class="business-image-caption">
+
+                        <span>
+                            ANANTA COMPANIES
+                        </span>
+
+                        <h3>
+                            Built on Quality and Capability
+                        </h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ================================================= -->
+            <!-- PRODUCTION HIGHLIGHTS -->
+            <!-- ================================================= -->
+
+            <div class="business-stats-grid">
+
+
+                <div class="business-stat-card">
+
+                    <strong>
+                        4
+                    </strong>
+
+                    <span>
+                        Cut-to-Pack Garment Plants
+                    </span>
+
+                </div>
+
+
+                <div class="business-stat-card">
+
+                    <strong>
+                        5,000+
+                    </strong>
+
+                    <span>
+                        Modern Sewing Machines
+                    </span>
+
+                </div>
+
+
+                <div class="business-stat-card">
+
+                    <strong>
+                        2.4M+
+                    </strong>
+
+                    <span>
+                        Pieces Monthly Capacity
+                    </span>
+
+                </div>
+
+
+                <div class="business-stat-card">
+
+                    <strong>
+                        6
+                    </strong>
+
+                    <span>
+                        Manufacturing and Business Units
+                    </span>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ========================================================= -->
+    <!-- SISTER CONCERNS -->
+    <!-- ========================================================= -->
+
+    <section class="business-units">
+
+        <div class="business-container">
+
+
+            <!-- SECTION HEADING -->
+
+            <div class="business-section-heading">
+
+                <span>
+                    OUR NETWORK
+                </span>
+
+                <h2>
+                    Our Sister Concerns
+                </h2>
+
+                <div class="business-heading-line"></div>
+
+                <p>
+                    Our business units work together to support our
+                    manufacturing capabilities and serve clients across
+                    different product categories.
+                </p>
+
+            </div>
+
+
+
+            <!-- ================================================= -->
+            <!-- BUSINESS UNIT CARDS -->
+            <!-- ================================================= -->
+
+            <div class="business-units-grid">
+
+
+                <!-- ================================================= -->
+                <!-- ANANTA GARMENTS -->
+                <!-- ================================================= -->
+
+                <article class="business-unit-card">
+
+                    <div class="business-unit-number">
+                        01
+                    </div>
+
+                    <div class="business-unit-content">
+
+                        <span>
+                            GARMENT MANUFACTURING
+                        </span>
+
+                        <h3>
+                            Ananta Garments Ltd.
+                        </h3>
+
+                        <p class="business-unit-location">
+
+                            <span class="business-location-dot"></span>
+
+                            Ashulia, Bangladesh
+
+                        </p>
+
+                        <a
+                            href="{% url 'ananta_garments' %}#business-details"
+                            class="business-show-more"
+                        >
+                            Show More
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- ================================================= -->
+                <!-- ANANTA SPORTSWEAR -->
+                <!-- ================================================= -->
+
+                <article class="business-unit-card">
+
+                    <div class="business-unit-number">
+                        02
+                    </div>
+
+                    <div class="business-unit-content">
+
+                        <span>
+                            SPORTSWEAR
+                        </span>
+
+                        <h3>
+                            Ananta Sportswear Ltd.
+                        </h3>
+
+                        <p class="business-unit-location">
+
+                            <span class="business-location-dot"></span>
+
+                            Ashulia, Bangladesh
+
+                        </p>
+
+                        <a
+                            href="{% url 'ananta_garments' %}#business-details"
+                            class="business-show-more"
+                        >
+                            Show More
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- ================================================= -->
+                <!-- ANANTA JEANSWEAR -->
+                <!-- ================================================= -->
+
+                <article class="business-unit-card">
+
+                    <div class="business-unit-number">
+                        03
+                    </div>
+
+                    <div class="business-unit-content">
+
+                        <span>
+                            DENIM APPAREL
+                        </span>
+
+                        <h3>
+                            Ananta Jeanswear Ltd.
+                        </h3>
+
+                        <p class="business-unit-location">
+
+                            <span class="business-location-dot"></span>
+
+                            Tongi, Bangladesh
+
+                        </p>
+
+                        <a
+                            href="{% url 'ananta_jeanswear' %}#business-details"
+                            class="business-show-more"
+                        >
+                            Show More
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- ================================================= -->
+                <!-- ABM FASHIONS -->
+                <!-- ================================================= -->
+
+                <article class="business-unit-card">
+
+                    <div class="business-unit-number">
+                        04
+                    </div>
+
+                    <div class="business-unit-content">
+
+                        <span>
+                            APPAREL MANUFACTURING
+                        </span>
+
+                        <h3>
+                            ABM Fashions Ltd.
+                        </h3>
+
+                        <p class="business-unit-location">
+
+                            <span class="business-location-dot"></span>
+
+                            Konabari, Gazipur, Bangladesh
+
+                        </p>
+
+                        <a
+                            href="{% url 'abm_fashions' %}#business-details"
+                            class="business-show-more"
+                        >
+                            Show More
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- ================================================= -->
+                <!-- PARADISE WASHING -->
+                <!-- ================================================= -->
+
+                <article class="business-unit-card">
+
+                    <div class="business-unit-number">
+                        05
+                    </div>
+
+                    <div class="business-unit-content">
+
+                        <span>
+                            GARMENT WASHING
+                        </span>
+
+                        <h3>
+                            Paradise Washing Plant Ltd.
+                        </h3>
+
+                        <p class="business-unit-location">
+
+                            <span class="business-location-dot"></span>
+
+                            Tongi, Bangladesh
+
+                        </p>
+
+                        <a
+                            href="{% url 'paradise_washing' %}#business-details"
+                            class="business-show-more"
+                        >
+                            Show More
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- ================================================= -->
+                <!-- ANANTA OVERSEAS -->
+                <!-- ================================================= -->
+
+                <article class="business-unit-card">
+
+                    <div class="business-unit-number">
+                        06
+                    </div>
+
+                    <div class="business-unit-content">
+
+                        <span>
+                            INTERNATIONAL OPERATIONS
+                        </span>
+
+                        <h3>
+                            Ananta Overseas
+                            <br>
+                            (Bimpex Limited Inc.)
+                        </h3>
+
+                        <p class="business-unit-location">
+
+                            <span class="business-location-dot"></span>
+
+                            Texas, USA
+
+                        </p>
+
+                        <a
+                            href="{% url 'ananta_overseas' %}#business-details"
+                            class="business-show-more"
+                        >
+                            Show More
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ========================================================= -->
+    <!-- SELECTED BUSINESS DETAILS -->
+    <!-- ========================================================= -->
+
+    {% if show_business %}
+
+    <section
+        class="selected-business-section"
+        id="business-details"
+    >
+
+        <div class="business-container">
+
+
+            <!-- ================================================= -->
+            <!-- BACK TO BUSINESS UNITS -->
+            <!-- ================================================= -->
+
+            <div class="business-back-wrapper">
+
+                <a
+                    href="{% url 'sub_business' %}"
+                    class="business-back-button"
+                >
+                    ← Back to All Business Units
+                </a>
+
+            </div>
+
+
+
+            <!-- ================================================= -->
+            <!-- ANANTA GARMENTS -->
+            <!-- ================================================= -->
+
+            {% if show_business == "garments" %}
+
+            <section class="garments-section">
+
+                <div class="business-container">
+
+
+                    <div class="business-section-heading">
+
+                        <span>
+                            OUR MANUFACTURING FACILITIES
+                        </span>
+
+                        <h2>
+                            Ananta Garments Limited &amp;
+                            Ananta Sportswear Limited
+                        </h2>
+
+                        <div class="business-heading-line"></div>
+
+                    </div>
+
+
+
+                    <div class="garments-main-grid">
+
+                        <div class="garments-content">
+
+                            <span class="garments-label">
+                                GARMENT MANUFACTURING
+                            </span>
+
+                            <h3>
+                                A Modern Facility Built for Scale and Growth
+                            </h3>
+
+                            <p>
+                                Ananta Garments Ltd. and Ananta Sportswear Ltd.
+                                are housed in a state-of-the-art building
+                                featuring nine production floors, each with
+                                an area of 42,000 square feet. The facility is
+                                built on an eight-acre land area to accommodate
+                                current operational needs and future growth.
+                            </p>
+
+                            <p>
+                                The structural compliance of the building has
+                                been certified by several international and
+                                local organizations, including ACCORD and
+                                ALLIANCE. These facilities support large-scale
+                                apparel production through modern equipment,
+                                organized production lines and dedicated
+                                finishing areas.
+                            </p>
+
+                            <div class="garments-highlight">
+
+                                <span class="garments-highlight-line"></span>
+
+                                <p>
+                                    Designed to support production efficiency,
+                                    quality manufacturing and long-term
+                                    business growth.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="garments-stats">
+
+
+                        <div class="garments-stat-card">
+
+                            <div class="garments-stat-number">
+                                01
+                            </div>
+
+                            <strong>
+                                8,000
+                            </strong>
+
+                            <h3>
+                                Current Workforce
+                            </h3>
+
+                            <p>
+                                A large workforce supporting apparel
+                                manufacturing operations.
+                            </p>
+
+                        </div>
+
+
+
+                        <div class="garments-stat-card">
+
+                            <div class="garments-stat-number">
+                                02
+                            </div>
+
+                            <strong>
+                                60
+                            </strong>
+
+                            <h3>
+                                Production Lines
+                            </h3>
+
+                            <p>
+                                42 sewing lines and 18 finishing lines.
+                            </p>
+
+                        </div>
+
+
+
+                        <div class="garments-stat-card">
+
+                            <div class="garments-stat-number">
+                                03
+                            </div>
+
+                            <strong>
+                                360,000
+                            </strong>
+
+                            <h3>
+                                Square Feet
+                            </h3>
+
+                            <p>
+                                Total floor space across the production
+                                facility.
+                            </p>
+
+                        </div>
+
+
+
+                        <div class="garments-stat-card">
+
+                            <div class="garments-stat-number">
+                                04
+                            </div>
+
+                            <strong>
+                                1 Million
+                            </strong>
+
+                            <h3>
+                                Pieces Monthly
+                            </h3>
+
+                            <p>
+                                Monthly production capacity.
+                            </p>
+
+                        </div>
+
+
+
+                        <div class="garments-stat-card">
+
+                            <div class="garments-stat-number">
+                                05
+                            </div>
+
+                            <strong>
+                                2,900
+                            </strong>
+
+                            <h3>
+                                Modern Machines
+                            </h3>
+
+                            <p>
+                                Machinery supporting sewing and garment
+                                production.
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            {% endif %}
+
+
+
+            <!-- ================================================= -->
+            <!-- ANANTA SPORTSWEAR -->
+            <!-- ================================================= -->
+
+            {% if show_business == "sportswear" %}
+
+            <section class="garments-section">
+
+                <div class="business-container">
+
+
+                    <div class="business-section-heading">
+
+                        <span>
+                            OUR MANUFACTURING FACILITIES
+                        </span>
+
+                        <h2>
+                            Ananta Sportswear Limited
+                        </h2>
+
+                        <div class="business-heading-line"></div>
+
+                    </div>
+
+
+
+                    <div class="garments-main-grid">
+
+                        <div class="garments-content">
+
+                            <span class="garments-label">
+                                SPORTSWEAR MANUFACTURING
+                            </span>
+
+                            <h3>
+                                Advanced Manufacturing for Global Sportswear
+                            </h3>
+
+                            <p>
+                                Ananta Sportswear Limited operates as part
+                                of Ananta's integrated garment manufacturing
+                                network. The facility supports large-scale
+                                apparel production through modern machinery,
+                                organized production lines and dedicated
+                                manufacturing capabilities.
+                            </p>
+
+                            <p>
+                                The facility is housed together with Ananta
+                                Garments Limited in a state-of-the-art
+                                production building designed to support
+                                operational efficiency, quality manufacturing
+                                and future growth.
+                            </p>
+
+                            <div class="garments-highlight">
+
+                                <span class="garments-highlight-line"></span>
+
+                                <p>
+                                    Built to support dependable production,
+                                    consistent quality and the requirements
+                                    of international customers.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="garments-stats">
+
+
+                        <div class="garments-stat-card">
+
+                            <div class="garments-stat-number">
+                                01
+                            </div>
+
+                            <strong>
+                                8,000
+                            </strong>
+
+                            <h3>
+                                Current Workforce
+                            </h3>
+
+                            <p>
+                                Workforce supporting the shared manufacturing
+                                facility.
+                            </p>
+
+                        </div>
+
+
+
+                        <div class="garments-stat-card">
+
+                            <div class="garments-stat-number">
+                                02
+                            </div>
+
+                            <strong>
+                                60
+                            </strong>
+
+                            <h3>
+                                Production Lines
+                            </h3>
+
+                            <p>
+                                42 sewing lines and 18 finishing lines.
+                            </p>
+
+                        </div>
+
+
+
+                        <div class="garments-stat-card">
+
+                            <div class="garments-stat-number">
+                                03
+                            </div>
+
+                            <strong>
+                                360,000
+                            </strong>
+
+                            <h3>
+                                Square Feet
+                            </h3>
+
+                            <p>
+                                Total floor space of the shared facility.
+                            </p>
+
+                        </div>
+
+
+
+                        <div class="garments-stat-card">
+
+                            <div class="garments-stat-number">
+                                04
+                            </div>
+
+                            <strong>
+                                1 Million
+                            </strong>
+
+                            <h3>
+                                Pieces Monthly
+                            </h3>
+
+                            <p>
+                                Monthly production capacity.
+                            </p>
+
+                        </div>
+
+
+
+                        <div class="garments-stat-card">
+
+                            <div class="garments-stat-number">
+                                05
+                            </div>
+
+                            <strong>
+                                2,900
+                            </strong>
+
+                            <h3>
+                                Modern Machines
+                            </h3>
+
+                            <p>
+                                Machinery supporting garment production.
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            {% endif %}
+
+
+
+            <!-- ================================================= -->
+            <!-- ANANTA JEANSWEAR -->
+            <!-- ================================================= -->
+
+            {% if show_business == "jeanswear" %}
+
+            <section class="jeanswear-section">
+
+                <div class="business-container">
+
+
+                    <div class="business-section-heading">
+
+                        <span>
+                            OUR MANUFACTURING FACILITIES
+                        </span>
+
+                        <h2>
+                            Ananta Jeanswear Limited
+                        </h2>
+
+                        <div class="business-heading-line"></div>
+
+                    </div>
+
+
+
+                    <div class="jeanswear-main-content">
+
+                        <span class="jeanswear-label">
+                            DENIM &amp; JEANSWEAR MANUFACTURING
+                        </span>
+
+                        <h3>
+                            A Growing Project Built on Experience and Compliance
+                        </h3>
+
+                        <p>
+                            Ananta Jeanswear Ltd. is a growing project of the
+                            company. At present, 20 sewing lines are in
+                            operation. Continuing the company's tradition of
+                            quality and compliance, this factory has been built
+                            under the close supervision of in-house engineers
+                            in collaboration with external experts.
+                        </p>
+
+                        <p>
+                            With the company Chairman serving as the Chief
+                            Architect of the factory complex, the facility has
+                            been purpose-built to support efficient production,
+                            employee well-being and compliant manufacturing
+                            operations.
+                        </p>
+
+                        <div class="jeanswear-highlight">
+
+                            <span class="jeanswear-highlight-line"></span>
+
+                            <p>
+                                A purpose-built manufacturing facility
+                                combining engineering expertise, production
+                                efficiency and the company's commitment to
+                                compliance.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="jeanswear-glance-heading">
+
+                        <span>
+                            FACTORY OVERVIEW
+                        </span>
+
+                        <h3>
+                            At a Glance
+                        </h3>
+
+                    </div>
+
+
+
+                    <div class="jeanswear-stats">
+
+
+                        <div class="jeanswear-stat-card">
+
+                            <div class="jeanswear-stat-number">
+                                01
+                            </div>
+
+                            <strong>
+                                3,200
+                            </strong>
+
+                            <h3>
+                                Current Workforce
+                            </h3>
+
+                            <p>
+                                Employees supporting daily manufacturing
+                                operations.
+                            </p>
+
+                        </div>
+
+
+
+                        <div class="jeanswear-stat-card">
+
+                            <div class="jeanswear-stat-number">
+                                02
+                            </div>
+
+                            <strong>
+                                23
+                            </strong>
+
+                            <h3>
+                                Production Lines
+                            </h3>
+
+                            <p>
+                                Sewing and production lines supporting
+                                jeanswear manufacturing.
+                            </p>
+
+                        </div>
+
+
+
+                        <div class="jeanswear-stat-card">
+
+                            <div class="jeanswear-stat-number">
+                                03
+                            </div>
+
+                            <strong>
+                                200,000
+                            </strong>
+
+                            <h3>
+                                Square Feet
+                            </h3>
+
+                            <p>
+                                Total reported factory floor space.
+                            </p>
+
+                        </div>
+
+
+
+                        <div class="jeanswear-stat-card">
+
+                            <div class="jeanswear-stat-number">
+                                04
+                            </div>
+
+                            <strong>
+                                0.4 Million
+                            </strong>
+
+                            <h3>
+                                Pieces Monthly
+                            </h3>
+
+                            <p>
+                                Monthly production capacity.
+                            </p>
+
+                        </div>
+
+
+
+                        <div class="jeanswear-stat-card">
+
+                            <div class="jeanswear-stat-number">
+                                05
+                            </div>
+
+                            <strong>
+                                1,964
+                            </strong>
+
+                            <h3>
+                                Modern Machines
+                            </h3>
+
+                            <p>
+                                Machinery supporting jeanswear production.
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            {% endif %}
+
+
+
+            <!-- ================================================= -->
+            <!-- PARADISE WASHING PLANT -->
+            <!-- ================================================= -->
+
+            {% if show_business == "pwpl" %}
+
+            <section class="pwpl-section">
+
+                <div class="business-container">
+
+
+                    <div class="business-section-heading">
+
+                        <span>
+                            OUR MANUFACTURING FACILITIES
+                        </span>
+
+                        <h2>
+                            Paradise Washing Plant Limited
+                        </h2>
+
+                        <div class="business-heading-line"></div>
+
+                    </div>
+
+
+
+                    <div class="pwpl-intro">
+
+                        <span class="pwpl-label">
+                            GARMENT WASHING &amp; FINISHING
+                        </span>
+
+                        <h3>
+                            Advanced Washing Solutions Backed by Experience
+                        </h3>
+
+                        <p>
+                            Paradise Washing Plant Limited (PWPL) is one of
+                            the sister concerns of Ananta. It began its journey
+                            in 2001, and Ananta took over the plant in 2009.
+                            Since then, the plant has been rapidly expanded and
+                            upgraded with improved equipment, modern facilities
+                            and enhanced technical capabilities.
+                        </p>
+
+                        <p>
+                            With a team of expert personnel, PWPL handles some
+                            of the most demanding garment washes required by
+                            the industry. Its facilities include a fully
+                            functional Effluent Treatment Plant (ETP),
+                            supporting responsible wastewater management
+                            alongside high-quality garment finishing.
+                        </p>
+
+                        <div class="pwpl-highlight">
+
+                            <span class="pwpl-highlight-line"></span>
+
+                            <p>
+                                Combining specialized washing expertise,
+                                modern machinery and environmental
+                                responsibility to deliver consistent garment
+                                finishing.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="pwpl-subheading">
+
+                        <span>
+                            FACTORY OVERVIEW
+                        </span>
+
+                        <h3>
+                            At a Glance
+                        </h3>
+
+                    </div>
+
+
+
+                    <div class="pwpl-stats">
+
+
+                        <div class="pwpl-stat-card">
+
+                            <div class="pwpl-stat-number">
+                                01
+                            </div>
+
+                            <strong>
+                                700
+                            </strong>
+
+                            <h3>
+                                Current Workforce
+                            </h3>
+
+                            <p>
+                                Experienced personnel supporting washing
+                                operations.
+                            </p>
+
+                        </div>
+
+
+
+                        <div class="pwpl-stat-card">
+
+                            <div class="pwpl-stat-number">
+                                02
+                            </div>
+
+                            <strong>
+                                46,000
+                            </strong>
+
+                            <h3>
+                                Square Feet
+                            </h3>
+
+                            <p>
+                                Reported factory floor space.
+                            </p>
+
+                        </div>
+
+
+
+                        <div class="pwpl-stat-card">
+
+                            <div class="pwpl-stat-number">
+                                03
+                            </div>
+
+                            <strong>
+                                60,000
+                            </strong>
+
+                            <h3>
+                                Pieces Per Day
+                            </h3>
+
+                            <p>
+                                Daily garment washing capacity.
+                            </p>
+
+                        </div>
+
+
+
+                        <div class="pwpl-stat-card">
+
+                            <div class="pwpl-stat-number">
+                                04
+                            </div>
+
+                            <strong>
+                                143
+                            </strong>
+
+                            <h3>
+                                Machines
+                            </h3>
+
+                            <p>
+                                Machinery and equipment supporting production.
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- PRODUCTION CAPACITY -->
+
+                    <div class="pwpl-detail-section">
+
+                        <div class="pwpl-subheading">
+
+                            <span>
+                                PRODUCTION CAPABILITY
+                            </span>
+
+                            <h3>
+                                Daily Processing Capacity
+                            </h3>
+
+                            <p>
+                                Specialized processes support different
+                                garment finishing requirements and product
+                                styles.
+                            </p>
+
+                        </div>
+
+
+
+                        <div class="pwpl-capacity-grid">
+
+
+                            <div class="pwpl-info-card pwpl-capacity-main">
+
+                                <span class="pwpl-info-icon">
+                                    01
+                                </span>
+
+                                <h4>
+                                    Garment Washing
+                                </h4>
+
+                                <strong>
+                                    60,000
+                                    <small>pcs/day</small>
+                                </strong>
+
+                                <p>
+                                    Daily washing capacity.
+                                </p>
+
+                            </div>
+
+
+
+                            <div class="pwpl-info-card">
+
+                                <span class="pwpl-info-icon">
+                                    02
+                                </span>
+
+                                <h4>
+                                    Hand Sanding
+                                </h4>
+
+                                <strong>
+                                    27,500
+                                    <small>pcs/day</small>
+                                </strong>
+
+                            </div>
+
+
+
+                            <div class="pwpl-info-card">
+
+                                <span class="pwpl-info-icon">
+                                    03
+                                </span>
+
+                                <h4>
+                                    Whisker
+                                </h4>
+
+                                <strong>
+                                    15,000
+                                    <small>pcs/day</small>
+                                </strong>
+
+                            </div>
+
+
+
+                            <div class="pwpl-info-card">
+
+                                <span class="pwpl-info-icon">
+                                    04
+                                </span>
+
+                                <h4>
+                                    Tagging
+                                </h4>
+
+                                <strong>
+                                    15,000
+                                    <small>pcs/day</small>
+                                </strong>
+
+                            </div>
+
+
+
+                            <div class="pwpl-info-card">
+
+                                <span class="pwpl-info-icon">
+                                    05
+                                </span>
+
+                                <h4>
+                                    PP Spray
+                                </h4>
+
+                                <strong>
+                                    20,000
+                                    <small>pcs/day</small>
+                                </strong>
+
+                            </div>
+
+
+
+                            <div class="pwpl-info-card">
+
+                                <span class="pwpl-info-icon">
+                                    06
+                                </span>
+
+                                <h4>
+                                    3D Wrinkle
+                                </h4>
+
+                                <strong>
+                                    14,000
+                                    <small>pcs/day</small>
+                                </strong>
+
+                            </div>
+
+
+
+                            <div class="pwpl-info-card">
+
+                                <span class="pwpl-info-icon">
+                                    07
+                                </span>
+
+                                <h4>
+                                    Grinding / Destroy
+                                </h4>
+
+                                <strong>
+                                    13,000
+                                    <small>pcs/day</small>
+                                </strong>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- WASHING CAPABILITIES -->
+
+                    <div class="pwpl-detail-section">
+
+                        <div class="pwpl-subheading">
+
+                            <span>
+                                WASHING EXPERTISE
+                            </span>
+
+                            <h3>
+                                Washing Capabilities
+                            </h3>
+
+                            <p>
+                                A range of specialized washing and dyeing
+                                techniques to meet different customer
+                                requirements.
+                            </p>
+
+                        </div>
+
+
+
+                        <div class="pwpl-tag-list">
+
+                            <span>
+                                Enzyme Wash
+                            </span>
+
+                            <span>
+                                Enzyme Stone Wash
+                            </span>
+
+                            <span>
+                                Bleach Wash
+                            </span>
+
+                            <span>
+                                Tie Wash
+                            </span>
+
+                            <span>
+                                Towel Bleach
+                            </span>
+
+                            <span>
+                                Over Dye
+                            </span>
+
+                            <span>
+                                Rubber Ball Wash
+                            </span>
+
+                            <span>
+                                Tie Dye
+                            </span>
+
+                            <span>
+                                Deep Dye
+                            </span>
+
+                            <span>
+                                Resin Dip
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- MACHINERY -->
+
+                    <div class="pwpl-detail-section">
+
+                        <div class="pwpl-subheading">
+
+                            <span>
+                                PRODUCTION INFRASTRUCTURE
+                            </span>
+
+                            <h3>
+                                Machinery &amp; Equipment
+                            </h3>
+
+                            <p>
+                                Specialized equipment supports washing,
+                                drying, abrasion, spraying, curing and
+                                garment finishing.
+                            </p>
+
+                        </div>
+
+
+
+                        <div class="pwpl-equipment-grid">
+
+
+                            <div class="pwpl-equipment-card">
+
+                                <h4>
+                                    Washing &amp; Sample Equipment
+                                </h4>
+
+                                <ul>
+
+                                    <li>
+                                        10 sample washing machines
+                                    </li>
+
+                                    <li>
+                                        2 sample hydro machines
+                                    </li>
+
+                                    <li>
+                                        4 sample dryers
+                                    </li>
+
+                                    <li>
+                                        16 Yilmak front-loading washing
+                                        machines
+                                    </li>
+
+                                    <li>
+                                        8 hydro machines
+                                    </li>
+
+                                    <li>
+                                        19 Yilmak front-loading dryers
+                                    </li>
+
+                                    <li>
+                                        13 belly washers
+                                    </li>
+
+                                    <li>
+                                        14 belly dryers
+                                    </li>
+
+                                </ul>
+
+                            </div>
+
+
+
+                            <div class="pwpl-equipment-card">
+
+                                <h4>
+                                    Finishing &amp; Special Processes
+                                </h4>
+
+                                <ul>
+
+                                    <li>
+                                        1 ozone machine
+                                    </li>
+
+                                    <li>
+                                        15 round resin application
+                                        whisker dryers
+                                    </li>
+
+                                    <li>
+                                        1 conveyor curing oven
+                                    </li>
+
+                                    <li>
+                                        4 crinkle machines
+                                    </li>
+
+                                    <li>
+                                        6 3D whisker machines
+                                    </li>
+
+                                    <li>
+                                        3 cabinets with double PP spraying
+                                        systems
+                                    </li>
+
+                                </ul>
+
+                            </div>
+
+
+
+                            <div class="pwpl-equipment-card">
+
+                                <h4>
+                                    Dry Processing &amp; Utilities Equipment
+                                </h4>
+
+                                <ul>
+
+                                    <li>
+                                        2 double-burner boilers
+                                    </li>
+
+                                    <li>
+                                        10 horizontal abrasive machines
+                                    </li>
+
+                                    <li>
+                                        10 PP guns
+                                    </li>
+
+                                    <li>
+                                        6 pneumatic destroy machines
+                                    </li>
+
+                                    <li>
+                                        6 tagging machines
+                                    </li>
+
+                                    <li>
+                                        6 grinding machines
+                                    </li>
+
+                                </ul>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- UTILITIES -->
+
+                    <div class="pwpl-detail-section">
+
+                        <div class="pwpl-subheading">
+
+                            <span>
+                                FACILITY SUPPORT
+                            </span>
+
+                            <h3>
+                                Utilities &amp; Facilities
+                            </h3>
+
+                        </div>
+
+
+
+                        <div class="pwpl-utilities-grid">
+
+
+                            <div class="pwpl-utility-item">
+
+                                <span class="pwpl-utility-dot"></span>
+
+                                Effluent Treatment Plant (ETP)
+
+                            </div>
+
+
+                            <div class="pwpl-utility-item">
+
+                                <span class="pwpl-utility-dot"></span>
+
+                                Boiler Room
+
+                            </div>
+
+
+                            <div class="pwpl-utility-item">
+
+                                <span class="pwpl-utility-dot"></span>
+
+                                Chemical Storage
+
+                            </div>
+
+
+                            <div class="pwpl-utility-item">
+
+                                <span class="pwpl-utility-dot"></span>
+
+                                Laboratory Facility
+
+                            </div>
+
+
+                            <div class="pwpl-utility-item">
+
+                                <span class="pwpl-utility-dot"></span>
+
+                                Compressor Room
+
+                            </div>
+
+
+                            <div class="pwpl-utility-item">
+
+                                <span class="pwpl-utility-dot"></span>
+
+                                Gas Connection
+
+                            </div>
+
+
+                            <div class="pwpl-utility-item">
+
+                                <span class="pwpl-utility-dot"></span>
+
+                                Substation
+
+                            </div>
+
+
+                            <div class="pwpl-utility-item">
+
+                                <span class="pwpl-utility-dot"></span>
+
+                                46,000 SFT Floor Space
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- QUALITY CONTROL -->
+
+                    <div class="pwpl-detail-section">
+
+                        <div class="pwpl-quality-panel">
+
+                            <div class="pwpl-quality-heading">
+
+                                <span>
+                                    QUALITY ASSURANCE
+                                </span>
+
+                                <h3>
+                                    Strict Quality Control Procedures
+                                </h3>
+
+                            </div>
+
+
+                            <p>
+                                PWPL is committed to providing high-quality
+                                products. Every garment passes through a
+                                quality check before entering any dry or wet
+                                processing stage.
+                            </p>
+
+
+
+                            <div class="pwpl-quality-steps">
+
+
+                                <div class="pwpl-quality-step">
+
+                                    <span>
+                                        01
+                                    </span>
+
+                                    <h4>
+                                        Initial Inspection
+                                    </h4>
+
+                                    <p>
+                                        Garments are checked before dry or
+                                        wet processing begins.
+                                    </p>
+
+                                </div>
+
+
+
+                                <div class="pwpl-quality-step">
+
+                                    <span>
+                                        02
+                                    </span>
+
+                                    <h4>
+                                        Dry Process Inspection
+                                    </h4>
+
+                                    <p>
+                                        A second quality check filters
+                                        rejected garments before they enter
+                                        the wet-processing zone.
+                                    </p>
+
+                                </div>
+
+
+
+                                <div class="pwpl-quality-step">
+
+                                    <span>
+                                        03
+                                    </span>
+
+                                    <h4>
+                                        Final Quality Check
+                                    </h4>
+
+                                    <p>
+                                        Garments are inspected after washing
+                                        to help ensure the required quality
+                                        level.
+                                    </p>
+
+                                </div>
+
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- CUSTOMER BRANDS -->
+
+                    <div class="pwpl-detail-section">
+
+                        <div class="pwpl-subheading">
+
+                            <span>
+                                CUSTOMER REQUIREMENTS
+                            </span>
+
+                            <h3>
+                                Customer Brand Approvals
+                            </h3>
+
+                            <p>
+                                The company reports experience producing for
+                                major brand customers and retailers from the
+                                United States and Western Europe.
+                            </p>
+
+                        </div>
+
+
+
+                        <div class="pwpl-brand-list">
+
+                            <span>
+                                GAP Inc.
+                            </span>
+
+                            <span>
+                                H&amp;M
+                            </span>
+
+                            <span>
+                                Tema
+                            </span>
+
+                            <span>
+                                Morrison
+                            </span>
+
+                            <span>
+                                Miles
+                            </span>
+
+                            <span>
+                                George
+                            </span>
+
+                            <span>
+                                JM&amp;A
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- ENVIRONMENTAL RESPONSIBILITY -->
+
+                    <div class="pwpl-environment-section">
+
+                        <div class="pwpl-environment-content">
+
+                            <span class="pwpl-label">
+                                ENVIRONMENTAL RESPONSIBILITY
+                            </span>
+
+                            <h3>
+                                Responsible Wastewater Treatment
+                            </h3>
+
+                            <p>
+                                Paradise Washing Plant recognizes that an
+                                effective Effluent Treatment Plant is an
+                                important environmental responsibility for
+                                a garment washing facility. The plant
+                                operates a custom-designed chemical-mechanical
+                                ETP intended to treat wastewater before
+                                discharge.
+                            </p>
+
+                            <p>
+                                The reported treatment capacity is 100,000
+                                liters of effluent per hour. The treatment
+                                process is designed to help reduce the
+                                environmental impact of wastewater and
+                                support responsible water management.
+                            </p>
+
+                            <div class="pwpl-etp-capacity">
+
+                                <strong>
+                                    100,000
+                                </strong>
+
+                                <span>
+                                    Liters of wastewater treated per hour
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+            {% endif %}
+
+
+
+            <!-- ================================================= -->
+            <!-- ABM FASHIONS -->
+            <!-- ================================================= -->
+
+            {% if show_business == "abm" %}
+
+            <section class="abm-section">
+
+                <div class="business-container">
+
+
+                    <div class="business-section-heading">
+
+                        <span>
+                            OUR MANUFACTURING FACILITIES
+                        </span>
+
+                        <h2>
+                            ABM Fashions Limited
+                        </h2>
+
+                        <div class="business-heading-line"></div>
+
+                    </div>
+
+
+
+                    <div class="abm-intro">
+
+                        <span class="abm-label">
+                            GARMENT MANUFACTURING
+                        </span>
+
+                        <h3>
+                            A Modern Production Facility Built for Efficiency
+                        </h3>
+
+                        <p>
+                            ABM Fashions Limited is one of the manufacturing
+                            facilities within Ananta's strategic business
+                            network. The facility supports large-scale
+                            garment production through dedicated production
+                            lines, modern machinery and an experienced
+                            workforce.
+                        </p>
+
+                        <div class="abm-highlight">
+
+                            <span class="abm-highlight-line"></span>
+
+                            <p>
+                                A focused manufacturing facility supporting
+                                efficient production, consistent quality and
+                                dependable delivery.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="abm-subheading">
+
+                        <span>
+                            FACTORY OVERVIEW
+                        </span>
+
+                        <h3>
+                            At a Glance
+                        </h3>
+
+                    </div>
+
+
+
+                    <div class="abm-stats">
+
+
+                        <div class="abm-stat-card">
+
+                            <div class="abm-stat-number">
+                                01
+                            </div>
+
+                            <strong>
+                                500
+                            </strong>
+
+                            <h3>
+                                Current Workforce
+                            </h3>
+
+                            <p>
+                                Employees supporting garment manufacturing
+                                operations.
+                            </p>
+
+                        </div>
+
+
+
+                        <div class="abm-stat-card">
+
+                            <div class="abm-stat-number">
+                                02
+                            </div>
+
+                            <strong>
+                                21
+                            </strong>
+
+                            <h3>
+                                Production Lines
+                            </h3>
+
+                            <p>
+                                Dedicated production lines supporting garment
+                                manufacturing.
+                            </p>
+
+                        </div>
+
+
+
+                        <div class="abm-stat-card">
+
+                            <div class="abm-stat-number">
+                                03
+                            </div>
+
+                            <strong>
+                                31,800
+                            </strong>
+
+                            <h3>
+                                Square Feet
+                            </h3>
+
+                            <p>
+                                Total reported floor space of the facility.
+                            </p>
+
+                        </div>
+
+
+
+                        <div class="abm-stat-card">
+
+                            <div class="abm-stat-number">
+                                04
+                            </div>
+
+                            <strong>
+                                550,000
+                            </strong>
+
+                            <h3>
+                                Pieces Monthly
+                            </h3>
+
+                            <p>
+                                Reported monthly production capacity.
+                            </p>
+
+                        </div>
+
+
+
+                        <div class="abm-stat-card">
+
+                            <div class="abm-stat-number">
+                                05
+                            </div>
+
+                            <strong>
+                                1,698
+                            </strong>
+
+                            <h3>
+                                Modern Machines
+                            </h3>
+
+                            <p>
+                                Machinery supporting production and
+                                manufacturing operations.
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            {% endif %}
+
+
+
+            <!-- ================================================= -->
+            <!-- ANANTA OVERSEAS -->
+            <!-- ================================================= -->
+
+            {% if show_business == "overseas" %}
+
+            <section class="overseas-section">
+
+                <div class="business-container">
+
+
+                    <div class="business-section-heading">
+
+                        <span>
+                            INTERNATIONAL OPERATIONS
+                        </span>
+
+                        <h2>
+                            Ananta Overseas
+                            <span class="overseas-subtitle">
+                                (Bimpex Limited Inc.)
+                            </span>
+                        </h2>
+
+                        <div class="business-heading-line"></div>
+
+                    </div>
+
+
+
+                    <div class="overseas-content">
+
+
+                        <div class="overseas-intro">
+
+                            <span class="overseas-label">
+                                UNITED STATES OPERATIONS
+                            </span>
+
+                            <h3>
+                                Connecting Ananta with Customers in the
+                                United States
+                            </h3>
+
+                            <p>
+                                Bimpex Limited Inc., a joint-venture company
+                                of Ananta, is located in Dallas, Texas and
+                                serves as the marketing arm for customers in
+                                the United States.
+                            </p>
+
+                            <p>
+                                The company provides scheduling, quality
+                                control and product development services to
+                                support customers throughout the product
+                                development and manufacturing process.
+                            </p>
+
+                            <p>
+                                With the addition of shipping and import
+                                logistics services, Ananta Overseas offers
+                                complete Landed Duty Paid (LDP) and
+                                embellished package programs for customers.
+                            </p>
+
+                            <div class="overseas-highlight">
+
+                                <span class="overseas-highlight-line"></span>
+
+                                <p>
+                                    Providing customers with an integrated
+                                    connection between product development,
+                                    production coordination, quality control
+                                    and international logistics.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="overseas-overview">
+
+                            <div class="overseas-overview-heading">
+
+                                <span>
+                                    COMPANY OVERVIEW
+                                </span>
+
+                                <h3>
+                                    At a Glance
+                                </h3>
+
+                            </div>
+
+
+
+                            <div class="overseas-workforce-card">
+
+                                <div class="overseas-number">
+                                    01
+                                </div>
+
+                                <div class="overseas-workforce-content">
+
+                                    <strong>
+                                        10
+                                    </strong>
+
+                                    <div>
+
+                                        <h4>
+                                            Current Workforce
+                                        </h4>
+
+                                        <p>
+                                            Professionals supporting customer
+                                            coordination and international
+                                            business operations.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- SERVICES -->
+
+                    <div class="overseas-services">
+
+
+                        <div class="overseas-services-heading">
+
+                            <span>
+                                BUSINESS SUPPORT
+                            </span>
+
+                            <h3>
+                                Services &amp; Capabilities
+                            </h3>
+
+                        </div>
+
+
+
+                        <div class="overseas-service-grid">
+
+
+                            <div class="overseas-service-card">
+
+                                <span class="overseas-service-number">
+                                    01
+                                </span>
+
+                                <h4>
+                                    Marketing
+                                </h4>
+
+                                <p>
+                                    Serving as the marketing arm for Ananta's
+                                    customers in the United States.
+                                </p>
+
+                            </div>
+
+
+
+                            <div class="overseas-service-card">
+
+                                <span class="overseas-service-number">
+                                    02
+                                </span>
+
+                                <h4>
+                                    Scheduling
+                                </h4>
+
+                                <p>
+                                    Supporting production scheduling and
+                                    coordination for customer requirements.
+                                </p>
+
+                            </div>
+
+
+
+                            <div class="overseas-service-card">
+
+                                <span class="overseas-service-number">
+                                    03
+                                </span>
+
+                                <h4>
+                                    Quality Control
+                                </h4>
+
+                                <p>
+                                    Providing quality control support
+                                    throughout the manufacturing process.
+                                </p>
+
+                            </div>
+
+
+
+                            <div class="overseas-service-card">
+
+                                <span class="overseas-service-number">
+                                    04
+                                </span>
+
+                                <h4>
+                                    Product Development
+                                </h4>
+
+                                <p>
+                                    Supporting product development and
+                                    customer requirements from concept
+                                    to production.
+                                </p>
+
+                            </div>
+
+
+
+                            <div class="overseas-service-card">
+
+                                <span class="overseas-service-number">
+                                    05
+                                </span>
+
+                                <h4>
+                                    Shipping &amp; Logistics
+                                </h4>
+
+                                <p>
+                                    Providing shipping and import logistics
+                                    support for international customers.
+                                </p>
+
+                            </div>
+
+
+
+                            <div class="overseas-service-card">
+
+                                <span class="overseas-service-number">
+                                    06
+                                </span>
+
+                                <h4>
+                                    LDP Programs
+                                </h4>
+
+                                <p>
+                                    Offering complete Landed Duty Paid
+                                    programs for customers.
+                                </p>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            {% endif %}
+
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+
+
+    <!-- ========================================================= -->
+    <!-- CALL TO ACTION -->
+    <!-- ========================================================= -->
+
+    <section class="about-cta">
+
+        <div class="about-container">
+
+            <div class="cta-content">
+
+                <span>
+                    LET'S CONNECT
+                </span>
+
+                <h2>
+                    Want to Know More About Us?
+                </h2>
+
+                <p>
+                    Get in touch with our team to learn more about
+                    our company, products, and services.
+                </p>
+
+                <a
+                    href="{% url 'contact' %}"
+                    class="about-button"
+                >
+                    Contact Us
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+{% endblock body %}
