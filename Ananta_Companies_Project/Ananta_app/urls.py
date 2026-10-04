@@ -13,4 +13,5 @@ urlpatterns = [
     path('clients/', clients, name='clients'),
     path('jeans/', jeans_page, name='jeans'),
     path('shorts/', shorts_page, name='shorts'),
+    path('directors/', directors_page, name='directors'),
 ]  + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

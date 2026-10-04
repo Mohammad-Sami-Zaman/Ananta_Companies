@@ -64,3 +64,14 @@ def shorts_page(request):
     }
 
     return render(request, 'Products/shorts.html', context)
+
+
+
+
+
+def directors_page(request):
+    
+
+    return render(request, 'Home/directors.html')
+
+

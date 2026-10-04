@@ -37,7 +37,7 @@
 
     background: #3B7092;
 
-    color: #3B7092;
+    color: var(--white);
 
 }
 
@@ -102,7 +102,7 @@
 
     text-transform: uppercase;
 
-    color: var(--primary-color);
+    color: var(--white);
 
 }
 
@@ -121,7 +121,7 @@
 
     font-weight: 700;
 
-    color: var(--dark);
+    color: var(--white);
 
 }
 
@@ -157,7 +157,7 @@
 
     line-height: 1.8;
 
-    color: var(--text-color);
+    color: var(--white);
 
 }
 

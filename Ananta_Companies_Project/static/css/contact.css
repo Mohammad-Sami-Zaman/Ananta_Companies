@@ -1,13 +1,17 @@
 /* ============================================================
    ANANTA — CONTACT PAGE
-   Brand Color:
+   ============================================================
+
    Primary: #3B7092
    Light:   #F3F7FA
+   White:   #FFFFFF
+   Dark:    #1F2933
+
    ============================================================ */
 
 
 /* ============================================================
-   GLOBAL HOME VARIABLES
+   ROOT VARIABLES
    ============================================================ */
 
 :root {
@@ -18,6 +22,7 @@
     --white: #FFFFFF;
     --dark: #1F2933;
     --text-color: #4B5563;
+
     --border-color: #DCE6EC;
 
     --section-padding: 80px 0;
@@ -35,15 +40,15 @@
 
     width: 100%;
 
-    background: #3B7092;
+    background: var(--white);
 
-    color: #3B7092;
+    color: var(--dark);
 
 }
 
 
 /* ============================================================
-   HERO
+   CONTACT HERO
    ============================================================ */
 
 .contact-hero {
@@ -58,9 +63,7 @@
 
     padding: 100px 0 70px;
 
-    background: #3B7092;
-
-    border-bottom: 1px solid #3B7092;
+    background: var(--primary-color);
 
 }
 
@@ -92,7 +95,7 @@
 
     text-transform: uppercase;
 
-    color: #3B7092;
+    color: var(--white);
 
 }
 
@@ -107,7 +110,7 @@
 
     font-weight: 700;
 
-    color: var(--dark);
+    color: var(--white);
 
 }
 
@@ -120,7 +123,7 @@
 
     margin: 25px auto;
 
-    background: var(--primary-color);
+    background: var(--white);
 
 }
 
@@ -135,7 +138,7 @@
 
     line-height: 1.8;
 
-    color: var(--text-color);
+    color: var(--white);
 
 }
 
@@ -148,7 +151,7 @@
 
     width: 86%;
 
-    max-width: 1250px;
+    max-width: 1900px;
 
     margin: 0 auto;
 
@@ -156,14 +159,141 @@
 
 
 /* ============================================================
-   BANGLADESH OFFICES SECTION
+   MAIN CONTACT SECTION
    ============================================================ */
 
-.contact-offices-section {
+.contact-main-section {
 
     padding: 90px 0 100px;
 
     background: var(--white);
+
+}
+
+
+/* ============================================================
+   MAIN TWO-COLUMN LAYOUT
+
+   LEFT  = MAP
+   RIGHT = CONTACT INFORMATION
+   ============================================================ */
+
+.contact-main-layout {
+
+    display: grid;
+
+    grid-template-columns: 1.05fr 0.85fr;
+
+    gap: 80px;
+
+    align-items: start;
+
+}
+
+
+/* ============================================================
+   MAP AREA
+   ============================================================ */
+
+.contact-map-area {
+
+    position: sticky;
+
+    top: 30px;
+
+}
+
+
+.contact-map-header {
+
+    margin-bottom: 30px;
+
+}
+
+
+.contact-map-header > span {
+
+    display: block;
+
+    margin-bottom: 12px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    color: var(--primary-color);
+
+}
+
+
+.contact-map-header h2 {
+
+    margin: 0;
+
+    font-size: 38px;
+
+    line-height: 1.2;
+
+    color: var(--dark);
+
+}
+
+
+.contact-map-header .contact-heading-line {
+
+    margin: 20px 0 0;
+
+}
+
+
+/* ============================================================
+   GOOGLE MAP
+   ============================================================ */
+
+.google-map {
+
+    width: 100%;
+
+    height: 600px;
+
+    overflow: hidden;
+
+    background: var(--light-color);
+
+    border: 1px solid var(--border-color);
+
+    box-shadow:
+        0 15px 40px rgba(31, 41, 51, 0.08);
+
+}
+
+
+.google-map iframe {
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    border: 0;
+
+}
+
+
+/* ============================================================
+   RIGHT CONTACT INFORMATION
+   ============================================================ */
+
+.contact-information {
+
+    width: 92%;
+
+    margin-left: auto;
 
 }
 
@@ -174,11 +304,7 @@
 
 .contact-section-heading {
 
-    max-width: 750px;
-
-    margin: 0 auto 55px;
-
-    text-align: center;
+    margin-bottom: 35px;
 
 }
 
@@ -187,9 +313,9 @@
 
     display: block;
 
-    margin-bottom: 15px;
+    margin-bottom: 12px;
 
-    font-size: 13px;
+    font-size: 12px;
 
     font-weight: 700;
 
@@ -206,7 +332,7 @@
 
     margin: 0;
 
-    font-size: 40px;
+    font-size: 38px;
 
     line-height: 1.2;
 
@@ -221,34 +347,9 @@
 
     height: 3px;
 
-    margin: 23px 0;
+    margin: 20px 0;
 
     background: var(--primary-color);
-
-}
-
-
-/* Center line in Bangladesh heading */
-
-.contact-section-heading .contact-heading-line {
-
-    margin: 23px auto;
-
-}
-
-
-/* ============================================================
-   BANGLADESH OFFICE GRID
-   ============================================================ */
-
-.bangladesh-offices {
-
-    display: grid;
-
-    grid-template-columns:
-        repeat(2, 1fr);
-
-    gap: 30px;
 
 }
 
@@ -259,7 +360,13 @@
 
 .office-card {
 
-    padding: 40px;
+    width: 94%;
+
+    box-sizing: border-box;
+
+    margin-bottom: 25px;
+
+    padding: 35px;
 
     background: var(--light-color);
 
@@ -275,7 +382,7 @@
 
 .office-card:hover {
 
-    transform: translateY(-6px);
+    transform: translateY(-5px);
 
     border-color: var(--primary-color);
 
@@ -297,9 +404,9 @@
 
     gap: 18px;
 
-    padding-bottom: 25px;
+    padding-bottom: 22px;
 
-    margin-bottom: 25px;
+    margin-bottom: 22px;
 
     border-bottom: 1px solid var(--border-color);
 
@@ -336,14 +443,14 @@
 
 
 /* ============================================================
-   COUNTRY
+   OFFICE COUNTRY
    ============================================================ */
 
 .office-country {
 
     display: block;
 
-    margin-bottom: 7px;
+    margin-bottom: 6px;
 
     font-size: 11px;
 
@@ -366,7 +473,7 @@
 
     margin: 0;
 
-    font-size: 23px;
+    font-size: 22px;
 
     line-height: 1.3;
 
@@ -385,7 +492,7 @@
 
     flex-direction: column;
 
-    gap: 20px;
+    gap: 18px;
 
 }
 
@@ -397,17 +504,13 @@
 }
 
 
-/* ============================================================
-   DETAIL LABEL
-   ============================================================ */
-
 .detail-label {
 
     display: block;
 
     margin-bottom: 5px;
 
-    font-size: 11px;
+    font-size: 10px;
 
     font-weight: 700;
 
@@ -419,10 +522,6 @@
 
 }
 
-
-/* ============================================================
-   DETAIL TEXT
-   ============================================================ */
 
 .office-detail p {
 
@@ -466,22 +565,7 @@
 
 
 /* ============================================================
-   USA OFFICE SECTION
-   ============================================================ */
-
-.usa-office-section {
-
-    padding: 90px 0;
-
-    background: var(--light-color);
-
-    border-top: 1px solid var(--border-color);
-
-}
-
-
-/* ============================================================
-   USA OFFICE CARD
+   USA OFFICE
    ============================================================ */
 
 .usa-office-card {
@@ -490,20 +574,18 @@
 
     grid-template-columns: 1fr 1fr;
 
-    gap: 70px;
+    gap: 35px;
 
-    padding: 60px;
+    margin-top: 35px;
 
-    background: var(--white);
+    padding: 40px;
+
+    background: var(--light-color);
 
     border: 1px solid var(--border-color);
 
 }
 
-
-/* ============================================================
-   USA CONTENT
-   ============================================================ */
 
 .usa-office-content {
 
@@ -518,7 +600,7 @@
 
     margin: 0;
 
-    font-size: 42px;
+    font-size: 38px;
 
     line-height: 1.2;
 
@@ -529,9 +611,9 @@
 
 .usa-office-content h3 {
 
-    margin: 25px 0 5px;
+    margin: 22px 0 5px;
 
-    font-size: 22px;
+    font-size: 21px;
 
     color: var(--dark);
 
@@ -542,7 +624,7 @@
 
     margin: 0;
 
-    font-size: 15px;
+    font-size: 14px;
 
     color: var(--text-color);
 
@@ -550,7 +632,7 @@
 
 
 /* ============================================================
-   CONTACT PERSON
+   USA CONTACT PERSON
    ============================================================ */
 
 .usa-contact-person {
@@ -600,7 +682,7 @@
 
     justify-content: center;
 
-    gap: 25px;
+    gap: 22px;
 
 }
 
@@ -609,20 +691,54 @@
    TABLET
    ============================================================ */
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
 
-    .bangladesh-offices {
+    .contact-main-layout {
 
         grid-template-columns: 1fr;
 
+        gap: 60px;
+
     }
 
+
+    .contact-map-area {
+
+        position: relative;
+
+        top: auto;
+
+    }
+
+
+    .google-map {
+
+        height: 500px;
+
+    }
+
+
+    .contact-information {
+
+        width: 85%;
+        margin-left: auto;
+
+    }
+
+}
+
+
+/* ============================================================
+   SMALL TABLET
+   ============================================================ */
+
+@media (max-width: 800px) {
 
     .usa-office-card {
 
         grid-template-columns: 1fr;
 
-        gap: 40px;
+        gap: 35px;
 
     }
 
@@ -631,7 +747,7 @@
 
         padding-right: 0;
 
-        padding-bottom: 35px;
+        padding-bottom: 30px;
 
         border-right: none;
 
@@ -648,19 +764,19 @@
 
 @media (max-width: 600px) {
 
+    .contact-container,
+    .contact-hero-container {
+
+        width: 90%;
+
+    }
+
+
     .contact-hero {
 
         min-height: 330px;
 
         padding: 100px 0 60px;
-
-    }
-
-
-    .contact-hero-container,
-    .contact-container {
-
-        width: 88%;
 
     }
 
@@ -679,17 +795,23 @@
     }
 
 
-    .contact-offices-section,
-    .usa-office-section {
+    .contact-main-section {
 
         padding: 70px 0;
 
     }
 
 
-    .contact-section-heading {
+    .contact-map-header h2 {
 
-        margin-bottom: 40px;
+        font-size: 32px;
+
+    }
+
+
+    .google-map {
+
+        height: 400px;
 
     }
 
@@ -717,14 +839,14 @@
 
     .usa-office-card {
 
-        padding: 35px 25px;
+        padding: 30px 24px;
 
     }
 
 
     .usa-office-content h2 {
 
-        font-size: 34px;
+        font-size: 32px;
 
     }
 
@@ -753,7 +875,7 @@
 
     .office-card {
 
-        padding: 25px 20px;
+        padding: 24px 20px;
 
     }
 
@@ -770,6 +892,13 @@
         width: 45px;
 
         height: 45px;
+
+    }
+
+
+    .google-map {
+
+        height: 350px;
 
     }
 

@@ -27,9 +27,39 @@
                 Home
             </a>
 
-            <a href="{% url 'about' %}">
-                About
-            </a>
+
+
+            <div class="home-nav-dropdown">
+
+                <a href="#" class="home-nav-dropdown-link">
+
+                    About
+
+                    <span class="home-dropdown-arrow">
+                        ⌄
+                    </span>
+
+                </a>
+
+
+                <div class="home-dropdown-menu">
+
+
+                    <a href="{% url 'about' %}">
+                        Company Overview
+                    </a>
+
+                    <a href="{% url 'directors' %}">
+                        Board of Directors
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+
 
             <a href="{% url 'recognition' %}">
                 Recognition

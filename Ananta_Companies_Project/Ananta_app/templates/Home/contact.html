@@ -4,22 +4,20 @@
 
 
 {% block title %}
-
     Contact Us
-
 {% endblock title %}
 
 
 {% block css %}
 
-    <link rel="stylesheet" href="{% static 'css/contact.css' %}">
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
     <link rel="stylesheet" href="{% static 'css/about.css' %}">
+    <link rel="stylesheet" href="{% static 'css/contact.css' %}">
 
 {% endblock css %}
 
 
 {% block body %}
-
 
 <!-- =========================================================
      CONTACT PAGE
@@ -57,342 +55,380 @@
     </section>
 
 
+
     <!-- =====================================================
-         BANGLADESH OFFICES
+         CONTACT MAIN AREA
     ====================================================== -->
 
-    <section class="contact-offices-section">
+    <section class="contact-main-section">
 
         <div class="contact-container">
 
-
-            <!-- Section Heading -->
-
-            <div class="contact-section-heading">
-
-                <span>
-                    BANGLADESH OFFICE
-                </span>
-
-                <h2>
-                    Our Offices in Bangladesh
-                </h2>
-
-                <div class="contact-heading-line"></div>
-
-            </div>
-
-
-            <!-- Office Cards -->
-
-            <div class="bangladesh-offices">
+            <div class="contact-main-layout">
 
 
                 <!-- =================================================
-                     DHAKA OFFICE
+                     LEFT SIDE — GOOGLE MAP
                 ================================================== -->
 
-                <div class="office-card">
+                <div class="contact-map-area">
 
-                    <div class="office-card-top">
-
-                        <div class="office-icon">
-                            D
-                        </div>
-
-                        <div>
-
-                            <span class="office-country">
-                                BANGLADESH
-                            </span>
-
-                            <h3>
-                                Dhaka Corporate Office
-                            </h3>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="office-details">
-
-                        <div class="office-detail">
-
-                            <span class="detail-label">
-                                Address
-                            </span>
-
-                            <p>
-                                Building: 20, Gareeb-e-Newaz Avenue,<br>
-                                Sector: 13, Uttara,<br>
-                                Dhaka 1230, Bangladesh
-                            </p>
-
-                        </div>
-
-
-                        <div class="office-detail">
-
-                            <span class="detail-label">
-                                Phone
-                            </span>
-
-                            <p>
-                                (+880) 9611686013-18
-                            </p>
-
-                        </div>
-
-
-                        <div class="office-detail">
-
-                            <span class="detail-label">
-                                Hotline
-                            </span>
-
-                            <p>
-                                +8801713199799
-                            </p>
-
-                        </div>
-
-
-                        <div class="office-detail">
-
-                            <span class="detail-label">
-                                Email
-                            </span>
-
-                            <p>
-                                <a href="#">
-                                    info@ananta.com.bd
-                                </a>
-                            </p>
-
-                        </div>
-
-
-                        <div class="office-detail">
-
-                            <span class="detail-label">
-                                Website
-                            </span>
-
-                            <p>
-                                <a
-                                    href="https://www.ananta.com.bd"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    www.ananta.com.bd
-                                </a>
-                            </p>
-
-                        </div>
-
-
-                        <div class="office-detail">
-
-                            <span class="detail-label">
-                                Facebook
-                            </span>
-
-                            <p>
-                                <a
-                                    href="https://www.facebook.com/AnantaGroupOfCompanies"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    ANANTA COMPANIES 1992
-                                </a>
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <!-- =================================================
-                     CHITTAGONG OFFICE
-                ================================================== -->
-
-                <div class="office-card">
-
-                    <div class="office-card-top">
-
-                        <div class="office-icon">
-                            C
-                        </div>
-
-                        <div>
-
-                            <span class="office-country">
-                                BANGLADESH
-                            </span>
-
-                            <h3>
-                                Chittagong C&amp;F Office
-                            </h3>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="office-details">
-
-                        <div class="office-detail">
-
-                            <span class="detail-label">
-                                Address
-                            </span>
-
-                            <p>
-                                Shafiq Villa, Flat-3/2 (2nd floor)<br>
-                                House-9, Block-L<br>
-                                Halishahar Housing Estate<br>
-                                Halishahar, Chittagong-4216,<br>
-                                Bangladesh
-                            </p>
-
-                        </div>
-
-
-                        <div class="office-detail">
-
-                            <span class="detail-label">
-                                Phone
-                            </span>
-
-                            <p>
-                                (+880 31) 718010
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- =====================================================
-         USA OFFICE
-    ====================================================== -->
-
-    <section class="usa-office-section">
-
-        <div class="contact-container">
-
-
-            <div class="usa-office-card">
-
-
-                <!-- LEFT -->
-
-                <div class="usa-office-content">
-
-                    <span class="office-country">
-                        UNITED STATES
-                    </span>
-
-                    <h2>
-                        USA Office
-                    </h2>
-
-                    <div class="contact-heading-line"></div>
-
-                    <h3>
-                        Bimpex Limited Inc.
-                    </h3>
-
-                    <p class="usa-subtitle">
-                        Ananta Overseas
-                    </p>
-
-
-                    <div class="usa-contact-person">
-
-                        <strong>
-                            Amin Khan
-                        </strong>
+                    <div class="contact-map-header">
 
                         <span>
-                            President
+                            OUR LOCATION
                         </span>
+
+                        <h2>
+                            Find Us
+                        </h2>
+
+                        <div class="contact-heading-line"></div>
+
+                    </div>
+
+
+                    <div class="google-map">
+
+                        <iframe
+                            src="https://www.google.com/maps?q=Building%2020%2C%20Gareeb-e-Newaz%20Avenue%2C%20Sector%2013%2C%20Uttara%2C%20Dhaka%201230%2C%20Bangladesh&output=embed"
+                            width="100%"
+                            height="600"
+                            style="border:0;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
 
                     </div>
 
                 </div>
 
 
-                <!-- RIGHT -->
 
-                <div class="usa-office-details">
+                <!-- =================================================
+                     RIGHT SIDE — CONTACT INFORMATION
+                ================================================== -->
+
+                <div class="contact-information">
 
 
-                    <div class="office-detail">
+                    <!-- =================================================
+                         BANGLADESH OFFICES
+                    ================================================== -->
 
-                        <span class="detail-label">
-                            Address
+                    <div class="contact-section-heading">
+
+                        <span>
+                            BANGLADESH OFFICE
                         </span>
 
-                        <p>
-                            2071, N. Collins Blvd. Ste 201<br>
-                            Richardson, TX-75080, USA
-                        </p>
+                        <h2>
+                            Our Offices in Bangladesh
+                        </h2>
+
+                        <div class="contact-heading-line"></div>
 
                     </div>
 
 
-                    <div class="office-detail">
 
-                        <span class="detail-label">
-                            Phone
-                        </span>
+                    <!-- =================================================
+                         DHAKA OFFICE
+                    ================================================== -->
 
-                        <p>
-                            <a href="tel:+19727590732">
-                                +1 (972) 759 0732
-                            </a>
-                        </p>
+                    <div class="office-card">
+
+                        <div class="office-card-top">
+
+                            <div class="office-icon">
+                                D
+                            </div>
+
+                            <div>
+
+                                <span class="office-country">
+                                    BANGLADESH
+                                </span>
+
+                                <h3>
+                                    Dhaka Corporate Office
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="office-details">
+
+                            <div class="office-detail">
+
+                                <span class="detail-label">
+                                    Address
+                                </span>
+
+                                <p>
+                                    Building: 20, Gareeb-e-Newaz Avenue,<br>
+                                    Sector: 13, Uttara,<br>
+                                    Dhaka 1230, Bangladesh
+                                </p>
+
+                            </div>
+
+
+                            <div class="office-detail">
+
+                                <span class="detail-label">
+                                    Phone
+                                </span>
+
+                                <p>
+                                    (+880) 9611686013-18
+                                </p>
+
+                            </div>
+
+
+                            <div class="office-detail">
+
+                                <span class="detail-label">
+                                    Hotline
+                                </span>
+
+                                <p>
+                                    +8801713199799
+                                </p>
+
+                            </div>
+
+
+                            <div class="office-detail">
+
+                                <span class="detail-label">
+                                    Email
+                                </span>
+
+                                <p>
+                                    <a href="mailto:info@ananta.com.bd">
+                                        info@ananta.com.bd
+                                    </a>
+                                </p>
+
+                            </div>
+
+
+                            <div class="office-detail">
+
+                                <span class="detail-label">
+                                    Website
+                                </span>
+
+                                <p>
+                                    <a
+                                        href="https://www.ananta.com.bd"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        www.ananta.com.bd
+                                    </a>
+                                </p>
+
+                            </div>
+
+
+                            <div class="office-detail">
+
+                                <span class="detail-label">
+                                    Facebook
+                                </span>
+
+                                <p>
+                                    <a
+                                        href="https://www.facebook.com/AnantaGroupOfCompanies"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        ANANTA COMPANIES 1992
+                                    </a>
+                                </p>
+
+                            </div>
+
+                        </div>
 
                     </div>
 
 
-                    <div class="office-detail">
 
-                        <span class="detail-label">
-                            Fax
-                        </span>
+                    <!-- =================================================
+                         CHITTAGONG OFFICE
+                    ================================================== -->
 
-                        <p>
-                            +1 (972) 692 8826
-                        </p>
+                    <div class="office-card">
+
+                        <div class="office-card-top">
+
+                            <div class="office-icon">
+                                C
+                            </div>
+
+                            <div>
+
+                                <span class="office-country">
+                                    BANGLADESH
+                                </span>
+
+                                <h3>
+                                    Chittagong C&amp;F Office
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="office-details">
+
+                            <div class="office-detail">
+
+                                <span class="detail-label">
+                                    Address
+                                </span>
+
+                                <p>
+                                    Shafiq Villa, Flat-3/2 (2nd floor)<br>
+                                    House-9, Block-L<br>
+                                    Halishahar Housing Estate<br>
+                                    Halishahar, Chittagong-4216,<br>
+                                    Bangladesh
+                                </p>
+
+                            </div>
+
+
+                            <div class="office-detail">
+
+                                <span class="detail-label">
+                                    Phone
+                                </span>
+
+                                <p>
+                                    (+880 31) 718010
+                                </p>
+
+                            </div>
+
+                        </div>
 
                     </div>
 
 
-                    <div class="office-detail">
 
-                        <span class="detail-label">
-                            Email
-                        </span>
+                    <!-- =================================================
+                         USA OFFICE
+                    ================================================== -->
 
-                        <p>
-                            <a href="#">
-                                amin@bimpex.com
-                            </a>
-                        </p>
+                    <div class="usa-office-card">
+
+
+                        <div class="usa-office-content">
+
+                            <span class="office-country">
+                                UNITED STATES
+                            </span>
+
+                            <h2>
+                                USA Office
+                            </h2>
+
+                            <div class="contact-heading-line"></div>
+
+                            <h3>
+                                Bimpex Limited Inc.
+                            </h3>
+
+                            <p class="usa-subtitle">
+                                Ananta Overseas
+                            </p>
+
+
+                            <div class="usa-contact-person">
+
+                                <strong>
+                                    Amin Khan
+                                </strong>
+
+                                <span>
+                                    President
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="usa-office-details">
+
+
+                            <div class="office-detail">
+
+                                <span class="detail-label">
+                                    Address
+                                </span>
+
+                                <p>
+                                    2071, N. Collins Blvd. Ste 201<br>
+                                    Richardson, TX-75080, USA
+                                </p>
+
+                            </div>
+
+
+                            <div class="office-detail">
+
+                                <span class="detail-label">
+                                    Phone
+                                </span>
+
+                                <p>
+                                    <a href="tel:+19727590732">
+                                        +1 (972) 759 0732
+                                    </a>
+                                </p>
+
+                            </div>
+
+
+                            <div class="office-detail">
+
+                                <span class="detail-label">
+                                    Fax
+                                </span>
+
+                                <p>
+                                    +1 (972) 692 8826
+                                </p>
+
+                            </div>
+
+
+                            <div class="office-detail">
+
+                                <span class="detail-label">
+                                    Email
+                                </span>
+
+                                <p>
+                                    <a href="mailto:amin@bimpex.com">
+                                        amin@bimpex.com
+                                    </a>
+                                </p>
+
+                            </div>
+
+                        </div>
 
                     </div>
 
