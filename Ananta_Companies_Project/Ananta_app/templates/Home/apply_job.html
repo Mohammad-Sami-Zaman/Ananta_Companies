@@ -1,0 +1,355 @@
+{% extends "master/base.html" %}
+{% load static %}
+
+{% block title %}
+    Apply - {{ job.title }} | Ananta Group
+{% endblock title %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/apply_job.css' %}">
+{% endblock css %}
+
+{% block body %}
+
+<!-- ========================================================= -->
+<!-- APPLICATION HERO -->
+<!-- ========================================================= -->
+
+<section class="apply-hero">
+
+    <div class="apply-hero-content">
+
+        <span>
+            CAREER APPLICATION
+        </span>
+
+        <h1>
+            Apply For This Position
+        </h1>
+
+        <div class="apply-hero-line"></div>
+
+        <p>
+            {{ job.title }}
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- APPLICATION SECTION -->
+<!-- ========================================================= -->
+
+<section class="application-section">
+
+    <div class="application-container">
+
+        <div class="application-grid">
+
+            <!-- ================================================= -->
+            <!-- FORM -->
+            <!-- ================================================= -->
+
+            <div class="application-form-wrapper">
+
+                <div class="form-heading">
+
+                    <span>
+                        YOUR INFORMATION
+                    </span>
+
+                    <h2>
+                        Submit Your Application
+                    </h2>
+
+                    <div class="form-heading-line"></div>
+
+                    <p>
+                        Please provide accurate information and
+                        attach your latest CV.
+                    </p>
+
+                </div>
+
+
+                <form
+                    method="POST"
+                    enctype="multipart/form-data"
+                    class="application-form"
+                >
+
+                    {% csrf_token %}
+
+
+                    <!-- Form Errors -->
+
+                    {% if form.non_field_errors %}
+
+                        <div class="form-errors">
+
+                            {{ form.non_field_errors }}
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <!-- Name -->
+
+                    <div class="form-group">
+
+                        <label for="{{ form.name.id_for_label }}">
+                            Full Name
+                        </label>
+
+                        {{ form.name }}
+
+                        {% for error in form.name.errors %}
+                            <small class="field-error">
+                                {{ error }}
+                            </small>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- Email -->
+
+                    <div class="form-group">
+
+                        <label for="{{ form.email.id_for_label }}">
+                            Email Address
+                        </label>
+
+                        {{ form.email }}
+
+                        {% for error in form.email.errors %}
+                            <small class="field-error">
+                                {{ error }}
+                            </small>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- Phone -->
+
+                    <div class="form-group">
+
+                        <label for="{{ form.phone.id_for_label }}">
+                            Phone Number
+                        </label>
+
+                        {{ form.phone }}
+
+                        {% for error in form.phone.errors %}
+                            <small class="field-error">
+                                {{ error }}
+                            </small>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- Address -->
+
+                    <div class="form-group">
+
+                        <label for="{{ form.address.id_for_label }}">
+                            Address
+                        </label>
+
+                        {{ form.address }}
+
+                        {% for error in form.address.errors %}
+                            <small class="field-error">
+                                {{ error }}
+                            </small>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- Cover Letter -->
+
+                    <div class="form-group">
+
+                        <label for="{{ form.cover_letter.id_for_label }}">
+                            Cover Letter
+                        </label>
+
+                        {{ form.cover_letter }}
+
+                        {% for error in form.cover_letter.errors %}
+                            <small class="field-error">
+                                {{ error }}
+                            </small>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- CV -->
+
+                    <div class="form-group">
+
+                        <label for="{{ form.cv.id_for_label }}">
+                            Upload CV
+                        </label>
+
+                        {{ form.cv }}
+
+                        <small class="file-help">
+                            Accepted formats: PDF, DOC, DOCX
+                        </small>
+
+                        {% for error in form.cv.errors %}
+                            <small class="field-error">
+                                {{ error }}
+                            </small>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- Submit -->
+
+                    <button
+                        type="submit"
+                        class="submit-application"
+                    >
+                        Submit Application
+                        <span>→</span>
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- JOB SUMMARY -->
+            <!-- ================================================= -->
+
+            <aside class="application-sidebar">
+
+                <div class="application-job-card">
+
+                    <span class="sidebar-label">
+                        APPLYING FOR
+                    </span>
+
+                    <h3>
+                        {{ job.title }}
+                    </h3>
+
+
+                    {% if job.department %}
+
+                        <p class="sidebar-department">
+                            {{ job.department }}
+                        </p>
+
+                    {% endif %}
+
+
+                    <div class="sidebar-details">
+
+                        {% if job.location %}
+
+                            <div class="sidebar-detail">
+
+                                <span>
+                                    Location
+                                </span>
+
+                                <strong>
+                                    {{ job.location }}
+                                </strong>
+
+                            </div>
+
+                        {% endif %}
+
+
+                        <div class="sidebar-detail">
+
+                            <span>
+                                Employment
+                            </span>
+
+                            <strong>
+                                {{ job.get_employment_type_display }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="sidebar-detail">
+
+                            <span>
+                                Vacancy
+                            </span>
+
+                            <strong>
+                                {{ job.vacancy }}
+                            </strong>
+
+                        </div>
+
+
+                        {% if job.deadline %}
+
+                            <div class="sidebar-detail">
+
+                                <span>
+                                    Deadline
+                                </span>
+
+                                <strong>
+                                    {{ job.deadline|date:"d M Y" }}
+                                </strong>
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                <div class="application-note">
+
+                    <span>
+                        IMPORTANT
+                    </span>
+
+                    <p>
+                        Please make sure that all information
+                        provided in your application is accurate.
+                        Your CV should contain your latest
+                        educational and professional information.
+                    </p>
+
+                </div>
+
+
+                <a
+                    href="{% url 'job_detail' job.id %}"
+                    class="back-job"
+                >
+                    ← Back To Job Details
+                </a>
+
+            </aside>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock body %}

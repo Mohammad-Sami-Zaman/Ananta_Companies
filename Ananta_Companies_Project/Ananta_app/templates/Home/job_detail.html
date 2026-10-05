@@ -1,0 +1,254 @@
+{% extends "master/base.html" %}
+{% load static %}
+
+{% block title %}
+    {{ job.title }} | Ananta Group
+{% endblock title %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/job_detail.css' %}">
+{% endblock css %}
+
+{% block body %}
+
+<!-- ========================================================= -->
+<!-- JOB DETAIL HERO -->
+<!-- ========================================================= -->
+
+<section class="job-detail-hero">
+
+    <div class="job-detail-hero-content">
+
+        <span>
+            CAREER OPPORTUNITY
+        </span>
+
+        <h1>
+            {{ job.title }}
+        </h1>
+
+        {% if job.department %}
+            <p>
+                {{ job.department }}
+            </p>
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- JOB DETAILS -->
+<!-- ========================================================= -->
+
+<section class="job-detail-section">
+
+    <div class="job-detail-container">
+
+        <div class="job-detail-grid">
+
+            <!-- ================================================= -->
+            <!-- MAIN CONTENT -->
+            <!-- ================================================= -->
+
+            <main class="job-main">
+
+                <div class="detail-block">
+
+                    <span class="detail-label">
+                        JOB DESCRIPTION
+                    </span>
+
+                    <h2>
+                        About the Position
+                    </h2>
+
+                    <div class="detail-line"></div>
+
+                    <div class="detail-text">
+                        {{ job.description|linebreaks }}
+                    </div>
+
+                </div>
+
+
+                <!-- Requirements -->
+
+                <div class="detail-block">
+
+                    <span class="detail-label">
+                        REQUIREMENTS
+                    </span>
+
+                    <h2>
+                        What We're Looking For
+                    </h2>
+
+                    <div class="detail-line"></div>
+
+                    <div class="detail-text">
+                        {{ job.requirements|linebreaks }}
+                    </div>
+
+                </div>
+
+            </main>
+
+
+            <!-- ================================================= -->
+            <!-- SIDEBAR -->
+            <!-- ================================================= -->
+
+            <aside class="job-sidebar">
+
+                <div class="job-summary">
+
+                    <div class="summary-heading">
+                        Job Summary
+                    </div>
+
+
+                    {% if job.location %}
+
+                        <div class="summary-item">
+
+                            <span class="summary-label">
+                                Location
+                            </span>
+
+                            <strong>
+                                {{ job.location }}
+                            </strong>
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <div class="summary-item">
+
+                        <span class="summary-label">
+                            Employment Type
+                        </span>
+
+                        <strong>
+                            {{ job.get_employment_type_display }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="summary-item">
+
+                        <span class="summary-label">
+                            Vacancy
+                        </span>
+
+                        <strong>
+                            {{ job.vacancy }}
+                        </strong>
+
+                    </div>
+
+
+                    {% if job.salary %}
+
+                        <div class="summary-item">
+
+                            <span class="summary-label">
+                                Salary
+                            </span>
+
+                            <strong>
+                                {{ job.salary }}
+                            </strong>
+
+                        </div>
+
+                    {% endif %}
+
+
+                    {% if job.deadline %}
+
+                        <div class="summary-item">
+
+                            <span class="summary-label">
+                                Application Deadline
+                            </span>
+
+                            <strong>
+                                {{ job.deadline|date:"d M Y" }}
+                            </strong>
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <div class="summary-action">
+
+                        <a
+                            href="{% url 'apply_job' job.id %}"
+                            class="apply-button"
+                        >
+                            Apply For This Position
+                            <span>→</span>
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Back -->
+
+                <a
+                    href="{% url 'jobs' %}"
+                    class="back-jobs"
+                >
+                    ← Back To Careers
+                </a>
+
+            </aside>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- CTA -->
+<!-- ========================================================= -->
+
+<section class="job-detail-cta">
+
+    <div>
+
+        <span>
+            ANANTA Companies
+        </span>
+
+        <h2>
+            Ready to Take the Next Step?
+        </h2>
+
+        <p>
+            Submit your application and become part of
+            our growing team.
+        </p>
+
+        <a
+            href="{% url 'apply_job' job.id %}"
+            class="cta-button"
+        >
+            Apply Now
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock body %}

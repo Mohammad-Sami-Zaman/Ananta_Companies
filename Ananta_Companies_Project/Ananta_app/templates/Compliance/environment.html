@@ -9,6 +9,7 @@
 
 {% block css %}
     <link rel="stylesheet" href="{% static 'css/environment.css' %}">
+    <link rel="stylesheet" href="{% static 'css/about.css' %}">
 {% endblock css %}
 
 
@@ -705,25 +706,33 @@
 
 
 <!-- ========================================================= -->
-<!-- FINAL CTA -->
+<!-- CALL TO ACTION -->
 <!-- ========================================================= -->
 
-<section class="environment-cta">
+<section class="about-cta">
 
-    <div class="environment-cta-content">
+    <div class="about-container">
 
-        <span>
-            ANANTA GROUP
-        </span>
+        <div class="cta-content">
 
-        <h2>
-            Building a More Sustainable Future
-        </h2>
+            <span>
+                LET'S CONNECT
+            </span>
 
-        <p>
-            We remain committed to responsible resource management,
-            environmental compliance, and continuous improvement.
-        </p>
+            <h2>
+                Want to Know More About Us?
+            </h2>
+
+            <p>
+                Get in touch with our team to learn more about
+                our company, products, and services.
+            </p>
+
+            <a href="{% url 'contact' %}" class="about-button">
+                Contact Us
+            </a>
+
+        </div>
 
     </div>
 

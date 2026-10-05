@@ -1,0 +1,181 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Ananta Admin Login</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/admin_login.css' %}">
+
+</head>
+
+
+<body>
+
+    <main class="admin-login-page">
+
+        <div class="login-container">
+
+            <!-- ========================================= -->
+            <!-- LEFT SIDE -->
+            <!-- ========================================= -->
+
+            <div class="login-brand">
+
+                <div class="brand-content">
+
+                    <div class="brand-logo">
+                        <img src="{% static 'images/Ananta.jfif' %}"
+                             alt="Ananta Group">
+                    </div>
+
+                    <span class="brand-label">
+                        ANANTA GROUP
+                    </span>
+
+                    <h1>
+                        Administration
+                    </h1>
+
+                    <p>
+                        Manage your website, products,
+                        careers and applications from
+                        one secure dashboard.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ========================================= -->
+            <!-- RIGHT SIDE -->
+            <!-- ========================================= -->
+
+            <div class="login-form-area">
+
+                <div class="login-form-container">
+
+                    <div class="login-heading">
+
+                        <span>
+                            ADMIN PORTAL
+                        </span>
+
+                        <h2>
+                            Welcome Back
+                        </h2>
+
+                        <p>
+                            Sign in to access the Ananta
+                            administration panel.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Error Message -->
+
+                    {% if error %}
+
+                    <div class="login-error">
+                        {{ error }}
+                    </div>
+
+                    {% endif %}
+
+
+                    <!-- Login Form -->
+
+                    <form method="POST"
+                          class="admin-login-form">
+
+                        {% csrf_token %}
+
+
+                        <!-- Username -->
+
+                        <div class="form-group">
+
+                            <label for="username">
+                                Username
+                            </label>
+
+                            <input
+                                type="text"
+                                id="username"
+                                name="username"
+                                placeholder="Enter your username"
+                                autocomplete="username"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- Password -->
+
+                        <div class="form-group">
+
+                            <label for="password">
+                                Password
+                            </label>
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- Submit -->
+
+                        <button type="submit"
+                                class="login-button">
+
+                            <span>
+                                Sign In
+                            </span>
+
+                            <span class="button-arrow">
+                                →
+                            </span>
+
+                        </button>
+
+                    </form>
+
+
+                    <div class="login-footer">
+
+                        <span>
+                            Authorized personnel only
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

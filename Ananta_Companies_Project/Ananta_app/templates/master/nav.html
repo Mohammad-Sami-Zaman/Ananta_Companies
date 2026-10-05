@@ -9,7 +9,11 @@
 
     <div class="home-navbar-container">
 
-        <!-- Logo -->
+
+        <!-- ================================================= -->
+        <!-- LOGO -->
+        <!-- ================================================= -->
+
         <a href="{% url 'home' %}" class="home-logo">
 
             <img
@@ -20,8 +24,14 @@
         </a>
 
 
-        <!-- Navigation Links -->
+        <!-- ================================================= -->
+        <!-- NAVIGATION LINKS -->
+        <!-- ================================================= -->
+
         <div class="home-nav-links">
+
+
+            <!-- HOME -->
 
             <a href="{% url 'home' %}">
                 Home
@@ -29,22 +39,27 @@
 
 
 
+            <!-- ================================================= -->
+            <!-- ABOUT DROPDOWN -->
+            <!-- ================================================= -->
+
             <div class="home-nav-dropdown">
 
-                <a href="#" class="home-nav-dropdown-link">
+                <a
+                    href="#"
+                    class="home-nav-dropdown-link"
+                >
 
                     About
 
                     <span class="home-dropdown-arrow">
-                        <!-- ⌄ -->
-                         ^
+                        ^
                     </span>
 
                 </a>
 
 
                 <div class="home-dropdown-menu">
-
 
                     <a href="{% url 'about' %}">
                         Company Overview
@@ -76,11 +91,14 @@
 
 
 
-
+            <!-- ================================================= -->
+            <!-- RECOGNITION -->
+            <!-- ================================================= -->
 
             <a href="{% url 'recognition' %}">
                 Recognition
             </a>
+
 
 
             <!-- ================================================= -->
@@ -89,7 +107,10 @@
 
             <div class="home-nav-dropdown">
 
-                <a href="#" class="home-nav-dropdown-link">
+                <a
+                    href="#"
+                    class="home-nav-dropdown-link"
+                >
 
                     Products
 
@@ -101,7 +122,6 @@
 
 
                 <div class="home-dropdown-menu">
-
 
                     <a href="{% url 'jeans' %}">
                         Long Pants
@@ -120,20 +140,37 @@
             </div>
 
 
+
+            <!-- ================================================= -->
+            <!-- CLIENTS -->
+            <!-- ================================================= -->
+
             <a href="{% url 'clients' %}">
                 Clients
             </a>
 
 
 
+            <!-- ================================================= -->
+            <!-- CAREERS -->
+            <!-- ================================================= -->
+
+            <a href="{% url 'jobs' %}">
+                Careers
+            </a>
+
+
 
             <!-- ================================================= -->
-            <!-- Compliance DROPDOWN -->
+            <!-- COMPLIANCE DROPDOWN -->
             <!-- ================================================= -->
 
             <div class="home-nav-dropdown">
 
-                <a href="#" class="home-nav-dropdown-link">
+                <a
+                    href="#"
+                    class="home-nav-dropdown-link"
+                >
 
                     Compliance
 
@@ -145,7 +182,6 @@
 
 
                 <div class="home-dropdown-menu">
-
 
                     <a href="{% url 'environment' %}">
                         Environment
@@ -165,11 +201,63 @@
 
 
 
-
+            <!-- ================================================= -->
+            <!-- CONTACT -->
+            <!-- ================================================= -->
 
             <a href="{% url 'contact' %}">
                 Contact
             </a>
+
+
+
+            <!-- ========================================================= -->
+            <!-- ADMIN NAVIGATION -->
+            <!-- ========================================================= -->
+
+            {% if request.user.is_authenticated and request.user.is_staff %}
+
+                <div class="home-nav-dropdown">
+
+                    <a href="#" class="home-nav-dropdown-link">
+                        Admin
+                        <span>▾</span>
+                    </a>
+
+                    <div class="home-dropdown-menu">
+
+                        <!-- Manage Jobs -->
+                        <a href="{% url 'admin_jobs' %}">
+                            Manage Jobs
+                        </a>
+
+                        <!-- Post New Job -->
+                        <a href="{% url 'admin_add_job' %}">
+                            Post New Job
+                        </a>
+
+                        <!-- Applications -->
+                        <a href="{% url 'admin_applications' %}">
+                            Applications
+                        </a>
+
+                        <!-- Logout -->
+                        <a href="{% url 'admin_logout' %}">
+                            Admin Logout
+                        </a>
+
+                    </div>
+
+                </div>
+
+            {% else %}
+
+                <a href="{% url 'admin_login' %}">
+                    Admin Login
+                </a>
+
+            {% endif %}
+
 
         </div>
 

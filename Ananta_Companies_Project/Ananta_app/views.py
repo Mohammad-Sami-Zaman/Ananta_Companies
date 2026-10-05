@@ -1,7 +1,75 @@
-from django.shortcuts import render
+from django.contrib.auth import authenticate, login, logout
+from django.shortcuts import render, redirect
+from django.contrib.auth.decorators import login_required
+from django.contrib import messages
+from django.shortcuts import get_object_or_404
+from Ananta_app.forms import *
 
 # Create your views here.
 from Ananta_app.models import *
+
+
+
+
+
+
+def admin_login(request):
+
+    if request.method == "POST":
+
+        username = request.POST.get("username")
+        password = request.POST.get("password")
+
+        user = authenticate(
+            request,
+            username=username,
+            password=password
+        )
+
+        if user is not None:
+
+            if user.is_staff:
+
+                login(request, user)
+
+                return redirect("home")
+
+            else:
+
+                return render(
+                    request,
+                    "auth_user/login.html",
+                    {
+                        "error": "You do not have permission to access the admin panel."
+                    }
+                )
+
+        else:
+
+            return render(
+                request,
+                "auth_user/login.html",
+                {
+                    "error": "Invalid username or password."
+                }
+            )
+
+    return render(request, "auth_user/login.html")
+
+
+@login_required
+def admin_logout(request):
+    if request.user.is_authenticated and request.user.is_staff:
+        logout(request)
+
+    return redirect('home')
+
+
+
+
+
+
+
 
 def home(request):
     products = product.objects.all()
@@ -227,3 +295,256 @@ def safety_page(request):
     
 
     return render(request, 'Compliance/safety.html')
+
+
+
+
+
+
+
+
+
+
+
+
+
+# =========================================================
+# PUBLIC JOBS
+# =========================================================
+
+def jobs(request):
+    job_list = Job.objects.all().order_by('-created_at')
+
+    context = {
+        'jobs': job_list
+    }
+
+    return render(request, 'Home/jobs.html', context)
+
+
+def job_detail(request, job_id):
+    job = get_object_or_404(Job, id=job_id)
+
+    context = {
+        'job': job
+    }
+
+    return render(request, 'Home/job_detail.html', context)
+
+
+# =========================================================
+# JOB APPLICATION
+# =========================================================
+
+def apply_job(request, job_id):
+
+    job = get_object_or_404(Job, id=job_id)
+
+    if request.method == 'POST':
+
+        form = JobApplicationForm(
+            request.POST,
+            request.FILES
+        )
+
+        if form.is_valid():
+
+            application = form.save(commit=False)
+
+            # Connect application with the selected job
+            application.job = job
+
+            application.save()
+
+            messages.success(
+                request,
+                'Your application has been submitted successfully.'
+            )
+
+            return redirect('job_detail', job_id=job.id)
+
+    else:
+        form = JobApplicationForm()
+
+    context = {
+        'job': job,
+        'form': form
+    }
+
+    return render(
+        request,
+        'Home/apply_job.html',
+        context
+    )
+
+
+# =========================================================
+# ADMIN - JOB MANAGEMENT
+# =========================================================
+@login_required
+def admin_jobs(request):
+
+    job_list = Job.objects.all().order_by('-created_at')
+
+    context = {
+        'jobs': job_list
+    }
+
+    return render(
+        request,
+        'Admin/jobs.html',
+        context
+    )
+
+@login_required
+def admin_add_job(request):
+
+    if request.method == 'POST':
+
+        form = JobForm(request.POST)
+
+        if form.is_valid():
+
+            form.save()
+
+            messages.success(
+                request,
+                'Job posted successfully.'
+            )
+
+            return redirect('admin_jobs')
+
+    else:
+        form = JobForm()
+
+    context = {
+        'form': form
+    }
+
+    return render(
+        request,
+        'Admin/add_job.html',
+        context
+    )
+
+@login_required
+def admin_edit_job(request, job_id):
+
+    job = get_object_or_404(Job, id=job_id)
+
+    if request.method == 'POST':
+
+        form = JobForm(
+            request.POST,
+            instance=job
+        )
+
+        if form.is_valid():
+
+            form.save()
+
+            messages.success(
+                request,
+                'Job updated successfully.'
+            )
+
+            return redirect('admin_jobs')
+
+    else:
+        form = JobForm(instance=job)
+
+    context = {
+        'form': form,
+        'job': job
+    }
+
+    return render(
+        request,
+        'Admin/edit_job.html',
+        context
+    )
+
+@login_required
+def admin_delete_job(request, job_id):
+
+    job = get_object_or_404(Job, id=job_id)
+
+    if request.method == 'POST':
+
+        job.delete()
+
+        messages.success(
+            request,
+            'Job deleted successfully.'
+        )
+
+    return redirect('admin_jobs')
+
+
+# =========================================================
+# ADMIN - JOB APPLICATIONS
+# =========================================================
+@login_required
+def admin_applications(request):
+
+    applications = JobApplication.objects.all().select_related(
+        'job'
+    ).order_by('-applied_at')
+
+    context = {
+        'applications': applications
+    }
+
+    return render(
+        request,
+        'Admin/applications.html',
+        context
+    )
+
+@login_required
+def admin_application_detail(request, application_id):
+
+    application = get_object_or_404(
+        JobApplication,
+        id=application_id
+    )
+
+    context = {
+        'application': application
+    }
+
+    return render(
+        request,
+        'Admin/application_detail.html',
+        context
+    )
+
+@login_required
+def admin_update_application_status(
+    request,
+    application_id
+):
+
+    application = get_object_or_404(
+        JobApplication,
+        id=application_id
+    )
+
+    if request.method == 'POST':
+
+        status = request.POST.get('status')
+
+        if status in dict(JobApplication.STATUS_CHOICES):
+
+            application.status = status
+            application.save()
+
+            messages.success(
+                request,
+                'Application status updated successfully.'
+            )
+
+    return redirect(
+        'admin_application_detail',
+        application_id=application.id
+    )

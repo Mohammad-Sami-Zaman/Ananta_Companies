@@ -1,0 +1,233 @@
+{% extends "master/base.html" %}
+{% load static %}
+
+{% block title %}
+    Careers | Ananta Group
+{% endblock title %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/jobs.css' %}">
+{% endblock css %}
+
+{% block body %}
+
+<!-- ========================================================= -->
+<!-- JOBS HERO -->
+<!-- ========================================================= -->
+
+<section class="jobs-hero">
+
+    <div class="jobs-hero-content">
+
+        <span class="jobs-label">
+            CAREERS
+        </span>
+
+        <h1>
+            Join Our Team
+        </h1>
+
+        <div class="jobs-hero-line"></div>
+
+        <p>
+            Explore career opportunities at Ananta Group
+            and become part of a growing organization.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- JOB LIST -->
+<!-- ========================================================= -->
+
+<section class="jobs-section">
+
+    <div class="jobs-container">
+
+        <!-- Section Heading -->
+
+        <div class="jobs-heading">
+
+            <span>
+                CURRENT OPENINGS
+            </span>
+
+            <h2>
+                Find Your Opportunity
+            </h2>
+
+            <div class="heading-line"></div>
+
+            <p>
+                Discover our latest career opportunities and
+                find a position that matches your skills and ambitions.
+            </p>
+
+        </div>
+
+
+        <!-- Job Cards -->
+
+        {% if jobs %}
+
+            <div class="jobs-grid">
+
+                {% for job in jobs %}
+
+                    <article class="job-card">
+
+                        <div class="job-card-top">
+
+                            <div class="job-icon">
+                                <span>→</span>
+                            </div>
+
+                            <span class="job-type">
+                                {{ job.get_employment_type_display }}
+                            </span>
+
+                        </div>
+
+
+                        <div class="job-card-content">
+
+                            <h3>
+                                {{ job.title }}
+                            </h3>
+
+                            {% if job.department %}
+                                <p class="job-department">
+                                    {{ job.department }}
+                                </p>
+                            {% endif %}
+
+
+                            <div class="job-meta">
+
+                                {% if job.location %}
+                                    <div class="job-meta-item">
+                                        <span class="meta-icon">●</span>
+                                        <span>{{ job.location }}</span>
+                                    </div>
+                                {% endif %}
+
+
+                                <div class="job-meta-item">
+                                    <span class="meta-icon">●</span>
+                                    <span>
+                                        {{ job.vacancy }}
+                                        Vacancy{{ job.vacancy|pluralize }}
+                                    </span>
+                                </div>
+
+
+                                {% if job.deadline %}
+                                    <div class="job-meta-item">
+                                        <span class="meta-icon">●</span>
+                                        <span>
+                                            Deadline:
+                                            {{ job.deadline|date:"d M Y" }}
+                                        </span>
+                                    </div>
+                                {% endif %}
+
+                            </div>
+
+
+                            {% if job.salary %}
+
+                                <div class="job-salary">
+                                    <span>Salary</span>
+                                    <strong>
+                                        {{ job.salary }}
+                                    </strong>
+                                </div>
+
+                            {% endif %}
+
+
+                            <p class="job-description">
+
+                                {{ job.description|truncatewords:25 }}
+
+                            </p>
+
+                        </div>
+
+
+                        <div class="job-card-footer">
+
+                            <a
+                                href="{% url 'job_detail' job.id %}"
+                                class="job-button"
+                            >
+                                View Details
+                                <span>→</span>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <!-- No Jobs -->
+
+            <div class="no-jobs">
+
+                <div class="no-jobs-icon">
+                    —
+                </div>
+
+                <h3>
+                    No Current Openings
+                </h3>
+
+                <p>
+                    There are currently no job openings available.
+                    Please check back later for new opportunities.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- CAREER CTA -->
+<!-- ========================================================= -->
+
+<section class="career-cta">
+
+    <div class="career-cta-content">
+
+        <span>
+            BUILD YOUR FUTURE
+        </span>
+
+        <h2>
+            Grow With Ananta Companies
+        </h2>
+
+        <p>
+            We believe our people are the foundation of our success.
+            Join us and build a meaningful career with a global
+            organization.
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock body %}

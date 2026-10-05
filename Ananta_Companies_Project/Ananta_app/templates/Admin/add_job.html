@@ -1,0 +1,320 @@
+{% extends "master/base.html" %}
+{% load static %}
+
+{% block title %}
+    Post New Job | Ananta Admin
+{% endblock title %}
+
+
+{% block css %}
+
+<link rel="stylesheet" href="{% static 'css/admin.css' %}">
+
+{% endblock css %}
+
+
+{% block body %}
+
+<!-- ========================================================= -->
+<!-- ADD JOB -->
+<!-- ========================================================= -->
+
+<section class="admin-page">
+
+    <div class="admin-container admin-form-container">
+
+
+        <!-- ================================================= -->
+        <!-- PAGE HEADER -->
+        <!-- ================================================= -->
+
+        <div class="admin-page-header">
+
+            <div>
+
+                <span class="admin-label">
+                    CAREER MANAGEMENT
+                </span>
+
+                <h1>
+                    Post New Job
+                </h1>
+
+                <p>
+                    Create a new career opportunity for Ananta Group.
+                </p>
+
+            </div>
+
+
+            <a
+                href="{% url 'admin_jobs' %}"
+                class="admin-secondary-btn"
+            >
+                ← Back to Jobs
+            </a>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- FORM CARD -->
+        <!-- ================================================= -->
+
+        <div class="admin-card">
+
+            <div class="admin-card-header">
+
+                <span class="admin-label">
+                    JOB INFORMATION
+                </span>
+
+                <h2>
+                    Create Job Vacancy
+                </h2>
+
+            </div>
+
+
+            <form
+                method="POST"
+                class="admin-form"
+            >
+
+                {% csrf_token %}
+
+
+                {% if form.non_field_errors %}
+
+                    <div class="form-errors">
+                        {{ form.non_field_errors }}
+                    </div>
+
+                {% endif %}
+
+
+                <!-- JOB TITLE -->
+
+                <div class="form-group">
+
+                    <label for="{{ form.title.id_for_label }}">
+                        Job Title
+                    </label>
+
+                    {{ form.title }}
+
+                    {% if form.title.errors %}
+
+                        <div class="field-error">
+                            {{ form.title.errors }}
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- DEPARTMENT + LOCATION -->
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="{{ form.department.id_for_label }}">
+                            Department
+                        </label>
+
+                        {{ form.department }}
+
+                        {% if form.department.errors %}
+
+                            <div class="field-error">
+                                {{ form.department.errors }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="{{ form.location.id_for_label }}">
+                            Location
+                        </label>
+
+                        {{ form.location }}
+
+                        {% if form.location.errors %}
+
+                            <div class="field-error">
+                                {{ form.location.errors }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                <!-- EMPLOYMENT TYPE + VACANCY -->
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="{{ form.employment_type.id_for_label }}">
+                            Employment Type
+                        </label>
+
+                        {{ form.employment_type }}
+
+                        {% if form.employment_type.errors %}
+
+                            <div class="field-error">
+                                {{ form.employment_type.errors }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="{{ form.vacancy.id_for_label }}">
+                            Number of Vacancies
+                        </label>
+
+                        {{ form.vacancy }}
+
+                        {% if form.vacancy.errors %}
+
+                            <div class="field-error">
+                                {{ form.vacancy.errors }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                <!-- SALARY + DEADLINE -->
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="{{ form.salary.id_for_label }}">
+                            Salary
+                        </label>
+
+                        {{ form.salary }}
+
+                        {% if form.salary.errors %}
+
+                            <div class="field-error">
+                                {{ form.salary.errors }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="{{ form.deadline.id_for_label }}">
+                            Application Deadline
+                        </label>
+
+                        {{ form.deadline }}
+
+                        {% if form.deadline.errors %}
+
+                            <div class="field-error">
+                                {{ form.deadline.errors }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                <!-- DESCRIPTION -->
+
+                <div class="form-group">
+
+                    <label for="{{ form.description.id_for_label }}">
+                        Job Description
+                    </label>
+
+                    {{ form.description }}
+
+                    {% if form.description.errors %}
+
+                        <div class="field-error">
+                            {{ form.description.errors }}
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- REQUIREMENTS -->
+
+                <div class="form-group">
+
+                    <label for="{{ form.requirements.id_for_label }}">
+                        Job Requirements
+                    </label>
+
+                    {{ form.requirements }}
+
+                    {% if form.requirements.errors %}
+
+                        <div class="field-error">
+                            {{ form.requirements.errors }}
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- FORM BUTTONS -->
+
+                <div class="form-actions">
+
+                    <a
+                        href="{% url 'admin_jobs' %}"
+                        class="admin-secondary-btn"
+                    >
+                        Cancel
+                    </a>
+
+
+                    <button
+                        type="submit"
+                        class="admin-primary-btn"
+                    >
+                        Publish Job
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock body %}

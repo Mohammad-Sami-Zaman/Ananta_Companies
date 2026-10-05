@@ -8,6 +8,7 @@
 
 {% block css %}
 <link rel="stylesheet" href="{% static 'css/csr.css' %}">
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
 {% endblock css %}
 
 
@@ -1596,41 +1597,40 @@
     </section>
 
 
+</div>
 
-    <!-- ========================================================= -->
-    <!-- CTA -->
-    <!-- ========================================================= -->
 
-    <section class="csr-cta">
+<!-- ========================================================= -->
+<!-- CALL TO ACTION -->
+<!-- ========================================================= -->
 
-        <div class="csr-container">
+<section class="about-cta">
 
-            <div class="csr-cta-content">
+    <div class="about-container">
 
-                <span>
-                    PARTNER WITH US
-                </span>
+        <div class="cta-content">
 
-                <h2>
-                    Building a More Responsible Future Together
-                </h2>
+            <span>
+                LET'S CONNECT
+            </span>
 
-                <p>
-                    Learn more about Ananta Group and our commitment to
-                    responsible business.
-                </p>
+            <h2>
+                Want to Know More About Us?
+            </h2>
 
-                <a href="{% url 'contact' %}" class="csr-button">
-                    Contact Us
-                </a>
+            <p>
+                Get in touch with our team to learn more about
+                our company, products, and services.
+            </p>
 
-            </div>
+            <a href="{% url 'contact' %}" class="about-button">
+                Contact Us
+            </a>
 
         </div>
 
-    </section>
+    </div>
 
-
-</div>
+</section>
 
 {% endblock body %}

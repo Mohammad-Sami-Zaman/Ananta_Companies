@@ -10,6 +10,7 @@
 {% block css %}
 
 <link rel="stylesheet" href="{% static 'css/safety.css' %}">
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
 
 {% endblock css %}
 
@@ -1020,27 +1021,34 @@
 
 
 
-<!-- =========================================================
-     FINAL CTA
-     ========================================================= -->
+<!-- ========================================================= -->
+<!-- CALL TO ACTION -->
+<!-- ========================================================= -->
 
-<section class="safety-cta">
+<section class="about-cta">
 
-    <div class="safety-cta-content">
+    <div class="about-container">
 
-        <span>
-            ANANTA GROUP
-        </span>
+        <div class="cta-content">
 
-        <h2>
-            Safety Today.
-            Sustainability Tomorrow.
-        </h2>
+            <span>
+                LET'S CONNECT
+            </span>
 
-        <p>
-            Building safer workplaces through continuous improvement,
-            responsible leadership and a culture where safety comes first.
-        </p>
+            <h2>
+                Want to Know More About Us?
+            </h2>
+
+            <p>
+                Get in touch with our team to learn more about
+                our company, products, and services.
+            </p>
+
+            <a href="{% url 'contact' %}" class="about-button">
+                Contact Us
+            </a>
+
+        </div>
 
     </div>
 

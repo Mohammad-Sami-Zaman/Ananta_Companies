@@ -9,6 +9,7 @@
 
 {% block css %}
     <link rel="stylesheet" href="{% static 'css/machines.css' %}">
+    <link rel="stylesheet" href="{% static 'css/about.css' %}">
 {% endblock css %}
 
 
@@ -162,25 +163,33 @@
 
 
 <!-- ========================================================= -->
-<!-- FACILITY CTA -->
+<!-- CALL TO ACTION -->
 <!-- ========================================================= -->
 
-<section class="machines-cta">
+<section class="about-cta">
 
-    <div class="machines-cta-content">
+    <div class="about-container">
 
-        <span>
-            ANANTA GROUP
-        </span>
+        <div class="cta-content">
 
-        <h2>
-            Built for Quality. Designed for Efficiency.
-        </h2>
+            <span>
+                LET'S CONNECT
+            </span>
 
-        <p>
-            Our modern manufacturing infrastructure enables us to maintain
-            high standards of production, quality, and reliability.
-        </p>
+            <h2>
+                Want to Know More About Us?
+            </h2>
+
+            <p>
+                Get in touch with our team to learn more about
+                our company, products, and services.
+            </p>
+
+            <a href="{% url 'contact' %}" class="about-button">
+                Contact Us
+            </a>
+
+        </div>
 
     </div>
 

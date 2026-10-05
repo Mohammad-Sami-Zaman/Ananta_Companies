@@ -339,3 +339,127 @@ class Paradise_Washing_Plant_Ltd_Social_Model(models.Model):
 
     def __str__(self):
         return self.title
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+class Job(models.Model):
+
+    EMPLOYMENT_TYPES = [
+        ('full_time', 'Full Time'),
+        ('part_time', 'Part Time'),
+        ('contract', 'Contract'),
+        ('internship', 'Internship'),
+    ]
+
+    title = models.CharField(max_length=200)
+
+    department = models.CharField(
+        max_length=150,
+        blank=True,
+        null=True
+    )
+
+    location = models.CharField(
+        max_length=200,
+        blank=True,
+        null=True
+    )
+
+    employment_type = models.CharField(
+        max_length=30,
+        choices=EMPLOYMENT_TYPES,
+        default='full_time'
+    )
+
+    vacancy = models.PositiveIntegerField(
+        default=1
+    )
+
+    salary = models.CharField(
+        max_length=200,
+        blank=True,
+        null=True
+    )
+
+    description = models.TextField()
+
+    requirements = models.TextField()
+
+    deadline = models.DateField(
+        blank=True,
+        null=True
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    updated_at = models.DateTimeField(
+        auto_now=True
+    )
+
+    def __str__(self):
+        return self.title
+    
+    
+    
+    
+class JobApplication(models.Model):
+
+    STATUS_CHOICES = [
+        ('shortlisted', 'Shortlisted'),
+        ('rejected', 'Rejected'),
+        ('waiting', 'Waiting'),
+    ]
+
+    job = models.ForeignKey(
+        Job,
+        on_delete=models.CASCADE,
+        related_name='applications'
+    )
+
+    name = models.CharField(
+        max_length=150
+    )
+
+    email = models.EmailField()
+
+    phone = models.CharField(
+        max_length=30
+    )
+
+    address = models.TextField(
+        blank=True,
+        null=True
+    )
+
+    cover_letter = models.TextField(
+        blank=True,
+        null=True
+    )
+
+    cv = models.FileField(
+        upload_to='job_applications/cv/'
+    )
+
+    status = models.CharField(
+        max_length=30,
+        choices=STATUS_CHOICES,
+        default='waiting'
+    )
+
+    applied_at = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    def __str__(self):
+        return f"{self.name} - {self.job.title}"

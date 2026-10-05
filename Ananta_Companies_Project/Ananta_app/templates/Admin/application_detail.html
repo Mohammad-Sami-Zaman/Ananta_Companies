@@ -1,0 +1,406 @@
+{% extends "master/base.html" %}
+{% load static %}
+
+{% block title %}
+    {{ application.name }} | Ananta Admin
+{% endblock title %}
+
+
+{% block css %}
+
+<link rel="stylesheet" href="{% static 'css/admin.css' %}">
+
+{% endblock css %}
+
+
+{% block body %}
+
+<!-- ========================================================= -->
+<!-- APPLICATION DETAIL -->
+<!-- ========================================================= -->
+
+<section class="admin-page">
+
+    <div class="admin-container">
+
+
+        <!-- PAGE HEADER -->
+
+        <div class="admin-page-header">
+
+            <div>
+
+                <span class="admin-label">
+                    CANDIDATE APPLICATION
+                </span>
+
+                <h1>
+                    {{ application.name }}
+                </h1>
+
+                <p>
+                    Application for {{ application.job.title }}
+                </p>
+
+            </div>
+
+
+            <a
+                href="{% url 'admin_applications' %}"
+                class="admin-secondary-btn"
+            >
+                ← Back to Applications
+            </a>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- DETAILS GRID -->
+        <!-- ================================================= -->
+
+        <div class="application-detail-grid">
+
+
+            <!-- ================================================= -->
+            <!-- CANDIDATE INFORMATION -->
+            <!-- ================================================= -->
+
+            <div class="admin-card">
+
+                <div class="admin-card-header">
+
+                    <span class="admin-label">
+                        CANDIDATE
+                    </span>
+
+                    <h2>
+                        Personal Information
+                    </h2>
+
+                </div>
+
+
+                <div class="detail-list">
+
+                    <div class="detail-item">
+
+                        <span>
+                            Full Name
+                        </span>
+
+                        <strong>
+                            {{ application.name }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span>
+                            Email
+                        </span>
+
+                        <strong>
+                            {{ application.email }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span>
+                            Phone
+                        </span>
+
+                        <strong>
+                            {{ application.phone }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span>
+                            Address
+                        </span>
+
+                        <strong>
+                            {{ application.address|default:"Not provided" }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span>
+                            Applied On
+                        </span>
+
+                        <strong>
+                            {{ application.applied_at|date:"d F Y, h:i A" }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- JOB INFORMATION -->
+            <!-- ================================================= -->
+
+            <div class="admin-card">
+
+                <div class="admin-card-header">
+
+                    <span class="admin-label">
+                        POSITION
+                    </span>
+
+                    <h2>
+                        Job Information
+                    </h2>
+
+                </div>
+
+
+                <div class="detail-list">
+
+                    <div class="detail-item">
+
+                        <span>
+                            Job Title
+                        </span>
+
+                        <strong>
+                            {{ application.job.title }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span>
+                            Department
+                        </span>
+
+                        <strong>
+                            {{ application.job.department|default:"Not provided" }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span>
+                            Location
+                        </span>
+
+                        <strong>
+                            {{ application.job.location|default:"Not provided" }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span>
+                            Employment Type
+                        </span>
+
+                        <strong>
+                            {{ application.job.get_employment_type_display }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- COVER LETTER -->
+            <!-- ================================================= -->
+
+            <div class="admin-card application-wide-card">
+
+                <div class="admin-card-header">
+
+                    <span class="admin-label">
+                        CANDIDATE MESSAGE
+                    </span>
+
+                    <h2>
+                        Cover Letter
+                    </h2>
+
+                </div>
+
+
+                <div class="cover-letter-box">
+
+                    {% if application.cover_letter %}
+
+                        {{ application.cover_letter|linebreaks }}
+
+                    {% else %}
+
+                        <span class="empty-text">
+                            No cover letter was provided.
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- CV -->
+            <!-- ================================================= -->
+
+            <div class="admin-card">
+
+                <div class="admin-card-header">
+
+                    <span class="admin-label">
+                        RESUME
+                    </span>
+
+                    <h2>
+                        Curriculum Vitae
+                    </h2>
+
+                </div>
+
+
+                <div class="detail-action-box">
+
+                    {% if application.cv %}
+
+                        <a
+                            href="{{ application.cv.url }}"
+                            target="_blank"
+                            class="admin-primary-btn"
+                        >
+                            View / Download CV
+                        </a>
+
+                    {% else %}
+
+                        <p class="empty-text">
+                            No CV was uploaded.
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- STATUS -->
+            <!-- ================================================= -->
+
+            <div class="admin-card">
+
+                <div class="admin-card-header">
+
+                    <span class="admin-label">
+                        APPLICATION STATUS
+                    </span>
+
+                    <h2>
+                        Update Status
+                    </h2>
+
+                </div>
+
+
+                <form
+                    method="POST"
+                    action="{% url 'admin_update_application_status' application.id %}"
+                    class="status-form"
+                >
+
+                    {% csrf_token %}
+
+
+                    <div class="form-group">
+
+                        <label for="status">
+                            Current Status
+                        </label>
+
+
+                        <select
+                            name="status"
+                            id="status"
+                            class="admin-input"
+                        >
+
+                            <option
+                                value="waiting"
+                                {% if application.status == 'waiting' %}
+                                    selected
+                                {% endif %}
+                            >
+                                Waiting
+                            </option>
+
+
+                            <option
+                                value="shortlisted"
+                                {% if application.status == 'shortlisted' %}
+                                    selected
+                                {% endif %}
+                            >
+                                Shortlisted
+                            </option>
+
+
+                            <option
+                                value="rejected"
+                                {% if application.status == 'rejected' %}
+                                    selected
+                                {% endif %}
+                            >
+                                Rejected
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="admin-primary-btn"
+                    >
+                        Update Status
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock body %}

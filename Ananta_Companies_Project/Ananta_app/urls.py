@@ -1,4 +1,4 @@
-
+from django.contrib import admin
 from django.conf import settings
 from django.conf.urls.static import static
 from django.urls import path
@@ -6,6 +6,11 @@ from django.urls import path
 from Ananta_app.views import *
 
 urlpatterns = [
+    path('admin_login/', admin_login, name='admin_login'),
+    path('admin_logout/', admin_logout, name='admin_logout'),
+    
+    
+    
     path('', home, name='home'),
     path('about/', about, name='about'),
     path('contact/', contact, name='contact'), 
@@ -37,4 +42,78 @@ urlpatterns = [
     path('environment/', environment_page, name='environment'),
     path('social/', social_page, name='social'),
     path('safety/', safety_page, name='safety'),
-]  + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    
+    
+    
+    
+    
+    # =========================================================
+    # PUBLIC JOBS
+    # =========================================================
+
+    path(
+        'jobs/', jobs, name='jobs'
+    ),
+
+    path(
+        'jobs/<int:job_id>/', job_detail, name='job_detail'
+    ),
+
+    # =========================================================
+    # JOB APPLICATION
+    # =========================================================
+
+    path(
+        'jobs/<int:job_id>/apply/',apply_job,name='apply_job'
+    ),
+
+    # =========================================================
+# CUSTOM ADMIN - JOB MANAGEMENT
+# =========================================================
+
+path(
+    'admin-panel/jobs/',
+    admin_jobs,
+    name='admin_jobs'
+),
+
+path(
+    'admin-panel/jobs/add/',
+    admin_add_job,
+    name='admin_add_job'
+),
+
+path(
+    'admin-panel/jobs/<int:job_id>/edit/',
+    admin_edit_job,
+    name='admin_edit_job'
+),
+
+path(
+    'admin-panel/jobs/<int:job_id>/delete/',
+    admin_delete_job,
+    name='admin_delete_job'
+),
+
+# =========================================================
+# CUSTOM ADMIN - JOB APPLICATIONS
+# =========================================================
+
+path(
+    'admin-panel/applications/',
+    admin_applications,
+    name='admin_applications'
+),
+
+path(
+    'admin-panel/applications/<int:application_id>/',
+    admin_application_detail,
+    name='admin_application_detail'
+),
+
+path(
+    'admin-panel/applications/<int:application_id>/status/',
+    admin_update_application_status,
+    name='admin_update_application_status'
+),
+] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
