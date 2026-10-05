@@ -220,3 +220,10 @@ def social_page(request):
     }
 
     return render(request, 'Compliance/social.html', context)
+
+
+
+def safety_page(request):
+    
+
+    return render(request, 'Compliance/safety.html')

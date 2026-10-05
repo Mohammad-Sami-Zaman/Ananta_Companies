@@ -36,4 +36,5 @@ urlpatterns = [
     
     path('environment/', environment_page, name='environment'),
     path('social/', social_page, name='social'),
+    path('safety/', safety_page, name='safety'),
 ]  + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

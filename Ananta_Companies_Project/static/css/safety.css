@@ -1,0 +1,2943 @@
+/* =========================================================
+   ANANTA GROUP
+   SAFETY / HSE PAGE
+   ========================================================= */
+
+
+/* =========================================================
+   BRAND VARIABLES
+   ========================================================= */
+
+:root {
+
+    --primary-color: #3B7092;
+    --light-color: #F3F7FA;
+    --white: #FFFFFF;
+    --dark: #1F2933;
+    --text-color: #4B5563;
+    --border-color: #DCE6EC;
+
+    --section-padding: 80px 0;
+
+    --transition: 0.3s ease;
+}
+
+
+/* =========================================================
+   GLOBAL
+   ========================================================= */
+
+.safety-hero,
+.safety-commitment,
+.safety-commitments,
+.safety-capacity,
+.boiler-safety,
+.sustainable-safety,
+.safety-certification,
+.safety-cta {
+
+    box-sizing: border-box;
+
+}
+
+
+.safety-hero *,
+.safety-commitment *,
+.safety-commitments *,
+.safety-capacity *,
+.boiler-safety *,
+.sustainable-safety *,
+.safety-certification *,
+.safety-cta * {
+
+    box-sizing: border-box;
+
+}
+
+
+.safety-container {
+
+    width: 90%;
+
+    max-width: 1250px;
+
+    margin: 0 auto;
+
+}
+
+
+/* =========================================================
+   SAFETY HERO
+   ========================================================= */
+
+.safety-hero {
+
+    position: relative;
+
+    width: 100%;
+
+    min-height: 430px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 80px 30px;
+
+    background: var(--primary-color);
+
+    overflow: hidden;
+
+}
+
+
+/* =========================================================
+   DECORATIVE CIRCLE - TOP RIGHT
+   ========================================================= */
+
+.safety-hero::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 450px;
+    height: 450px;
+
+    border: 1px solid rgba(255, 255, 255, 0.14);
+
+    border-radius: 50%;
+
+    right: -180px;
+    top: -220px;
+
+}
+
+
+/* =========================================================
+   DECORATIVE CIRCLE - BOTTOM LEFT
+   ========================================================= */
+
+.safety-hero::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 330px;
+    height: 330px;
+
+    border: 1px solid rgba(255, 255, 255, 0.10);
+
+    border-radius: 50%;
+
+    left: -150px;
+    bottom: -190px;
+
+}
+
+
+/* =========================================================
+   HERO CONTENT
+   ========================================================= */
+
+.safety-hero-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: min(850px, 90%);
+
+    margin: 0 auto;
+
+    text-align: center;
+
+    color: var(--white);
+
+}
+
+
+/* =========================================================
+   HERO LABEL
+   ========================================================= */
+
+.safety-label {
+
+    display: inline-block;
+
+    margin-bottom: 14px;
+
+    color: var(--white);
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+    line-height: 1.2;
+
+    text-transform: uppercase;
+
+}
+
+
+/* =========================================================
+   HERO TITLE
+   ========================================================= */
+
+.safety-hero-content h1 {
+
+    margin: 0;
+
+    color: var(--white);
+
+    font-size: clamp(42px, 6vw, 70px);
+
+    line-height: 1.1;
+
+    font-weight: 700;
+
+}
+
+
+/* =========================================================
+   HERO LINE
+   ========================================================= */
+
+.safety-hero-line {
+
+    width: 65px;
+
+    height: 3px;
+
+    margin: 22px auto;
+
+    background: var(--white);
+
+}
+
+
+/* =========================================================
+   HERO DESCRIPTION
+   ========================================================= */
+
+.safety-hero-content p {
+
+    max-width: 680px;
+
+    margin: 0 auto;
+
+    color: rgba(255, 255, 255, 0.90);
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+}
+
+
+/* =========================================================
+   OUR COMMITMENT
+   ========================================================= */
+
+.safety-commitment {
+
+    padding: 110px 0;
+
+    background: var(--white);
+
+}
+
+
+/* =========================================================
+   SECTION HEADING
+   ========================================================= */
+
+.safety-section-heading {
+
+    max-width: 850px;
+
+    margin: 0 auto 60px;
+
+    text-align: center;
+
+}
+
+
+.safety-section-heading > span {
+
+    display: block;
+
+    margin-bottom: 16px;
+
+    color: var(--primary-color);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 2.5px;
+
+}
+
+
+.safety-section-heading h2 {
+
+    margin: 0;
+
+    color: var(--dark);
+
+    font-size: 42px;
+
+    font-weight: 600;
+
+    line-height: 1.2;
+
+}
+
+
+.safety-section-heading h2 span {
+
+    color: var(--primary-color);
+
+}
+
+
+.safety-heading-line {
+
+    width: 60px;
+
+    height: 3px;
+
+    margin: 25px auto 0;
+
+    background: var(--primary-color);
+
+}
+
+
+/* =========================================================
+   COMMITMENT INTRODUCTION
+   ========================================================= */
+
+.commitment-introduction {
+
+    max-width: 900px;
+
+    margin: 0 auto 60px;
+
+}
+
+
+.commitment-introduction p {
+
+    margin: 0 0 22px;
+
+    color: var(--text-color);
+
+    font-size: 15px;
+
+    line-height: 1.9;
+
+}
+
+
+.commitment-introduction p:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+/* =========================================================
+   HSE HIGHLIGHT
+   ========================================================= */
+
+.hse-highlight {
+
+    display: grid;
+
+    grid-template-columns: 150px 1fr;
+
+    gap: 45px;
+
+    padding: 45px;
+
+    background: var(--primary-color);
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+
+.hse-highlight::after {
+
+    content: "HSE";
+
+    position: absolute;
+
+    right: -25px;
+
+    bottom: -65px;
+
+    color: rgba(255, 255, 255, 0.06);
+
+    font-size: 170px;
+
+    font-weight: 800;
+
+    line-height: 1;
+
+    letter-spacing: 8px;
+
+    pointer-events: none;
+
+}
+
+
+.hse-highlight-number {
+
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 100px;
+
+    height: 100px;
+
+    color: var(--primary-color);
+
+    background: var(--white);
+
+    font-size: 16px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+}
+
+
+.hse-highlight-content {
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+
+.hse-highlight-content h3 {
+
+    margin: 0 0 18px;
+
+    color: var(--white);
+
+    font-size: 28px;
+
+    font-weight: 600;
+
+}
+
+
+.hse-highlight-content p {
+
+    max-width: 850px;
+
+    margin: 0 0 18px;
+
+    color: rgba(255, 255, 255, 0.84);
+
+    font-size: 14px;
+
+    line-height: 1.85;
+
+}
+
+
+.hse-highlight-content p:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+/* =========================================================
+   SAFETY COMMITMENTS
+   ========================================================= */
+
+.safety-commitments {
+
+    padding: 110px 0;
+
+    background: var(--light-color);
+
+}
+
+
+.commitments-layout {
+
+    display: grid;
+
+    grid-template-columns: 300px 1fr;
+
+    gap: 100px;
+
+    align-items: start;
+
+}
+
+
+/* =========================================================
+   COMMITMENTS INTRO
+   ========================================================= */
+
+.commitments-intro > span {
+
+    display: block;
+
+    margin-bottom: 18px;
+
+    color: var(--primary-color);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+}
+
+
+.commitments-intro h2 {
+
+    margin: 0;
+
+    color: var(--dark);
+
+    font-size: 38px;
+
+    font-weight: 600;
+
+    line-height: 1.2;
+
+}
+
+
+.commitments-intro h2 span {
+
+    color: var(--primary-color);
+
+}
+
+
+.safety-content-line {
+
+    width: 55px;
+
+    height: 3px;
+
+    margin: 25px 0;
+
+    background: var(--primary-color);
+
+}
+
+
+.commitments-intro p {
+
+    margin: 0;
+
+    color: var(--text-color);
+
+    font-size: 14px;
+
+    line-height: 1.9;
+
+}
+
+
+/* =========================================================
+   COMMITMENT LIST
+   ========================================================= */
+
+.commitments-list {
+
+    border-top: 1px solid var(--border-color);
+
+}
+
+
+.commitment-item {
+
+    display: grid;
+
+    grid-template-columns: 65px 1fr 45px;
+
+    gap: 30px;
+
+    align-items: center;
+
+    min-height: 150px;
+
+    padding: 25px 0;
+
+    border-bottom: 1px solid var(--border-color);
+
+    transition: var(--transition);
+
+}
+
+
+.commitment-item:hover {
+
+    padding-left: 18px;
+
+    border-bottom-color: var(--primary-color);
+
+}
+
+
+/* =========================================================
+   COMMITMENT NUMBER
+   ========================================================= */
+
+.commitment-number {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 50px;
+
+    height: 50px;
+
+    color: var(--primary-color);
+
+    background: var(--white);
+
+    border: 1px solid var(--border-color);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    transition: var(--transition);
+
+}
+
+
+.commitment-item:hover .commitment-number {
+
+    color: var(--white);
+
+    background: var(--primary-color);
+
+    border-color: var(--primary-color);
+
+}
+
+
+/* =========================================================
+   COMMITMENT CONTENT
+   ========================================================= */
+
+.commitment-item-content h3 {
+
+    margin: 0 0 8px;
+
+    color: var(--dark);
+
+    font-size: 19px;
+
+    font-weight: 600;
+
+}
+
+
+.commitment-item-content p {
+
+    max-width: 700px;
+
+    margin: 0;
+
+    color: var(--text-color);
+
+    font-size: 14px;
+
+    line-height: 1.75;
+
+}
+
+
+/* =========================================================
+   COMMITMENT ARROW
+   ========================================================= */
+
+.commitment-arrow {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 38px;
+
+    height: 38px;
+
+    color: var(--primary-color);
+
+    border: 1px solid var(--border-color);
+
+    font-size: 17px;
+
+    transition: var(--transition);
+
+}
+
+
+.commitment-item:hover .commitment-arrow {
+
+    color: var(--white);
+
+    background: var(--primary-color);
+
+    border-color: var(--primary-color);
+
+    transform: translate(3px, -3px);
+
+}
+
+
+/* =========================================================
+   RESPONSIBILITY NOTE
+   ========================================================= */
+
+.safety-responsibility-note {
+
+    margin-top: 70px;
+
+    padding: 35px 40px;
+
+    background: var(--white);
+
+    border-left: 4px solid var(--primary-color);
+
+}
+
+
+.safety-responsibility-note p {
+
+    max-width: 950px;
+
+    margin: 0 0 18px;
+
+    color: var(--text-color);
+
+    font-size: 14px;
+
+    line-height: 1.85;
+
+}
+
+
+.safety-responsibility-note p:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+.safety-responsibility-note span {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--primary-color);
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+}
+
+
+/* =========================================================
+   CAPACITY BUILDING
+   ========================================================= */
+
+.safety-capacity {
+
+    padding: 110px 0;
+
+    background: var(--white);
+
+}
+
+
+.capacity-layout {
+
+    display: grid;
+
+    grid-template-columns: 0.8fr 1.2fr;
+
+    gap: 100px;
+
+    align-items: stretch;
+
+}
+
+
+/* =========================================================
+   CAPACITY VISUAL
+   ========================================================= */
+
+.capacity-visual {
+
+    position: relative;
+
+    min-height: 500px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    padding: 40px;
+
+    background: var(--primary-color);
+
+    overflow: hidden;
+
+}
+
+
+.capacity-visual::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 350px;
+
+    height: 350px;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    border-radius: 50%;
+
+    right: -170px;
+
+    top: -150px;
+
+}
+
+
+.capacity-visual::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 250px;
+
+    height: 250px;
+
+    border: 1px solid rgba(255, 255, 255, 0.10);
+
+    border-radius: 50%;
+
+    left: -130px;
+
+    bottom: -130px;
+
+}
+
+
+.capacity-visual-number {
+
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 55px;
+
+    height: 55px;
+
+    color: var(--primary-color);
+
+    background: var(--white);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+}
+
+
+.capacity-visual-text {
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+
+.capacity-visual-text span {
+
+    display: block;
+
+    margin-bottom: 15px;
+
+    color: rgba(255, 255, 255, 0.68);
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+}
+
+
+.capacity-visual-text h3 {
+
+    max-width: 380px;
+
+    margin: 0;
+
+    color: var(--white);
+
+    font-size: 38px;
+
+    font-weight: 600;
+
+    line-height: 1.2;
+
+}
+
+
+/* =========================================================
+   CAPACITY CONTENT
+   ========================================================= */
+
+.capacity-content {
+
+    padding-top: 10px;
+
+}
+
+
+.safety-small-label {
+
+    display: block;
+
+    margin-bottom: 18px;
+
+    color: var(--primary-color);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+}
+
+
+.capacity-content h2 {
+
+    max-width: 650px;
+
+    margin: 0;
+
+    color: var(--dark);
+
+    font-size: 42px;
+
+    font-weight: 600;
+
+    line-height: 1.2;
+
+}
+
+
+.capacity-content h2 span {
+
+    color: var(--primary-color);
+
+}
+
+
+.capacity-content > p {
+
+    max-width: 750px;
+
+    margin: 0 0 22px;
+
+    color: var(--text-color);
+
+    font-size: 15px;
+
+    line-height: 1.9;
+
+}
+
+
+.training-box {
+
+    margin-top: 35px;
+
+    padding: 28px 30px;
+
+    background: var(--light-color);
+
+    border: 1px solid var(--border-color);
+
+    border-left: 3px solid var(--primary-color);
+
+}
+
+
+.training-box span {
+
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: var(--primary-color);
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.8px;
+
+}
+
+
+.training-box p {
+
+    margin: 0;
+
+    color: var(--text-color);
+
+    font-size: 14px;
+
+    line-height: 1.75;
+
+}
+
+
+/* =========================================================
+   BOILER SAFETY
+   ========================================================= */
+
+.boiler-safety {
+
+    padding: 110px 0;
+
+    background: var(--light-color);
+
+}
+
+
+.boiler-layout {
+
+    display: grid;
+
+    grid-template-columns: 1.5fr 0.7fr;
+
+    gap: 100px;
+
+    align-items: center;
+
+}
+
+
+.boiler-content h2 {
+
+    margin: 0;
+
+    color: var(--dark);
+
+    font-size: 42px;
+
+    font-weight: 600;
+
+    line-height: 1.2;
+
+}
+
+
+.boiler-content h2 span {
+
+    color: var(--primary-color);
+
+}
+
+
+.boiler-content p {
+
+    max-width: 800px;
+
+    margin: 0 0 22px;
+
+    color: var(--text-color);
+
+    font-size: 15px;
+
+    line-height: 1.9;
+
+}
+
+
+.boiler-content p:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+/* =========================================================
+   BOILER CARD
+   ========================================================= */
+
+.boiler-card {
+
+    position: relative;
+
+    min-height: 350px;
+
+    padding: 40px;
+
+    background: var(--primary-color);
+
+    overflow: hidden;
+
+}
+
+
+.boiler-card::after {
+
+    content: "03";
+
+    position: absolute;
+
+    right: -15px;
+
+    bottom: -50px;
+
+    color: rgba(255, 255, 255, 0.07);
+
+    font-size: 160px;
+
+    font-weight: 800;
+
+    line-height: 1;
+
+}
+
+
+.boiler-card-number {
+
+    position: relative;
+
+    z-index: 2;
+
+    margin-bottom: 35px;
+
+    color: rgba(255, 255, 255, 0.65);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+}
+
+
+.boiler-card-icon {
+
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 60px;
+
+    height: 60px;
+
+    margin-bottom: 30px;
+
+    color: var(--primary-color);
+
+    background: var(--white);
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+}
+
+
+.boiler-card h3 {
+
+    position: relative;
+
+    z-index: 2;
+
+    margin: 0 0 15px;
+
+    color: var(--white);
+
+    font-size: 26px;
+
+    font-weight: 600;
+
+    line-height: 1.25;
+
+}
+
+
+.boiler-card p {
+
+    position: relative;
+
+    z-index: 2;
+
+    margin: 0;
+
+    color: rgba(255, 255, 255, 0.82);
+
+    font-size: 13px;
+
+    line-height: 1.75;
+
+}
+
+
+/* =========================================================
+   SUSTAINABLE SAFETY
+   ========================================================= */
+
+.sustainable-safety {
+
+    padding: 110px 0;
+
+    background: var(--white);
+
+}
+
+
+.sustainable-header {
+
+    max-width: 800px;
+
+    margin-bottom: 65px;
+
+}
+
+
+.sustainable-header > span {
+
+    display: block;
+
+    margin-bottom: 18px;
+
+    color: var(--primary-color);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+}
+
+
+.sustainable-header h2 {
+
+    margin: 0;
+
+    color: var(--dark);
+
+    font-size: 42px;
+
+    font-weight: 600;
+
+    line-height: 1.2;
+
+}
+
+
+.sustainable-header h2 span {
+
+    color: var(--primary-color);
+
+}
+
+
+.sustainable-content {
+
+    display: grid;
+
+    grid-template-columns: 1.5fr 0.8fr;
+
+    gap: 100px;
+
+    align-items: start;
+
+}
+
+
+.sustainable-main p {
+
+    max-width: 820px;
+
+    margin: 0 0 22px;
+
+    color: var(--text-color);
+
+    font-size: 15px;
+
+    line-height: 1.9;
+
+}
+
+
+.sustainable-main p:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+/* =========================================================
+   SAFETY STATISTICS
+   ========================================================= */
+
+.safety-statistics {
+
+    border-top: 1px solid var(--border-color);
+
+}
+
+
+.safety-stat {
+
+    padding: 25px 0;
+
+    border-bottom: 1px solid var(--border-color);
+
+}
+
+
+.safety-stat > span {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 42px;
+
+    height: 42px;
+
+    margin-bottom: 18px;
+
+    color: var(--primary-color);
+
+    background: var(--light-color);
+
+    border: 1px solid var(--border-color);
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+}
+
+
+.safety-stat h3 {
+
+    margin: 0 0 8px;
+
+    color: var(--dark);
+
+    font-size: 18px;
+
+    font-weight: 600;
+
+}
+
+
+.safety-stat p {
+
+    margin: 0;
+
+    color: var(--text-color);
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+}
+
+
+/* =========================================================
+   CERTIFICATION
+   ========================================================= */
+
+.safety-certification {
+
+    padding: 110px 0;
+
+    background: var(--light-color);
+
+}
+
+
+.safety-certification-heading {
+
+    max-width: 800px;
+
+    margin: 0 auto 60px;
+
+    text-align: center;
+
+}
+
+
+.safety-certification-heading > span {
+
+    display: block;
+
+    margin-bottom: 16px;
+
+    color: var(--primary-color);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 2.5px;
+
+}
+
+
+.safety-certification-heading h2 {
+
+    margin: 0;
+
+    color: var(--dark);
+
+    font-size: 42px;
+
+    font-weight: 600;
+
+    line-height: 1.2;
+
+}
+
+
+.safety-certification-heading h2 span {
+
+    color: var(--primary-color);
+
+}
+
+
+.safety-certification-heading p {
+
+    max-width: 650px;
+
+    margin: 25px auto 0;
+
+    color: var(--text-color);
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+}
+
+
+/* =========================================================
+   CERTIFICATION LIST
+   ========================================================= */
+
+.certification-list {
+
+    max-width: 1000px;
+
+    margin: 0 auto;
+
+    border-top: 1px solid var(--border-color);
+
+}
+
+
+.certification-item {
+
+    display: grid;
+
+    grid-template-columns: 70px 1fr 45px;
+
+    gap: 30px;
+
+    align-items: center;
+
+    min-height: 120px;
+
+    padding: 20px 0;
+
+    border-bottom: 1px solid var(--border-color);
+
+    transition: var(--transition);
+
+}
+
+
+.certification-item:hover {
+
+    padding-left: 18px;
+
+    border-bottom-color: var(--primary-color);
+
+}
+
+
+.certification-number {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 52px;
+
+    height: 52px;
+
+    color: var(--primary-color);
+
+    background: var(--white);
+
+    border: 1px solid var(--border-color);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    transition: var(--transition);
+
+}
+
+
+.certification-item:hover .certification-number {
+
+    color: var(--white);
+
+    background: var(--primary-color);
+
+    border-color: var(--primary-color);
+
+}
+
+
+.certification-content span {
+
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: var(--primary-color);
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.8px;
+
+}
+
+
+.certification-content h3 {
+
+    margin: 0;
+
+    color: var(--dark);
+
+    font-size: 19px;
+
+    font-weight: 600;
+
+}
+
+
+.certification-arrow {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 38px;
+
+    height: 38px;
+
+    color: var(--primary-color);
+
+    border: 1px solid var(--border-color);
+
+    font-size: 17px;
+
+    transition: var(--transition);
+
+}
+
+
+.certification-item:hover .certification-arrow {
+
+    color: var(--white);
+
+    background: var(--primary-color);
+
+    border-color: var(--primary-color);
+
+    transform: translate(3px, -3px);
+
+}
+
+
+/* =========================================================
+   FINAL CTA
+   ========================================================= */
+
+.safety-cta {
+
+    position: relative;
+
+    min-height: 390px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 90px 30px;
+
+    background: var(--primary-color);
+
+    overflow: hidden;
+
+    text-align: center;
+
+}
+
+
+.safety-cta::before {
+
+    content: "SAFETY";
+
+    position: absolute;
+
+    left: 50%;
+
+    bottom: -80px;
+
+    transform: translateX(-50%);
+
+    color: rgba(255, 255, 255, 0.06);
+
+    font-size: 180px;
+
+    font-weight: 800;
+
+    line-height: 1;
+
+    letter-spacing: 10px;
+
+    white-space: nowrap;
+
+    pointer-events: none;
+
+}
+
+
+.safety-cta-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 850px;
+
+}
+
+
+.safety-cta-content > span {
+
+    display: block;
+
+    margin-bottom: 20px;
+
+    color: rgba(255, 255, 255, 0.70);
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+}
+
+
+.safety-cta-content h2 {
+
+    margin: 0 0 22px;
+
+    color: var(--white);
+
+    font-size: 46px;
+
+    font-weight: 600;
+
+    line-height: 1.2;
+
+}
+
+
+.safety-cta-content p {
+
+    max-width: 650px;
+
+    margin: 0 auto;
+
+    color: rgba(255, 255, 255, 0.82);
+
+    font-size: 15px;
+
+    line-height: 1.8;
+
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+
+    /* -----------------------------------------------------
+       COMMITMENTS
+       ----------------------------------------------------- */
+
+    .commitments-layout {
+
+        grid-template-columns: 250px 1fr;
+
+        gap: 50px;
+
+    }
+
+
+    /* -----------------------------------------------------
+       CAPACITY
+       ----------------------------------------------------- */
+
+    .capacity-layout {
+
+        grid-template-columns: 1fr;
+
+        gap: 60px;
+
+    }
+
+
+    .capacity-visual {
+
+        min-height: 400px;
+
+        max-width: 650px;
+
+    }
+
+
+    /* -----------------------------------------------------
+       BOILER
+       ----------------------------------------------------- */
+
+    .boiler-layout {
+
+        grid-template-columns: 1fr;
+
+        gap: 55px;
+
+    }
+
+
+    .boiler-card {
+
+        max-width: 600px;
+
+    }
+
+
+    /* -----------------------------------------------------
+       SUSTAINABLE SAFETY
+       ----------------------------------------------------- */
+
+    .sustainable-content {
+
+        grid-template-columns: 1fr;
+
+        gap: 55px;
+
+    }
+
+
+    .safety-statistics {
+
+        max-width: 650px;
+
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+
+    .safety-container {
+
+        width: 88%;
+
+    }
+
+
+    /* =====================================================
+       HERO
+       ===================================================== */
+
+    .safety-hero {
+
+        min-height: 400px;
+
+        padding: 75px 25px;
+
+    }
+
+
+    .safety-hero::before {
+
+        width: 350px;
+        height: 350px;
+
+        right: -190px;
+        top: -180px;
+
+    }
+
+
+    .safety-hero::after {
+
+        width: 260px;
+        height: 260px;
+
+        left: -140px;
+        bottom: -150px;
+
+    }
+
+
+    .safety-hero-content {
+
+        width: 90%;
+
+    }
+
+
+    .safety-label {
+
+        margin-bottom: 14px;
+
+        font-size: 11px;
+
+        letter-spacing: 2.5px;
+
+    }
+
+
+    .safety-hero-content h1 {
+
+        font-size: 42px;
+
+        line-height: 1.15;
+
+    }
+
+
+    .safety-hero-line {
+
+        width: 55px;
+
+        margin: 20px auto;
+
+    }
+
+
+    .safety-hero-content p {
+
+        font-size: 14px;
+
+        line-height: 1.8;
+
+    }
+
+
+    /* =====================================================
+       OUR COMMITMENT
+       ===================================================== */
+
+    .safety-commitment {
+
+        padding: 75px 0;
+
+    }
+
+
+    .safety-section-heading {
+
+        margin-bottom: 45px;
+
+    }
+
+
+    .safety-section-heading h2 {
+
+        font-size: 34px;
+
+    }
+
+
+    .commitment-introduction p {
+
+        font-size: 14px;
+
+    }
+
+
+    /* =====================================================
+       HSE
+       ===================================================== */
+
+    .hse-highlight {
+
+        grid-template-columns: 1fr;
+
+        gap: 25px;
+
+        padding: 30px;
+
+    }
+
+
+    .hse-highlight-number {
+
+        width: 65px;
+
+        height: 65px;
+
+    }
+
+
+    .hse-highlight-content h3 {
+
+        font-size: 24px;
+
+    }
+
+
+    /* =====================================================
+       SAFETY COMMITMENTS
+       ===================================================== */
+
+    .safety-commitments {
+
+        padding: 75px 0;
+
+    }
+
+
+    .commitments-layout {
+
+        display: block;
+
+    }
+
+
+    .commitments-intro {
+
+        margin-bottom: 45px;
+
+    }
+
+
+    .commitments-intro h2 {
+
+        font-size: 34px;
+
+    }
+
+
+    .commitment-item {
+
+        grid-template-columns: 55px 1fr 35px;
+
+        gap: 18px;
+
+        min-height: auto;
+
+        padding: 25px 0;
+
+    }
+
+
+    .commitment-number {
+
+        width: 45px;
+
+        height: 45px;
+
+    }
+
+
+    .commitment-item-content h3 {
+
+        font-size: 17px;
+
+    }
+
+
+    .commitment-item-content p {
+
+        font-size: 13px;
+
+    }
+
+
+    .commitment-arrow {
+
+        width: 32px;
+
+        height: 32px;
+
+        font-size: 14px;
+
+    }
+
+
+    .safety-responsibility-note {
+
+        margin-top: 50px;
+
+        padding: 25px;
+
+    }
+
+
+    /* =====================================================
+       CAPACITY
+       ===================================================== */
+
+    .safety-capacity {
+
+        padding: 75px 0;
+
+    }
+
+
+    .capacity-layout {
+
+        gap: 45px;
+
+    }
+
+
+    .capacity-visual {
+
+        min-height: 360px;
+
+        padding: 30px;
+
+    }
+
+
+    .capacity-visual-text h3 {
+
+        font-size: 32px;
+
+    }
+
+
+    .capacity-content h2 {
+
+        font-size: 34px;
+
+    }
+
+
+    .capacity-content > p {
+
+        font-size: 14px;
+
+    }
+
+
+    /* =====================================================
+       BOILER
+       ===================================================== */
+
+    .boiler-safety {
+
+        padding: 75px 0;
+
+    }
+
+
+    .boiler-content h2 {
+
+        font-size: 34px;
+
+    }
+
+
+    .boiler-content p {
+
+        font-size: 14px;
+
+    }
+
+
+    .boiler-card {
+
+        min-height: 320px;
+
+        padding: 30px;
+
+    }
+
+
+    /* =====================================================
+       SUSTAINABLE SAFETY
+       ===================================================== */
+
+    .sustainable-safety {
+
+        padding: 75px 0;
+
+    }
+
+
+    .sustainable-header {
+
+        margin-bottom: 45px;
+
+    }
+
+
+    .sustainable-header h2 {
+
+        font-size: 34px;
+
+    }
+
+
+    .sustainable-main p {
+
+        font-size: 14px;
+
+    }
+
+
+    /* =====================================================
+       CERTIFICATION
+       ===================================================== */
+
+    .safety-certification {
+
+        padding: 75px 0;
+
+    }
+
+
+    .safety-certification-heading {
+
+        margin-bottom: 45px;
+
+    }
+
+
+    .safety-certification-heading h2 {
+
+        font-size: 34px;
+
+    }
+
+
+    .certification-item {
+
+        grid-template-columns: 55px 1fr 35px;
+
+        gap: 18px;
+
+        min-height: auto;
+
+        padding: 25px 0;
+
+    }
+
+
+    .certification-number {
+
+        width: 45px;
+
+        height: 45px;
+
+    }
+
+
+    .certification-content h3 {
+
+        font-size: 17px;
+
+        line-height: 1.4;
+
+    }
+
+
+    .certification-arrow {
+
+        width: 32px;
+
+        height: 32px;
+
+        font-size: 14px;
+
+    }
+
+
+    /* =====================================================
+       CTA
+       ===================================================== */
+
+    .safety-cta {
+
+        min-height: 350px;
+
+        padding: 75px 25px;
+
+    }
+
+
+    .safety-cta-content h2 {
+
+        font-size: 34px;
+
+    }
+
+
+    .safety-cta-content p {
+
+        font-size: 14px;
+
+    }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+
+    /* =====================================================
+       HERO
+       ===================================================== */
+
+    .safety-hero {
+
+        min-height: 370px;
+
+        padding: 65px 20px;
+
+    }
+
+
+    .safety-hero::before {
+
+        width: 280px;
+        height: 280px;
+
+        right: -160px;
+        top: -150px;
+
+    }
+
+
+    .safety-hero::after {
+
+        width: 220px;
+        height: 220px;
+
+        left: -120px;
+        bottom: -130px;
+
+    }
+
+
+    .safety-label {
+
+        font-size: 10px;
+
+        letter-spacing: 2px;
+
+    }
+
+
+    .safety-hero-content h1 {
+
+        font-size: 34px;
+
+        line-height: 1.18;
+
+    }
+
+
+    .safety-hero-line {
+
+        width: 50px;
+
+        margin: 18px auto;
+
+    }
+
+
+    .safety-hero-content p {
+
+        font-size: 13px;
+
+        line-height: 1.75;
+
+    }
+
+
+    /* =====================================================
+       HEADINGS
+       ===================================================== */
+
+    .safety-section-heading h2,
+    .commitments-intro h2,
+    .capacity-content h2,
+    .boiler-content h2,
+    .sustainable-header h2,
+    .safety-certification-heading h2 {
+
+        font-size: 29px;
+
+    }
+
+
+    /* =====================================================
+       HSE
+       ===================================================== */
+
+    .hse-highlight {
+
+        padding: 25px;
+
+    }
+
+
+    .hse-highlight-content h3 {
+
+        font-size: 22px;
+
+    }
+
+
+    /* =====================================================
+       COMMITMENT ITEMS
+       ===================================================== */
+
+    .commitment-item {
+
+        grid-template-columns: 45px 1fr;
+
+    }
+
+
+    .commitment-arrow {
+
+        display: none;
+
+    }
+
+
+    .commitment-number {
+
+        width: 40px;
+
+        height: 40px;
+
+        font-size: 11px;
+
+    }
+
+
+    /* =====================================================
+       CAPACITY
+       ===================================================== */
+
+    .capacity-visual {
+
+        min-height: 320px;
+
+        padding: 25px;
+
+    }
+
+
+    .capacity-visual-text h3 {
+
+        font-size: 28px;
+
+    }
+
+
+    /* =====================================================
+       BOILER
+       ===================================================== */
+
+    .boiler-card {
+
+        min-height: 300px;
+
+        padding: 25px;
+
+    }
+
+
+    .boiler-card h3 {
+
+        font-size: 23px;
+
+    }
+
+
+    /* =====================================================
+       CERTIFICATION
+       ===================================================== */
+
+    .certification-item {
+
+        grid-template-columns: 45px 1fr;
+
+    }
+
+
+    .certification-arrow {
+
+        display: none;
+
+    }
+
+
+    .certification-number {
+
+        width: 40px;
+
+        height: 40px;
+
+        font-size: 11px;
+
+    }
+
+
+    .certification-content h3 {
+
+        font-size: 16px;
+
+    }
+
+
+    /* =====================================================
+       CTA
+       ===================================================== */
+
+    .safety-cta-content h2 {
+
+        font-size: 29px;
+
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ========================================================= */
+/* SAFETY CERTIFICATIONS */
+/* ========================================================= */
+
+.safety-certification {
+    position: relative;
+    padding: var(--section-padding);
+    background: var(--white);
+    overflow: hidden;
+}
+
+
+/* --------------------------------------------------------- */
+/* SECTION HEADING */
+/* --------------------------------------------------------- */
+
+.certification-heading {
+    max-width: 800px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+.certification-heading span {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--primary-color);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.certification-heading h2 {
+    margin: 0;
+    color: var(--dark);
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+.certification-heading .heading-line {
+    width: 60px;
+    height: 3px;
+    margin: 20px auto;
+    background: var(--primary-color);
+}
+
+.certification-heading p {
+    max-width: 700px;
+    margin: 0 auto;
+    color: var(--text-color);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* --------------------------------------------------------- */
+/* ACCORDION */
+/* --------------------------------------------------------- */
+
+.certification-accordion {
+    width: min(1000px, 90%);
+    margin: 0 auto;
+}
+
+
+/* --------------------------------------------------------- */
+/* COMPANY */
+/* --------------------------------------------------------- */
+
+.certification-company {
+    margin-bottom: 15px;
+    border: 1px solid var(--border-color);
+    background: var(--white);
+    transition: var(--transition);
+}
+
+.certification-company[open] {
+    border-color: var(--primary-color);
+}
+
+
+/* --------------------------------------------------------- */
+/* COMPANY HEADER */
+/* --------------------------------------------------------- */
+
+.certification-company summary {
+    display: grid;
+    grid-template-columns: 70px 1fr 50px;
+    align-items: center;
+
+    min-height: 85px;
+    padding: 0 25px;
+
+    list-style: none;
+    cursor: pointer;
+
+    background: var(--white);
+
+    transition: var(--transition);
+}
+
+
+/* Remove default marker */
+
+.certification-company summary::-webkit-details-marker {
+    display: none;
+}
+
+.certification-company summary::marker {
+    display: none;
+}
+
+
+.certification-company summary:hover {
+    background: var(--light-color);
+}
+
+
+/* --------------------------------------------------------- */
+/* COMPANY NUMBER */
+/* --------------------------------------------------------- */
+
+.company-number {
+    color: var(--primary-color);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+
+/* --------------------------------------------------------- */
+/* COMPANY NAME */
+/* --------------------------------------------------------- */
+
+.company-name {
+    color: var(--dark);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+
+/* --------------------------------------------------------- */
+/* COMPANY ARROW */
+/* --------------------------------------------------------- */
+
+.company-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+
+    color: var(--primary-color);
+    font-size: 22px;
+    font-weight: 400;
+
+    transition: var(--transition);
+}
+
+
+/* Change + into × */
+
+.certification-company[open] .company-arrow {
+    transform: rotate(45deg);
+    border-color: var(--primary-color);
+    background: var(--primary-color);
+    color: var(--white);
+}
+
+
+/* --------------------------------------------------------- */
+/* DOCUMENT AREA */
+/* --------------------------------------------------------- */
+
+.certification-documents {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+
+    padding: 0 25px 25px;
+
+    background: var(--white);
+}
+
+
+/* --------------------------------------------------------- */
+/* CERTIFICATE ITEM */
+/* --------------------------------------------------------- */
+
+.certificate-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    min-height: 80px;
+    padding: 15px 18px;
+
+    border: 1px solid var(--border-color);
+
+    text-decoration: none;
+
+    background: var(--light-color);
+
+    transition: var(--transition);
+}
+
+
+.certificate-item:hover {
+    border-color: var(--primary-color);
+    background: var(--white);
+    transform: translateY(-3px);
+}
+
+
+/* --------------------------------------------------------- */
+/* PDF ICON */
+/* --------------------------------------------------------- */
+
+.certificate-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 45px;
+    height: 45px;
+
+    background: var(--primary-color);
+
+    color: var(--white);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+
+/* --------------------------------------------------------- */
+/* CERTIFICATE INFO */
+/* --------------------------------------------------------- */
+
+.certificate-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    flex: 1;
+}
+
+
+.certificate-info strong {
+    color: var(--dark);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+
+.certificate-info small {
+    color: var(--text-color);
+    font-size: 12px;
+}
+
+
+/* --------------------------------------------------------- */
+/* OPEN ARROW */
+/* --------------------------------------------------------- */
+
+.certificate-arrow {
+    color: var(--primary-color);
+    font-size: 20px;
+
+    transition: var(--transition);
+}
+
+
+.certificate-item:hover .certificate-arrow {
+    transform: translate(3px, -3px);
+}
+
+
+/* ========================================================= */
+/* RESPONSIVE */
+/* ========================================================= */
+
+@media (max-width: 768px) {
+
+    .safety-certification {
+        padding: 70px 0;
+    }
+
+    .certification-heading {
+        margin-bottom: 40px;
+    }
+
+    .certification-heading span {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .certification-heading h2 {
+        font-size: 34px;
+    }
+
+    .certification-heading p {
+        font-size: 14px;
+    }
+
+
+    .certification-company summary {
+        grid-template-columns: 50px 1fr 40px;
+        min-height: 75px;
+        padding: 0 18px;
+    }
+
+    .company-name {
+        font-size: 16px;
+    }
+
+
+    .certification-documents {
+        grid-template-columns: 1fr;
+        padding: 0 18px 18px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .safety-certification {
+        padding: 60px 0;
+    }
+
+    .certification-accordion {
+        width: 92%;
+    }
+
+
+    .certification-company summary {
+        grid-template-columns: 40px 1fr 35px;
+        min-height: 70px;
+        padding: 0 14px;
+    }
+
+    .company-number {
+        font-size: 12px;
+    }
+
+    .company-name {
+        font-size: 14px;
+    }
+
+    .company-arrow {
+        width: 30px;
+        height: 30px;
+        font-size: 18px;
+    }
+
+
+    .certificate-item {
+        gap: 12px;
+        padding: 13px;
+    }
+
+    .certificate-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 10px;
+    }
+
+    .certificate-info strong {
+        font-size: 13px;
+    }
+
+    .certificate-info small {
+        font-size: 11px;
+    }
+
+    .certificate-arrow {
+        font-size: 17px;
+    }
+
+}

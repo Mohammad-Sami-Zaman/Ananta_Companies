@@ -2,7 +2,6 @@
 
 {% load static %}
 
-
 {% block title %}
     Social Responsibility
 {% endblock title %}
@@ -16,7 +15,6 @@
 {% endblock css %}
 
 
-
 {% block body %}
 
 
@@ -28,9 +26,7 @@
 
     <div class="social-hero-content">
 
-        <span class="social-label">
-            SUSTAINABILITY
-        </span>
+        
 
         <h1>
             Social Responsibility
@@ -57,8 +53,9 @@
 
     <div class="social-container">
 
+
         <!-- ================================================= -->
-        <!-- TOP INTRO -->
+        <!-- GOAL HEADER -->
         <!-- ================================================= -->
 
         <div class="social-goal-header">
@@ -66,6 +63,7 @@
             <div class="social-goal-label">
                 OUR GOAL
             </div>
+
 
             <div class="social-goal-heading">
 
@@ -75,6 +73,7 @@
                 </h2>
 
             </div>
+
 
             <div class="social-goal-description">
 
@@ -91,13 +90,15 @@
         </div>
 
 
+
         <!-- ================================================= -->
         <!-- OBJECTIVES -->
         <!-- ================================================= -->
 
         <div class="social-objectives-area">
 
-            <!-- Left side -->
+
+            <!-- LEFT SIDE -->
 
             <div class="social-objectives-intro">
 
@@ -123,12 +124,13 @@
             </div>
 
 
-            <!-- Right side -->
+
+            <!-- RIGHT SIDE -->
 
             <div class="social-objectives-list">
 
 
-                <!-- Objective 01 -->
+                <!-- OBJECTIVE 01 -->
 
                 <div class="social-objective-row">
 
@@ -158,7 +160,7 @@
 
 
 
-                <!-- Objective 02 -->
+                <!-- OBJECTIVE 02 -->
 
                 <div class="social-objective-row">
 
@@ -190,7 +192,7 @@
 
 
 
-                <!-- Objective 03 -->
+                <!-- OBJECTIVE 03 -->
 
                 <div class="social-objective-row">
 
@@ -220,7 +222,7 @@
 
 
 
-                <!-- Objective 04 -->
+                <!-- OBJECTIVE 04 -->
 
                 <div class="social-objective-row">
 
@@ -270,6 +272,8 @@
         <div class="social-responsibility-content">
 
 
+            <!-- MAIN CONTENT -->
+
             <div class="social-responsibility-main">
 
                 <span class="social-small-label">
@@ -312,7 +316,7 @@
 
 
 
-            <!-- Highlight -->
+            <!-- HIGHLIGHT -->
 
             <div class="social-highlight">
 
@@ -341,10 +345,6 @@
 
 
 
-
-
-
-
 <!-- ========================================================= -->
 <!-- SOCIAL DOCUMENTS -->
 <!-- ========================================================= -->
@@ -354,7 +354,9 @@
     <div class="social-container">
 
 
-        <!-- Heading -->
+        <!-- ================================================= -->
+        <!-- DOCUMENT HEADING -->
+        <!-- ================================================= -->
 
         <div class="section-heading social-documents-heading">
 
@@ -370,14 +372,17 @@
 
             <p>
                 Explore social compliance policies, certifications,
-                reports, and other documents from our operating companies.
+                reports, audits, and other documents from our
+                operating companies.
             </p>
 
         </div>
 
 
 
-        <!-- Company Dropdowns -->
+        <!-- ================================================= -->
+        <!-- COMPANY LIST -->
+        <!-- ================================================= -->
 
         <div class="social-company-list">
 
@@ -403,7 +408,6 @@
 
                     </div>
 
-
                     <span class="dropdown-icon">
                         +
                     </span>
@@ -415,13 +419,13 @@
                 <div class="social-company-content">
 
 
-                    {% if ananta_garments_soc %}
+                    <!-- DATABASE DOCUMENTS -->
 
+                    {% if ananta_garments_soc %}
 
                         {% for item in ananta_garments_soc %}
 
                             <div class="social-document">
-
 
                                 <div class="document-info">
 
@@ -429,13 +433,11 @@
                                         PDF
                                     </span>
 
-
                                     <div>
 
                                         <h3>
                                             {{ item.title }}
                                         </h3>
-
 
                                         {% if item.social_type %}
 
@@ -450,7 +452,6 @@
                                 </div>
 
 
-
                                 {% if item.pdf %}
 
                                     <a
@@ -459,7 +460,6 @@
                                         rel="noopener noreferrer"
                                         class="document-button"
                                     >
-
                                         View PDF
 
                                         <span>
@@ -470,19 +470,369 @@
 
                                 {% endif %}
 
-
                             </div>
 
                         {% endfor %}
 
+                    {% endif %}
 
-                    {% else %}
 
-                        <div class="no-document">
-                            No social compliance documents available.
+
+                    <!-- ================================================= -->
+                    <!-- INTERNAL AUDIT 2018 -->
+                    <!-- ================================================= -->
+
+                    <div class="social-audit-heading">
+
+                        <span>
+                            INTERNAL AUDIT
+                        </span>
+
+                        <h3>
+                            2018
+                        </h3>
+
+                    </div>
+
+
+                    <div class="social-document">
+
+                        <div class="document-info">
+
+                            <span class="document-icon">
+                                PDF
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    Internal Audit Report 2018
+                                </h3>
+
+                                <span class="document-type">
+                                    Internal Audit · 2018
+                                </span>
+
+                            </div>
+
                         </div>
 
-                    {% endif %}
+
+                        <a
+                            href="#"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="document-button"
+                        >
+                            View PDF
+
+                            <span>
+                                ↗
+                            </span>
+
+                        </a>
+
+                    </div>
+
+
+
+                    <!-- ================================================= -->
+                    <!-- EXTERNAL AUDIT 2019 -->
+                    <!-- ================================================= -->
+
+                    <div class="social-audit-heading">
+
+                        <span>
+                            EXTERNAL AUDIT
+                        </span>
+
+                        <h3>
+                            2019
+                        </h3>
+
+                    </div>
+
+
+
+                    <!-- BSCI -->
+
+                    <div class="social-document">
+
+                        <div class="document-info">
+
+                            <span class="document-icon">
+                                PDF
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    BSCI Audit Report -
+                                    Ananta Garments Ltd.
+                                </h3>
+
+                                <span class="document-type">
+                                    External Audit · 2019
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <a
+                            href="{% static 'pdf/social/Garments/Audit/BSCI_Audit_Report_Ananta_Garments_Ltd.pdf' %}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="document-button"
+                        >
+                            View PDF
+
+                            <span>
+                                ↗
+                            </span>
+
+                        </a>
+
+                    </div>
+
+
+
+                    <!-- BWB GARMENTS -->
+
+                    <div class="social-document">
+
+                        <div class="document-info">
+
+                            <span class="document-icon">
+                                PDF
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    BWB Assessment Final Report -
+                                    Ananta Garments Ltd.
+                                </h3>
+
+                                <span class="document-type">
+                                    External Audit · 2019
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <a
+                            href="{% static 'pdf/social/Garments/Audit/BWB_Assessment_Final_report-En-Ban-Ananta_Garments_Ltd.-32869_1598764579.pdf' %}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="document-button"
+                        >
+                            View PDF
+
+                            <span>
+                                ↗
+                            </span>
+
+                        </a>
+
+                    </div>
+
+
+
+                    <!-- BWB SPORTSWEAR -->
+
+                    <div class="social-document">
+
+                        <div class="document-info">
+
+                            <span class="document-icon">
+                                PDF
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    BWB Assessment Final Report -
+                                    Ananta Sportswear Ltd.
+                                </h3>
+
+                                <span class="document-type">
+                                    External Audit · 2019
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <a
+                            href="{% static 'pdf/social/Garments/Audit/BWB_Assessment_Final_report-En-Ban-Ananta_Sportswear_Ltd-35628_1598764579.pdf' %}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="document-button"
+                        >
+                            View PDF
+
+                            <span>
+                                ↗
+                            </span>
+
+                        </a>
+
+                    </div>
+
+
+
+                    <!-- INTERNAL AUDIT 2019 -->
+
+                    <div class="social-document">
+
+                        <div class="document-info">
+
+                            <span class="document-icon">
+                                PDF
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    Internal Audit Report -
+                                    Ananta Garments Ltd.
+                                </h3>
+
+                                <span class="document-type">
+                                    Internal Audit · 2019
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <a
+                            href="{% static 'pdf/social/Garments/Audit/Internal_Audit_Report_Ananta_Garments_Ltd.pdf' %}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="document-button"
+                        >
+                            View PDF
+
+                            <span>
+                                ↗
+                            </span>
+
+                        </a>
+
+                    </div>
+
+
+
+                    <!-- ================================================= -->
+                    <!-- EXTERNAL AUDIT 2018 -->
+                    <!-- ================================================= -->
+
+                    <div class="social-audit-heading">
+
+                        <span>
+                            EXTERNAL AUDIT
+                        </span>
+
+                        <h3>
+                            2018
+                        </h3>
+
+                    </div>
+
+
+
+                    <!-- SMETA -->
+
+                    <div class="social-document">
+
+                        <div class="document-info">
+
+                            <span class="document-icon">
+                                PDF
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    Ananta Garments Ltd. -
+                                    Annual SMETA 4P Report
+                                </h3>
+
+                                <span class="document-type">
+                                    External Audit · 2018
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <a
+                            href="{% static 'pdf/social/Garments/Audit/A4701704_Ananta.pdf' %}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="document-button"
+                        >
+                            View PDF
+
+                            <span>
+                                ↗
+                            </span>
+
+                        </a>
+
+                    </div>
+
+
+
+                    <!-- WCA -->
+
+                    <div class="social-document">
+
+                        <div class="document-info">
+
+                            <span class="document-icon">
+                                PDF
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    WCA Assessment Report
+                                </h3>
+
+                                <span class="document-type">
+                                    External Audit · 2018
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <a
+                            href="{% static 'pdf/social/Garments/Audit/WCA_STD_2-462439-20181226174717-F_IAR_15579.pdf' %}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="document-button"
+                        >
+                            View PDF
+
+                            <span>
+                                ↗
+                            </span>
+
+                        </a>
+
+                    </div>
+
 
 
                 </div>
@@ -511,7 +861,6 @@
 
                     </div>
 
-
                     <span class="dropdown-icon">
                         +
                     </span>
@@ -523,13 +872,13 @@
                 <div class="social-company-content">
 
 
-                    {% if ananta_jeanswear_soc %}
+                    <!-- DATABASE DOCUMENTS -->
 
+                    {% if ananta_jeanswear_soc %}
 
                         {% for item in ananta_jeanswear_soc %}
 
                             <div class="social-document">
-
 
                                 <div class="document-info">
 
@@ -537,13 +886,11 @@
                                         PDF
                                     </span>
 
-
                                     <div>
 
                                         <h3>
                                             {{ item.title }}
                                         </h3>
-
 
                                         {% if item.social_type %}
 
@@ -558,7 +905,6 @@
                                 </div>
 
 
-
                                 {% if item.pdf %}
 
                                     <a
@@ -567,7 +913,6 @@
                                         rel="noopener noreferrer"
                                         class="document-button"
                                     >
-
                                         View PDF
 
                                         <span>
@@ -578,19 +923,368 @@
 
                                 {% endif %}
 
-
                             </div>
 
                         {% endfor %}
 
+                    {% endif %}
 
-                    {% else %}
 
-                        <div class="no-document">
-                            No social compliance documents available.
+
+                    <!-- ================================================= -->
+                    <!-- INTERNAL AUDIT 2019 -->
+                    <!-- ================================================= -->
+
+                    <div class="social-audit-heading">
+
+                        <span>
+                            INTERNAL AUDIT
+                        </span>
+
+                        <h3>
+                            2019
+                        </h3>
+
+                    </div>
+
+
+
+                    <div class="social-document">
+
+                        <div class="document-info">
+
+                            <span class="document-icon">
+                                PDF
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    Internal Audit Report & CAP
+                                </h3>
+
+                                <span class="document-type">
+                                    Internal Audit · 2019
+                                </span>
+
+                            </div>
+
                         </div>
 
-                    {% endif %}
+
+                        <a
+                            href="{% static 'pdf/social/jean/Audit/Internal_Audit_Report.pdf' %}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="document-button"
+                        >
+                            View PDF
+
+                            <span>
+                                ↗
+                            </span>
+
+                        </a>
+
+                    </div>
+
+
+
+                    <!-- ================================================= -->
+                    <!-- EXTERNAL AUDIT 2019 -->
+                    <!-- ================================================= -->
+
+                    <div class="social-audit-heading">
+
+                        <span>
+                            EXTERNAL AUDIT
+                        </span>
+
+                        <h3>
+                            2019
+                        </h3>
+
+                    </div>
+
+
+
+                    <!-- CERTIFICATE -->
+
+                    <div class="social-document">
+
+                        <div class="document-info">
+
+                            <span class="document-icon">
+                                PDF
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    Certificate Ananta Jeanswear Ltd.
+                                </h3>
+
+                                <span class="document-type">
+                                    External Audit · 2019
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <a
+                            href="{% static 'pdf/social/jean/Audit/Certificate_Ananta_Jeanswear_Ltd.pdf' %}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="document-button"
+                        >
+                            View PDF
+
+                            <span>
+                                ↗
+                            </span>
+
+                        </a>
+
+                    </div>
+
+
+
+                    <!-- INITIAL REPORT -->
+
+                    <div class="social-document">
+
+                        <div class="document-info">
+
+                            <span class="document-icon">
+                                PDF
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    Initial Report -
+                                    Ananta Jeanswear Ltd.
+                                </h3>
+
+                                <span class="document-type">
+                                    External Audit · 2019
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <a
+                            href="{% static 'pdf/social/jean/Audit/Initial_report-En-Ban-Ananta_Jeanswear_Ltd-38860.pdf' %}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="document-button"
+                        >
+                            View PDF
+
+                            <span>
+                                ↗
+                            </span>
+
+                        </a>
+
+                    </div>
+
+
+
+                    <!-- SEDEX -->
+
+                    <div class="social-document">
+
+                        <div class="document-info">
+
+                            <span class="document-icon">
+                                PDF
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    Sedex Audit Report -
+                                    17th November 2019
+                                </h3>
+
+                                <span class="document-type">
+                                    External Audit · 2019
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <a
+                            href="{% static 'pdf/social/jean/Audit/Sedex_audit_report_17th_November_2019_SMETA.pdf' %}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="document-button"
+                        >
+                            View PDF
+
+                            <span>
+                                ↗
+                            </span>
+
+                        </a>
+
+                    </div>
+
+
+
+                    <!-- SUMMARY -->
+
+                    <div class="social-document">
+
+                        <div class="document-info">
+
+                            <span class="document-icon">
+                                PDF
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    Summary Audit Report of
+                                    Ananta Jeanswear Ltd.
+                                </h3>
+
+                                <span class="document-type">
+                                    External Audit · 2019
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <a
+                            href="{% static 'pdf/social/jean/Audit/Summary_Audit_Report_of_Ananta_Jeanswear_Ltd.pdf' %}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="document-button"
+                        >
+                            View PDF
+
+                            <span>
+                                ↗
+                            </span>
+
+                        </a>
+
+                    </div>
+
+
+
+                    <!-- WCA 2020 REPORT -->
+
+                    <div class="social-document">
+
+                        <div class="document-info">
+
+                            <span class="document-icon">
+                                PDF
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    WCA Audit Report of AJL
+                                </h3>
+
+                                <span class="document-type">
+                                    External Audit · 2019 / 2020
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <a
+                            href="{% static 'pdf/social/jean/Audit/WCA_Audit_report_of_AJL-2020.pdf' %}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="document-button"
+                        >
+                            View PDF
+
+                            <span>
+                                ↗
+                            </span>
+
+                        </a>
+
+                    </div>
+
+
+
+                    <!-- ================================================= -->
+                    <!-- EXTERNAL AUDIT 2017 -->
+                    <!-- ================================================= -->
+
+                    <div class="social-audit-heading">
+
+                        <span>
+                            EXTERNAL AUDIT
+                        </span>
+
+                        <h3>
+                            2017
+                        </h3>
+
+                    </div>
+
+
+
+                    <!-- BSCI -->
+
+                    <div class="social-document">
+
+                        <div class="document-info">
+
+                            <span class="document-icon">
+                                PDF
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    BSCI Audit Summary Report
+                                </h3>
+
+                                <span class="document-type">
+                                    External Audit · 2017
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <a
+                            href="{% static 'pdf/social/jean/Audit/BSCI.pdf' %}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="document-button"
+                        >
+                            View PDF
+
+                            <span>
+                                ↗
+                            </span>
+
+                        </a>
+
+                    </div>
+
 
 
                 </div>
@@ -619,7 +1313,6 @@
 
                     </div>
 
-
                     <span class="dropdown-icon">
                         +
                     </span>
@@ -631,13 +1324,13 @@
                 <div class="social-company-content">
 
 
-                    {% if abm_fashion_soc %}
+                    <!-- DATABASE DOCUMENTS -->
 
+                    {% if abm_fashion_soc %}
 
                         {% for item in abm_fashion_soc %}
 
                             <div class="social-document">
-
 
                                 <div class="document-info">
 
@@ -645,13 +1338,11 @@
                                         PDF
                                     </span>
 
-
                                     <div>
 
                                         <h3>
                                             {{ item.title }}
                                         </h3>
-
 
                                         {% if item.social_type %}
 
@@ -666,7 +1357,6 @@
                                 </div>
 
 
-
                                 {% if item.pdf %}
 
                                     <a
@@ -675,7 +1365,6 @@
                                         rel="noopener noreferrer"
                                         class="document-button"
                                     >
-
                                         View PDF
 
                                         <span>
@@ -686,19 +1375,175 @@
 
                                 {% endif %}
 
-
                             </div>
 
                         {% endfor %}
 
+                    {% endif %}
 
-                    {% else %}
 
-                        <div class="no-document">
-                            No social compliance documents available.
+
+                    <!-- ================================================= -->
+                    <!-- INTERNAL AUDIT -->
+                    <!-- ================================================= -->
+
+                    <div class="social-audit-heading">
+
+                        <span>
+                            INTERNAL AUDIT
+                        </span>
+
+                        <h3>
+                            REPORT
+                        </h3>
+
+                    </div>
+
+
+
+                    <div class="social-document">
+
+                        <div class="document-info">
+
+                            <span class="document-icon">
+                                PDF
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    Internal Audit Report - ABM
+                                </h3>
+
+                                <span class="document-type">
+                                    Internal Audit
+                                </span>
+
+                            </div>
+
                         </div>
 
-                    {% endif %}
+
+                        <a
+                            href="{% static 'pdf/social/ABM/Audit/Internal_Audit_Report_2108-ABM.pdf' %}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="document-button"
+                        >
+                            View PDF
+
+                            <span>
+                                ↗
+                            </span>
+
+                        </a>
+
+                    </div>
+
+
+
+                    <!-- ================================================= -->
+                    <!-- EXTERNAL AUDIT -->
+                    <!-- ================================================= -->
+
+                    <div class="social-audit-heading">
+
+                        <span>
+                            EXTERNAL AUDIT
+                        </span>
+
+                        <h3>
+                            REPORTS
+                        </h3>
+
+                    </div>
+
+
+
+                    <!-- BSCI -->
+
+                    <div class="social-document">
+
+                        <div class="document-info">
+
+                            <span class="document-icon">
+                                PDF
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    BSCI Audit Report - ABM
+                                </h3>
+
+                                <span class="document-type">
+                                    External Audit
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <a
+                            href="{% static 'pdf/social/ABM/Audit/BSCI_Audit_Report-ABM.pdf' %}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="document-button"
+                        >
+                            View PDF
+
+                            <span>
+                                ↗
+                            </span>
+
+                        </a>
+
+                    </div>
+
+
+
+                    <!-- WCA -->
+
+                    <div class="social-document">
+
+                        <div class="document-info">
+
+                            <span class="document-icon">
+                                PDF
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    WCA Audit Report - ABM
+                                </h3>
+
+                                <span class="document-type">
+                                    External Audit
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <a
+                            href="{% static 'pdf/social/ABM/Audit/WCA_Audit_Report-ABM.pdf' %}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="document-button"
+                        >
+                            View PDF
+
+                            <span>
+                                ↗
+                            </span>
+
+                        </a>
+
+                    </div>
+
 
 
                 </div>
@@ -727,7 +1572,6 @@
 
                     </div>
 
-
                     <span class="dropdown-icon">
                         +
                     </span>
@@ -739,13 +1583,13 @@
                 <div class="social-company-content">
 
 
-                    {% if paradise_washing_soc %}
+                    <!-- DATABASE DOCUMENTS -->
 
+                    {% if paradise_washing_soc %}
 
                         {% for item in paradise_washing_soc %}
 
                             <div class="social-document">
-
 
                                 <div class="document-info">
 
@@ -753,13 +1597,11 @@
                                         PDF
                                     </span>
 
-
                                     <div>
 
                                         <h3>
                                             {{ item.title }}
                                         </h3>
-
 
                                         {% if item.social_type %}
 
@@ -774,7 +1616,6 @@
                                 </div>
 
 
-
                                 {% if item.pdf %}
 
                                     <a
@@ -783,7 +1624,6 @@
                                         rel="noopener noreferrer"
                                         class="document-button"
                                     >
-
                                         View PDF
 
                                         <span>
@@ -794,19 +1634,339 @@
 
                                 {% endif %}
 
-
                             </div>
 
                         {% endfor %}
 
+                    {% endif %}
 
-                    {% else %}
 
-                        <div class="no-document">
-                            No social compliance documents available.
+
+                    <!-- ================================================= -->
+                    <!-- INTERNAL AUDIT 2020 -->
+                    <!-- ================================================= -->
+
+                    <div class="social-audit-heading">
+
+                        <span>
+                            INTERNAL AUDIT
+                        </span>
+
+                        <h3>
+                            2020
+                        </h3>
+
+                    </div>
+
+
+
+                    <div class="social-document">
+
+                        <div class="document-info">
+
+                            <span class="document-icon">
+                                PDF
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    Internal Audit Report
+                                </h3>
+
+                                <span class="document-type">
+                                    Internal Audit · 2020
+                                </span>
+
+                            </div>
+
                         </div>
 
-                    {% endif %}
+
+                        <a
+                            href="{% static 'pdf/social/paradise/Audit/Internal_Audit_Report.pdf' %}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="document-button"
+                        >
+                            View PDF
+
+                            <span>
+                                ↗
+                            </span>
+
+                        </a>
+
+                    </div>
+
+
+
+                    <!-- ================================================= -->
+                    <!-- INTERNAL AUDIT 2018 -->
+                    <!-- ================================================= -->
+
+                    <div class="social-audit-heading">
+
+                        <span>
+                            INTERNAL AUDIT
+                        </span>
+
+                        <h3>
+                            2018
+                        </h3>
+
+                    </div>
+
+
+
+                    <div class="social-document">
+
+                        <div class="document-info">
+
+                            <span class="document-icon">
+                                PDF
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    Internal Audit Report August 2018
+                                </h3>
+
+                                <span class="document-type">
+                                    Internal Audit · 2018
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <a
+                            href="{% static 'pdf/social/paradise/Audit/Internal_Audit_Report_August_2018.pdf' %}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="document-button"
+                        >
+                            View PDF
+
+                            <span>
+                                ↗
+                            </span>
+
+                        </a>
+
+                    </div>
+
+
+
+                    <!-- ================================================= -->
+                    <!-- EXTERNAL AUDIT 2020 -->
+                    <!-- ================================================= -->
+
+                    <div class="social-audit-heading">
+
+                        <span>
+                            EXTERNAL AUDIT
+                        </span>
+
+                        <h3>
+                            2020
+                        </h3>
+
+                    </div>
+
+
+
+                    <!-- SEDEX -->
+
+                    <div class="social-document">
+
+                        <div class="document-info">
+
+                            <span class="document-icon">
+                                PDF
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    Sedex CAPR -
+                                    Paradise Washing Plant Ltd.
+                                </h3>
+
+                                <span class="document-type">
+                                    External Audit · 2020
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <a
+                            href="{% static 'pdf/social/paradise/Audit/2020ENZAA410540148capr_2_sets-Sedex(PWPL).pdf' %}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="document-button"
+                        >
+                            View PDF
+
+                            <span>
+                                ↗
+                            </span>
+
+                        </a>
+
+                    </div>
+
+
+
+                    <!-- FINAL REPORT -->
+
+                    <div class="social-document">
+
+                        <div class="document-info">
+
+                            <span class="document-icon">
+                                PDF
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    Final Report - Paradise Washing Plant Ltd.
+                                </h3>
+
+                                <span class="document-type">
+                                    External Audit · 2020
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <a
+                            href="{% static 'pdf/social/paradise/Audit/Final_report_C2-Asst_Report_Paradise_Washing_Plant_Ltd.-33667.pdf' %}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="document-button"
+                        >
+                            View PDF
+
+                            <span>
+                                ↗
+                            </span>
+
+                        </a>
+
+                    </div>
+
+
+
+                    <!-- WCA -->
+
+                    <div class="social-document">
+
+                        <div class="document-info">
+
+                            <span class="document-icon">
+                                PDF
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    WCA STD 2 Assessment Report
+                                </h3>
+
+                                <span class="document-type">
+                                    External Audit · 2020
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <a
+                            href="{% static 'pdf/social/paradise/Audit/WCA_STD_2-529464-20191205194629-F_IAR_119980.pdf' %}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="document-button"
+                        >
+                            View PDF
+
+                            <span>
+                                ↗
+                            </span>
+
+                        </a>
+
+                    </div>
+
+
+
+                    <!-- ================================================= -->
+                    <!-- EXTERNAL AUDIT 2019 -->
+                    <!-- ================================================= -->
+
+                    <div class="social-audit-heading">
+
+                        <span>
+                            EXTERNAL AUDIT
+                        </span>
+
+                        <h3>
+                            2019
+                        </h3>
+
+                    </div>
+
+
+
+                    <!-- SEDEX CAPR 2018 -->
+
+                    <div class="social-document">
+
+                        <div class="document-info">
+
+                            <span class="document-icon">
+                                PDF
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    Paradise Washing Sedex CAPR 2018
+                                </h3>
+
+                                <span class="document-type">
+                                    External Audit · 2019
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <a
+                            href="{% static 'pdf/social/paradise/Audit/Paradise_Washing_Sedex_CAPR_2018.pdf' %}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="document-button"
+                        >
+                            View PDF
+
+                            <span>
+                                ↗
+                            </span>
+
+                        </a>
+
+                    </div>
+
 
 
                 </div>
@@ -819,13 +1979,6 @@
     </div>
 
 </section>
-
-
-
-
-
-
-
 
 
 
@@ -862,7 +2015,11 @@
             </p>
 
 
+
             <div class="commitment-boxes">
+
+
+                <!-- BOX 01 -->
 
                 <div class="commitment-box">
 
@@ -882,6 +2039,9 @@
                 </div>
 
 
+
+                <!-- BOX 02 -->
+
                 <div class="commitment-box">
 
                     <span>
@@ -900,6 +2060,9 @@
                 </div>
 
 
+
+                <!-- BOX 03 -->
+
                 <div class="commitment-box">
 
                     <span>
@@ -917,6 +2080,7 @@
 
                 </div>
 
+
             </div>
 
         </div>
@@ -924,10 +2088,6 @@
     </div>
 
 </section>
-
-
-
-
 
 
 

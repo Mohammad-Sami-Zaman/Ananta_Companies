@@ -1,220 +1,449 @@
-/* ========================================================= */
-/* SOCIAL PAGE */
-/* ========================================================= */
+/* =========================================================
+   ANANTA GROUP
+   SOCIAL RESPONSIBILITY
+   ========================================================= */
 
 
-/* ========================================================= */
-/* HERO */
-/* ========================================================= */
+/* =========================================================
+   BRAND VARIABLES
+   ========================================================= */
+
+:root {
+    --primary-color: #3B7092;
+    --light-color: #F3F7FA;
+    --white: #FFFFFF;
+    --dark: #1F2933;
+    --text-color: #4B5563;
+    --border-color: #DCE6EC;
+    --section-padding: 80px 0;
+    --transition: 0.3s ease;
+}
+
+
+/* =========================================================
+   GLOBAL
+   ========================================================= */
+
+.social-hero,
+.social-goal-objectives,
+.social-responsibility,
+.social-documents,
+.social-commitment,
+.social-cta {
+    box-sizing: border-box;
+}
+
+.social-hero *,
+.social-goal-objectives *,
+.social-responsibility *,
+.social-documents *,
+.social-commitment *,
+.social-cta * {
+    box-sizing: border-box;
+}
+
+.social-container {
+    width: 90%;
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+
+/* =========================================================
+   SOCIAL RESPONSIBILITY HERO
+   ========================================================= */
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
 
 .social-hero {
+
     position: relative;
 
-    min-height: 430px;
+    width: 100%;
+
+    min-height: 460px;
 
     display: flex;
+
     align-items: center;
+
     justify-content: center;
 
-    padding: 80px 20px;
+    padding: 80px 30px;
 
     background: var(--primary-color);
 
     overflow: hidden;
 
-    text-align: center;
 }
 
 
-/* Decorative shapes */
+/* =========================================================
+   DECORATIVE CIRCLE - TOP RIGHT
+   ========================================================= */
 
 .social-hero::before {
+
     content: "";
 
     position: absolute;
 
-    width: 420px;
-    height: 420px;
+    width: 450px;
+    height: 450px;
 
-    top: -220px;
-    right: -120px;
-
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.14);
 
     border-radius: 50%;
+
+    right: -180px;
+    top: -220px;
+
 }
 
 
+/* =========================================================
+   DECORATIVE CIRCLE - BOTTOM LEFT
+   ========================================================= */
+
 .social-hero::after {
+
     content: "";
 
     position: absolute;
 
-    width: 300px;
-    height: 300px;
-
-    bottom: -180px;
-    left: -100px;
+    width: 330px;
+    height: 330px;
 
     border: 1px solid rgba(255, 255, 255, 0.10);
 
     border-radius: 50%;
+
+    left: -150px;
+    bottom: -190px;
+
 }
 
 
-/* Hero content */
+/* =========================================================
+   HERO CONTENT
+   ========================================================= */
 
 .social-hero-content {
+
     position: relative;
 
     z-index: 2;
 
-    max-width: 850px;
+    width: min(850px, 90%);
 
-    margin: auto;
+    margin: 0 auto;
+
+    text-align: center;
+
+    color: var(--white);
+
 }
 
+
+/* =========================================================
+   HERO LABEL
+   ========================================================= */
 
 .social-label {
+
     display: inline-block;
 
-    margin-bottom: 15px;
+    margin-bottom: 14px;
 
-    color: rgba(255, 255, 255, 0.8);
+    color: var(--white);
 
     font-size: 13px;
+
     font-weight: 700;
 
-    letter-spacing: 2.5px;
+    letter-spacing: 3px;
+
+    line-height: 1.2;
+
+    text-transform: uppercase;
+
 }
 
 
-.social-hero h1 {
+/* =========================================================
+   HERO TITLE
+   ========================================================= */
+
+.social-hero-content h1 {
+
     margin: 0;
 
     color: var(--white);
 
-    font-size: 58px;
-    font-weight: 700;
+    font-size: clamp(42px, 6vw, 70px);
 
     line-height: 1.1;
+
+    font-weight: 700;
+
 }
 
 
+/* =========================================================
+   HERO LINE
+   ========================================================= */
+
 .social-hero-line {
+
     width: 65px;
+
     height: 3px;
 
     margin: 22px auto;
 
     background: var(--white);
+
 }
 
 
-.social-hero p {
-    max-width: 700px;
+/* =========================================================
+   HERO DESCRIPTION
+   ========================================================= */
 
-    margin: auto;
+.social-hero-content p {
 
-    color: rgba(255, 255, 255, 0.9);
+    max-width: 680px;
+
+    margin: 0 auto;
+
+    color: rgba(255, 255, 255, 0.90);
 
     font-size: 16px;
 
     line-height: 1.8;
+
 }
 
 
+/* =========================================================
+   TABLET / MOBILE
+   ========================================================= */
 
-/* ========================================================= */
-/* COMMON CONTAINER */
-/* ========================================================= */
+@media (max-width: 768px) {
 
-.social-container {
-    width: min(1180px, calc(100% - 40px));
+    .social-hero {
 
-    margin: 0 auto;
+        min-height: 400px;
+
+        padding: 75px 25px;
+
+    }
+
+
+    /* -----------------------------------------------------
+       TOP RIGHT CIRCLE
+       ----------------------------------------------------- */
+
+    .social-hero::before {
+
+        width: 350px;
+        height: 350px;
+
+        right: -190px;
+        top: -180px;
+
+    }
+
+
+    /* -----------------------------------------------------
+       BOTTOM LEFT CIRCLE
+       ----------------------------------------------------- */
+
+    .social-hero::after {
+
+        width: 260px;
+        height: 260px;
+
+        left: -140px;
+        bottom: -150px;
+
+    }
+
+
+    /* -----------------------------------------------------
+       HERO CONTENT
+       ----------------------------------------------------- */
+
+    .social-hero-content {
+
+        width: 90%;
+
+    }
+
+
+    /* -----------------------------------------------------
+       LABEL
+       ----------------------------------------------------- */
+
+    .social-label {
+
+        margin-bottom: 14px;
+
+        font-size: 11px;
+
+        letter-spacing: 2.5px;
+
+    }
+
+
+    /* -----------------------------------------------------
+       TITLE
+       ----------------------------------------------------- */
+
+    .social-hero-content h1 {
+
+        font-size: 42px;
+
+        line-height: 1.15;
+
+    }
+
+
+    /* -----------------------------------------------------
+       LINE
+       ----------------------------------------------------- */
+
+    .social-hero-line {
+
+        width: 55px;
+
+        height: 3px;
+
+        margin: 20px auto;
+
+    }
+
+
+    /* -----------------------------------------------------
+       DESCRIPTION
+       ----------------------------------------------------- */
+
+    .social-hero-content p {
+
+        font-size: 14px;
+
+        line-height: 1.8;
+
+    }
+
 }
 
 
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
 
-/* ========================================================= */
-/* GOAL */
-/* ========================================================= */
+@media (max-width: 480px) {
 
-.social-goal {
-    padding: var(--section-padding);
+    .social-hero {
 
-    background: var(--white);
+        min-height: 370px;
+
+        padding: 65px 20px;
+
+    }
+
+
+    /* -----------------------------------------------------
+       TOP RIGHT CIRCLE
+       ----------------------------------------------------- */
+
+    .social-hero::before {
+
+        width: 280px;
+        height: 280px;
+
+        right: -160px;
+        top: -150px;
+
+    }
+
+
+    /* -----------------------------------------------------
+       BOTTOM LEFT CIRCLE
+       ----------------------------------------------------- */
+
+    .social-hero::after {
+
+        width: 220px;
+        height: 220px;
+
+        left: -120px;
+        bottom: -130px;
+
+    }
+
+
+    /* -----------------------------------------------------
+       LABEL
+       ----------------------------------------------------- */
+
+    .social-label {
+
+        font-size: 10px;
+
+        letter-spacing: 2px;
+
+    }
+
+
+    /* -----------------------------------------------------
+       TITLE
+       ----------------------------------------------------- */
+
+    .social-hero-content h1 {
+
+        font-size: 34px;
+
+        line-height: 1.18;
+
+    }
+
+
+    /* -----------------------------------------------------
+       LINE
+       ----------------------------------------------------- */
+
+    .social-hero-line {
+
+        width: 50px;
+
+        margin: 18px auto;
+
+    }
+
+
+    /* -----------------------------------------------------
+       DESCRIPTION
+       ----------------------------------------------------- */
+
+    .social-hero-content p {
+
+        font-size: 13px;
+
+        line-height: 1.75;
+
+    }
+
 }
 
 
-.social-section-heading {
-    text-align: center;
-
-    max-width: 850px;
-
-    margin: 0 auto 40px;
-}
-
-
-.social-section-heading span {
-    display: block;
-
-    margin-bottom: 12px;
-
-    color: var(--primary-color);
-
-    font-size: 13px;
-    font-weight: 700;
-
-    letter-spacing: 2px;
-}
-
-
-.social-section-heading h2 {
-    margin: 0;
-
-    color: var(--dark);
-
-    font-size: 38px;
-    line-height: 1.25;
-}
-
-
-.social-section-heading .heading-line {
-    width: 60px;
-    height: 3px;
-
-    margin: 20px auto;
-
-    background: var(--primary-color);
-}
-
-
-.social-goal-content {
-    max-width: 900px;
-
-    margin: auto;
-
-    text-align: center;
-}
-
-
-.social-goal-content p {
-    margin: 0;
-
-    color: var(--text-color);
-
-    font-size: 17px;
-
-    line-height: 1.9;
-}
-
-
-
-/* ========================================================= */
-/* SOCIAL GOAL & OBJECTIVES */
-/* ========================================================= */
+/* =========================================================
+   SOCIAL GOAL & OBJECTIVES
+   ========================================================= */
 
 .social-goal-objectives {
     position: relative;
@@ -227,9 +456,9 @@
 }
 
 
-/* ========================================================= */
-/* TOP GOAL HEADER */
-/* ========================================================= */
+/* ---------------------------------------------------------
+   GOAL HEADER
+   --------------------------------------------------------- */
 
 .social-goal-header {
     display: grid;
@@ -246,9 +475,9 @@
 }
 
 
-/* ========================================================= */
-/* GOAL LABEL */
-/* ========================================================= */
+/* ---------------------------------------------------------
+   GOAL LABEL
+   --------------------------------------------------------- */
 
 .social-goal-label {
     position: relative;
@@ -258,12 +487,10 @@
     color: var(--primary-color);
 
     font-size: 12px;
-
     font-weight: 700;
 
     letter-spacing: 2px;
 }
-
 
 .social-goal-label::before {
     content: "";
@@ -281,9 +508,9 @@
 }
 
 
-/* ========================================================= */
-/* GOAL HEADING */
-/* ========================================================= */
+/* ---------------------------------------------------------
+   GOAL HEADING
+   --------------------------------------------------------- */
 
 .social-goal-heading h2 {
     margin: 0;
@@ -291,7 +518,6 @@
     color: var(--dark);
 
     font-size: 42px;
-
     font-weight: 600;
 
     line-height: 1.2;
@@ -299,20 +525,18 @@
     letter-spacing: -1px;
 }
 
-
 .social-goal-heading h2 span {
     color: var(--primary-color);
 }
 
 
-/* ========================================================= */
-/* GOAL DESCRIPTION */
-/* ========================================================= */
+/* ---------------------------------------------------------
+   GOAL DESCRIPTION
+   --------------------------------------------------------- */
 
 .social-goal-description {
     padding-top: 5px;
 }
-
 
 .social-goal-description p {
     margin: 0;
@@ -325,10 +549,9 @@
 }
 
 
-
-/* ========================================================= */
-/* OBJECTIVES AREA */
-/* ========================================================= */
+/* =========================================================
+   OBJECTIVES AREA
+   ========================================================= */
 
 .social-objectives-area {
     display: grid;
@@ -341,14 +564,13 @@
 }
 
 
-/* ========================================================= */
-/* OBJECTIVES INTRO */
-/* ========================================================= */
+/* ---------------------------------------------------------
+   OBJECTIVES INTRO
+   --------------------------------------------------------- */
 
 .social-objectives-intro {
     position: relative;
 }
-
 
 .social-objectives-intro > span {
     display: block;
@@ -358,12 +580,10 @@
     color: var(--primary-color);
 
     font-size: 12px;
-
     font-weight: 700;
 
     letter-spacing: 2px;
 }
-
 
 .social-objectives-intro h3 {
     margin: 0;
@@ -371,12 +591,10 @@
     color: var(--dark);
 
     font-size: 34px;
-
     font-weight: 600;
 
     line-height: 1.25;
 }
-
 
 .objectives-intro-line {
     width: 55px;
@@ -386,7 +604,6 @@
 
     background: var(--primary-color);
 }
-
 
 .social-objectives-intro p {
     margin: 0;
@@ -399,20 +616,13 @@
 }
 
 
-
-/* ========================================================= */
-/* OBJECTIVE LIST */
-/* ========================================================= */
+/* =========================================================
+   OBJECTIVES LIST
+   ========================================================= */
 
 .social-objectives-list {
     border-top: 1px solid var(--border-color);
 }
-
-
-
-/* ========================================================= */
-/* OBJECTIVE ROW */
-/* ========================================================= */
 
 .social-objective-row {
     display: grid;
@@ -432,7 +642,6 @@
     transition: var(--transition);
 }
 
-
 .social-objective-row:hover {
     padding-left: 18px;
 
@@ -440,15 +649,14 @@
 }
 
 
-/* ========================================================= */
-/* NUMBER */
-/* ========================================================= */
+/* ---------------------------------------------------------
+   OBJECTIVE NUMBER
+   --------------------------------------------------------- */
 
 .objective-row-number {
     display: flex;
 
     align-items: center;
-
     justify-content: center;
 
     width: 52px;
@@ -461,7 +669,6 @@
     border: 1px solid var(--border-color);
 
     font-size: 12px;
-
     font-weight: 700;
 
     letter-spacing: 1px;
@@ -469,20 +676,18 @@
     transition: var(--transition);
 }
 
-
 .social-objective-row:hover .objective-row-number {
+    color: var(--white);
+
     background: var(--primary-color);
 
     border-color: var(--primary-color);
-
-    color: var(--white);
 }
 
 
-
-/* ========================================================= */
-/* CONTENT */
-/* ========================================================= */
+/* ---------------------------------------------------------
+   OBJECTIVE CONTENT
+   --------------------------------------------------------- */
 
 .objective-row-content h3 {
     margin: 0 0 8px;
@@ -490,10 +695,8 @@
     color: var(--dark);
 
     font-size: 19px;
-
     font-weight: 600;
 }
-
 
 .objective-row-content p {
     max-width: 680px;
@@ -508,16 +711,14 @@
 }
 
 
-
-/* ========================================================= */
-/* ARROW */
-/* ========================================================= */
+/* ---------------------------------------------------------
+   OBJECTIVE ARROW
+   --------------------------------------------------------- */
 
 .objective-row-arrow {
     display: flex;
 
     align-items: center;
-
     justify-content: center;
 
     width: 38px;
@@ -532,22 +733,20 @@
     transition: var(--transition);
 }
 
-
 .social-objective-row:hover .objective-row-arrow {
+    color: var(--white);
+
     background: var(--primary-color);
 
     border-color: var(--primary-color);
-
-    color: var(--white);
 
     transform: translate(3px, -3px);
 }
 
 
-
-/* ========================================================= */
-/* SUBTLE BACKGROUND DETAIL */
-/* ========================================================= */
+/* =========================================================
+   LARGE BACKGROUND WORD
+   ========================================================= */
 
 .social-goal-objectives::after {
     content: "SOCIAL";
@@ -560,7 +759,6 @@
     color: rgba(59, 112, 146, 0.035);
 
     font-size: 150px;
-
     font-weight: 800;
 
     letter-spacing: 10px;
@@ -569,195 +767,50 @@
 }
 
 
-
-/* ========================================================= */
-/* TABLET */
-/* ========================================================= */
-
-@media (max-width: 1000px) {
-
-    .social-goal-header {
-        grid-template-columns: 150px 1fr;
-
-        gap: 35px;
-    }
-
-
-    .social-goal-description {
-        grid-column: 2;
-    }
-
-
-    .social-objectives-area {
-        grid-template-columns: 250px 1fr;
-
-        gap: 50px;
-    }
-
-}
-
-
-
-/* ========================================================= */
-/* MOBILE */
-/* ========================================================= */
-
-@media (max-width: 768px) {
-
-    .social-goal-objectives {
-        padding: 75px 0;
-    }
-
-
-    .social-goal-header {
-        display: block;
-
-        padding-bottom: 55px;
-    }
-
-
-    .social-goal-label {
-        margin-bottom: 25px;
-    }
-
-
-    .social-goal-heading h2 {
-        font-size: 34px;
-    }
-
-
-    .social-goal-description {
-        margin-top: 25px;
-    }
-
-
-    .social-objectives-area {
-        display: block;
-
-        padding-top: 60px;
-    }
-
-
-    .social-objectives-intro {
-        margin-bottom: 45px;
-    }
-
-
-    .social-objectives-intro h3 {
-        font-size: 30px;
-    }
-
-
-    .social-objective-row {
-        grid-template-columns: 55px 1fr 35px;
-
-        gap: 18px;
-
-        min-height: auto;
-
-        padding: 25px 0;
-    }
-
-
-    .objective-row-number {
-        width: 45px;
-        height: 45px;
-    }
-
-
-    .objective-row-content h3 {
-        font-size: 17px;
-    }
-
-
-    .objective-row-content p {
-        font-size: 13px;
-    }
-
-
-    .objective-row-arrow {
-        width: 32px;
-        height: 32px;
-
-        font-size: 14px;
-    }
-
-}
-
-
-
-/* ========================================================= */
-/* SMALL MOBILE */
-/* ========================================================= */
-
-@media (max-width: 480px) {
-
-    .social-goal-heading h2 {
-        font-size: 29px;
-    }
-
-
-    .social-objectives-intro h3 {
-        font-size: 27px;
-    }
-
-
-    .social-objective-row {
-        grid-template-columns: 45px 1fr;
-    }
-
-
-    .objective-row-arrow {
-        display: none;
-    }
-
-
-    .objective-row-number {
-        width: 40px;
-        height: 40px;
-
-        font-size: 11px;
-    }
-
-}
-
-
-
-/* ========================================================= */
-/* RESPONSIBILITY */
-/* ========================================================= */
+/* =========================================================
+   RESPONSIBLE BUSINESS
+   ========================================================= */
 
 .social-responsibility {
-    padding: var(--section-padding);
+    padding: 110px 0;
 
-    background: var(--border-color);
+    background: var(--light-color);
 }
-
 
 .social-responsibility-content {
     display: grid;
 
-    grid-template-columns: 1fr 340px;
+    grid-template-columns:
+        minmax(0, 1.7fr)
+        minmax(280px, 0.7fr);
 
-    gap: 70px;
+    gap: 100px;
 
-    align-items: center;
+    align-items: start;
 }
 
 
-.social-small-label {
-    display: inline-block;
+/* ---------------------------------------------------------
+   SMALL LABEL
+   --------------------------------------------------------- */
 
-    margin-bottom: 15px;
+.social-small-label {
+    display: block;
+
+    margin-bottom: 18px;
 
     color: var(--primary-color);
 
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
 
     letter-spacing: 2px;
 }
 
+
+/* ---------------------------------------------------------
+   RESPONSIBILITY HEADING
+   --------------------------------------------------------- */
 
 .social-responsibility-main h2 {
     max-width: 750px;
@@ -766,24 +819,35 @@
 
     color: var(--dark);
 
-    font-size: 40px;
+    font-size: 42px;
+    font-weight: 600;
 
-    line-height: 1.25;
+    line-height: 1.2;
 }
 
+
+/* ---------------------------------------------------------
+   CONTENT LINE
+   --------------------------------------------------------- */
 
 .social-content-line {
     width: 60px;
     height: 3px;
 
-    margin: 20px 0 25px;
+    margin: 28px 0 30px;
 
     background: var(--primary-color);
 }
 
 
+/* ---------------------------------------------------------
+   RESPONSIBILITY TEXT
+   --------------------------------------------------------- */
+
 .social-responsibility-main p {
-    margin: 0 0 20px;
+    max-width: 820px;
+
+    margin: 0 0 22px;
 
     color: var(--text-color);
 
@@ -793,181 +857,74 @@
 }
 
 
-.social-responsibility-main p:last-child {
-    margin-bottom: 0;
-}
-
-
-
-/* ========================================================= */
-/* HIGHLIGHT */
-/* ========================================================= */
+/* =========================================================
+   SOCIAL HIGHLIGHT
+   ========================================================= */
 
 .social-highlight {
-    padding: 40px 32px;
+    position: relative;
+
+    padding: 45px 40px;
 
     background: var(--primary-color);
 
-    color: var(--white);
+    overflow: hidden;
 }
 
+.social-highlight::after {
+    content: "01";
+
+    position: absolute;
+
+    right: -20px;
+    bottom: -50px;
+
+    color: rgba(255, 255, 255, 0.08);
+
+    font-size: 150px;
+    font-weight: 800;
+
+    line-height: 1;
+
+    pointer-events: none;
+}
 
 .social-highlight-number {
-    margin-bottom: 30px;
+    position: relative;
 
-    color: rgba(255, 255, 255, 0.45);
+    z-index: 1;
 
-    font-size: 45px;
-    font-weight: 700;
-}
+    margin-bottom: 35px;
 
+    color: rgba(255, 255, 255, 0.65);
 
-.social-highlight h3 {
-    margin: 0 0 15px;
-
-    color: var(--white);
-
-    font-size: 23px;
-}
-
-
-.social-highlight p {
-    margin: 0;
-
-    color: rgba(255, 255, 255, 0.85);
-
-    font-size: 14px;
-
-    line-height: 1.8;
-}
-
-
-
-/* ========================================================= */
-/* COMMITMENT */
-/* ========================================================= */
-
-.social-commitment {
-    padding: var(--section-padding);
-
-    background: var(--light-color);
-}
-
-
-.commitment-wrapper {
-    max-width: 1000px;
-
-    margin: auto;
-
-    text-align: center;
-}
-
-
-.commitment-label {
-    color: var(--primary-color);
-
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
 
     letter-spacing: 2px;
 }
 
+.social-highlight h3 {
+    position: relative;
 
-.commitment-wrapper h2 {
-    margin: 12px 0 0;
+    z-index: 1;
 
-    color: var(--dark);
+    margin: 0 0 18px;
 
-    font-size: 38px;
+    color: var(--white);
 
-    line-height: 1.3;
+    font-size: 27px;
+    font-weight: 600;
 }
 
+.social-highlight p {
+    position: relative;
 
-.commitment-line {
-    width: 60px;
-    height: 3px;
+    z-index: 1;
 
-    margin: 20px auto;
-    
-    background: var(--primary-color);
-}
-
-
-.commitment-wrapper > p {
-    max-width: 800px;
-
-    margin: 0 auto 45px;
-
-    color: var(--text-color);
-
-    font-size: 16px;
-
-    line-height: 1.9;
-}
-
-
-
-/* ========================================================= */
-/* COMMITMENT BOXES */
-/* ========================================================= */
-
-.commitment-boxes {
-    display: grid;
-
-    grid-template-columns: repeat(3, 1fr);
-
-    gap: 20px;
-
-    text-align: left;
-}
-
-
-.commitment-box {
-    padding: 30px;
-
-    background: var(--white);
-
-    border: 1px solid var(--border-color);
-
-    transition: var(--transition);
-}
-
-
-.commitment-box:hover {
-    border-color: var(--primary-color);
-
-    transform: translateY(-5px);
-}
-
-
-.commitment-box > span {
-    display: block;
-
-    margin-bottom: 18px;
-
-    color: var(--primary-color);
-
-    font-size: 13px;
-    font-weight: 700;
-
-    letter-spacing: 1px;
-}
-
-
-.commitment-box h3 {
-    margin: 0 0 12px;
-
-    color: var(--dark);
-
-    font-size: 18px;
-}
-
-
-.commitment-box p {
     margin: 0;
 
-    color: var(--text-color);
+    color: rgba(255, 255, 255, 0.82);
 
     font-size: 14px;
 
@@ -975,154 +932,143 @@
 }
 
 
-
-/* ========================================================= */
-/* SOCIAL DOCUMENTS */
-/* ========================================================= */
+/* =========================================================
+   SOCIAL DOCUMENTS
+   ========================================================= */
 
 .social-documents {
-    padding: var(--section-padding);
+    padding: 110px 0;
 
     background: var(--white);
 }
 
+
+/* ---------------------------------------------------------
+   DOCUMENT SECTION HEADING
+   --------------------------------------------------------- */
 
 .social-documents-heading {
     max-width: 850px;
 
-    margin: 0 auto 55px;
+    margin: 0 auto 65px;
 
     text-align: center;
 }
 
-
-.social-documents-heading span {
-    display: inline-block;
-
-    margin-bottom: 12px;
-
+.social-documents-heading > span {
     color: var(--primary-color);
 
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
 
     letter-spacing: 2px;
 }
 
-
 .social-documents-heading h2 {
-    margin: 0;
+    margin: 15px 0 20px;
 
     color: var(--dark);
 
-    font-size: 38px;
+    font-size: 40px;
+    font-weight: 600;
 
-    line-height: 1.2;
+    line-height: 1.25;
 }
-
 
 .social-documents-heading .heading-line {
     width: 60px;
     height: 3px;
 
-    margin: 20px auto;
+    margin: 0 auto 22px;
 
     background: var(--primary-color);
 }
 
-
 .social-documents-heading p {
-    max-width: 700px;
+    max-width: 650px;
 
-    margin: auto;
+    margin: 0 auto;
 
     color: var(--text-color);
 
-    font-size: 16px;
+    font-size: 14px;
 
     line-height: 1.8;
 }
 
 
-
-/* ========================================================= */
-/* COMPANY LIST */
-/* ========================================================= */
+/* =========================================================
+   COMPANY LIST
+   ========================================================= */
 
 .social-company-list {
-    max-width: 1000px;
+    max-width: 1050px;
 
-    margin: auto;
-
-    display: flex;
-
-    flex-direction: column;
-
-    gap: 14px;
+    margin: 0 auto;
 }
 
-
-
-/* ========================================================= */
-/* COMPANY DROPDOWN */
-/* ========================================================= */
-
 .social-company {
-    width: 100%;
+    margin-bottom: 18px;
 
     background: var(--white);
 
     border: 1px solid var(--border-color);
+}
 
-    transition: var(--transition);
+.social-company:last-child {
+    margin-bottom: 0;
 }
 
 
-.social-company:hover {
-    border-color: var(--primary-color);
-}
-
-
-
-/* ========================================================= */
-/* COMPANY BUTTON */
-/* ========================================================= */
+/* =========================================================
+   COMPANY SUMMARY
+   ========================================================= */
 
 .social-company-button {
     display: flex;
 
     align-items: center;
-
     justify-content: space-between;
 
-    width: 100%;
+    min-height: 88px;
 
-    padding: 22px 28px;
+    padding: 0 30px;
+
+    color: var(--dark);
+
+    background: var(--white);
 
     cursor: pointer;
 
     list-style: none;
 
-    background: var(--white);
-
     transition: var(--transition);
 }
-
 
 .social-company-button::-webkit-details-marker {
     display: none;
 }
 
-
 .social-company-button::marker {
     display: none;
 }
 
+.social-company-button:hover {
+    color: var(--primary-color);
+
+    background: var(--light-color);
+}
+
+.social-company[open] > .social-company-button {
+    color: var(--white);
+
+    background: var(--primary-color);
+}
 
 
-/* ========================================================= */
-/* COMPANY LEFT */
-/* ========================================================= */
+/* ---------------------------------------------------------
+   COMPANY LEFT SIDE
+   --------------------------------------------------------- */
 
 .company-button-left {
     display: flex;
@@ -1130,29 +1076,33 @@
     align-items: center;
 
     gap: 22px;
+
+    min-width: 0;
 }
 
+
+/* ---------------------------------------------------------
+   COMPANY NUMBER
+   --------------------------------------------------------- */
 
 .company-number {
     display: flex;
 
     align-items: center;
-
     justify-content: center;
 
-    width: 45px;
-    height: 45px;
+    flex: 0 0 auto;
 
-    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+
+    color: var(--primary-color);
 
     background: var(--light-color);
 
     border: 1px solid var(--border-color);
 
-    color: var(--primary-color);
-
-    font-size: 13px;
-
+    font-size: 11px;
     font-weight: 700;
 
     letter-spacing: 1px;
@@ -1160,128 +1110,148 @@
     transition: var(--transition);
 }
 
+.social-company[open] .company-number {
+    color: var(--primary-color);
 
-.company-name {
-    color: var(--dark);
+    background: var(--white);
 
-    font-size: 18px;
-
-    font-weight: 600;
-
-    transition: var(--transition);
+    border-color: var(--white);
 }
 
 
+/* ---------------------------------------------------------
+   COMPANY NAME
+   --------------------------------------------------------- */
 
-/* ========================================================= */
-/* DROPDOWN ICON */
-/* ========================================================= */
+.company-name {
+    font-size: 17px;
+    font-weight: 600;
+
+    letter-spacing: 0.2px;
+}
+
+
+/* ---------------------------------------------------------
+   DROPDOWN ICON
+   --------------------------------------------------------- */
 
 .dropdown-icon {
     display: flex;
 
     align-items: center;
-
     justify-content: center;
 
-    width: 38px;
-    height: 38px;
+    flex: 0 0 auto;
 
-    border: 1px solid var(--border-color);
+    width: 36px;
+    height: 36px;
 
-    color: var(--primary-color);
+    border: 1px solid currentColor;
 
-    font-size: 25px;
+    font-size: 21px;
+    font-weight: 300;
 
-    line-height: 1;
-
-    transition: var(--transition);
+    transition: transform 0.3s ease;
 }
-
-
-
-/* ========================================================= */
-/* OPEN DROPDOWN */
-/* ========================================================= */
-
-.social-company[open] {
-    border-color: var(--primary-color);
-}
-
-
-.social-company[open] .social-company-button {
-    background: var(--primary-color);
-}
-
-
-.social-company[open] .company-name {
-    color: var(--white);
-}
-
-
-.social-company[open] .company-number {
-    background: rgba(255, 255, 255, 0.15);
-
-    border-color: rgba(255, 255, 255, 0.35);
-
-    color: var(--white);
-}
-
 
 .social-company[open] .dropdown-icon {
-    background: var(--white);
-
-    border-color: var(--white);
-
-    color: var(--primary-color);
-
     transform: rotate(45deg);
 }
 
 
-
-/* ========================================================= */
-/* COMPANY CONTENT */
-/* ========================================================= */
+/* =========================================================
+   COMPANY CONTENT
+   ========================================================= */
 
 .social-company-content {
-    padding: 10px 28px 25px;
+    padding: 30px;
 
-    background: var(--white);
+    background: var(--light-color);
 
     border-top: 1px solid var(--border-color);
 }
 
 
+/* =========================================================
+   AUDIT HEADING
+   ========================================================= */
 
-/* ========================================================= */
-/* DOCUMENT */
-/* ========================================================= */
+.social-audit-heading {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin: 25px 0 12px;
+
+    padding-bottom: 10px;
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.social-audit-heading:first-child {
+    margin-top: 0;
+}
+
+.social-audit-heading span {
+    color: var(--primary-color);
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 1.8px;
+
+    white-space: nowrap;
+}
+
+.social-audit-heading h3 {
+    margin: 0;
+
+    color: var(--dark);
+
+    font-size: 16px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   SOCIAL DOCUMENT
+   ========================================================= */
 
 .social-document {
     display: flex;
 
     align-items: center;
-
     justify-content: space-between;
 
     gap: 30px;
 
-    padding: 22px 0;
+    margin-bottom: 10px;
 
-    border-bottom: 1px solid var(--border-color);
+    padding: 20px 22px;
+
+    background: var(--white);
+
+    border: 1px solid var(--border-color);
+
+    transition: var(--transition);
 }
-
 
 .social-document:last-child {
-    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.social-document:hover {
+    border-color: var(--primary-color);
+
+    transform: translateX(5px);
 }
 
 
-
-/* ========================================================= */
-/* DOCUMENT INFO */
-/* ========================================================= */
+/* ---------------------------------------------------------
+   DOCUMENT INFORMATION
+   --------------------------------------------------------- */
 
 .document-info {
     display: flex;
@@ -1293,296 +1263,639 @@
     min-width: 0;
 }
 
-
 .document-icon {
     display: flex;
 
     align-items: center;
-
     justify-content: center;
 
-    width: 50px;
-    height: 50px;
+    flex: 0 0 auto;
 
-    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+
+    color: var(--primary-color);
 
     background: var(--light-color);
 
     border: 1px solid var(--border-color);
 
-    color: var(--primary-color);
-
-    font-size: 11px;
-
+    font-size: 10px;
     font-weight: 800;
 
     letter-spacing: 1px;
 }
-
 
 .document-info h3 {
     margin: 0 0 5px;
 
     color: var(--dark);
 
-    font-size: 16px;
-
+    font-size: 14px;
     font-weight: 600;
-}
 
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
 
 .document-type {
     color: var(--text-color);
 
-    font-size: 12px;
+    font-size: 11px;
+
+    line-height: 1.5;
 }
 
 
-
-/* ========================================================= */
-/* PDF BUTTON */
-/* ========================================================= */
+/* =========================================================
+   DOCUMENT BUTTON
+   ========================================================= */
 
 .document-button {
     display: inline-flex;
 
     align-items: center;
-
     justify-content: center;
 
-    gap: 10px;
+    gap: 12px;
 
-    flex-shrink: 0;
+    flex: 0 0 auto;
 
-    padding: 11px 18px;
+    min-width: 120px;
 
-    background: var(--primary-color);
+    padding: 11px 17px;
+
+    color: var(--primary-color);
+
+    background: var(--white);
 
     border: 1px solid var(--primary-color);
 
-    color: var(--white);
-
     text-decoration: none;
 
-    font-size: 13px;
+    font-size: 11px;
+    font-weight: 700;
 
-    font-weight: 600;
+    letter-spacing: 0.5px;
 
     transition: var(--transition);
 }
-
 
 .document-button span {
-    font-size: 17px;
+    font-size: 16px;
+
+    line-height: 1;
 
     transition: var(--transition);
 }
 
-
 .document-button:hover {
-    background: var(--dark);
+    color: var(--white);
 
-    border-color: var(--dark);
+    background: var(--primary-color);
+
+    border-color: var(--primary-color);
 }
-
 
 .document-button:hover span {
-    transform: translate(2px, -2px);
+    transform: translate(3px, -3px);
 }
 
 
+/* =========================================================
+   DOCUMENT NOTES
+   ========================================================= */
 
-/* ========================================================= */
-/* NO DOCUMENT */
-/* ========================================================= */
-
-.no-document {
-    padding: 25px 0;
+.no-document,
+.manual-document-note {
+    padding: 20px;
 
     color: var(--text-color);
 
-    font-size: 14px;
+    background: var(--white);
+
+    border: 1px dashed var(--border-color);
+
+    font-size: 13px;
+
+    text-align: center;
 }
 
 
+/* =========================================================
+   OUR COMMITMENT
+   ========================================================= */
 
-/* ========================================================= */
-/* CTA */
-/* ========================================================= */
+.social-commitment {
+    padding: 110px 0;
+
+    background: var(--light-color);
+}
+
+.commitment-wrapper {
+    max-width: 1000px;
+
+    margin: 0 auto;
+
+    text-align: center;
+}
+
+.commitment-label {
+    margin-bottom: 18px;
+
+    color: var(--primary-color);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+}
+
+.commitment-wrapper h2 {
+    margin: 0;
+
+    color: var(--dark);
+
+    font-size: 42px;
+    font-weight: 600;
+
+    line-height: 1.2;
+}
+
+.commitment-line {
+    width: 60px;
+    height: 3px;
+
+    margin: 25px auto 28px;
+
+    background: var(--primary-color);
+}
+
+.commitment-wrapper > p {
+    max-width: 780px;
+
+    margin: 0 auto 55px;
+
+    color: var(--text-color);
+
+    font-size: 15px;
+
+    line-height: 1.9;
+}
+
+
+/* =========================================================
+   COMMITMENT BOXES
+   ========================================================= */
+
+.commitment-boxes {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 20px;
+
+    text-align: left;
+}
+
+.commitment-box {
+    position: relative;
+
+    min-height: 230px;
+
+    padding: 30px;
+
+    background: var(--white);
+
+    border: 1px solid var(--border-color);
+
+    overflow: hidden;
+
+    transition: var(--transition);
+}
+
+.commitment-box:hover {
+    border-color: var(--primary-color);
+
+    transform: translateY(-5px);
+}
+
+
+/* ---------------------------------------------------------
+   COMMITMENT NUMBER
+   --------------------------------------------------------- */
+
+.commitment-box > span {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    margin-bottom: 28px;
+
+    color: var(--primary-color);
+
+    background: var(--light-color);
+
+    border: 1px solid var(--border-color);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+}
+
+
+/* ---------------------------------------------------------
+   COMMITMENT TITLE
+   --------------------------------------------------------- */
+
+.commitment-box h3 {
+    margin: 0 0 12px;
+
+    color: var(--dark);
+
+    font-size: 18px;
+    font-weight: 600;
+}
+
+
+/* ---------------------------------------------------------
+   COMMITMENT TEXT
+   --------------------------------------------------------- */
+
+.commitment-box p {
+    margin: 0;
+
+    color: var(--text-color);
+
+    font-size: 13px;
+
+    line-height: 1.75;
+}
+
+
+/* =========================================================
+   SOCIAL CTA
+   ========================================================= */
 
 .social-cta {
     position: relative;
 
-    padding: 100px 20px;
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 390px;
+
+    padding: 90px 30px;
 
     background: var(--primary-color);
 
-    text-align: center;
-
     overflow: hidden;
+
+    text-align: center;
 }
 
 
+/* ---------------------------------------------------------
+   CTA BACKGROUND WORD
+   --------------------------------------------------------- */
+
 .social-cta::before {
-    content: "";
+    content: "ANANTA";
 
     position: absolute;
 
-    width: 500px;
-    height: 500px;
-
-    top: -350px;
     left: 50%;
+    bottom: -80px;
 
     transform: translateX(-50%);
 
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.06);
 
-    border-radius: 50%;
+    font-size: 190px;
+    font-weight: 800;
+
+    letter-spacing: 12px;
+
+    line-height: 1;
+
+    white-space: nowrap;
+
+    pointer-events: none;
 }
 
+
+/* ---------------------------------------------------------
+   CTA CONTENT
+   --------------------------------------------------------- */
 
 .social-cta-content {
     position: relative;
 
     z-index: 2;
 
-    max-width: 800px;
-
-    margin: auto;
+    max-width: 850px;
 }
 
-
-.social-cta-content span {
+.social-cta-content > span {
     display: block;
 
-    margin-bottom: 15px;
+    margin-bottom: 20px;
 
-    color: rgba(255, 255, 255, 0.75);
+    color: rgba(255, 255, 255, 0.7);
 
-    font-size: 13px;
-
+    font-size: 11px;
     font-weight: 700;
 
-    letter-spacing: 2px;
+    letter-spacing: 3px;
 }
 
-
 .social-cta-content h2 {
-    margin: 0 0 18px;
+    margin: 0 0 22px;
 
     color: var(--white);
 
-    font-size: 42px;
+    font-size: 46px;
+    font-weight: 600;
 
-    line-height: 1.25;
+    line-height: 1.2;
 }
 
-
 .social-cta-content p {
-    margin: 0;
+    max-width: 650px;
 
-    color: rgba(255, 255, 255, 0.85);
+    margin: 0 auto;
 
-    font-size: 16px;
+    color: rgba(255, 255, 255, 0.82);
+
+    font-size: 15px;
 
     line-height: 1.8;
 }
 
 
-
-/* ========================================================= */
-/* TABLET */
-/* ========================================================= */
+/* =========================================================
+   TABLET
+   ========================================================= */
 
 @media (max-width: 1000px) {
 
-    .social-objectives-grid {
-        grid-template-columns: repeat(2, 1fr);
+    /* -----------------------------------------------------
+       GOAL
+       ----------------------------------------------------- */
+
+    .social-goal-header {
+        grid-template-columns: 150px 1fr;
+
+        gap: 35px;
     }
 
+    .social-goal-description {
+        grid-column: 2;
+    }
+
+
+    /* -----------------------------------------------------
+       OBJECTIVES
+       ----------------------------------------------------- */
+
+    .social-objectives-area {
+        grid-template-columns: 250px 1fr;
+
+        gap: 50px;
+    }
+
+
+    /* -----------------------------------------------------
+       RESPONSIBILITY
+       ----------------------------------------------------- */
 
     .social-responsibility-content {
         grid-template-columns: 1fr;
-    }
 
+        gap: 55px;
+    }
 
     .social-highlight {
-        max-width: 500px;
+        max-width: 600px;
     }
 
+
+    /* -----------------------------------------------------
+       COMMITMENT
+       ----------------------------------------------------- */
+
+    .commitment-boxes {
+        grid-template-columns: 1fr 1fr;
+    }
 }
 
 
-
-/* ========================================================= */
-/* MOBILE */
-/* ========================================================= */
+/* =========================================================
+   MOBILE
+   ========================================================= */
 
 @media (max-width: 768px) {
 
-    .social-hero {
-        min-height: 380px;
+    .social-container {
+        width: 88%;
     }
 
+
+    /* =====================================================
+       HERO
+       ===================================================== */
+
+    .social-hero {
+        min-height: 440px;
+
+        padding: 90px 25px;
+
+        background-position: center center;
+    }
+
+    .social-hero::before {
+        width: 4px;
+    }
+
+    .social-hero::after {
+        right: -35px;
+        bottom: -20px;
+
+        font-size: 100px;
+
+        letter-spacing: 6px;
+    }
+
+    .social-label {
+        margin-bottom: 18px;
+
+        font-size: 10px;
+
+        letter-spacing: 2.5px;
+    }
+
+    .social-label::before {
+        width: 28px;
+
+        margin-right: 10px;
+    }
 
     .social-hero h1 {
-        font-size: 42px;
+        font-size: 40px;
+
+        letter-spacing: -0.8px;
+    }
+
+    .social-hero-line {
+        width: 55px;
+
+        margin: 22px auto;
+    }
+
+    .social-hero p {
+        max-width: 580px;
+
+        font-size: 14px;
+
+        line-height: 1.8;
     }
 
 
-    .social-hero p {
+    /* =====================================================
+       GOAL
+       ===================================================== */
+
+    .social-goal-objectives {
+        padding: 75px 0;
+    }
+
+    .social-goal-header {
+        display: block;
+
+        padding-bottom: 55px;
+    }
+
+    .social-goal-label {
+        margin-bottom: 25px;
+    }
+
+    .social-goal-heading h2 {
+        font-size: 34px;
+    }
+
+    .social-goal-description {
+        margin-top: 25px;
+    }
+
+
+    /* =====================================================
+       OBJECTIVES
+       ===================================================== */
+
+    .social-objectives-area {
+        display: block;
+
+        padding-top: 60px;
+    }
+
+    .social-objectives-intro {
+        margin-bottom: 45px;
+    }
+
+    .social-objectives-intro h3 {
+        font-size: 30px;
+    }
+
+    .social-objective-row {
+        grid-template-columns: 55px 1fr 35px;
+
+        gap: 18px;
+
+        min-height: auto;
+
+        padding: 25px 0;
+    }
+
+    .objective-row-number {
+        width: 45px;
+        height: 45px;
+    }
+
+    .objective-row-content h3 {
+        font-size: 17px;
+    }
+
+    .objective-row-content p {
+        font-size: 13px;
+    }
+
+    .objective-row-arrow {
+        width: 32px;
+        height: 32px;
+
         font-size: 14px;
     }
 
 
-    .social-section-heading h2,
-    .social-objectives-heading h2,
-    .commitment-wrapper h2 {
-        font-size: 30px;
+    /* =====================================================
+       RESPONSIBILITY
+       ===================================================== */
+
+    .social-responsibility {
+        padding: 75px 0;
+    }
+
+    .social-responsibility-main h2 {
+        font-size: 34px;
     }
 
 
-    .social-responsibility-main h2 {
+    /* =====================================================
+       DOCUMENTS
+       ===================================================== */
+
+    .social-documents {
+        padding: 75px 0;
+    }
+
+    .social-documents-heading {
+        margin-bottom: 45px;
+    }
+
+    .social-documents-heading h2 {
         font-size: 32px;
     }
 
-
-    .social-objectives-grid {
-        grid-template-columns: 1fr;
-    }
-
-
-    .commitment-boxes {
-        grid-template-columns: 1fr;
-    }
-
-
     .social-company-button {
-        padding: 18px 20px;
-    }
+        min-height: 75px;
 
+        padding: 0 18px;
+    }
 
     .company-button-left {
-        gap: 15px;
+        gap: 14px;
     }
-
 
     .company-number {
-        width: 40px;
-        height: 40px;
+        width: 38px;
+        height: 38px;
     }
-
 
     .company-name {
-        font-size: 16px;
+        font-size: 15px;
     }
-
 
     .social-company-content {
-        padding: 5px 20px 15px;
+        padding: 20px 15px;
     }
-
 
     .social-document {
         align-items: flex-start;
@@ -1590,73 +1903,194 @@
         flex-direction: column;
 
         gap: 18px;
+
+        padding: 18px;
     }
 
+    .document-info {
+        width: 100%;
+    }
+
+    .document-info h3 {
+        font-size: 13px;
+    }
 
     .document-button {
         width: 100%;
     }
 
 
+    /* =====================================================
+       COMMITMENT
+       ===================================================== */
+
+    .social-commitment {
+        padding: 75px 0;
+    }
+
+    .commitment-wrapper h2 {
+        font-size: 34px;
+    }
+
+    .commitment-boxes {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* =====================================================
+       CTA
+       ===================================================== */
+
+    .social-cta {
+        min-height: 350px;
+
+        padding: 75px 25px;
+    }
+
     .social-cta-content h2 {
-        font-size: 32px;
+        font-size: 34px;
+    }
+
+    .social-cta-content p {
+        font-size: 14px;
     }
 
 }
 
 
-
-/* ========================================================= */
-/* SMALL MOBILE */
-/* ========================================================= */
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
 
 @media (max-width: 480px) {
 
-    .social-container {
-        width: min(100% - 30px, 1180px);
-    }
-
+    /* -----------------------------------------------------
+       HERO
+       ----------------------------------------------------- */
 
     .social-hero {
-        padding: 70px 15px;
+        min-height: 400px;
+
+        padding: 75px 20px;
     }
 
+    .social-hero::after {
+        right: -45px;
+        bottom: -10px;
+
+        font-size: 75px;
+
+        letter-spacing: 4px;
+    }
+
+    .social-label {
+        font-size: 9px;
+
+        letter-spacing: 2px;
+    }
+
+    .social-label::before {
+        width: 22px;
+
+        margin-right: 8px;
+    }
 
     .social-hero h1 {
-        font-size: 34px;
-    }
+        font-size: 32px;
 
+        line-height: 1.18;
+    }
 
     .social-hero-line {
-        margin: 18px auto;
+        width: 45px;
+
+        margin: 20px auto;
+    }
+
+    .social-hero p {
+        font-size: 13px;
+
+        line-height: 1.75;
     }
 
 
-    .social-documents-heading h2 {
+    /* -----------------------------------------------------
+       GOAL
+       ----------------------------------------------------- */
+
+    .social-goal-heading h2 {
+        font-size: 29px;
+    }
+
+
+    /* -----------------------------------------------------
+       OBJECTIVES
+       ----------------------------------------------------- */
+
+    .social-objectives-intro h3 {
         font-size: 27px;
     }
 
+    .social-objective-row {
+        grid-template-columns: 45px 1fr;
+    }
+
+    .objective-row-arrow {
+        display: none;
+    }
+
+    .objective-row-number {
+        width: 40px;
+        height: 40px;
+
+        font-size: 11px;
+    }
+
+
+    /* -----------------------------------------------------
+       RESPONSIBILITY
+       ----------------------------------------------------- */
+
+    .social-responsibility-main h2 {
+        font-size: 29px;
+    }
+
+
+    /* -----------------------------------------------------
+       DOCUMENTS
+       ----------------------------------------------------- */
+
+    .social-documents-heading h2 {
+        font-size: 28px;
+    }
 
     .company-name {
         font-size: 14px;
     }
 
+    .social-audit-heading {
+        align-items: flex-start;
 
-    .dropdown-icon {
-        width: 32px;
-        height: 32px;
+        flex-direction: column;
 
-        font-size: 21px;
+        gap: 4px;
     }
 
 
-    .social-cta {
-        padding: 75px 20px;
+    /* -----------------------------------------------------
+       COMMITMENT
+       ----------------------------------------------------- */
+
+    .commitment-wrapper h2 {
+        font-size: 29px;
     }
 
+
+    /* -----------------------------------------------------
+       CTA
+       ----------------------------------------------------- */
 
     .social-cta-content h2 {
-        font-size: 28px;
+        font-size: 29px;
     }
-
 }
