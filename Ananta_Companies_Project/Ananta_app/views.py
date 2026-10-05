@@ -202,3 +202,21 @@ def environment_page(request):
     }
 
     return render(request, 'Compliance/environment.html', context)
+
+
+
+def social_page(request):
+    
+    abm_fashion_soc = ABM_Fashion_Ltd_Social_Model.objects.all()
+    ananta_garments_soc = Ananta_Garments_Ltd_Social_Model.objects.all()
+    ananta_jeanswear_soc = Ananta_Jeanwear_Ltd_Social_Model.objects.all()
+    paradise_washing_soc = Paradise_Washing_Plant_Ltd_Social_Model.objects.all()
+
+    context = {
+        'abm_fashion_soc': abm_fashion_soc,
+        'ananta_garments_soc': ananta_garments_soc,
+        'ananta_jeanswear_soc': ananta_jeanswear_soc,
+        'paradise_washing_soc': paradise_washing_soc
+    }
+
+    return render(request, 'Compliance/social.html', context)

@@ -93,6 +93,11 @@ class Ananta_Garments_Ltd_env_Model(models.Model):
 
 
 
+
+
+
+#========================================================================================================
+
 class environment(models.Model):
 
     name = models.CharField(
@@ -203,6 +208,131 @@ class Paradise_Washing_Plant_Ltd_env_Model(models.Model):
 
     pdf = models.FileField(
         upload_to='media/environment_pdf/Paradise_Washing_Plant_Ltd/',
+        null=True,
+        blank=True
+    )
+
+    def __str__(self):
+        return self.title
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+class Social_Model(models.Model):
+
+    name = models.CharField(
+        max_length=100,
+        null=True,
+        blank=True
+    )
+
+    def __str__(self):
+        return self.name
+
+
+
+class Ananta_Garments_Ltd_Social_Model(models.Model):
+
+    social_type = models.ForeignKey(
+        Social_Model,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True
+    )
+
+    title = models.CharField(
+        max_length=100,
+        null=True,
+        blank=True
+    )
+
+    pdf = models.FileField(
+        upload_to='media/social_pdf/Ananta_Garments_Ltd/',
+        null=True,
+        blank=True
+    )
+
+    def __str__(self):
+        return self.title
+
+
+
+class Ananta_Jeanwear_Ltd_Social_Model(models.Model):
+
+    social_type = models.ForeignKey(
+        Social_Model,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True
+    )
+
+    title = models.CharField(
+        max_length=100,
+        null=True,
+        blank=True
+    )
+
+    pdf = models.FileField(
+        upload_to='media/social_pdf/Ananta_Jeanwear_Ltd/',
+        null=True,
+        blank=True
+    )
+
+    def __str__(self):
+        return self.title
+
+
+
+class ABM_Fashion_Ltd_Social_Model(models.Model):
+
+    social_type = models.ForeignKey(
+        Social_Model,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True
+    )
+
+    title = models.CharField(
+        max_length=100,
+        null=True,
+        blank=True
+    )
+
+    pdf = models.FileField(
+        upload_to='media/social_pdf/ABM_Fashion_Ltd/',
+        null=True,
+        blank=True
+    )
+
+    def __str__(self):
+        return self.title
+
+
+
+class Paradise_Washing_Plant_Ltd_Social_Model(models.Model):
+
+    social_type = models.ForeignKey(
+        Social_Model,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True
+    )
+
+    title = models.CharField(
+        max_length=100,
+        null=True,
+        blank=True
+    )
+
+    pdf = models.FileField(
+        upload_to='media/social_pdf/Paradise_Washing_Plant_Ltd/',
         null=True,
         blank=True
     )
