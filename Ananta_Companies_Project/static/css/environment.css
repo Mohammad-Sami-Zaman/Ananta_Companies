@@ -1,0 +1,1318 @@
+/* =========================================================
+   ENVIRONMENT PAGE
+   ========================================================= */
+
+:root {
+
+    --primary-color: #3B7092;
+    --light-color: #F3F7FA;
+
+    --white: #FFFFFF;
+    --dark: #1F2933;
+    --text-color: #4B5563;
+    --border-color: #DCE6EC;
+
+    --section-padding: 80px 0;
+
+    --transition: 0.3s ease;
+
+}
+
+
+/* =========================================================
+   GLOBAL
+   ========================================================= */
+
+.environment-hero *,
+.environment-intro *,
+.environment-commitments *,
+.environment-governance *,
+.environment-cta * {
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   COMMON CONTAINER
+   ========================================================= */
+
+.environment-container {
+
+    width: min(1180px, 92%);
+
+    margin: 0 auto;
+
+}
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.environment-hero {
+
+    position: relative;
+
+    min-height: 430px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: var(--primary-color);
+
+    overflow: hidden;
+
+}
+
+
+/* Decorative circles */
+
+.environment-hero::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 450px;
+    height: 450px;
+
+    border: 1px solid rgba(255, 255, 255, 0.14);
+
+    border-radius: 50%;
+
+    right: -180px;
+    top: -220px;
+
+}
+
+
+.environment-hero::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 330px;
+    height: 330px;
+
+    border: 1px solid rgba(255, 255, 255, 0.10);
+
+    border-radius: 50%;
+
+    left: -150px;
+    bottom: -190px;
+
+}
+
+
+/* Hero Content */
+
+.environment-hero-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: min(850px, 90%);
+
+    text-align: center;
+
+    color: var(--white);
+
+}
+
+
+.environment-label {
+
+    display: inline-block;
+
+    margin-bottom: 14px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+}
+
+
+.environment-hero-content h1 {
+
+    margin: 0;
+
+    font-size: clamp(42px, 6vw, 70px);
+
+    line-height: 1.1;
+
+    font-weight: 700;
+
+}
+
+
+.environment-hero-line {
+
+    width: 65px;
+
+    height: 3px;
+
+    margin: 22px auto;
+
+    background: var(--white);
+
+}
+
+
+.environment-hero-content p {
+
+    max-width: 680px;
+
+    margin: 0 auto;
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+    color: rgba(255, 255, 255, 0.90);
+
+}
+
+
+/* =========================================================
+   INTRODUCTION
+   ========================================================= */
+
+.environment-intro {
+
+    padding: var(--section-padding);
+
+    background: var(--white);
+
+}
+
+
+.section-heading {
+
+    text-align: center;
+
+    max-width: 800px;
+
+    margin: 0 auto 35px;
+
+}
+
+
+.section-heading > span {
+
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: var(--primary-color);
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 2.5px;
+
+}
+
+
+.section-heading h2 {
+
+    margin: 0;
+
+    color: var(--dark);
+
+    font-size: clamp(30px, 4vw, 44px);
+
+    line-height: 1.2;
+
+}
+
+
+.heading-line {
+
+    width: 60px;
+
+    height: 3px;
+
+    margin: 18px auto 0;
+
+    background: var(--primary-color);
+
+}
+
+
+.environment-intro-content {
+
+    max-width: 900px;
+
+    margin: 0 auto;
+
+    text-align: center;
+
+}
+
+
+.environment-intro-content p {
+
+    margin: 0 0 18px;
+
+    color: var(--text-color);
+
+    font-size: 15px;
+
+    line-height: 1.9;
+
+}
+
+
+.environment-intro-content p:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+/* =========================================================
+   COMMITMENTS
+   ========================================================= */
+
+.environment-commitments {
+
+    padding: var(--section-padding);
+
+    background: var(--light-color);
+
+}
+
+
+.commitments-heading {
+
+    margin-bottom: 45px;
+
+}
+
+
+.commitments-heading span {
+
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: var(--primary-color);
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+}
+
+
+.commitments-heading h2 {
+
+    margin: 0;
+
+    color: var(--dark);
+
+    font-size: clamp(28px, 4vw, 40px);
+
+}
+
+
+/* =========================================================
+   COMMITMENT GRID
+   ========================================================= */
+
+.commitments-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 24px;
+
+}
+
+
+/* =========================================================
+   COMMITMENT CARD
+   ========================================================= */
+
+.commitment-card {
+
+    position: relative;
+
+    padding: 32px 28px;
+
+    background: var(--white);
+
+    border: 1px solid var(--border-color);
+
+    overflow: hidden;
+
+    transition: var(--transition);
+
+}
+
+
+.commitment-card:hover {
+
+    transform: translateY(-7px);
+
+    border-color: var(--primary-color);
+
+    box-shadow:
+        0 15px 35px rgba(31, 41, 51, 0.08);
+
+}
+
+
+/* Number */
+
+.commitment-number {
+
+    position: absolute;
+
+    top: 15px;
+
+    right: 20px;
+
+    color: rgba(59, 112, 146, 0.12);
+
+    font-size: 48px;
+
+    font-weight: 700;
+
+    line-height: 1;
+
+}
+
+
+/* Icon */
+
+.commitment-icon {
+
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 22px;
+
+    background: var(--light-color);
+
+    border: 1px solid var(--border-color);
+
+    color: var(--primary-color);
+
+    font-size: 22px;
+
+    font-weight: 700;
+
+    transition: var(--transition);
+
+}
+
+
+.commitment-card:hover .commitment-icon {
+
+    background: var(--primary-color);
+
+    color: var(--white);
+
+    border-color: var(--primary-color);
+
+}
+
+
+.commitment-card h3 {
+
+    position: relative;
+
+    margin: 0 0 14px;
+
+    color: var(--dark);
+
+    font-size: 20px;
+
+    line-height: 1.35;
+
+}
+
+
+.commitment-card p {
+
+    position: relative;
+
+    margin: 0;
+
+    color: var(--text-color);
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+}
+
+
+/* =========================================================
+   GOVERNANCE
+   ========================================================= */
+
+.environment-governance {
+
+    padding: var(--section-padding);
+
+    background: var(--white);
+
+}
+
+
+.environment-governance .environment-container {
+
+    display: grid;
+
+    grid-template-columns: 1.7fr 1fr;
+
+    gap: 60px;
+
+    align-items: center;
+
+}
+
+
+/* Main content */
+
+.governance-content {
+
+    max-width: 750px;
+
+}
+
+
+.governance-label {
+
+    margin-bottom: 12px;
+
+    color: var(--primary-color);
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+}
+
+
+.governance-content h2 {
+
+    margin: 0;
+
+    color: var(--dark);
+
+    font-size: clamp(28px, 4vw, 42px);
+
+    line-height: 1.25;
+
+}
+
+
+.governance-line {
+
+    width: 55px;
+
+    height: 3px;
+
+    margin: 20px 0;
+
+    background: var(--primary-color);
+
+}
+
+
+.governance-content p {
+
+    margin: 0 0 18px;
+
+    color: var(--text-color);
+
+    font-size: 15px;
+
+    line-height: 1.9;
+
+}
+
+
+.governance-content p:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+/* Highlight */
+
+.governance-highlight {
+
+    padding: 40px 32px;
+
+    background: var(--primary-color);
+
+    color: var(--white);
+
+}
+
+
+.highlight-icon {
+
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 25px;
+
+    border: 1px solid rgba(255, 255, 255, 0.35);
+
+    font-size: 25px;
+
+    font-weight: 700;
+
+}
+
+
+.governance-highlight h3 {
+
+    margin: 0 0 15px;
+
+    font-size: 23px;
+
+    line-height: 1.35;
+
+}
+
+
+.governance-highlight p {
+
+    margin: 0;
+
+    color: rgba(255, 255, 255, 0.88);
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+}
+
+
+/* =========================================================
+   CTA
+   ========================================================= */
+
+.environment-cta {
+
+    position: relative;
+
+    padding: 75px 20px;
+
+    background: var(--primary-color);
+
+    overflow: hidden;
+
+}
+
+
+.environment-cta::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 360px;
+    height: 360px;
+
+    border: 1px solid rgba(255, 255, 255, 0.13);
+
+    border-radius: 50%;
+
+    top: -230px;
+
+    right: -100px;
+
+}
+
+
+.environment-cta::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 280px;
+    height: 280px;
+
+    border: 1px solid rgba(255, 255, 255, 0.10);
+
+    border-radius: 50%;
+
+    bottom: -190px;
+
+    left: -100px;
+
+}
+
+
+.environment-cta-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: min(800px, 90%);
+
+    margin: 0 auto;
+
+    text-align: center;
+
+    color: var(--white);
+
+}
+
+
+.environment-cta-content span {
+
+    display: block;
+
+    margin-bottom: 12px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+}
+
+
+.environment-cta-content h2 {
+
+    margin: 0 0 18px;
+
+    font-size: clamp(28px, 4vw, 42px);
+
+    line-height: 1.25;
+
+}
+
+
+.environment-cta-content p {
+
+    max-width: 650px;
+
+    margin: 0 auto;
+
+    color: rgba(255, 255, 255, 0.88);
+
+    font-size: 15px;
+
+    line-height: 1.8;
+
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 992px) {
+
+    .commitments-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+
+    .environment-governance .environment-container {
+
+        grid-template-columns: 1fr;
+
+        gap: 40px;
+
+    }
+
+
+    .governance-content {
+
+        max-width: none;
+
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 650px) {
+
+    .environment-hero {
+
+        min-height: 360px;
+
+    }
+
+
+    .environment-hero-content p {
+
+        font-size: 14px;
+
+    }
+
+
+    .environment-intro,
+    .environment-commitments,
+    .environment-governance {
+
+        padding: 60px 0;
+
+    }
+
+
+    .commitments-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .commitment-card {
+
+        padding: 28px 24px;
+
+    }
+
+
+    .environment-cta {
+
+        padding: 60px 20px;
+
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ========================================================= */
+/* ENVIRONMENTAL DOCUMENTS */
+/* ========================================================= */
+
+.environment-documents {
+    padding: var(--section-padding);
+    background: var(--light-color);
+}
+
+
+/* ========================================================= */
+/* SECTION HEADING */
+/* ========================================================= */
+
+.environment-documents-heading {
+    max-width: 850px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+.environment-documents-heading span {
+    display: inline-block;
+    margin-bottom: 12px;
+
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    color: var(--primary-color);
+}
+
+.environment-documents-heading h2 {
+    margin: 0;
+
+    font-size: 38px;
+    line-height: 1.2;
+    font-weight: 700;
+
+    color: var(--dark);
+}
+
+.environment-documents-heading .heading-line {
+    width: 60px;
+    height: 3px;
+
+    margin: 20px auto;
+
+    background: var(--primary-color);
+}
+
+.environment-documents-heading p {
+    max-width: 700px;
+    margin: 0 auto;
+
+    font-size: 16px;
+    line-height: 1.8;
+
+    color: var(--text-color);
+}
+
+
+/* ========================================================= */
+/* COMPANY LIST */
+/* ========================================================= */
+
+.environment-company-list {
+    max-width: 1000px;
+    margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+
+/* ========================================================= */
+/* COMPANY DROPDOWN */
+/* ========================================================= */
+
+.environment-company {
+    width: 100%;
+
+    background: var(--white);
+
+    border: 1px solid var(--border-color);
+
+    transition: var(--transition);
+}
+
+.environment-company:hover {
+    border-color: var(--primary-color);
+}
+
+
+/* ========================================================= */
+/* COMPANY BUTTON */
+/* ========================================================= */
+
+.environment-company-button {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+
+    padding: 22px 28px;
+
+    cursor: pointer;
+
+    list-style: none;
+
+    background: var(--white);
+
+    transition: var(--transition);
+}
+
+
+/* Remove default browser arrow */
+
+.environment-company-button::-webkit-details-marker {
+    display: none;
+}
+
+.environment-company-button::marker {
+    display: none;
+}
+
+
+/* ========================================================= */
+/* LEFT SIDE */
+/* ========================================================= */
+
+.company-button-left {
+    display: flex;
+    align-items: center;
+
+    gap: 22px;
+}
+
+
+/* ========================================================= */
+/* COMPANY NUMBER */
+/* ========================================================= */
+
+.company-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 45px;
+    height: 45px;
+
+    flex-shrink: 0;
+
+    background: var(--light-color);
+
+    border: 1px solid var(--border-color);
+
+    color: var(--primary-color);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    transition: var(--transition);
+}
+
+
+/* ========================================================= */
+/* COMPANY NAME */
+/* ========================================================= */
+
+.company-name {
+    font-size: 18px;
+    font-weight: 600;
+
+    color: var(--dark);
+
+    transition: var(--transition);
+}
+
+
+/* ========================================================= */
+/* DROPDOWN ICON */
+/* ========================================================= */
+
+.dropdown-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    border: 1px solid var(--border-color);
+
+    color: var(--primary-color);
+
+    font-size: 25px;
+    font-weight: 400;
+
+    line-height: 1;
+
+    transition: transform var(--transition),
+                background var(--transition),
+                color var(--transition);
+}
+
+
+/* ========================================================= */
+/* OPEN STATE */
+/* ========================================================= */
+
+.environment-company[open] {
+    border-color: var(--primary-color);
+}
+
+.environment-company[open] .environment-company-button {
+    background: var(--primary-color);
+}
+
+.environment-company[open] .company-name {
+    color: var(--white);
+}
+
+.environment-company[open] .company-number {
+    background: rgba(255, 255, 255, 0.15);
+
+    border-color: rgba(255, 255, 255, 0.35);
+
+    color: var(--white);
+}
+
+.environment-company[open] .dropdown-icon {
+    background: var(--white);
+
+    border-color: var(--white);
+
+    color: var(--primary-color);
+
+    transform: rotate(45deg);
+}
+
+
+/* ========================================================= */
+/* DOCUMENT CONTENT */
+/* ========================================================= */
+
+.environment-company-content {
+    padding: 10px 28px 25px;
+
+    background: var(--white);
+
+    border-top: 1px solid var(--border-color);
+}
+
+
+/* ========================================================= */
+/* DOCUMENT ROW */
+/* ========================================================= */
+
+.environment-document {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 30px;
+
+    padding: 22px 0;
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.environment-document:last-child {
+    border-bottom: none;
+}
+
+
+/* ========================================================= */
+/* DOCUMENT INFO */
+/* ========================================================= */
+
+.document-info {
+    display: flex;
+    align-items: center;
+
+    gap: 18px;
+
+    min-width: 0;
+}
+
+
+/* ========================================================= */
+/* PDF ICON */
+/* ========================================================= */
+
+.document-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 50px;
+    height: 50px;
+
+    flex-shrink: 0;
+
+    background: var(--light-color);
+
+    border: 1px solid var(--border-color);
+
+    color: var(--primary-color);
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 1px;
+}
+
+
+/* ========================================================= */
+/* DOCUMENT TITLE */
+/* ========================================================= */
+
+.document-info h3 {
+    margin: 0 0 5px;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    color: var(--dark);
+}
+
+
+/* ========================================================= */
+/* DOCUMENT TYPE */
+/* ========================================================= */
+
+.document-type {
+    font-size: 12px;
+
+    color: var(--text-color);
+
+    letter-spacing: 0.3px;
+}
+
+
+/* ========================================================= */
+/* VIEW PDF BUTTON */
+/* ========================================================= */
+
+.document-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    flex-shrink: 0;
+
+    padding: 11px 18px;
+
+    background: var(--primary-color);
+
+    border: 1px solid var(--primary-color);
+
+    color: var(--white);
+
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: var(--transition);
+}
+
+.document-button span {
+    font-size: 17px;
+
+    transition: var(--transition);
+}
+
+.document-button:hover {
+    background: var(--dark);
+
+    border-color: var(--dark);
+}
+
+.document-button:hover span {
+    transform: translate(2px, -2px);
+}
+
+
+/* ========================================================= */
+/* NO DOCUMENT */
+/* ========================================================= */
+
+.no-document {
+    padding: 25px 0;
+
+    color: var(--text-color);
+
+    font-size: 14px;
+}
+
+
+/* ========================================================= */
+/* MOBILE */
+/* ========================================================= */
+
+@media (max-width: 768px) {
+
+    .environment-documents-heading h2 {
+        font-size: 30px;
+    }
+
+    .environment-company-button {
+        padding: 18px 20px;
+    }
+
+    .company-button-left {
+        gap: 15px;
+    }
+
+    .company-number {
+        width: 40px;
+        height: 40px;
+    }
+
+    .company-name {
+        font-size: 16px;
+    }
+
+    .environment-company-content {
+        padding: 5px 20px 15px;
+    }
+
+    .environment-document {
+        align-items: flex-start;
+        flex-direction: column;
+
+        gap: 18px;
+    }
+
+    .document-button {
+        width: 100%;
+    }
+
+}
+
+
+/* ========================================================= */
+/* SMALL MOBILE */
+/* ========================================================= */
+
+@media (max-width: 480px) {
+
+    .environment-documents {
+        padding: 60px 0;
+    }
+
+    .environment-documents-heading {
+        margin-bottom: 35px;
+    }
+
+    .environment-documents-heading h2 {
+        font-size: 26px;
+    }
+
+    .company-name {
+        font-size: 14px;
+    }
+
+    .dropdown-icon {
+        width: 32px;
+        height: 32px;
+
+        font-size: 21px;
+    }
+
+}

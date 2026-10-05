@@ -1,0 +1,735 @@
+{% extends "master/base.html" %}
+
+{% load static %}
+
+{% block title %}
+    Environment
+{% endblock title %}
+
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/environment.css' %}">
+{% endblock css %}
+
+
+{% block body %}
+
+<!-- ========================================================= -->
+<!-- ENVIRONMENT HERO -->
+<!-- ========================================================= -->
+
+<section class="environment-hero">
+
+    <div class="environment-hero-content">
+
+        <span class="environment-label">
+            SUSTAINABILITY
+        </span>
+
+        <h1>
+            Environment
+        </h1>
+
+        <div class="environment-hero-line"></div>
+
+        <p>
+            Our commitment to responsible manufacturing,
+            environmental protection, and a sustainable future.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- INTRODUCTION -->
+<!-- ========================================================= -->
+
+<section class="environment-intro">
+
+    <div class="environment-container">
+
+        <div class="section-heading">
+
+            <span>
+                OUR COMMITMENT
+            </span>
+
+            <h2>
+                Environmental Sustainability
+            </h2>
+
+            <div class="heading-line"></div>
+
+        </div>
+
+
+        <div class="environment-intro-content">
+
+            <p>
+                To create environmental sustainability, all factories of
+                Ananta understand their responsibility towards society,
+                human resources, and the environment. Hence, we ensure
+                conservation of resources as per the prescribed local
+                and international laws and regulations.
+            </p>
+
+            <p>
+                We continuously work towards responsible environmental
+                management and strive to reduce the environmental impact
+                of our manufacturing processes.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- ENVIRONMENTAL COMMITMENTS -->
+<!-- ========================================================= -->
+
+<section class="environment-commitments">
+
+    <div class="environment-container">
+
+        <div class="commitments-heading">
+
+            <span>
+                WHAT WE DO
+            </span>
+
+            <h2>
+                Our Environmental Commitments
+            </h2>
+
+        </div>
+
+
+        <div class="commitments-grid">
+
+            <!-- Card 01 -->
+            <div class="commitment-card">
+
+                <div class="commitment-number">
+                    01
+                </div>
+
+                <div class="commitment-icon">
+                    ✓
+                </div>
+
+                <h3>
+                    Environmental Compliance
+                </h3>
+
+                <p>
+                    We comply with applicable environmental legislation,
+                    regulations, and relevant local and international
+                    requirements.
+                </p>
+
+            </div>
+
+
+            <!-- Card 02 -->
+            <div class="commitment-card">
+
+                <div class="commitment-number">
+                    02
+                </div>
+
+                <div class="commitment-icon">
+                    ♻
+                </div>
+
+                <h3>
+                    Resource Conservation
+                </h3>
+
+                <p>
+                    We conserve natural resources through responsible
+                    management of energy and water consumption across
+                    our operations.
+                </p>
+
+            </div>
+
+
+            <!-- Card 03 -->
+            <div class="commitment-card">
+
+                <div class="commitment-number">
+                    03
+                </div>
+
+                <div class="commitment-icon">
+                    ◉
+                </div>
+
+                <h3>
+                    Pollution Prevention
+                </h3>
+
+                <p>
+                    We adopt cost-effective measures to prevent and
+                    minimize pollution generated through our manufacturing
+                    processes.
+                </p>
+
+            </div>
+
+
+            <!-- Card 04 -->
+            <div class="commitment-card">
+
+                <div class="commitment-number">
+                    04
+                </div>
+
+                <div class="commitment-icon">
+                    ♧
+                </div>
+
+                <h3>
+                    Employee Responsibility
+                </h3>
+
+                <p>
+                    We motivate and prepare our employees to take personal
+                    accountability for protecting and preserving the
+                    environment.
+                </p>
+
+            </div>
+
+
+            <!-- Card 05 -->
+            <div class="commitment-card">
+
+                <div class="commitment-number">
+                    05
+                </div>
+
+                <div class="commitment-icon">
+                    ↗
+                </div>
+
+                <h3>
+                    Environmental Objectives
+                </h3>
+
+                <p>
+                    We plan, implement, monitor, and review environmental
+                    objectives and targets to support continual improvement.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+
+
+
+
+
+<!-- ========================================================= -->
+<!-- ENVIRONMENTAL DOCUMENTS -->
+<!-- ========================================================= -->
+
+<section class="environment-documents">
+
+    <div class="environment-container">
+
+        <!-- Section Heading -->
+        <div class="section-heading environment-documents-heading">
+
+            <span>ENVIRONMENTAL DOCUMENTATION</span>
+
+            <h2>
+                Environmental Policies & Documents
+            </h2>
+
+            <div class="heading-line"></div>
+
+            <p>
+                Explore environmental policies, certifications, and
+                compliance documents from our operating companies.
+            </p>
+
+        </div>
+
+
+        <!-- Company Dropdowns -->
+        <div class="environment-company-list">
+
+
+            <!-- ================================================= -->
+            <!-- ANANTA GARMENTS LTD -->
+            <!-- ================================================= -->
+
+            <details class="environment-company">
+
+                <summary class="environment-company-button">
+
+                    <div class="company-button-left">
+
+                        <span class="company-number">
+                            01
+                        </span>
+
+                        <span class="company-name">
+                            Ananta Garments Ltd.
+                        </span>
+
+                    </div>
+
+                    <span class="dropdown-icon">
+                        +
+                    </span>
+
+                </summary>
+
+
+                <div class="environment-company-content">
+
+                    {% if ananta_garments_env %}
+
+                        {% for item in ananta_garments_env %}
+
+                            <div class="environment-document">
+
+                                <div class="document-info">
+
+                                    <span class="document-icon">
+                                        PDF
+                                    </span>
+
+                                    <div>
+                                        <h3>
+                                            {{ item.title }}
+                                        </h3>
+
+                                        {% if item.env_type %}
+                                            <span class="document-type">
+                                                {{ item.env_type.name }}
+                                            </span>
+                                        {% endif %}
+                                    </div>
+
+                                </div>
+
+
+                                {% if item.pdf %}
+
+                                    <a
+                                        href="{{ item.pdf.url }}"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="document-button"
+                                    >
+                                        View PDF
+                                        <span>↗</span>
+                                    </a>
+
+                                {% endif %}
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <div class="no-document">
+                            No environmental documents available.
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </details>
+
+
+
+            <!-- ================================================= -->
+            <!-- ANANTA JEANWEAR LTD -->
+            <!-- ================================================= -->
+
+            <details class="environment-company">
+
+                <summary class="environment-company-button">
+
+                    <div class="company-button-left">
+
+                        <span class="company-number">
+                            02
+                        </span>
+
+                        <span class="company-name">
+                            Ananta Jeanwear Ltd.
+                        </span>
+
+                    </div>
+
+                    <span class="dropdown-icon">
+                        +
+                    </span>
+
+                </summary>
+
+
+                <div class="environment-company-content">
+
+                    {% if ananta_jeanswear_env %}
+
+                        {% for item in ananta_jeanswear_env %}
+
+                            <div class="environment-document">
+
+                                <div class="document-info">
+
+                                    <span class="document-icon">
+                                        PDF
+                                    </span>
+
+                                    <div>
+                                        <h3>
+                                            {{ item.title }}
+                                        </h3>
+
+                                        {% if item.env_type %}
+                                            <span class="document-type">
+                                                {{ item.env_type.name }}
+                                            </span>
+                                        {% endif %}
+                                    </div>
+
+                                </div>
+
+
+                                {% if item.pdf %}
+
+                                    <a
+                                        href="{{ item.pdf.url }}"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="document-button"
+                                    >
+                                        View PDF
+                                        <span>↗</span>
+                                    </a>
+
+                                {% endif %}
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <div class="no-document">
+                            No environmental documents available.
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </details>
+
+
+
+            <!-- ================================================= -->
+            <!-- ABM FASHION LTD -->
+            <!-- ================================================= -->
+
+            <details class="environment-company">
+
+                <summary class="environment-company-button">
+
+                    <div class="company-button-left">
+
+                        <span class="company-number">
+                            03
+                        </span>
+
+                        <span class="company-name">
+                            ABM Fashion Ltd.
+                        </span>
+
+                    </div>
+
+                    <span class="dropdown-icon">
+                        +
+                    </span>
+
+                </summary>
+
+
+                <div class="environment-company-content">
+
+                    {% if abm_fashion_env %}
+
+                        {% for item in abm_fashion_env %}
+
+                            <div class="environment-document">
+
+                                <div class="document-info">
+
+                                    <span class="document-icon">
+                                        PDF
+                                    </span>
+
+                                    <div>
+                                        <h3>
+                                            {{ item.title }}
+                                        </h3>
+
+                                        {% if item.env_type %}
+                                            <span class="document-type">
+                                                {{ item.env_type.name }}
+                                            </span>
+                                        {% endif %}
+                                    </div>
+
+                                </div>
+
+
+                                {% if item.pdf %}
+
+                                    <a
+                                        href="{{ item.pdf.url }}"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="document-button"
+                                    >
+                                        View PDF
+                                        <span>↗</span>
+                                    </a>
+
+                                {% endif %}
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <div class="no-document">
+                            No environmental documents available.
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </details>
+
+
+
+            <!-- ================================================= -->
+            <!-- PARADISE WASHING PLANT LTD -->
+            <!-- ================================================= -->
+
+            <details class="environment-company">
+
+                <summary class="environment-company-button">
+
+                    <div class="company-button-left">
+
+                        <span class="company-number">
+                            04
+                        </span>
+
+                        <span class="company-name">
+                            Paradise Washing Plant Ltd.
+                        </span>
+
+                    </div>
+
+                    <span class="dropdown-icon">
+                        +
+                    </span>
+
+                </summary>
+
+
+                <div class="environment-company-content">
+
+                    {% if paradise_washing_env %}
+
+                        {% for item in paradise_washing_env %}
+
+                            <div class="environment-document">
+
+                                <div class="document-info">
+
+                                    <span class="document-icon">
+                                        PDF
+                                    </span>
+
+                                    <div>
+                                        <h3>
+                                            {{ item.title }}
+                                        </h3>
+
+                                        {% if item.env_type %}
+                                            <span class="document-type">
+                                                {{ item.env_type.name }}
+                                            </span>
+                                        {% endif %}
+                                    </div>
+
+                                </div>
+
+
+                                {% if item.pdf %}
+
+                                    <a
+                                        href="{{ item.pdf.url }}"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="document-button"
+                                    >
+                                        View PDF
+                                        <span>↗</span>
+                                    </a>
+
+                                {% endif %}
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <div class="no-document">
+                            No environmental documents available.
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </details>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+
+
+
+
+
+
+<!-- ========================================================= -->
+<!-- ENVIRONMENTAL GOVERNANCE -->
+<!-- ========================================================= -->
+
+<section class="environment-governance">
+
+    <div class="environment-container">
+
+        <div class="governance-content">
+
+            <div class="governance-label">
+                ENVIRONMENTAL GOVERNANCE
+            </div>
+
+            <h2>
+                Professional Environmental Management
+            </h2>
+
+            <div class="governance-line"></div>
+
+            <p>
+                We have a highly trained and professionally competent
+                Environmental Responsible Team who have been discharging
+                effective governance in the area of environmental and
+                chemical-related requirements, including upcoming
+                environmental challenges.
+            </p>
+
+            <p>
+                Our environmental compliance functions are closely
+                monitored, with proper feedback provided by the
+                Director-Compliance to ensure effective implementation
+                and continuous improvement.
+            </p>
+
+        </div>
+
+
+        <div class="governance-highlight">
+
+            <div class="highlight-icon">
+                ✓
+            </div>
+
+            <h3>
+                Responsible Manufacturing
+            </h3>
+
+            <p>
+                Protecting the environment while maintaining high
+                standards of manufacturing and compliance.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+
+<!-- ========================================================= -->
+<!-- FINAL CTA -->
+<!-- ========================================================= -->
+
+<section class="environment-cta">
+
+    <div class="environment-cta-content">
+
+        <span>
+            ANANTA GROUP
+        </span>
+
+        <h2>
+            Building a More Sustainable Future
+        </h2>
+
+        <p>
+            We remain committed to responsible resource management,
+            environmental compliance, and continuous improvement.
+        </p>
+
+    </div>
+
+</section>
+
+
+{% endblock body %}

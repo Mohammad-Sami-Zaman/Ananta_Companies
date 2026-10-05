@@ -1,0 +1,753 @@
+/* =========================================================
+   MACHINES PAGE
+   ========================================================= */
+
+:root {
+
+    --primary-color: #3B7092;
+    --light-color: #F3F7FA;
+
+    --white: #FFFFFF;
+    --dark: #1F2933;
+    --text-color: #4B5563;
+    --border-color: #DCE6EC;
+
+    --section-padding: 80px 0;
+
+    --transition: 0.3s ease;
+
+}
+
+
+/* =========================================================
+   GLOBAL
+   ========================================================= */
+
+.machines-hero *,
+.machines-section *,
+.machines-cta * {
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.machines-hero {
+
+    position: relative;
+
+    min-height: 430px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--primary-color);
+
+    overflow: hidden;
+
+}
+
+
+/* Decorative background effect */
+
+.machines-hero::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 420px;
+    height: 420px;
+
+    border: 1px solid rgba(255, 255, 255, 0.18);
+
+    border-radius: 50%;
+
+    right: -150px;
+    top: -170px;
+
+}
+
+
+.machines-hero::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    border-radius: 50%;
+
+    left: -130px;
+    bottom: -150px;
+
+}
+
+
+/* Overlay */
+
+.machines-hero-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(31, 41, 51, 0.35),
+            rgba(59, 112, 146, 0.20)
+        );
+
+}
+
+
+/* Hero Content */
+
+.machines-hero-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: min(900px, 90%);
+
+    text-align: center;
+
+    color: var(--white);
+
+}
+
+
+.machines-label {
+
+    display: inline-block;
+
+    margin-bottom: 15px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+    color: var(--white);
+
+}
+
+
+.machines-hero-content h1 {
+
+    margin: 0;
+
+    font-size: clamp(42px, 6vw, 72px);
+
+    font-weight: 700;
+
+    line-height: 1.1;
+
+}
+
+
+.machines-hero-line {
+
+    width: 65px;
+
+    height: 3px;
+
+    margin: 22px auto;
+
+    background: var(--white);
+
+}
+
+
+.machines-hero-content p {
+
+    max-width: 700px;
+
+    margin: 0 auto;
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+    color: rgba(255, 255, 255, 0.90);
+
+}
+
+
+/* =========================================================
+   MACHINES SECTION
+   ========================================================= */
+
+.machines-section {
+
+    padding: var(--section-padding);
+
+    background: var(--white);
+
+}
+
+
+.machines-container {
+
+    width: min(1200px, 92%);
+
+    margin: 0 auto;
+
+}
+
+
+/* =========================================================
+   SECTION HEADING
+   ========================================================= */
+
+.section-heading {
+
+    text-align: center;
+
+    max-width: 760px;
+
+    margin: 0 auto 55px;
+
+}
+
+
+.section-heading > span {
+
+    display: block;
+
+    margin-bottom: 10px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 2.5px;
+
+    color: var(--primary-color);
+
+}
+
+
+.section-heading h2 {
+
+    margin: 0;
+
+    color: var(--dark);
+
+    font-size: clamp(30px, 4vw, 44px);
+
+    font-weight: 700;
+
+}
+
+
+.heading-line {
+
+    width: 60px;
+
+    height: 3px;
+
+    margin: 18px auto;
+
+    background: var(--primary-color);
+
+}
+
+
+.section-heading p {
+
+    margin: 0;
+
+    color: var(--text-color);
+
+    font-size: 15px;
+
+    line-height: 1.8;
+
+}
+
+
+/* =========================================================
+   MACHINE GRID
+   ========================================================= */
+
+.machines-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 28px;
+
+}
+
+
+/* =========================================================
+   MACHINE CARD
+   ========================================================= */
+
+.machine-card {
+
+    position: relative;
+
+    background: var(--white);
+
+    border: 1px solid var(--border-color);
+
+    overflow: hidden;
+
+    transition: var(--transition);
+
+}
+
+
+.machine-card:hover {
+
+    transform: translateY(-8px);
+
+    border-color: var(--primary-color);
+
+    box-shadow:
+        0 15px 35px rgba(31, 41, 51, 0.10);
+
+}
+
+
+/* =========================================================
+   MACHINE IMAGE
+   ========================================================= */
+
+.machine-image {
+
+    position: relative;
+
+    width: 100%;
+
+    height: 280px;
+
+    overflow: hidden;
+
+    background: var(--light-color);
+
+}
+
+
+.machine-image img {
+
+    width: 100%;
+
+    height: 100%;
+
+    display: block;
+
+    object-fit: contain;
+
+    transition: transform 0.5s ease;
+
+}
+
+
+.machine-card:hover .machine-image img {
+
+    transform: scale(1.06);
+
+}
+
+
+/* Image overlay */
+
+.machine-image::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(31, 41, 51, 0.20),
+            transparent 45%
+        );
+
+    pointer-events: none;
+
+}
+
+
+/* =========================================================
+   NO IMAGE
+   ========================================================= */
+
+.machine-no-image {
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: var(--light-color);
+
+    color: var(--primary-color);
+
+}
+
+
+.machine-no-image span {
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+}
+
+
+/* =========================================================
+   MACHINE CONTENT
+   ========================================================= */
+
+.machine-content {
+
+    padding: 25px 25px 28px;
+
+}
+
+
+.machine-number {
+
+    display: inline-block;
+
+    margin-bottom: 12px;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+    color: var(--primary-color);
+
+}
+
+
+.machine-content h3 {
+
+    margin: 0;
+
+    color: var(--dark);
+
+    font-size: 22px;
+
+    font-weight: 700;
+
+    line-height: 1.35;
+
+}
+
+
+.machine-line {
+
+    width: 40px;
+
+    height: 2px;
+
+    margin: 16px 0;
+
+    background: var(--primary-color);
+
+    transition: var(--transition);
+
+}
+
+
+.machine-card:hover .machine-line {
+
+    width: 65px;
+
+}
+
+
+.machine-content p {
+
+    margin: 0;
+
+    color: var(--text-color);
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+}
+
+
+.machine-content strong {
+
+    color: var(--dark);
+
+}
+
+
+/* =========================================================
+   EMPTY STATE
+   ========================================================= */
+
+.machines-empty {
+
+    grid-column: 1 / -1;
+
+    padding: 70px 30px;
+
+    text-align: center;
+
+    border: 1px dashed var(--border-color);
+
+    background: var(--light-color);
+
+}
+
+
+.empty-icon {
+
+    width: 65px;
+    height: 65px;
+
+    margin: 0 auto 20px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--white);
+
+    color: var(--primary-color);
+
+    font-size: 28px;
+
+}
+
+
+.machines-empty h3 {
+
+    margin: 0 0 10px;
+
+    color: var(--dark);
+
+    font-size: 22px;
+
+}
+
+
+.machines-empty p {
+
+    margin: 0;
+
+    color: var(--text-color);
+
+    font-size: 14px;
+
+}
+
+
+/* =========================================================
+   CTA
+   ========================================================= */
+
+.machines-cta {
+
+    position: relative;
+
+    padding: 75px 20px;
+
+    background: var(--primary-color);
+
+    overflow: hidden;
+
+}
+
+
+/* Decorative circles */
+
+.machines-cta::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 350px;
+    height: 350px;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    border-radius: 50%;
+
+    top: -230px;
+    right: -80px;
+
+}
+
+
+.machines-cta::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 250px;
+    height: 250px;
+
+    border: 1px solid rgba(255, 255, 255, 0.10);
+
+    border-radius: 50%;
+
+    bottom: -180px;
+    left: -80px;
+
+}
+
+
+.machines-cta-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: min(800px, 90%);
+
+    margin: 0 auto;
+
+    text-align: center;
+
+    color: var(--white);
+
+}
+
+
+.machines-cta-content span {
+
+    display: block;
+
+    margin-bottom: 12px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+}
+
+
+.machines-cta-content h2 {
+
+    margin: 0 0 18px;
+
+    font-size: clamp(27px, 4vw, 42px);
+
+    line-height: 1.25;
+
+}
+
+
+.machines-cta-content p {
+
+    max-width: 650px;
+
+    margin: 0 auto;
+
+    color: rgba(255, 255, 255, 0.88);
+
+    font-size: 15px;
+
+    line-height: 1.8;
+
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 992px) {
+
+    .machines-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 650px) {
+
+    .machines-hero {
+
+        min-height: 360px;
+
+    }
+
+
+    .machines-hero-content p {
+
+        font-size: 14px;
+
+    }
+
+
+    .machines-section {
+
+        padding: 60px 0;
+
+    }
+
+
+    .machines-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 22px;
+
+    }
+
+
+    .machine-image {
+
+        height: 250px;
+
+    }
+
+
+    .machine-content {
+
+        padding: 22px;
+
+    }
+
+
+    .machines-cta {
+
+        padding: 60px 20px;
+
+    }
+
+}

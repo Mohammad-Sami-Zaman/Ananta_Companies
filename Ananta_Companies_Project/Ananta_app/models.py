@@ -62,4 +62,150 @@ class activities(models.Model):
         return self.name
     
     
+
+class machines(models.Model):
+    name = models.CharField(max_length=100, null=True, blank=True)
+    unit_number = models.CharField(max_length=100, null=True, blank=True)
+    image = models.ImageField(upload_to='media/machine_images/', null=True, blank=True)
+
+    def __str__(self):
+        return self.name
     
+    
+    
+    
+
+
+class environment(models.Model):
+    name = models.CharField(max_length=100, null=True, blank=True)
+
+    def __str__(self):
+        return self.name
+    
+class Ananta_Garments_Ltd_env_Model(models.Model):
+    
+    env_type = models.ForeignKey(environment, on_delete=models.CASCADE, null=True, blank=True)
+    title = models.CharField(max_length=100, null=True, blank=True)
+    pdf = models.FileField(upload_to='media/environment_pdf/Ananta_Garments_Ltd', null=True, blank=True)
+
+    def __str__(self):
+        return self.title
+
+
+
+class environment(models.Model):
+
+    name = models.CharField(
+        max_length=100,
+        null=True,
+        blank=True
+    )
+
+    def __str__(self):
+        return self.name
+
+
+
+class Ananta_Garments_Ltd_env_Model(models.Model):
+
+    env_type = models.ForeignKey(
+        environment,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True
+    )
+
+    title = models.CharField(
+        max_length=100,
+        null=True,
+        blank=True
+    )
+
+    pdf = models.FileField(
+        upload_to='media/environment_pdf/Ananta_Garments_Ltd/',
+        null=True,
+        blank=True
+    )
+
+    def __str__(self):
+        return self.title
+
+
+
+
+class Ananta_Jeanwear_Ltd_env_Model(models.Model):
+
+    env_type = models.ForeignKey(
+        environment,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True
+    )
+
+    title = models.CharField(
+        max_length=100,
+        null=True,
+        blank=True
+    )
+
+    pdf = models.FileField(
+        upload_to='media/environment_pdf/Ananta_Jeanwear_Ltd/',
+        null=True,
+        blank=True
+    )
+
+    def __str__(self):
+        return self.title
+
+
+
+class ABM_Fashion_Ltd_env_Model(models.Model):
+
+    env_type = models.ForeignKey(
+        environment,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True
+    )
+
+    title = models.CharField(
+        max_length=100,
+        null=True,
+        blank=True
+    )
+
+    pdf = models.FileField(
+        upload_to='media/environment_pdf/ABM_Fashion_Ltd/',
+        null=True,
+        blank=True
+    )
+
+    def __str__(self):
+        return self.title
+
+
+
+
+class Paradise_Washing_Plant_Ltd_env_Model(models.Model):
+
+    env_type = models.ForeignKey(
+        environment,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True
+    )
+
+    title = models.CharField(
+        max_length=100,
+        null=True,
+        blank=True
+    )
+
+    pdf = models.FileField(
+        upload_to='media/environment_pdf/Paradise_Washing_Plant_Ltd/',
+        null=True,
+        blank=True
+    )
+
+    def __str__(self):
+        return self.title

@@ -1,0 +1,190 @@
+{% extends "master/base.html" %}
+
+{% load static %}
+
+{% block title %}
+    Machines
+{% endblock title %}
+
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/machines.css' %}">
+{% endblock css %}
+
+
+{% block body %}
+
+<!-- ========================================================= -->
+<!-- MACHINES HERO -->
+<!-- ========================================================= -->
+
+<section class="machines-hero">
+
+    <div class="machines-hero-content">
+
+        <span class="machines-label">
+            OUR FACILITIES
+        </span>
+
+        <h1>
+            Machines
+        </h1>
+
+        <div class="machines-hero-line"></div>
+
+        <p>
+            Advanced machinery and modern manufacturing equipment
+            supporting Ananta Group's commitment to quality and efficiency.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- MACHINES SECTION -->
+<!-- ========================================================= -->
+
+<section class="machines-section">
+
+    <div class="machines-container">
+
+        <!-- Section Heading -->
+        <div class="section-heading">
+
+            <span>
+                MANUFACTURING EQUIPMENT
+            </span>
+
+            <h2>
+                Our Machines
+            </h2>
+
+            <div class="heading-line"></div>
+
+            <p>
+                Our manufacturing facilities are equipped with a wide range
+                of modern machines designed to ensure precision, productivity,
+                and consistent quality.
+            </p>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- MACHINE GRID -->
+        <!-- ================================================= -->
+
+        <div class="machines-grid">
+
+            {% for machine in machines %}
+
+            <div class="machine-card">
+
+                <!-- Image -->
+                <div class="machine-image">
+
+                    {% if machine.image %}
+
+                        <img
+                            src="{{ machine.image.url }}"
+                            alt="{{ machine.name }}"
+                        >
+
+                    {% else %}
+
+                        <div class="machine-no-image">
+                            <span>No Image Available</span>
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- Content -->
+                <div class="machine-content">
+
+                    <div class="machine-number">
+                        {% if machine.unit_number %}
+                            UNIT {{ machine.unit_number }}
+                        {% else %}
+                            MACHINE
+                        {% endif %}
+                    </div>
+
+                    <h3>
+                        {{ machine.name }}
+                    </h3>
+
+                    <div class="machine-line"></div>
+
+                    {% if machine.unit_number %}
+                        <p>
+                            Unit Number:
+                            <strong>{{ machine.unit_number }}</strong>
+                        </p>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <!-- Empty State -->
+
+            <div class="machines-empty">
+
+                <div class="empty-icon">
+                    ⚙
+                </div>
+
+                <h3>
+                    No Machines Available
+                </h3>
+
+                <p>
+                    Machine information will be displayed here once
+                    it has been added.
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- FACILITY CTA -->
+<!-- ========================================================= -->
+
+<section class="machines-cta">
+
+    <div class="machines-cta-content">
+
+        <span>
+            ANANTA GROUP
+        </span>
+
+        <h2>
+            Built for Quality. Designed for Efficiency.
+        </h2>
+
+        <p>
+            Our modern manufacturing infrastructure enables us to maintain
+            high standards of production, quality, and reliability.
+        </p>
+
+    </div>
+
+</section>
+
+
+{% endblock body %}

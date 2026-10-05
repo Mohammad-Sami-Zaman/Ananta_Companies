@@ -17,6 +17,7 @@ urlpatterns = [
     path('directors/', directors_page, name='directors'),
     path('activities/', activities_page, name='activities'),
     path('csr/', csr_page, name='csr'),
+    path('machines/', machines_page, name='machines'),
     
     path('sub-business/', sub_bus_page, name='sub_business'),
     
@@ -28,4 +29,10 @@ urlpatterns = [
     path('abm_fashions/', abm_fashions, name='abm_fashions'),
     path('paradise_washing/', paradise_washing, name='paradise_washing'),
     path('ananta_overseas/', ananta_overseas, name='ananta_overseas'),
+    
+    
+    
+    
+    
+    path('environment/', environment_page, name='environment'),
 ]  + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

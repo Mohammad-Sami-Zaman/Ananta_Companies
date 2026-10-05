@@ -169,3 +169,36 @@ def ananta_overseas(request):
             "show_business": "overseas"
         }
     )
+    
+    
+    
+    
+
+def machines_page(request):
+    machines_list = machines.objects.all()
+
+    context = {
+        'machines': machines_list
+    }
+
+    return render(request, 'Home/machines.html', context)
+
+
+
+
+
+def environment_page(request):
+    
+    abm_fashion_env = ABM_Fashion_Ltd_env_Model.objects.all()
+    ananta_garments_env = Ananta_Garments_Ltd_env_Model.objects.all()
+    ananta_jeanswear_env = Ananta_Jeanwear_Ltd_env_Model.objects.all()
+    paradise_washing_env = Paradise_Washing_Plant_Ltd_env_Model.objects.all()
+
+    context = {
+        'abm_fashion_env': abm_fashion_env,
+        'ananta_garments_env': ananta_garments_env,
+        'ananta_jeanswear_env': ananta_jeanswear_env,
+        'paradise_washing_env': paradise_washing_env
+    }
+
+    return render(request, 'Compliance/environment.html', context)
