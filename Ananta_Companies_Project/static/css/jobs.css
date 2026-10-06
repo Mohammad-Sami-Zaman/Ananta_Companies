@@ -18,21 +18,15 @@
 
 .jobs-hero {
     min-height: 420px;
+
     display: flex;
     align-items: center;
     justify-content: center;
 
-    background:
-        linear-gradient(
-            rgba(31, 41, 51, 0.72),
-            rgba(59, 112, 146, 0.72)
-        ),
-        url("../images/about/about-banner.jpg");
-
-    background-size: cover;
-    background-position: center;
+    background: var(--primary-color);
 
     text-align: center;
+
     color: var(--white);
 
     padding: 80px 20px;
@@ -66,6 +60,8 @@
     margin: 0;
 
     letter-spacing: -1px;
+
+    color: var(--white);
 }
 
 
