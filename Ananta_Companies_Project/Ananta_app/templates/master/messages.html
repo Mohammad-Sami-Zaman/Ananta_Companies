@@ -1,0 +1,293 @@
+
+
+
+
+
+<style>
+
+
+/* ========================================= */
+/* DJANGO MESSAGE ALERTS */
+/* ========================================= */
+
+.messages-container {
+    position: fixed;
+
+    top: 90px;
+    right: 30px;
+
+    width: 360px;
+
+    z-index: 99999;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+
+/* ========================================= */
+/* ALERT */
+/* ========================================= */
+
+.alert-message {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    min-height: 58px;
+
+    padding: 14px 16px;
+
+    background: #FFFFFF;
+
+    border: 1px solid #DCE6EC;
+
+    border-left: 4px solid #3B7092;
+
+    border-radius: 6px;
+
+    box-shadow: 0 8px 25px rgba(31, 41, 51, 0.12);
+
+    color: #1F2933;
+
+    font-size: 14px;
+
+    animation: alertSlideIn 0.35s ease;
+}
+
+
+/* ========================================= */
+/* ICON */
+/* ========================================= */
+
+.alert-icon {
+
+    width: 30px;
+    height: 30px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #F3F7FA;
+
+    color: #3B7092;
+
+    font-weight: 700;
+
+}
+
+
+/* ========================================= */
+/* CONTENT */
+/* ========================================= */
+
+.alert-content {
+
+    flex: 1;
+
+    line-height: 1.5;
+
+}
+
+
+/* ========================================= */
+/* CLOSE BUTTON */
+/* ========================================= */
+
+.alert-close {
+
+    border: none;
+
+    background: transparent;
+
+    color: #4B5563;
+
+    font-size: 22px;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    padding: 2px 4px;
+
+    transition: 0.3s ease;
+}
+
+.alert-close:hover {
+
+    color: #1F2933;
+
+}
+
+
+/* ========================================= */
+/* SUCCESS */
+/* ========================================= */
+
+.alert-message.success {
+
+    border-left-color: #3B7092;
+}
+
+.alert-message.success .alert-icon {
+
+    background: #F3F7FA;
+
+    color: #3B7092;
+}
+
+
+/* ========================================= */
+/* ERROR */
+/* ========================================= */
+
+.alert-message.error {
+
+    border-left-color: #B42318;
+}
+
+.alert-message.error .alert-icon {
+
+    background: #FEF3F2;
+
+    color: #B42318;
+}
+
+
+/* ========================================= */
+/* WARNING */
+/* ========================================= */
+
+.alert-message.warning {
+
+    border-left-color: #B54708;
+}
+
+.alert-message.warning .alert-icon {
+
+    background: #FFFAEB;
+
+    color: #B54708;
+}
+
+
+/* ========================================= */
+/* INFO */
+/* ========================================= */
+
+.alert-message.info {
+
+    border-left-color: #3B7092;
+}
+
+
+/* ========================================= */
+/* ANIMATION */
+/* ========================================= */
+
+@keyframes alertSlideIn {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateX(40px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateX(0);
+
+    }
+
+}
+
+
+/* ========================================= */
+/* MOBILE */
+/* ========================================= */
+
+@media (max-width: 600px) {
+
+    .messages-container {
+
+        top: 75px;
+
+        left: 15px;
+        right: 15px;
+
+        width: auto;
+
+    }
+
+    .alert-message {
+
+        font-size: 13px;
+
+    }
+
+}
+
+
+</style>
+
+
+
+
+
+
+
+
+{% if messages %}
+
+<div class="messages-container">
+
+    {% for message in messages %}
+
+        <div class="alert-message {{ message.tags }}">
+
+            <div class="alert-icon">
+
+                {% if message.tags == 'success' %}
+                    ✓
+                {% elif message.tags == 'error' %}
+                    !
+                {% elif message.tags == 'warning' %}
+                    ⚠
+                {% else %}
+                    i
+                {% endif %}
+
+            </div>
+
+            <div class="alert-content">
+                {{ message }}
+            </div>
+
+            <button type="button"
+                    class="alert-close"
+                    onclick="this.parentElement.remove();">
+                ×
+            </button>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endif %}

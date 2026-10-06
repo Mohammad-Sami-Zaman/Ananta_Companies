@@ -332,6 +332,7 @@ def job_detail(request, job_id):
     return render(request, 'Home/job_detail.html', context)
 
 
+
 # =========================================================
 # JOB APPLICATION
 # =========================================================
@@ -340,12 +341,24 @@ def apply_job(request, job_id):
 
     job = get_object_or_404(Job, id=job_id)
 
+    # Check whether this email has already applied
+    # for this particular job
     if request.method == 'POST':
 
-        form = JobApplicationForm(
-            request.POST,
-            request.FILES
-        )
+        email = request.POST.get('email', '').strip().lower()
+
+        already_applied = JobApplication.objects.filter(
+            job=job,
+            email__iexact=email
+        ).exists()
+
+        if already_applied:
+
+            messages.error( request, 'You have already applied for this job.')
+
+            return redirect( 'job_detail', job_id=job.id)
+
+        form = JobApplicationForm( request.POST, request.FILES)
 
         if form.is_valid():
 
@@ -356,14 +369,12 @@ def apply_job(request, job_id):
 
             application.save()
 
-            messages.success(
-                request,
-                'Your application has been submitted successfully.'
-            )
+            messages.success( request, 'Your application has been submitted successfully.')
 
-            return redirect('job_detail', job_id=job.id)
+            return redirect( 'job_detail', job_id=job.id)
 
     else:
+
         form = JobApplicationForm()
 
     context = {
@@ -376,6 +387,7 @@ def apply_job(request, job_id):
         'Home/apply_job.html',
         context
     )
+
 
 
 # =========================================================

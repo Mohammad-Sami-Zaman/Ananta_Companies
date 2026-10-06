@@ -647,3 +647,62 @@ body {
     }
 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+/* ========================================= */
+/* RETURN TO HOME BUTTON */
+/* ========================================= */
+
+.return-home-button {
+    width: 100%;
+    margin-top: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 13px 20px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #DCE6EC;
+    border-radius: 6px;
+
+    background: #F3F7FA;
+
+    color: #3B7092;
+
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: 0.3s ease;
+}
+
+.return-home-button:hover {
+    background: #3B7092;
+    color: #FFFFFF;
+
+    border-color: #3B7092;
+}
+
+.return-arrow {
+    font-size: 17px;
+    transition: 0.3s ease;
+}
+
+.return-home-button:hover .return-arrow {
+    transform: translateX(-4px);
+}
