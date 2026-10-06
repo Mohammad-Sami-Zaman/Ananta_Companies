@@ -1,0 +1,1473 @@
+
+/* =========================================================
+   BANGLADESH AT A GLANCE
+   Ananta Companies
+   ========================================================= */
+
+
+/* =========================================================
+   PAGE VARIABLES
+   ========================================================= */
+
+:root {
+    --glance-primary: #3B7092;
+    --glance-primary-dark: #2F5C78;
+    --glance-primary-light: #F3F7FA;
+
+    --glance-white: #FFFFFF;
+    --glance-dark: #1F2933;
+    --glance-text: #4B5563;
+    --glance-muted: #6B7280;
+
+    --glance-border: #DCE6EC;
+
+    --glance-section-padding: 85px 0;
+
+    --glance-transition: 0.3s ease;
+}
+
+
+/* =========================================================
+   GLOBAL
+   ========================================================= */
+
+.glance-section {
+    padding: var(--glance-section-padding);
+    background: var(--glance-white);
+}
+
+.glance-section:nth-of-type(even) {
+    background: var(--glance-primary-light);
+}
+
+.glance-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.glance-hero {
+    position: relative;
+    min-height: 480px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            rgba(31, 41, 51, 0.72),
+            rgba(59, 112, 146, 0.72)
+        ),
+        url("../images/Bangladesh.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    overflow: hidden;
+}
+
+
+.glance-hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(59, 112, 146, 0.15),
+            rgba(31, 41, 51, 0.25)
+        );
+}
+
+
+.glance-hero-content {
+    position: relative;
+    z-index: 2;
+
+    width: 90%;
+    max-width: 850px;
+
+    color: var(--glance-white);
+}
+
+
+.glance-label {
+    display: inline-block;
+
+    margin-bottom: 18px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    letter-spacing: 4px;
+
+    color: var(--glance-white);
+}
+
+
+.glance-hero h1 {
+    margin: 0;
+
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 1.1;
+
+    font-weight: 700;
+
+    letter-spacing: -1px;
+}
+
+
+.glance-heading-line {
+    width: 70px;
+    height: 3px;
+
+    margin: 25px auto;
+
+    background: var(--glance-white);
+}
+
+
+.glance-hero p {
+    max-width: 700px;
+
+    margin: 0 auto;
+
+    font-size: 17px;
+    line-height: 1.8;
+
+    color: rgba(255, 255, 255, 0.92);
+}
+
+
+/* =========================================================
+   SECTION HEADINGS
+   ========================================================= */
+
+.glance-section-heading {
+    margin-bottom: 55px;
+    text-align: center;
+}
+
+
+.glance-section-heading > span {
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: var(--glance-primary);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    letter-spacing: 3px;
+}
+
+
+.glance-section-heading h2 {
+    margin: 0;
+
+    color: var(--glance-dark);
+
+    font-size: clamp(30px, 4vw, 44px);
+    line-height: 1.2;
+
+    font-weight: 700;
+}
+
+
+.glance-line {
+    width: 55px;
+    height: 3px;
+
+    margin: 20px auto 0;
+
+    background: var(--glance-primary);
+}
+
+
+/* =========================================================
+   INTRODUCTION
+   ========================================================= */
+
+.glance-intro-content {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+
+.glance-intro-content p {
+    margin: 0 0 22px;
+
+    color: var(--glance-text);
+
+    font-size: 16px;
+    line-height: 1.9;
+
+    text-align: justify;
+}
+
+
+.glance-intro-content p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================================
+   BASIC FACTS
+   ========================================================= */
+
+.glance-facts {
+    background: var(--glance-primary-light);
+}
+
+
+.glance-facts-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 18px;
+}
+
+
+.fact-card {
+    min-height: 125px;
+
+    padding: 25px 22px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    background: var(--glance-white);
+
+    border: 1px solid var(--glance-border);
+
+    border-radius: 8px;
+
+    transition:
+        transform var(--glance-transition),
+        box-shadow var(--glance-transition),
+        border-color var(--glance-transition);
+}
+
+
+.fact-card:hover {
+    transform: translateY(-5px);
+
+    border-color: var(--glance-primary);
+
+    box-shadow:
+        0 12px 30px rgba(31, 41, 51, 0.08);
+}
+
+
+.fact-card span {
+    margin-bottom: 8px;
+
+    color: var(--glance-primary);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+}
+
+
+.fact-card strong {
+    color: var(--glance-dark);
+
+    font-size: 17px;
+    line-height: 1.45;
+}
+
+
+/* =========================================================
+   TWO COLUMN INFORMATION
+   ========================================================= */
+
+.glance-two-column {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 25px;
+
+    margin-bottom: 30px;
+}
+
+
+.glance-info-card {
+    padding: 35px;
+
+    background: var(--glance-white);
+
+    border: 1px solid var(--glance-border);
+
+    border-radius: 8px;
+
+    transition:
+        transform var(--glance-transition),
+        box-shadow var(--glance-transition);
+}
+
+
+.glance-info-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 12px 30px rgba(31, 41, 51, 0.07);
+}
+
+
+.glance-info-card h3 {
+    margin: 0 0 25px;
+
+    color: var(--glance-dark);
+
+    font-size: 23px;
+}
+
+
+.glance-info-card ul {
+    padding: 0;
+    margin: 0;
+
+    list-style: none;
+}
+
+
+.glance-info-card li {
+    position: relative;
+
+    padding: 13px 0 13px 22px;
+
+    color: var(--glance-text);
+
+    font-size: 15px;
+    line-height: 1.6;
+
+    border-bottom: 1px solid var(--glance-border);
+}
+
+
+.glance-info-card li:last-child {
+    border-bottom: none;
+}
+
+
+.glance-info-card li::before {
+    content: "";
+
+    position: absolute;
+
+    width: 7px;
+    height: 7px;
+
+    left: 0;
+    top: 21px;
+
+    border-radius: 50%;
+
+    background: var(--glance-primary);
+}
+
+
+.glance-info-card li strong {
+    color: var(--glance-dark);
+}
+
+
+/* =========================================================
+   CLIMATE
+   ========================================================= */
+
+.glance-climate-card {
+    padding: 40px;
+
+    margin-top: 25px;
+
+    background: var(--glance-primary);
+
+    border-radius: 8px;
+
+    color: var(--glance-white);
+}
+
+
+.climate-header {
+    text-align: center;
+
+    margin-bottom: 35px;
+}
+
+
+.climate-header span {
+    display: block;
+
+    margin-bottom: 10px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+    opacity: 0.85;
+}
+
+
+.climate-header h3 {
+    margin: 0;
+
+    font-size: 28px;
+}
+
+
+.climate-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 1px;
+
+    background: rgba(255, 255, 255, 0.22);
+}
+
+
+.climate-grid > div {
+    padding: 25px 18px;
+
+    text-align: center;
+
+    background: var(--glance-primary);
+}
+
+
+.climate-grid span {
+    display: block;
+
+    margin-bottom: 9px;
+
+    font-size: 13px;
+
+    opacity: 0.85;
+}
+
+
+.climate-grid strong {
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-size: 17px;
+}
+
+
+.climate-grid small {
+    display: block;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+    opacity: 0.8;
+}
+
+
+/* =========================================================
+   RIVERS
+   ========================================================= */
+
+.rivers-box {
+    margin-top: 25px;
+
+    padding: 30px 35px;
+
+    background: var(--glance-white);
+
+    border-left: 4px solid var(--glance-primary);
+
+    border-top: 1px solid var(--glance-border);
+    border-right: 1px solid var(--glance-border);
+    border-bottom: 1px solid var(--glance-border);
+
+    border-radius: 0 8px 8px 0;
+}
+
+
+.rivers-box h3 {
+    margin: 0 0 10px;
+
+    color: var(--glance-dark);
+
+    font-size: 21px;
+}
+
+
+.rivers-box p {
+    margin: 0;
+
+    color: var(--glance-text);
+
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   DEMOGRAPHY
+   ========================================================= */
+
+.glance-demography {
+    background: var(--glance-primary-light);
+}
+
+
+.demography-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 20px;
+
+    margin-bottom: 30px;
+}
+
+
+.demography-card {
+    padding: 35px 25px;
+
+    text-align: center;
+
+    background: var(--glance-white);
+
+    border: 1px solid var(--glance-border);
+
+    border-radius: 8px;
+
+    transition:
+        transform var(--glance-transition),
+        box-shadow var(--glance-transition);
+}
+
+
+.demography-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 12px 30px rgba(31, 41, 51, 0.08);
+}
+
+
+.demography-card span {
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: var(--glance-muted);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+
+.demography-card strong {
+    color: var(--glance-primary);
+
+    font-size: 27px;
+}
+
+
+.language-religion {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 25px;
+}
+
+
+.info-panel {
+    padding: 35px;
+
+    background: var(--glance-white);
+
+    border: 1px solid var(--glance-border);
+
+    border-radius: 8px;
+}
+
+
+.info-panel h3 {
+    margin: 0 0 18px;
+
+    color: var(--glance-dark);
+
+    font-size: 22px;
+}
+
+
+.info-panel p {
+    margin: 0;
+
+    color: var(--glance-text);
+
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   RELIGION LIST
+   ========================================================= */
+
+.religion-list {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 10px;
+}
+
+
+.religion-list div {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 13px 15px;
+
+    background: var(--glance-primary-light);
+
+    border-radius: 5px;
+}
+
+
+.religion-list span {
+    color: var(--glance-text);
+
+    font-size: 14px;
+}
+
+
+.religion-list strong {
+    color: var(--glance-primary);
+
+    font-size: 15px;
+}
+
+
+/* =========================================================
+   RESOURCES
+   ========================================================= */
+
+.resource-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 25px;
+}
+
+
+.resource-card {
+    position: relative;
+
+    padding: 40px;
+
+    background: var(--glance-primary-light);
+
+    border: 1px solid var(--glance-border);
+
+    border-radius: 8px;
+
+    overflow: hidden;
+
+    transition:
+        transform var(--glance-transition),
+        box-shadow var(--glance-transition);
+}
+
+
+.resource-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 15px 35px rgba(31, 41, 51, 0.08);
+}
+
+
+.resource-icon {
+    width: 48px;
+    height: 48px;
+
+    margin-bottom: 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--glance-primary);
+
+    color: var(--glance-white);
+
+    border-radius: 50%;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+.resource-card h3 {
+    margin: 0 0 15px;
+
+    color: var(--glance-dark);
+
+    font-size: 23px;
+}
+
+
+.resource-card p {
+    margin: 0;
+
+    color: var(--glance-text);
+
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   ECONOMY
+   ========================================================= */
+
+.glance-economy {
+    background: var(--glance-primary-light);
+}
+
+
+.economy-stat-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 18px;
+
+    margin-bottom: 30px;
+}
+
+
+.economy-stat {
+    padding: 30px 20px;
+
+    text-align: center;
+
+    background: var(--glance-white);
+
+    border: 1px solid var(--glance-border);
+
+    border-radius: 8px;
+}
+
+
+.economy-stat span {
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: var(--glance-muted);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+
+.economy-stat strong {
+    color: var(--glance-primary);
+
+    font-size: 21px;
+}
+
+
+.economy-content-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 20px;
+}
+
+
+.economy-content-card {
+    padding: 30px;
+
+    background: var(--glance-white);
+
+    border: 1px solid var(--glance-border);
+
+    border-radius: 8px;
+}
+
+
+.economy-content-card h3 {
+    margin: 0 0 14px;
+
+    color: var(--glance-dark);
+
+    font-size: 20px;
+}
+
+
+.economy-content-card p {
+    margin: 0;
+
+    color: var(--glance-text);
+
+    line-height: 1.8;
+
+    font-size: 15px;
+}
+
+
+/* =========================================================
+   PORTS
+   ========================================================= */
+
+.ports-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 25px;
+}
+
+
+.port-card {
+    padding: 35px;
+
+    background: var(--glance-white);
+
+    border: 1px solid var(--glance-border);
+
+    border-radius: 8px;
+
+    transition:
+        transform var(--glance-transition),
+        box-shadow var(--glance-transition);
+}
+
+
+.port-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 12px 30px rgba(31, 41, 51, 0.08);
+}
+
+
+.port-number {
+    display: block;
+
+    margin-bottom: 18px;
+
+    color: var(--glance-primary);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+}
+
+
+.port-card h3 {
+    margin: 0 0 18px;
+
+    color: var(--glance-dark);
+
+    font-size: 21px;
+}
+
+
+.port-card p {
+    margin: 0;
+
+    color: var(--glance-text);
+
+    line-height: 1.8;
+
+    font-size: 15px;
+}
+
+
+.port-card ul {
+    padding: 0;
+    margin: 0;
+
+    list-style: none;
+}
+
+
+.port-card li {
+    position: relative;
+
+    padding: 8px 0 8px 18px;
+
+    color: var(--glance-text);
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+.port-card li::before {
+    content: "•";
+
+    position: absolute;
+
+    left: 0;
+
+    color: var(--glance-primary);
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   CULTURE
+   ========================================================= */
+
+.glance-culture {
+    background: var(--glance-primary-light);
+}
+
+
+.culture-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 25px;
+}
+
+
+.culture-card {
+    padding: 35px;
+
+    background: var(--glance-white);
+
+    border: 1px solid var(--glance-border);
+
+    border-radius: 8px;
+}
+
+
+.culture-card h3 {
+    margin: 0 0 20px;
+
+    color: var(--glance-dark);
+
+    font-size: 22px;
+}
+
+
+.culture-card p {
+    margin: 0;
+
+    color: var(--glance-text);
+
+    line-height: 1.8;
+
+    font-size: 15px;
+}
+
+
+.culture-card ul {
+    padding: 0;
+    margin: 0;
+
+    list-style: none;
+}
+
+
+.culture-card li {
+    padding: 12px 0;
+
+    color: var(--glance-text);
+
+    line-height: 1.7;
+
+    border-bottom: 1px solid var(--glance-border);
+}
+
+
+.culture-card li:last-child {
+    border-bottom: none;
+}
+
+
+.culture-card li strong {
+    color: var(--glance-dark);
+}
+
+
+/* =========================================================
+   TOURISM
+   ========================================================= */
+
+.glance-tourism {
+    background: var(--glance-white);
+}
+
+
+.tourism-top {
+    display: flex;
+    justify-content: center;
+
+    margin-bottom: 40px;
+}
+
+
+.tourism-top > div {
+    min-width: 280px;
+
+    padding: 25px 40px;
+
+    text-align: center;
+
+    background: var(--glance-primary);
+
+    color: var(--glance-white);
+
+    border-radius: 8px;
+}
+
+
+.tourism-top span {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    opacity: 0.8;
+}
+
+
+.tourism-top strong {
+    font-size: 21px;
+}
+
+
+.attractions-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+
+.attraction-card {
+    position: relative;
+
+    min-height: 200px;
+
+    padding: 30px;
+
+    background: var(--glance-primary-light);
+
+    border: 1px solid var(--glance-border);
+
+    border-radius: 8px;
+
+    overflow: hidden;
+
+    transition:
+        transform var(--glance-transition),
+        box-shadow var(--glance-transition);
+}
+
+
+.attraction-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 12px 30px rgba(31, 41, 51, 0.08);
+}
+
+
+.attraction-card > span {
+    display: block;
+
+    margin-bottom: 18px;
+
+    color: var(--glance-primary);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+}
+
+
+.attraction-card h3 {
+    margin: 0 0 12px;
+
+    color: var(--glance-dark);
+
+    font-size: 21px;
+}
+
+
+.attraction-card p {
+    margin: 0;
+
+    color: var(--glance-text);
+
+    font-size: 14px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   CLOSING SECTION
+   ========================================================= */
+
+.glance-closing {
+    position: relative;
+
+    padding: 90px 0;
+
+    background:
+        linear-gradient(
+            rgba(59, 112, 146, 0.92),
+            rgba(31, 41, 51, 0.94)
+        );
+
+    color: var(--glance-white);
+
+    text-align: center;
+}
+
+
+.closing-content {
+    max-width: 850px;
+
+    margin: 0 auto;
+}
+
+
+.closing-content > span {
+    display: block;
+
+    margin-bottom: 18px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 4px;
+
+    opacity: 0.85;
+}
+
+
+.closing-content h2 {
+    margin: 0 0 20px;
+
+    font-size: clamp(30px, 4vw, 48px);
+
+    line-height: 1.2;
+}
+
+
+.closing-content p {
+    max-width: 700px;
+
+    margin: 0 auto;
+
+    color: rgba(255, 255, 255, 0.88);
+
+    font-size: 16px;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   LARGE TABLETS
+   --------------------------------------------------------- */
+
+@media (max-width: 1000px) {
+
+    .glance-facts-grid {
+        grid-template-columns:
+            repeat(3, 1fr);
+    }
+
+    .climate-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .economy-stat-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .ports-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .attractions-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+}
+
+
+/* ---------------------------------------------------------
+   TABLET
+   --------------------------------------------------------- */
+
+@media (max-width: 768px) {
+
+    .glance-section {
+        padding: 65px 0;
+    }
+
+    .glance-container {
+        width: 92%;
+    }
+
+    .glance-hero {
+        min-height: 400px;
+    }
+
+    .glance-hero h1 {
+        font-size: 43px;
+    }
+
+    .glance-hero p {
+        font-size: 15px;
+    }
+
+    .glance-section-heading {
+        margin-bottom: 40px;
+    }
+
+    .glance-section-heading h2 {
+        font-size: 32px;
+    }
+
+    .glance-facts-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .glance-two-column {
+        grid-template-columns: 1fr;
+    }
+
+    .demography-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .language-religion {
+        grid-template-columns: 1fr;
+    }
+
+    .resource-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .economy-content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .culture-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ports-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .attractions-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+}
+
+
+/* ---------------------------------------------------------
+   MOBILE
+   --------------------------------------------------------- */
+
+@media (max-width: 550px) {
+
+    .glance-section {
+        padding: 55px 0;
+    }
+
+    .glance-container {
+        width: 90%;
+    }
+
+    .glance-hero {
+        min-height: 360px;
+    }
+
+    .glance-label {
+        font-size: 11px;
+        letter-spacing: 3px;
+    }
+
+    .glance-hero h1 {
+        font-size: 36px;
+    }
+
+    .glance-hero p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .glance-section-heading h2 {
+        font-size: 28px;
+    }
+
+    .glance-section-heading > span {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .glance-facts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .fact-card {
+        min-height: auto;
+    }
+
+    .glance-info-card {
+        padding: 25px;
+    }
+
+    .glance-climate-card {
+        padding: 25px 18px;
+    }
+
+    .climate-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .climate-grid {
+        background: transparent;
+    }
+
+    .climate-grid > div {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .climate-grid > div:last-child {
+        border-bottom: none;
+    }
+
+    .rivers-box {
+        padding: 25px;
+    }
+
+    .demography-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .info-panel {
+        padding: 25px;
+    }
+
+    .religion-list {
+        grid-template-columns: 1fr;
+    }
+
+    .resource-card {
+        padding: 30px;
+    }
+
+    .economy-stat-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .economy-content-card {
+        padding: 25px;
+    }
+
+    .culture-card {
+        padding: 25px;
+    }
+
+    .attractions-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .attraction-card {
+        min-height: auto;
+    }
+
+    .tourism-top > div {
+        width: 100%;
+        min-width: 0;
+        padding: 22px;
+    }
+
+    .glance-closing {
+        padding: 70px 0;
+    }
+
+    .closing-content h2 {
+        font-size: 30px;
+    }
+
+    .closing-content p {
+        font-size: 14px;
+    }
+
+}

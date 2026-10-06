@@ -116,4 +116,8 @@ path(
     admin_update_application_status,
     name='admin_update_application_status'
 ),
+
+
+
+path('glance/', glance_page, name = 'glance')
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

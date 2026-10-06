@@ -560,3 +560,13 @@ def admin_update_application_status(
         'admin_application_detail',
         application_id=application.id
     )
+    
+    
+    
+    
+    
+    
+    
+def glance_page(request):
+    
+    return render(request, "Home/glance.html")
