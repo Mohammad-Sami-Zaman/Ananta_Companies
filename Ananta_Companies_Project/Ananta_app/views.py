@@ -71,7 +71,7 @@ def admin_login(request):
     return render(request, "auth_user/login.html")
 
 
-@login_required
+@admin_required
 def admin_logout(request):
     if request.user.is_authenticated and request.user.is_staff:
         logout(request)
@@ -753,7 +753,7 @@ def apply_job(request, job_id):
 # =========================================================
 # ADMIN - JOB MANAGEMENT
 # =========================================================
-@login_required
+@admin_required
 def admin_jobs(request):
 
     job_list = Job.objects.all().order_by('-created_at')
@@ -768,7 +768,7 @@ def admin_jobs(request):
         context
     )
 
-@login_required
+@admin_required
 def admin_add_job(request):
 
     if request.method == 'POST':
@@ -799,7 +799,7 @@ def admin_add_job(request):
         context
     )
 
-@login_required
+@admin_required
 def admin_edit_job(request, job_id):
 
     job = get_object_or_404(Job, id=job_id)
@@ -836,7 +836,7 @@ def admin_edit_job(request, job_id):
         context
     )
 
-@login_required
+@admin_required
 def admin_delete_job(request, job_id):
 
     job = get_object_or_404(Job, id=job_id)
@@ -856,7 +856,7 @@ def admin_delete_job(request, job_id):
 # =========================================================
 # ADMIN - JOB APPLICATIONS
 # =========================================================
-@login_required
+@admin_required
 def admin_applications(request):
 
     applications = JobApplication.objects.all().select_related(
@@ -873,7 +873,7 @@ def admin_applications(request):
         context
     )
 
-@login_required
+@admin_required
 def admin_application_detail(request, application_id):
 
     application = get_object_or_404(
@@ -891,7 +891,7 @@ def admin_application_detail(request, application_id):
         context
     )
 
-@login_required
+@admin_required
 def admin_update_application_status(
     request,
     application_id

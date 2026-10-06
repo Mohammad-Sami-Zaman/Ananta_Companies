@@ -43,6 +43,10 @@ urlpatterns = [
     path('social/', social_page, name='social'),
     path('safety/', safety_page, name='safety'),
     
+    path('glance/', glance_page, name = 'glance'),
+    path('news/', news_page, name = 'news'),
+
+    
     
     
     
@@ -119,8 +123,6 @@ path(
 
 
 
-path('glance/', glance_page, name = 'glance'),
-path('news/', news_page, name = 'news'),
 
 
 
