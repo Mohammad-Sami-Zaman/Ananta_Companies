@@ -345,14 +345,183 @@ def directors_page(request):
 
 
 
+
+
+
+
+
+
+
+# =========================================================
+# PUBLIC ACTIVITIES PAGE
+# =========================================================
+
 def activities_page(request):
-    activities_list = activities.objects.all()
+
+    activities_list = activities.objects.all().order_by('-id')
 
     context = {
         'activities': activities_list
     }
 
-    return render(request, 'Home/activities.html', context)
+    return render(
+        request,
+        'Home/activities.html',
+        context
+    )
+
+
+# =========================================================
+# ADMIN - MANAGE ACTIVITIES
+# =========================================================
+
+@admin_required
+def admin_activities_list(request):
+
+    activity_list = activities.objects.all().order_by('-id')
+
+    context = {
+        'activities': activity_list
+    }
+
+    return render(
+        request,
+        'Admin/activities_list.html',
+        context
+    )
+
+
+# =========================================================
+# ADMIN - ADD ACTIVITY
+# =========================================================
+
+@admin_required
+def admin_activities_add(request):
+
+    if request.method == 'POST':
+
+        form = ActivityForm(
+            request.POST,
+            request.FILES
+        )
+
+        if form.is_valid():
+
+            form.save()
+
+            messages.success(
+                request,
+                'Activity added successfully.'
+            )
+
+            return redirect('admin_activities_list')
+
+    else:
+
+        form = ActivityForm()
+
+    context = {
+        'form': form
+    }
+
+    return render(
+        request,
+        'Admin/activities_form.html',
+        context
+    )
+
+
+# =========================================================
+# ADMIN - EDIT ACTIVITY
+# =========================================================
+
+@admin_required
+def admin_activities_edit(request, activity_id):
+
+    activity = get_object_or_404(
+        activities,
+        id=activity_id
+    )
+
+    if request.method == 'POST':
+
+        form = ActivityForm(
+            request.POST,
+            request.FILES,
+            instance=activity
+        )
+
+        if form.is_valid():
+
+            form.save()
+
+            messages.success(
+                request,
+                'Activity updated successfully.'
+            )
+
+            return redirect('admin_activities_list')
+
+    else:
+
+        form = ActivityForm(
+            instance=activity
+        )
+
+    context = {
+        'form': form,
+        'activity': activity
+    }
+
+    return render(
+        request,
+        'Admin/activities_form.html',
+        context
+    )
+
+
+# =========================================================
+# ADMIN - DELETE ACTIVITY
+# =========================================================
+
+@admin_required
+def admin_activities_delete(request, activity_id):
+
+    activity = get_object_or_404(
+        activities,
+        id=activity_id
+    )
+
+    if request.method == 'POST':
+
+        activity.delete()
+
+        messages.success(
+            request,
+            'Activity deleted successfully.'
+        )
+
+        return redirect('admin_activities_list')
+
+    context = {
+        'activity': activity
+    }
+
+    return render(
+        request,
+        'Admin/activities_delete.html',
+        context
+    )
+
+
+
+
+
+
+
+
+
+
 
 
 

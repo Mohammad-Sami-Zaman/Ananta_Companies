@@ -103,3 +103,44 @@ class RecognitionForm(forms.ModelForm):
                 'class': 'form-control'
             }),
         }
+        
+        
+        
+        
+        
+        
+        
+    
+# =========================================================
+# ACTIVITIES FORM
+# =========================================================
+
+class ActivityForm(forms.ModelForm):
+
+    class Meta:
+
+        model = activities
+
+        fields = [
+            'name',
+            'description',
+            'image'
+        ]
+
+        widgets = {
+
+            'name': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Enter activity name'
+            }),
+
+            'description': forms.Textarea(attrs={
+                'class': 'form-control',
+                'placeholder': 'Write the activity description...',
+                'rows': 8
+            }),
+
+            'image': forms.ClearableFileInput(attrs={
+                'class': 'form-control'
+            }),
+        }

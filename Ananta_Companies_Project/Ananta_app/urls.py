@@ -198,4 +198,45 @@ path(
 ),
 
 
+
+
+
+
+
+
+
+
+# =========================================================
+# PUBLIC ACTIVITIES
+# =========================================================
+
+# =========================================================
+# CUSTOM ADMIN - ACTIVITIES
+# =========================================================
+
+path(
+    'admin-panel/activities/',
+    admin_activities_list,
+    name='admin_activities_list'
+),
+
+path(
+    'admin-panel/activities/add/',
+    admin_activities_add,
+    name='admin_activities_add'
+),
+
+path(
+    'admin-panel/activities/<int:activity_id>/edit/',
+    admin_activities_edit,
+    name='admin_activities_edit'
+),
+
+path(
+    'admin-panel/activities/<int:activity_id>/delete/',
+    admin_activities_delete,
+    name='admin_activities_delete'
+),
+
+
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

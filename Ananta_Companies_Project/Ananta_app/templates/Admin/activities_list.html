@@ -1,0 +1,258 @@
+{% extends "master/base.html" %}
+
+{% load static %}
+
+
+{% block title %}
+    Manage Activities
+{% endblock title %}
+
+
+{% block css %}
+
+<link rel="stylesheet" href="{% static 'css/admin_activities.css' %}">
+
+{% endblock css %}
+
+
+{% block body %}
+
+<section class="admin-activities-page">
+
+    <div class="admin-activities-container">
+
+
+        <!-- ================================================= -->
+        <!-- HEADER -->
+        <!-- ================================================= -->
+
+        <div class="admin-activities-header">
+
+            <div>
+
+                <span class="admin-label">
+                    ADMIN PANEL
+                </span>
+
+                <h1>
+                    Manage Activities
+                </h1>
+
+                <p>
+                    Manage activities, initiatives and programs
+                    displayed on the website.
+                </p>
+
+            </div>
+
+
+            <a
+                href="{% url 'admin_activities_add' %}"
+                class="admin-add-btn"
+            >
+                + Add Activity
+            </a>
+
+        </div>
+
+
+
+        <!-- ================================================= -->
+        <!-- MESSAGES -->
+        <!-- ================================================= -->
+
+        {% if messages %}
+
+            <div class="admin-messages">
+
+                {% for message in messages %}
+
+                    <div class="admin-message">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+
+
+        <!-- ================================================= -->
+        <!-- ACTIVITIES TABLE -->
+        <!-- ================================================= -->
+
+        <div class="admin-activities-card">
+
+            {% if activities %}
+
+                <div class="admin-table-wrapper">
+
+                    <table class="admin-activities-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Image
+                                </th>
+
+                                <th>
+                                    Activity
+                                </th>
+
+                                <th>
+                                    Description
+                                </th>
+
+                                <th>
+                                    Actions
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% for activity in activities %}
+
+                            <tr>
+
+
+                                <!-- IMAGE -->
+
+                                <td>
+
+                                    {% if activity.image %}
+
+                                        <img
+                                            src="{{ activity.image.url }}"
+                                            alt="{{ activity.name }}"
+                                            class="admin-activity-image"
+                                        >
+
+                                    {% else %}
+
+                                        <div class="admin-no-image">
+                                            No Image
+                                        </div>
+
+                                    {% endif %}
+
+                                </td>
+
+
+
+                                <!-- NAME -->
+
+                                <td>
+
+                                    <strong>
+                                        {{ activity.name }}
+                                    </strong>
+
+                                </td>
+
+
+
+                                <!-- DESCRIPTION -->
+
+                                <td>
+
+                                    <div class="admin-activity-description">
+
+                                        {% if activity.description %}
+
+                                            {{ activity.description }}
+
+                                        {% else %}
+
+                                            No description available.
+
+                                        {% endif %}
+
+                                    </div>
+
+                                </td>
+
+
+
+                                <!-- ACTIONS -->
+
+                                <td>
+
+                                    <div class="admin-action-buttons">
+
+                                        <a
+                                            href="{% url 'admin_activities_edit' activity.id %}"
+                                            class="admin-edit-btn"
+                                        >
+                                            Edit
+                                        </a>
+
+
+                                        <a
+                                            href="{% url 'admin_activities_delete' activity.id %}"
+                                            class="admin-delete-btn"
+                                        >
+                                            Delete
+                                        </a>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+
+                <!-- ================================================= -->
+                <!-- EMPTY STATE -->
+                <!-- ================================================= -->
+
+                <div class="admin-empty">
+
+                    <div class="admin-empty-icon">
+                        +
+                    </div>
+
+                    <h2>
+                        No Activities Available
+                    </h2>
+
+                    <p>
+                        No activities have been added yet.
+                    </p>
+
+                    <a
+                        href="{% url 'admin_activities_add' %}"
+                        class="admin-add-btn"
+                    >
+                        Add First Activity
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+    </div>
+
+</section>
+
+{% endblock body %}

@@ -1,0 +1,213 @@
+{% extends "master/base.html" %}
+
+{% load static %}
+
+
+{% block title %}
+
+    {% if activity %}
+        Edit Activity
+    {% else %}
+        Add Activity
+    {% endif %}
+
+{% endblock title %}
+
+
+{% block css %}
+
+<link rel="stylesheet" href="{% static 'css/admin_activities.css' %}">
+
+{% endblock css %}
+
+
+{% block body %}
+
+<section class="admin-activities-page">
+
+    <div class="admin-activities-container admin-form-container">
+
+
+        <!-- ================================================= -->
+        <!-- HEADER -->
+        <!-- ================================================= -->
+
+        <div class="admin-form-header">
+
+            <span class="admin-label">
+                ADMIN PANEL
+            </span>
+
+            <h1>
+
+                {% if activity %}
+                    Edit Activity
+                {% else %}
+                    Add Activity
+                {% endif %}
+
+            </h1>
+
+            <p>
+
+                {% if activity %}
+                    Update the selected activity.
+                {% else %}
+                    Add a new activity, initiative or program.
+                {% endif %}
+
+            </p>
+
+        </div>
+
+
+
+        <!-- ================================================= -->
+        <!-- FORM -->
+        <!-- ================================================= -->
+
+        <div class="admin-form-card">
+
+            <form
+                method="POST"
+                enctype="multipart/form-data"
+            >
+
+                {% csrf_token %}
+
+
+
+                <!-- ================================================= -->
+                <!-- NAME -->
+                <!-- ================================================= -->
+
+                <div class="admin-form-group">
+
+                    <label for="{{ form.name.id_for_label }}">
+                        Activity Name
+                    </label>
+
+                    {{ form.name }}
+
+                    {% if form.name.errors %}
+
+                        <div class="admin-form-error">
+                            {{ form.name.errors }}
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+
+                <!-- ================================================= -->
+                <!-- IMAGE -->
+                <!-- ================================================= -->
+
+                <div class="admin-form-group">
+
+                    <label for="{{ form.image.id_for_label }}">
+                        Activity Image
+                    </label>
+
+                    {{ form.image }}
+
+                    {% if form.image.errors %}
+
+                        <div class="admin-form-error">
+                            {{ form.image.errors }}
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+
+                <!-- ================================================= -->
+                <!-- CURRENT IMAGE -->
+                <!-- ================================================= -->
+
+                {% if activity and activity.image %}
+
+                <div class="admin-current-image">
+
+                    <span>
+                        Current Image
+                    </span>
+
+                    <img
+                        src="{{ activity.image.url }}"
+                        alt="{{ activity.name }}"
+                    >
+
+                </div>
+
+                {% endif %}
+
+
+
+                <!-- ================================================= -->
+                <!-- DESCRIPTION -->
+                <!-- ================================================= -->
+
+                <div class="admin-form-group">
+
+                    <label for="{{ form.description.id_for_label }}">
+                        Activity Description
+                    </label>
+
+                    {{ form.description }}
+
+                    {% if form.description.errors %}
+
+                        <div class="admin-form-error">
+                            {{ form.description.errors }}
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+
+                <!-- ================================================= -->
+                <!-- BUTTONS -->
+                <!-- ================================================= -->
+
+                <div class="admin-form-buttons">
+
+                    <a
+                        href="{% url 'admin_activities_list' %}"
+                        class="admin-cancel-btn"
+                    >
+                        Cancel
+                    </a>
+
+
+                    <button
+                        type="submit"
+                        class="admin-save-btn"
+                    >
+
+                        {% if activity %}
+                            Update Activity
+                        {% else %}
+                            Save Activity
+                        {% endif %}
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+{% endblock body %}
