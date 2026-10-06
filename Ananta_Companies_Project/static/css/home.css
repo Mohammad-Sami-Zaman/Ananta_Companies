@@ -719,37 +719,36 @@
    ============================================================ */
 
 .about-image {
+    position: relative;
     width: 100%;
-    height: 480px;
-
+    min-height: 500px;
     overflow: hidden;
-
-    background: var(--light-color);
-
-    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-
-.about-image img {
+.about-image video {
     width: 100%;
     height: 100%;
-
+    min-height: 500px;
     display: block;
 
-    object-fit: cover;
+    /*
+     * Show the COMPLETE video.
+     * Nothing will be cropped.
+     */
+    object-fit: contain;
 
-    filter: none;
-
-    opacity: 1;
-
-    transition:
-        transform 0.6s ease;
+    background: #000;
 }
 
 
-.about-image:hover img {
+/* .about-image:hover img {
     transform: scale(1.04);
-}
+} */
 
 
 /* ============================================================
