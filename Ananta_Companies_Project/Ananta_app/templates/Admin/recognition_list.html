@@ -1,0 +1,251 @@
+{% extends "master/base.html" %}
+
+{% load static %}
+
+
+{% block title %}
+    Manage Recognition
+{% endblock title %}
+
+
+{% block css %}
+
+<link rel="stylesheet" href="{% static 'css/admin_recognition.css' %}">
+
+{% endblock css %}
+
+
+{% block body %}
+
+<section class="admin-recognition-page">
+
+    <div class="admin-recognition-container">
+
+
+        <!-- ================================================= -->
+        <!-- HEADER -->
+        <!-- ================================================= -->
+
+        <div class="admin-recognition-header">
+
+            <div>
+
+                <span class="admin-label">
+                    
+                </span>
+
+                <h1>
+                    Manage Recognition
+                </h1>
+
+                <p>
+                    Manage awards, achievements and recognitions
+                    displayed on the website.
+                </p>
+
+            </div>
+
+
+            <a
+                href="{% url 'admin_recognition_add' %}"
+                class="admin-add-btn"
+            >
+                + Add Recognition
+            </a>
+
+        </div>
+
+
+
+        <!-- ================================================= -->
+        <!-- MESSAGES -->
+        <!-- ================================================= -->
+
+        {% if messages %}
+
+            <div class="admin-messages">
+
+                {% for message in messages %}
+
+                    <div class="admin-message">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+
+
+        <!-- ================================================= -->
+        <!-- RECOGNITION TABLE -->
+        <!-- ================================================= -->
+
+        <div class="admin-recognition-card">
+
+            {% if recognitions %}
+
+                <div class="admin-table-wrapper">
+
+                    <table class="admin-recognition-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Image
+                                </th>
+
+                                <th>
+                                    Recognition
+                                </th>
+
+                                <th>
+                                    Description
+                                </th>
+
+                                <th>
+                                    Actions
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% for item in recognitions %}
+
+                            <tr>
+
+
+                                <!-- IMAGE -->
+
+                                <td>
+
+                                    {% if item.image %}
+
+                                        <img
+                                            src="{{ item.image.url }}"
+                                            alt="{{ item.name }}"
+                                            class="admin-recognition-image"
+                                        >
+
+                                    {% else %}
+
+                                        <div class="admin-no-image">
+                                            No Image
+                                        </div>
+
+                                    {% endif %}
+
+                                </td>
+
+
+
+                                <!-- NAME -->
+
+                                <td>
+
+                                    <strong>
+                                        {{ item.name }}
+                                    </strong>
+
+                                </td>
+
+
+
+                                <!-- DESCRIPTION -->
+
+                                <td>
+
+                                    <div class="admin-recognition-description">
+
+                                        {{ item.description|default:"No description available." }}
+
+                                    </div>
+
+                                </td>
+
+
+
+                                <!-- ACTIONS -->
+
+                                <td>
+
+                                    <div class="admin-action-buttons">
+
+                                        <a
+                                            href="{% url 'admin_recognition_edit' item.id %}"
+                                            class="admin-edit-btn"
+                                        >
+                                            Edit
+                                        </a>
+
+
+                                        <a
+                                            href="{% url 'admin_recognition_delete' item.id %}"
+                                            class="admin-delete-btn"
+                                        >
+                                            Delete
+                                        </a>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+
+                <!-- ================================================= -->
+                <!-- EMPTY STATE -->
+                <!-- ================================================= -->
+
+                <div class="admin-empty">
+
+                    <div class="admin-empty-icon">
+                        +
+                    </div>
+
+                    <h2>
+                        No Recognition Available
+                    </h2>
+
+                    <p>
+                        No recognition or achievement has been
+                        added yet.
+                    </p>
+
+                    <a
+                        href="{% url 'admin_recognition_add' %}"
+                        class="admin-add-btn"
+                    >
+                        Add First Recognition
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+    </div>
+
+</section>
+
+{% endblock body %}

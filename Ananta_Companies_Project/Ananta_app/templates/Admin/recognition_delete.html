@@ -1,0 +1,115 @@
+{% extends "master/base.html" %}
+
+{% load static %}
+
+
+{% block title %}
+    Delete Recognition
+{% endblock title %}
+
+
+{% block css %}
+
+<link rel="stylesheet" href="{% static 'css/admin_recognition.css' %}">
+
+{% endblock css %}
+
+
+{% block body %}
+
+<section class="admin-recognition-page">
+
+    <div class="admin-recognition-container">
+
+
+        <div class="admin-delete-card">
+
+
+            <span class="admin-label">
+                
+            </span>
+
+
+            <h1>
+                Delete Recognition
+            </h1>
+
+
+            <p>
+                Are you sure you want to delete this recognition?
+            </p>
+
+
+
+            <!-- ================================================= -->
+            <!-- RECOGNITION PREVIEW -->
+            <!-- ================================================= -->
+
+            <div class="admin-delete-preview">
+
+                {% if recognition.image %}
+
+                    <img
+                        src="{{ recognition.image.url }}"
+                        alt="{{ recognition.name }}"
+                    >
+
+                {% endif %}
+
+
+                <div>
+
+                    <h2>
+                        {{ recognition.name }}
+                    </h2>
+
+                    {% if recognition.description %}
+
+                        <p>
+                            {{ recognition.description }}
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ================================================= -->
+            <!-- ACTIONS -->
+            <!-- ================================================= -->
+
+            <form
+                method="POST"
+                class="admin-delete-form"
+            >
+
+                {% csrf_token %}
+
+                <a
+                    href="{% url 'admin_recognition_list' %}"
+                    class="admin-cancel-btn"
+                >
+                    Cancel
+                </a>
+
+
+                <button
+                    type="submit"
+                    class="admin-confirm-delete-btn"
+                >
+                    Yes, Delete
+                </button>
+
+            </form>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock body %}

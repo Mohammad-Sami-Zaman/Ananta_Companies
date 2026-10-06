@@ -1,0 +1,946 @@
+/* =========================================================
+   ADMIN RECOGNITION
+   ========================================================= */
+
+
+/* =========================================================
+   MAIN PAGE
+   ========================================================= */
+
+.admin-recognition-page {
+
+    min-height: 70vh;
+
+    padding: 80px 0;
+
+    background: var(--light-color);
+}
+
+
+.admin-recognition-container {
+
+    width: 90%;
+
+    max-width: 1500px;
+
+    margin: auto;
+}
+
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.admin-recognition-header {
+
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: space-between;
+
+    gap: 30px;
+
+    margin-bottom: 45px;
+}
+
+
+.admin-label {
+
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: var(--primary-color);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 2.5px;
+}
+
+
+.admin-recognition-header h1,
+.admin-form-header h1 {
+
+    margin: 0;
+
+    color: var(--dark);
+
+    font-size: 42px;
+
+    line-height: 1.2;
+
+    font-weight: 700;
+}
+
+
+.admin-recognition-header p,
+.admin-form-header p {
+
+    margin: 12px 0 0;
+
+    color: var(--text-color);
+
+    font-size: 15px;
+
+    line-height: 1.7;
+}
+
+
+
+/* =========================================================
+   ADD BUTTON
+   ========================================================= */
+
+.admin-add-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 13px 22px;
+
+    border: 1px solid var(--primary-color);
+
+    border-radius: 5px;
+
+    color: var(--white);
+
+    background: var(--primary-color);
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition: var(--transition);
+
+    white-space: nowrap;
+}
+
+
+.admin-add-btn:hover {
+
+    color: var(--primary-color);
+
+    background: var(--white);
+
+}
+
+
+
+/* =========================================================
+   MESSAGES
+   ========================================================= */
+
+.admin-messages {
+
+    margin-bottom: 25px;
+}
+
+
+.admin-message {
+
+    padding: 15px 20px;
+
+    border-left: 4px solid var(--primary-color);
+
+    color: var(--dark);
+
+    background: var(--white);
+
+    border: 1px solid var(--border-color);
+
+    font-size: 14px;
+}
+
+
+
+/* =========================================================
+   TABLE CARD
+   ========================================================= */
+
+.admin-recognition-card {
+
+    overflow: hidden;
+
+    background: var(--white);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 8px;
+}
+
+
+.admin-table-wrapper {
+
+    width: 100%;
+
+    overflow-x: auto;
+}
+
+
+.admin-recognition-table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    min-width: 900px;
+}
+
+
+.admin-recognition-table thead {
+
+    background: var(--light-color);
+}
+
+
+.admin-recognition-table th {
+
+    padding: 18px 20px;
+
+    color: var(--dark);
+
+    border-bottom: 1px solid var(--border-color);
+
+    text-align: left;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+}
+
+
+.admin-recognition-table td {
+
+    padding: 20px;
+
+    color: var(--text-color);
+
+    border-bottom: 1px solid var(--border-color);
+
+    vertical-align: middle;
+
+    font-size: 14px;
+}
+
+
+.admin-recognition-table tbody tr:last-child td {
+
+    border-bottom: none;
+}
+
+
+.admin-recognition-table tbody tr {
+
+    transition: var(--transition);
+}
+
+
+.admin-recognition-table tbody tr:hover {
+
+    background: var(--light-color);
+}
+
+
+
+/* =========================================================
+   TABLE IMAGE
+   ========================================================= */
+
+.admin-recognition-image {
+
+    width: 100px;
+
+    height: 75px;
+
+    display: block;
+
+    object-fit: cover;
+
+    border-radius: 5px;
+
+    border: 1px solid var(--border-color);
+}
+
+
+.admin-no-image {
+
+    width: 100px;
+
+    height: 75px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 5px;
+
+    color: var(--text-color);
+
+    background: var(--light-color);
+
+    border: 1px solid var(--border-color);
+
+    font-size: 11px;
+
+    text-align: center;
+}
+
+
+
+/* =========================================================
+   DESCRIPTION
+   ========================================================= */
+
+.admin-recognition-description {
+
+    max-width: 450px;
+
+    display: -webkit-box;
+
+    line-clamp: 3;
+
+    -webkit-line-clamp: 3;
+
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
+
+    line-height: 1.6;
+}
+
+
+
+/* =========================================================
+   ACTION BUTTONS
+   ========================================================= */
+
+.admin-action-buttons {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+}
+
+
+.admin-edit-btn,
+.admin-delete-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 9px 14px;
+
+    border-radius: 4px;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition: var(--transition);
+}
+
+
+.admin-edit-btn {
+
+    color: var(--primary-color);
+
+    background: var(--light-color);
+
+    border: 1px solid var(--border-color);
+}
+
+
+.admin-edit-btn:hover {
+
+    color: var(--white);
+
+    background: var(--primary-color);
+
+    border-color: var(--primary-color);
+}
+
+
+.admin-delete-btn {
+
+    color: var(--white);
+
+    background: var(--dark);
+
+    border: 1px solid var(--dark);
+}
+
+
+.admin-delete-btn:hover {
+
+    background: var(--primary-color);
+
+    border-color: var(--primary-color);
+}
+
+
+
+/* =========================================================
+   EMPTY STATE
+   ========================================================= */
+
+.admin-empty {
+
+    padding: 90px 30px;
+
+    text-align: center;
+}
+
+
+.admin-empty-icon {
+
+    width: 70px;
+
+    height: 70px;
+
+    margin: 0 auto 25px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    color: var(--white);
+
+    background: var(--primary-color);
+
+    font-size: 30px;
+
+    font-weight: 300;
+}
+
+
+.admin-empty h2 {
+
+    margin: 0 0 10px;
+
+    color: var(--dark);
+
+    font-size: 26px;
+}
+
+
+.admin-empty p {
+
+    margin: 0 auto 25px;
+
+    color: var(--text-color);
+
+    line-height: 1.7;
+}
+
+
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.admin-form-container {
+
+    max-width: 1000px;
+}
+
+
+.admin-form-header {
+
+    margin-bottom: 40px;
+}
+
+
+.admin-form-card {
+
+    padding: 40px;
+
+    background: var(--white);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 8px;
+}
+
+
+.admin-form-group {
+
+    margin-bottom: 25px;
+}
+
+
+.admin-form-group label {
+
+    display: block;
+
+    margin-bottom: 9px;
+
+    color: var(--dark);
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+
+.admin-form-group .form-control {
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 13px 15px;
+
+    color: var(--dark);
+
+    background: var(--white);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 5px;
+
+    outline: none;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    transition: var(--transition);
+}
+
+
+.admin-form-group textarea.form-control {
+
+    min-height: 180px;
+
+    resize: vertical;
+
+    line-height: 1.7;
+}
+
+
+.admin-form-group .form-control:focus {
+
+    border-color: var(--primary-color);
+}
+
+
+.admin-form-error {
+
+    margin-top: 7px;
+
+    color: var(--primary-color);
+
+    font-size: 12px;
+}
+
+
+
+/* =========================================================
+   CURRENT IMAGE
+   ========================================================= */
+
+.admin-current-image {
+
+    margin-bottom: 25px;
+
+    padding: 20px;
+
+    background: var(--light-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 6px;
+}
+
+
+.admin-current-image span {
+
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: var(--text-color);
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+}
+
+
+.admin-current-image img {
+
+    width: 220px;
+
+    max-width: 100%;
+
+    height: 150px;
+
+    display: block;
+
+    object-fit: cover;
+
+    border-radius: 5px;
+}
+
+
+
+/* =========================================================
+   FORM BUTTONS
+   ========================================================= */
+
+.admin-form-buttons {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 12px;
+
+    margin-top: 35px;
+
+    padding-top: 25px;
+
+    border-top: 1px solid var(--border-color);
+}
+
+
+.admin-cancel-btn,
+.admin-save-btn,
+.admin-confirm-delete-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 12px 22px;
+
+    border-radius: 5px;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+
+.admin-cancel-btn {
+
+    color: var(--text-color);
+
+    background: var(--white);
+
+    border: 1px solid var(--border-color);
+}
+
+
+.admin-cancel-btn:hover {
+
+    color: var(--primary-color);
+
+    border-color: var(--primary-color);
+}
+
+
+.admin-save-btn {
+
+    color: var(--white);
+
+    background: var(--primary-color);
+
+    border: 1px solid var(--primary-color);
+}
+
+
+.admin-save-btn:hover {
+
+    color: var(--primary-color);
+
+    background: var(--white);
+}
+
+
+
+/* =========================================================
+   DELETE PAGE
+   ========================================================= */
+
+.admin-delete-card {
+
+    max-width: 800px;
+
+    margin: 40px auto;
+
+    padding: 45px;
+
+    text-align: center;
+
+    background: var(--white);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 8px;
+}
+
+
+.admin-delete-card h1 {
+
+    margin: 0 0 12px;
+
+    color: var(--dark);
+
+    font-size: 34px;
+}
+
+
+.admin-delete-card > p {
+
+    margin: 0 0 30px;
+
+    color: var(--text-color);
+
+    line-height: 1.7;
+}
+
+
+.admin-delete-preview {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 25px;
+
+    margin-bottom: 35px;
+
+    padding: 20px;
+
+    text-align: left;
+
+    background: var(--light-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 6px;
+}
+
+
+.admin-delete-preview img {
+
+    width: 180px;
+
+    height: 130px;
+
+    flex-shrink: 0;
+
+    object-fit: cover;
+
+    border-radius: 5px;
+}
+
+
+.admin-delete-preview h2 {
+
+    margin: 0 0 10px;
+
+    color: var(--dark);
+
+    font-size: 22px;
+}
+
+
+.admin-delete-preview p {
+
+    margin: 0;
+
+    color: var(--text-color);
+
+    line-height: 1.7;
+
+    font-size: 14px;
+}
+
+
+.admin-delete-form {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 12px;
+}
+
+
+.admin-confirm-delete-btn {
+
+    color: var(--white);
+
+    background: var(--dark);
+
+    border: 1px solid var(--dark);
+}
+
+
+.admin-confirm-delete-btn:hover {
+
+    color: var(--white);
+
+    background: var(--primary-color);
+
+    border-color: var(--primary-color);
+}
+
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .admin-recognition-page {
+
+        padding: 60px 0;
+
+    }
+
+
+    .admin-recognition-header {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+    }
+
+
+    .admin-recognition-header h1,
+    .admin-form-header h1 {
+
+        font-size: 34px;
+
+    }
+
+
+    .admin-form-card {
+
+        padding: 25px;
+
+    }
+
+
+    .admin-delete-card {
+
+        padding: 30px 20px;
+
+    }
+
+
+    .admin-delete-preview {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+    }
+
+
+    .admin-delete-preview img {
+
+        width: 100%;
+
+        height: 220px;
+
+    }
+
+}
+
+
+@media (max-width: 550px) {
+
+    .admin-recognition-container {
+
+        width: 92%;
+
+    }
+
+
+    .admin-form-card {
+
+        padding: 20px;
+
+    }
+
+
+    .admin-form-buttons {
+
+        flex-direction: column-reverse;
+
+        align-items: stretch;
+
+    }
+
+
+    .admin-cancel-btn,
+    .admin-save-btn {
+
+        width: 100%;
+
+    }
+
+
+    .admin-delete-form {
+
+        flex-direction: column;
+
+    }
+
+
+    .admin-delete-form .admin-cancel-btn,
+    .admin-delete-form .admin-confirm-delete-btn {
+
+        width: 100%;
+
+    }
+
+}

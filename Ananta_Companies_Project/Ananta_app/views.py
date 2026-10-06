@@ -10,6 +10,20 @@ from Ananta_app.models import *
 
 
 
+# =========================================================
+# ADMIN ACCESS CHECK
+# =========================================================
+
+def admin_required(view_func):
+    return user_passes_test(
+        lambda user: user.is_authenticated and user.is_staff,
+        login_url='admin_login'
+    )(view_func)
+
+
+
+
+
 
 
 
@@ -93,14 +107,191 @@ def contact(request):
 
 
 
+
+
+
+
+
+
+
+# =========================================================
+# PUBLIC RECOGNITION PAGE
+# =========================================================
+
 def recognitions_page(request):
-    recognition_list = recognition.objects.all()
+
+    recognition_list = recognition.objects.all().order_by('-id')
 
     context = {
         'recognitions': recognition_list
     }
 
-    return render(request, 'Home/recognition.html', context)
+    return render(
+        request,
+        'Home/recognition.html',
+        context
+    )
+
+
+# =========================================================
+# ADMIN - MANAGE RECOGNITION
+# =========================================================
+
+@admin_required
+def admin_recognition_list(request):
+
+    recognitions = recognition.objects.all().order_by('-id')
+
+    context = {
+        'recognitions': recognitions
+    }
+
+    return render(
+        request,
+        'Admin/recognition_list.html',
+        context
+    )
+
+
+# =========================================================
+# ADMIN - ADD RECOGNITION
+# =========================================================
+
+@admin_required
+def admin_recognition_add(request):
+
+    if request.method == 'POST':
+
+        form = RecognitionForm(
+            request.POST,
+            request.FILES
+        )
+
+        if form.is_valid():
+
+            form.save()
+
+            messages.success(
+                request,
+                'Recognition added successfully.'
+            )
+
+            return redirect('admin_recognition_list')
+
+    else:
+
+        form = RecognitionForm()
+
+    context = {
+        'form': form
+    }
+
+    return render(
+        request,
+        'Admin/recognition_form.html',
+        context
+    )
+
+
+# =========================================================
+# ADMIN - EDIT RECOGNITION
+# =========================================================
+
+@admin_required
+def admin_recognition_edit(request, recognition_id):
+
+    recognition_item = get_object_or_404(
+        recognition,
+        id=recognition_id
+    )
+
+    if request.method == 'POST':
+
+        form = RecognitionForm(
+            request.POST,
+            request.FILES,
+            instance=recognition_item
+        )
+
+        if form.is_valid():
+
+            form.save()
+
+            messages.success(
+                request,
+                'Recognition updated successfully.'
+            )
+
+            return redirect('admin_recognition_list')
+
+    else:
+
+        form = RecognitionForm(
+            instance=recognition_item
+        )
+
+    context = {
+        'form': form,
+        'recognition': recognition_item
+    }
+
+    return render(
+        request,
+        'Admin/recognition_form.html',
+        context
+    )
+
+
+# =========================================================
+# ADMIN - DELETE RECOGNITION
+# =========================================================
+
+@admin_required
+def admin_recognition_delete(request, recognition_id):
+
+    recognition_item = get_object_or_404(
+        recognition,
+        id=recognition_id
+    )
+
+    if request.method == 'POST':
+
+        recognition_item.delete()
+
+        messages.success(
+            request,
+            'Recognition deleted successfully.'
+        )
+
+        return redirect('admin_recognition_list')
+
+    context = {
+        'recognition': recognition_item
+    }
+
+    return render(
+        request,
+        'Admin/recognition_delete.html',
+        context
+    )
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 def clients(request):
@@ -596,15 +787,6 @@ def news_page(request):
 
 
 
-# =========================================================
-# ADMIN ACCESS CHECK
-# =========================================================
-
-def admin_required(view_func):
-    return user_passes_test(
-        lambda user: user.is_authenticated and user.is_staff,
-        login_url='admin_login'
-    )(view_func)
 
 
 

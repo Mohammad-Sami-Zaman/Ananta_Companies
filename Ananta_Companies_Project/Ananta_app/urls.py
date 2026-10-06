@@ -153,4 +153,49 @@ path(
     admin_news_delete,
     name='admin_news_delete'
 ),
+
+
+
+
+
+
+
+
+
+
+
+
+# =========================================================
+# PUBLIC RECOGNITION
+# =========================================================
+
+# =========================================================
+# CUSTOM ADMIN - RECOGNITION
+# =========================================================
+
+path(
+    'admin-panel/recognition/',
+    admin_recognition_list,
+    name='admin_recognition_list'
+),
+
+path(
+    'admin-panel/recognition/add/',
+    admin_recognition_add,
+    name='admin_recognition_add'
+),
+
+path(
+    'admin-panel/recognition/<int:recognition_id>/edit/',
+    admin_recognition_edit,
+    name='admin_recognition_edit'
+),
+
+path(
+    'admin-panel/recognition/<int:recognition_id>/delete/',
+    admin_recognition_delete,
+    name='admin_recognition_delete'
+),
+
+
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

@@ -1,0 +1,213 @@
+{% extends "master/base.html" %}
+
+{% load static %}
+
+
+{% block title %}
+
+    {% if recognition %}
+        Edit Recognition
+    {% else %}
+        Add Recognition
+    {% endif %}
+
+{% endblock title %}
+
+
+{% block css %}
+
+<link rel="stylesheet" href="{% static 'css/admin_recognition.css' %}">
+
+{% endblock css %}
+
+
+{% block body %}
+
+<section class="admin-recognition-page">
+
+    <div class="admin-recognition-container admin-form-container">
+
+
+        <!-- ================================================= -->
+        <!-- HEADER -->
+        <!-- ================================================= -->
+
+        <div class="admin-form-header">
+
+            <span class="admin-label">
+                
+            </span>
+
+            <h1>
+
+                {% if recognition %}
+                    Edit Recognition
+                {% else %}
+                    Add Recognition
+                {% endif %}
+
+            </h1>
+
+            <p>
+
+                {% if recognition %}
+                    Update the selected recognition or achievement.
+                {% else %}
+                    Add a new recognition or achievement.
+                {% endif %}
+
+            </p>
+
+        </div>
+
+
+
+        <!-- ================================================= -->
+        <!-- FORM -->
+        <!-- ================================================= -->
+
+        <div class="admin-form-card">
+
+            <form
+                method="POST"
+                enctype="multipart/form-data"
+            >
+
+                {% csrf_token %}
+
+
+
+                <!-- ================================================= -->
+                <!-- NAME -->
+                <!-- ================================================= -->
+
+                <div class="admin-form-group">
+
+                    <label for="{{ form.name.id_for_label }}">
+                        Recognition Name
+                    </label>
+
+                    {{ form.name }}
+
+                    {% if form.name.errors %}
+
+                        <div class="admin-form-error">
+                            {{ form.name.errors }}
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+
+                <!-- ================================================= -->
+                <!-- IMAGE -->
+                <!-- ================================================= -->
+
+                <div class="admin-form-group">
+
+                    <label for="{{ form.image.id_for_label }}">
+                        Recognition Image
+                    </label>
+
+                    {{ form.image }}
+
+                    {% if form.image.errors %}
+
+                        <div class="admin-form-error">
+                            {{ form.image.errors }}
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+
+                <!-- ================================================= -->
+                <!-- CURRENT IMAGE -->
+                <!-- ================================================= -->
+
+                {% if recognition and recognition.image %}
+
+                <div class="admin-current-image">
+
+                    <span>
+                        Current Image
+                    </span>
+
+                    <img
+                        src="{{ recognition.image.url }}"
+                        alt="{{ recognition.name }}"
+                    >
+
+                </div>
+
+                {% endif %}
+
+
+
+                <!-- ================================================= -->
+                <!-- DESCRIPTION -->
+                <!-- ================================================= -->
+
+                <div class="admin-form-group">
+
+                    <label for="{{ form.description.id_for_label }}">
+                        Recognition Description
+                    </label>
+
+                    {{ form.description }}
+
+                    {% if form.description.errors %}
+
+                        <div class="admin-form-error">
+                            {{ form.description.errors }}
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+
+                <!-- ================================================= -->
+                <!-- BUTTONS -->
+                <!-- ================================================= -->
+
+                <div class="admin-form-buttons">
+
+                    <a
+                        href="{% url 'admin_recognition_list' %}"
+                        class="admin-cancel-btn"
+                    >
+                        Cancel
+                    </a>
+
+
+                    <button
+                        type="submit"
+                        class="admin-save-btn"
+                    >
+
+                        {% if recognition %}
+                            Update Recognition
+                        {% else %}
+                            Save Recognition
+                        {% endif %}
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+{% endblock body %}

@@ -62,3 +62,44 @@ class NewsForm(forms.ModelForm):
                 'rows': 8
             }),
         }
+        
+        
+        
+        
+        
+        
+        
+        
+# =========================================================
+# RECOGNITION FORM
+# =========================================================
+
+class RecognitionForm(forms.ModelForm):
+
+    class Meta:
+
+        model = recognition
+
+        fields = [
+            'name',
+            'description',
+            'image'
+        ]
+
+        widgets = {
+
+            'name': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Enter recognition or award name'
+            }),
+
+            'description': forms.Textarea(attrs={
+                'class': 'form-control',
+                'placeholder': 'Write the recognition description...',
+                'rows': 8
+            }),
+
+            'image': forms.ClearableFileInput(attrs={
+                'class': 'form-control'
+            }),
+        }
