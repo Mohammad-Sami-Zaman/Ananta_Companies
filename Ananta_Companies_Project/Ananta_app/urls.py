@@ -119,5 +119,38 @@ path(
 
 
 
-path('glance/', glance_page, name = 'glance')
+path('glance/', glance_page, name = 'glance'),
+path('news/', news_page, name = 'news'),
+
+
+
+
+
+# =========================================================
+# CUSTOM ADMIN - NEWS MANAGEMENT
+# =========================================================
+
+path(
+    'admin-panel/news/',
+    admin_news_list,
+    name='admin_news_list'
+),
+
+path(
+    'admin-panel/news/add/',
+    admin_news_add,
+    name='admin_news_add'
+),
+
+path(
+    'admin-panel/news/<int:news_id>/edit/',
+    admin_news_edit,
+    name='admin_news_edit'
+),
+
+path(
+    'admin-panel/news/<int:news_id>/delete/',
+    admin_news_delete,
+    name='admin_news_delete'
+),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

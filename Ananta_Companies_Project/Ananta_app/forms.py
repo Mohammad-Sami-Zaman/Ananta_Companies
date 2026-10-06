@@ -1,5 +1,5 @@
 from django import forms
-from .models import Job, JobApplication
+from Ananta_app.models import *
 
 
 class JobForm(forms.ModelForm):
@@ -31,3 +31,34 @@ class JobApplicationForm(forms.ModelForm):
             'cover_letter',
             'cv',
         ]
+        
+        
+        
+class NewsForm(forms.ModelForm):
+
+    class Meta:
+        model = News
+
+        fields = [
+            'title',
+            'image',
+            'describtion'
+        ]
+
+        widgets = {
+
+            'title': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Enter news title'
+            }),
+
+            'image': forms.ClearableFileInput(attrs={
+                'class': 'form-control'
+            }),
+
+            'describtion': forms.Textarea(attrs={
+                'class': 'form-control',
+                'placeholder': 'Write the news description...',
+                'rows': 8
+            }),
+        }

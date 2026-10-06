@@ -85,6 +85,10 @@
                         Machines & Equipments
                     </a>
 
+                    <a href="{% url 'news' %}">
+                        News
+                    </a>
+
                     <a href="{% url 'glance' %}">
                         Bangladesh at a glance
                     </a>
@@ -231,6 +235,19 @@
                     </a>
 
                     <div class="home-dropdown-menu">
+
+                        <!-- ================================================= -->
+                        <!-- NEWS MANAGEMENT -->
+                        <!-- ================================================= -->
+
+                        <a href="{% url 'admin_news_list' %}">
+                            Manage News
+                        </a>
+
+
+                        <a href="{% url 'admin_news_add' %}">
+                            Add News
+                        </a>
 
                         <!-- Manage Jobs -->
                         <a href="{% url 'admin_jobs' %}">

@@ -1,0 +1,251 @@
+```html
+{% extends "master/base.html" %}
+
+{% load static %}
+
+
+{% block title %}
+    News & Updates
+{% endblock title %}
+
+
+{% block css %}
+
+<link rel="stylesheet" href="{% static 'css/news.css' %}">
+
+{% endblock css %}
+
+
+
+{% block body %}
+
+
+<!-- ========================================================= -->
+<!-- NEWS HERO -->
+<!-- ========================================================= -->
+
+<section class="news-hero">
+
+    <div class="news-hero-overlay"></div>
+
+    <div class="news-hero-content">
+
+        <span class="news-hero-label">
+            ANANTA COMPANIES
+        </span>
+
+        <h1>
+            News & Updates
+        </h1>
+
+        <div class="news-hero-line"></div>
+
+        <p>
+            Stay updated with the latest news, developments,
+            achievements and activities of Ananta Companies.
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- ========================================================= -->
+<!-- NEWS SECTION -->
+<!-- ========================================================= -->
+
+<section class="news-section">
+
+    <div class="news-container">
+
+
+        <!-- ===================================================== -->
+        <!-- SECTION HEADING -->
+        <!-- ===================================================== -->
+
+        <div class="news-section-heading">
+
+            <span>
+                LATEST NEWS
+            </span>
+
+            <h2>
+                News & Updates
+            </h2>
+
+            <div class="news-heading-line"></div>
+
+            <p>
+                Explore the latest developments and updates
+                from Ananta Companies.
+            </p>
+
+        </div>
+
+
+
+        <!-- ===================================================== -->
+        <!-- NEWS GRID -->
+        <!-- ===================================================== -->
+
+        {% if news %}
+
+        <div class="news-grid">
+
+
+            {% for item in news %}
+
+
+            <!-- ================================================= -->
+            <!-- NEWS CARD -->
+            <!-- ================================================= -->
+
+            <article class="news-card">
+
+
+                <!-- ================================================= -->
+                <!-- IMAGE -->
+                <!-- ================================================= -->
+
+                <div class="news-image">
+
+                    {% if item.image %}
+
+                        <img
+                            src="{{ item.image.url }}"
+                            alt="{{ item.title }}"
+                        >
+
+                    {% else %}
+
+                        <div class="news-image-placeholder">
+
+                            <span>
+                                ANANTA
+                            </span>
+
+                            <strong>
+                                NEWS
+                            </strong>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+
+                <!-- ================================================= -->
+                <!-- CONTENT -->
+                <!-- ================================================= -->
+
+                <div class="news-content">
+
+                    <span class="news-category">
+                        NEWS & UPDATES
+                    </span>
+
+
+                    <!-- NEWS TITLE -->
+
+                    <h3>
+                        {{ item.title }}
+                    </h3>
+
+
+                    <div class="news-card-line"></div>
+
+
+                    <!-- NEWS DESCRIPTION -->
+
+                    {% if item.describtion %}
+
+                        <p>
+                            {{ item.describtion }}
+                        </p>
+
+                    {% else %}
+
+                        <p>
+                            Stay informed about the latest developments
+                            and activities of Ananta Companies.
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+
+            </article>
+
+
+            {% endfor %}
+
+
+        </div>
+
+
+        {% else %}
+
+
+        <!-- ===================================================== -->
+        <!-- EMPTY STATE -->
+        <!-- ===================================================== -->
+
+        <div class="news-empty">
+
+            <div class="news-empty-icon">
+                NEWS
+            </div>
+
+            <h3>
+                No News Available
+            </h3>
+
+            <p>
+                There are currently no news updates available.
+                Please check back later.
+            </p>
+
+        </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+</section>
+
+
+
+<!-- ========================================================= -->
+<!-- NEWS CTA -->
+<!-- ========================================================= -->
+
+<section class="news-cta">
+
+    <div class="news-cta-container">
+
+        <span>
+            STAY CONNECTED
+        </span>
+
+        <h2>
+            Follow the Latest from Ananta Companies
+        </h2>
+
+        <p>
+            Keep up with our latest developments,
+            achievements and corporate activities.
+        </p>
+
+    </div>
+
+</section>
+
+
+{% endblock body %}
+```

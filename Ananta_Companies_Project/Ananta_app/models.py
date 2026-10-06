@@ -463,3 +463,17 @@ class JobApplication(models.Model):
 
     def __str__(self):
         return f"{self.name} - {self.job.title}"
+    
+    
+    
+    
+    
+    
+    
+class News(models.Model):
+    title = models.CharField(max_length=200, null=True, blank=True)
+    image = models.ImageField(upload_to='media/news', null=True, blank = True)
+    describtion = models.TextField(null=True, blank=True)
+    
+    def __str__(self):
+        return self.title

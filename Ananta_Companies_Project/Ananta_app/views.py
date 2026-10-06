@@ -1,6 +1,6 @@
 from django.contrib.auth import authenticate, login, logout
 from django.shortcuts import render, redirect
-from django.contrib.auth.decorators import login_required
+from django.contrib.auth.decorators import login_required, user_passes_test
 from django.contrib import messages
 from django.shortcuts import get_object_or_404
 from Ananta_app.forms import *
@@ -569,4 +569,183 @@ def admin_update_application_status(
     
 def glance_page(request):
     
+    
     return render(request, "Home/glance.html")
+
+
+
+
+
+# =========================================================
+# PUBLIC NEWS PAGE
+# =========================================================
+
+def news_page(request):
+
+    news_list = News.objects.all().order_by('-id')
+
+    context = {
+        'news': news_list
+    }
+
+    return render(
+        request,
+        'Home/news.html',
+        context
+    )
+
+
+
+# =========================================================
+# ADMIN ACCESS CHECK
+# =========================================================
+
+def admin_required(view_func):
+    return user_passes_test(
+        lambda user: user.is_authenticated and user.is_staff,
+        login_url='admin_login'
+    )(view_func)
+
+
+
+# =========================================================
+# ADMIN - MANAGE NEWS
+# =========================================================
+
+@admin_required
+def admin_news_list(request):
+
+    news = News.objects.all().order_by('-id')
+
+    context = {
+        'news': news
+    }
+
+    return render(
+        request,
+        'Admin/news_list.html',
+        context
+    )
+
+
+# =========================================================
+# ADMIN - ADD NEWS
+# =========================================================
+
+@admin_required
+def admin_news_add(request):
+
+    if request.method == 'POST':
+
+        form = NewsForm(
+            request.POST,
+            request.FILES
+        )
+
+        if form.is_valid():
+
+            form.save()
+
+            messages.success(
+                request,
+                'News added successfully.'
+            )
+
+            return redirect('admin_news_list')
+
+    else:
+
+        form = NewsForm()
+
+    context = {
+        'form': form
+    }
+
+    return render(
+        request,
+        'Admin/news_form.html',
+        context
+    )
+
+
+# =========================================================
+# ADMIN - EDIT NEWS
+# =========================================================
+
+@admin_required
+def admin_news_edit(request, news_id):
+
+    news = get_object_or_404(
+        News,
+        id=news_id
+    )
+
+    if request.method == 'POST':
+
+        form = NewsForm(
+            request.POST,
+            request.FILES,
+            instance=news
+        )
+
+        if form.is_valid():
+
+            form.save()
+
+            messages.success(
+                request,
+                'News updated successfully.'
+            )
+
+            return redirect('admin_news_list')
+
+    else:
+
+        form = NewsForm(
+            instance=news
+        )
+
+    context = {
+        'form': form,
+        'news': news
+    }
+
+    return render(
+        request,
+        'Admin/news_form.html',
+        context
+    )
+
+
+# =========================================================
+# ADMIN - DELETE NEWS
+# =========================================================
+
+@admin_required
+def admin_news_delete(request, news_id):
+
+    news = get_object_or_404(
+        News,
+        id=news_id
+    )
+
+    if request.method == 'POST':
+
+        news.delete()
+
+        messages.success(
+            request,
+            'News deleted successfully.'
+        )
+
+        return redirect('admin_news_list')
+
+    context = {
+        'news': news
+    }
+
+    return render(
+        request,
+        'Admin/news_delete.html',
+        context
+    )

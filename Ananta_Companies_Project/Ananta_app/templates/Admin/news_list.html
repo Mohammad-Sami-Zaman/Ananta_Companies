@@ -1,0 +1,222 @@
+
+{% extends "master/base.html" %}
+
+{% load static %}
+
+
+{% block title %}
+    Manage News
+{% endblock title %}
+
+
+{% block css %}
+
+<link rel="stylesheet" href="{% static 'css/admin_news.css' %}">
+
+{% endblock css %}
+
+
+
+{% block body %}
+
+<section class="admin-news-page">
+
+    <div class="admin-news-container">
+
+
+        <!-- ===================================================== -->
+        <!-- HEADER -->
+        <!-- ===================================================== -->
+
+        <div class="admin-news-header">
+
+            <div>
+
+                <span class="admin-label">
+                    ADMIN PANEL
+                </span>
+
+                <h1>
+                    Manage News
+                </h1>
+
+                <p>
+                    Add, edit and remove news updates.
+                </p>
+
+            </div>
+
+
+            <a
+                href="{% url 'admin_news_add' %}"
+                class="admin-add-btn"
+            >
+                + Add News
+            </a>
+
+        </div>
+
+
+
+        <!-- ===================================================== -->
+        <!-- MESSAGES -->
+        <!-- ===================================================== -->
+
+        {% if messages %}
+
+            <div class="admin-messages">
+
+                {% for message in messages %}
+
+                    <div class="admin-message">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+
+
+        <!-- ===================================================== -->
+        <!-- NEWS TABLE -->
+        <!-- ===================================================== -->
+
+        {% if news %}
+
+        <div class="admin-news-table-wrapper">
+
+            <table class="admin-news-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Image
+                        </th>
+
+                        <th>
+                            Title
+                        </th>
+
+                        <th>
+                            Actions
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for item in news %}
+
+                    <tr>
+
+                        <!-- IMAGE -->
+
+                        <td>
+
+                            {% if item.image %}
+
+                                <img
+                                    src="{{ item.image.url }}"
+                                    alt="{{ item.title }}"
+                                    class="admin-news-thumb"
+                                >
+
+                            {% else %}
+
+                                <div class="admin-news-no-image">
+                                    No Image
+                                </div>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- TITLE -->
+
+                        <td>
+
+                            <div class="admin-news-title">
+                                {{ item.title }}
+                            </div>
+
+                        </td>
+
+
+                        <!-- ACTIONS -->
+
+                        <td>
+
+                            <div class="admin-news-actions">
+
+                                <a
+                                    href="{% url 'admin_news_edit' item.id %}"
+                                    class="admin-edit-btn"
+                                >
+                                    Edit
+                                </a>
+
+
+                                <a
+                                    href="{% url 'admin_news_delete' item.id %}"
+                                    class="admin-delete-btn"
+                                >
+                                    Delete
+                                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+
+        <!-- ===================================================== -->
+        <!-- EMPTY -->
+        <!-- ===================================================== -->
+
+        <div class="admin-news-empty">
+
+            <h2>
+                No News Found
+            </h2>
+
+            <p>
+                You have not added any news yet.
+            </p>
+
+            <a
+                href="{% url 'admin_news_add' %}"
+                class="admin-add-btn"
+            >
+                Add Your First News
+            </a>
+
+        </div>
+
+        {% endif %}
+
+
+    </div>
+
+</section>
+
+{% endblock body %}

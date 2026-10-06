@@ -1,0 +1,96 @@
+
+{% extends "master/base.html" %}
+
+{% load static %}
+
+
+{% block title %}
+    Delete News
+{% endblock title %}
+
+
+{% block css %}
+
+<link rel="stylesheet" href="{% static 'css/admin_news.css' %}">
+
+{% endblock css %}
+
+
+
+{% block body %}
+
+<section class="admin-news-page">
+
+    <div class="admin-news-container">
+
+
+        <div class="admin-delete-card">
+
+
+            <span class="admin-label">
+                ADMIN PANEL
+            </span>
+
+
+            <h1>
+                Delete News?
+            </h1>
+
+
+            <p>
+                Are you sure you want to delete this news item?
+            </p>
+
+
+            <div class="admin-delete-title">
+                "{{ news.title }}"
+            </div>
+
+
+            {% if news.image %}
+
+            <img
+                src="{{ news.image.url }}"
+                alt="{{ news.title }}"
+                class="admin-delete-image"
+            >
+
+            {% endif %}
+
+
+            <div class="admin-delete-buttons">
+
+                <a
+                    href="{% url 'admin_news_list' %}"
+                    class="admin-cancel-btn"
+                >
+                    Cancel
+                </a>
+
+
+                <form
+                    method="POST"
+                    action="{% url 'admin_news_delete' news.id %}"
+                >
+
+                    {% csrf_token %}
+
+                    <button
+                        type="submit"
+                        class="admin-confirm-delete"
+                    >
+                        Yes, Delete
+                    </button>
+
+                </form>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock body %}
