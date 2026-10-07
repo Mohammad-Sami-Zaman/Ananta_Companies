@@ -1,0 +1,518 @@
+{% extends "master/base.html" %}
+
+{% load static %}
+
+{% block title %}
+    Admin Dashboard
+{% endblock title %}
+
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/admin_dashboard.css' %}">
+{% endblock css %}
+
+
+{% block body %}
+
+<!-- ========================================================= -->
+<!-- ADMIN DASHBOARD -->
+<!-- ========================================================= -->
+
+
+
+    <!-- ===================================================== -->
+    <!-- DASHBOARD HEADER -->
+    <!-- ===================================================== -->
+
+    <div class="admin-page-header">
+
+        <!-- HEADER CONTENT -->
+
+        <div class="admin-page-header-content">
+
+            <span class="admin-page-label">
+                ANANTA Companies
+            </span>
+
+            <h1>
+                Admin Dashboard
+            </h1>
+
+            <p>
+                Welcome back,
+                {{ request.user.get_full_name|default:request.user.username }}.
+                Manage your website content from this control panel.
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- STATISTICS -->
+    <!-- ===================================================== -->
+
+    <div class="admin-stat-grid">
+
+
+        <!-- ================================================= -->
+        <!-- JOBS -->
+        <!-- ================================================= -->
+
+        <a href="{% url 'admin_jobs' %}" class="admin-stat-card">
+
+            <div class="admin-stat-icon">
+                💼
+            </div>
+
+            <div class="admin-stat-content">
+
+                <span class="admin-stat-number">
+                    {{ job_count }}
+                </span>
+
+                <span class="admin-stat-title">
+                    Jobs
+                </span>
+
+            </div>
+
+            <span class="admin-stat-arrow">
+                →
+            </span>
+
+        </a>
+
+
+        <!-- ================================================= -->
+        <!-- APPLICATIONS -->
+        <!-- ================================================= -->
+
+        <a href="{% url 'admin_applications' %}" class="admin-stat-card">
+
+            <div class="admin-stat-icon">
+                📄
+            </div>
+
+            <div class="admin-stat-content">
+
+                <span class="admin-stat-number">
+                    {{ application_count }}
+                </span>
+
+                <span class="admin-stat-title">
+                    Applications
+                </span>
+
+            </div>
+
+            <span class="admin-stat-arrow">
+                →
+            </span>
+
+        </a>
+
+
+        <!-- ================================================= -->
+        <!-- NEWS -->
+        <!-- ================================================= -->
+
+        <a href="{% url 'admin_news_list' %}" class="admin-stat-card">
+
+            <div class="admin-stat-icon">
+                📰
+            </div>
+
+            <div class="admin-stat-content">
+
+                <span class="admin-stat-number">
+                    {{ news_count }}
+                </span>
+
+                <span class="admin-stat-title">
+                    News
+                </span>
+
+            </div>
+
+            <span class="admin-stat-arrow">
+                →
+            </span>
+
+        </a>
+
+
+        <!-- ================================================= -->
+        <!-- RECOGNITION -->
+        <!-- ================================================= -->
+
+        <a href="{% url 'admin_recognition_list' %}" class="admin-stat-card">
+
+            <div class="admin-stat-icon">
+                🏆
+            </div>
+
+            <div class="admin-stat-content">
+
+                <span class="admin-stat-number">
+                    {{ recognition_count }}
+                </span>
+
+                <span class="admin-stat-title">
+                    Recognition
+                </span>
+
+            </div>
+
+            <span class="admin-stat-arrow">
+                →
+            </span>
+
+        </a>
+
+
+        <!-- ================================================= -->
+        <!-- ACTIVITIES -->
+        <!-- ================================================= -->
+
+        <a href="{% url 'admin_activities_list' %}" class="admin-stat-card">
+
+            <div class="admin-stat-icon">
+                ⚙
+            </div>
+
+            <div class="admin-stat-content">
+
+                <span class="admin-stat-number">
+                    {{ activity_count }}
+                </span>
+
+                <span class="admin-stat-title">
+                    Activities
+                </span>
+
+            </div>
+
+            <span class="admin-stat-arrow">
+                →
+            </span>
+
+        </a>
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- MANAGEMENT SECTION -->
+    <!-- ===================================================== -->
+
+    <div class="admin-section">
+
+
+        <!-- SECTION HEADER -->
+
+        <div class="admin-section-header">
+
+            <div>
+
+                <span class="admin-section-label">
+                    CONTENT MANAGEMENT
+                </span>
+
+                <h2>
+                    Manage Website
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- MANAGEMENT GRID -->
+        <!-- ================================================= -->
+
+        <div class="admin-management-grid">
+
+
+            <!-- ================================================= -->
+            <!-- JOB MANAGEMENT -->
+            <!-- ================================================= -->
+
+            <div class="admin-management-card">
+
+                <div class="admin-management-icon">
+                    💼
+                </div>
+
+                <div class="admin-management-content">
+
+                    <h3>
+                        Jobs
+                    </h3>
+
+                    <p>
+                        Create, edit and remove job vacancies.
+                    </p>
+
+                    <div class="admin-card-actions">
+
+                        <a href="{% url 'admin_jobs' %}">
+                            Manage Jobs
+                        </a>
+
+                        <a href="{% url 'admin_add_job' %}">
+                            Add Job
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- APPLICATION MANAGEMENT -->
+            <!-- ================================================= -->
+
+            <div class="admin-management-card">
+
+                <div class="admin-management-icon">
+                    📄
+                </div>
+
+                <div class="admin-management-content">
+
+                    <h3>
+                        Applications
+                    </h3>
+
+                    <p>
+                        Review applicants and update application status.
+                    </p>
+
+                    <div class="admin-card-actions">
+
+                        <a href="{% url 'admin_applications' %}">
+                            View Applications
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- NEWS MANAGEMENT -->
+            <!-- ================================================= -->
+
+            <div class="admin-management-card">
+
+                <div class="admin-management-icon">
+                    📰
+                </div>
+
+                <div class="admin-management-content">
+
+                    <h3>
+                        News
+                    </h3>
+
+                    <p>
+                        Manage company news and announcements.
+                    </p>
+
+                    <div class="admin-card-actions">
+
+                        <a href="{% url 'admin_news_list' %}">
+                            Manage News
+                        </a>
+
+                        <a href="{% url 'admin_news_add' %}">
+                            Add News
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- RECOGNITION MANAGEMENT -->
+            <!-- ================================================= -->
+
+            <div class="admin-management-card">
+
+                <div class="admin-management-icon">
+                    🏆
+                </div>
+
+                <div class="admin-management-content">
+
+                    <h3>
+                        Recognition
+                    </h3>
+
+                    <p>
+                        Manage awards, certificates and recognitions.
+                    </p>
+
+                    <div class="admin-card-actions">
+
+                        <a href="{% url 'admin_recognition_list' %}">
+                            Manage Recognition
+                        </a>
+
+                        <a href="{% url 'admin_recognition_add' %}">
+                            Add Recognition
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- ACTIVITIES MANAGEMENT -->
+            <!-- ================================================= -->
+
+            <div class="admin-management-card">
+
+                <div class="admin-management-icon">
+                    ⚙
+                </div>
+
+                <div class="admin-management-content">
+
+                    <h3>
+                        Activities
+                    </h3>
+
+                    <p>
+                        Manage company activities and updates.
+                    </p>
+
+                    <div class="admin-card-actions">
+
+                        <a href="{% url 'admin_activities_list' %}">
+                            Manage Activities
+                        </a>
+
+                        <a href="{% url 'admin_activities_add' %}">
+                            Add Activity
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- QUICK ACTIONS -->
+    <!-- ===================================================== -->
+
+    <div class="admin-section admin-quick-section">
+
+
+        <!-- SECTION HEADER -->
+
+        <div class="admin-section-header">
+
+            <div>
+
+                <span class="admin-section-label">
+                    QUICK ACTIONS
+                </span>
+
+                <h2>
+                    Common Tasks
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- QUICK ACTION BUTTONS -->
+        <!-- ================================================= -->
+
+        <div class="admin-quick-actions">
+
+
+            <!-- POST JOB -->
+
+            <a href="{% url 'admin_add_job' %}">
+
+                <span>
+                    ＋
+                </span>
+
+                Post New Job
+
+            </a>
+
+
+            <!-- ADD NEWS -->
+
+            <a href="{% url 'admin_news_add' %}">
+
+                <span>
+                    ＋
+                </span>
+
+                Add News
+
+            </a>
+
+
+            <!-- ADD RECOGNITION -->
+
+            <a href="{% url 'admin_recognition_add' %}">
+
+                <span>
+                    ＋
+                </span>
+
+                Add Recognition
+
+            </a>
+
+
+            <!-- ADD ACTIVITY -->
+
+            <a href="{% url 'admin_activities_add' %}">
+
+                <span>
+                    ＋
+                </span>
+
+                Add Activity
+
+            </a>
+
+
+        </div>
+
+    </div>
+
+
+</section>
+
+{% endblock body %}

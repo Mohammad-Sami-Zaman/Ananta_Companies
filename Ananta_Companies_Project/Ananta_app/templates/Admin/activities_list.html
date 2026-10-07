@@ -18,6 +18,10 @@
 {% block body %}
 
 <section class="admin-activities-page">
+        <a href="{% url 'admin_dashboard' %}" class="admin-return-button">
+        <span>←</span>
+        <span>Return to Dashboard</span>
+    </a>
 
     <div class="admin-activities-container">
 
@@ -254,5 +258,9 @@
     </div>
 
 </section>
+
+
+
+
 
 {% endblock body %}

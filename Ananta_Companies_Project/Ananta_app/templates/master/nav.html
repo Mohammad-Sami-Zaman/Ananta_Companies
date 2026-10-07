@@ -225,7 +225,7 @@
             <!-- ADMIN NAVIGATION -->
             <!-- ========================================================= -->
 
-            {% if request.user.is_authenticated and request.user.is_staff %}
+            <!-- {% if request.user.is_authenticated and request.user.is_staff %}
 
                 <div class="home-nav-dropdown">
 
@@ -253,49 +253,61 @@
 
                         <a href="{% url 'admin_recognition_add' %}">
                             Add Recognition
-                        </a>
+                        </a> -->
 
                         <!-- ================================================= -->
                         <!-- NEWS MANAGEMENT -->
                         <!-- ================================================= -->
 
-                        <a href="{% url 'admin_news_list' %}">
+                        <!-- <a href="{% url 'admin_news_list' %}">
                             Manage News
                         </a>
 
 
                         <a href="{% url 'admin_news_add' %}">
                             Add News
-                        </a>
+                        </a> -->
 
                         <!-- Manage Jobs -->
-                        <a href="{% url 'admin_jobs' %}">
+                        <!-- <a href="{% url 'admin_jobs' %}">
                             Manage Jobs
-                        </a>
+                        </a> -->
 
                         <!-- Post New Job -->
-                        <a href="{% url 'admin_add_job' %}">
+                        <!-- <a href="{% url 'admin_add_job' %}">
                             Post New Job
-                        </a>
+                        </a> -->
 
                         <!-- Applications -->
-                        <a href="{% url 'admin_applications' %}">
+                        <!-- <a href="{% url 'admin_applications' %}">
                             Applications
-                        </a>
+                        </a> -->
 
                         <!-- Logout -->
-                        <a href="{% url 'admin_logout' %}">
+                        <!-- <a href="{% url 'admin_logout' %}">
                             Admin Logout
                         </a>
 
                     </div>
 
-                </div>
+                </div> -->
 
-            {% else %}
+            <!-- {% else %}
 
                 <a href="{% url 'admin_login' %}">
                     Admin Login
+                </a>
+
+            {% endif %} -->
+
+            {% if request.user.is_authenticated and request.user.is_staff %}
+
+                <a href="{% url 'admin_dashboard' %}">
+                    Dashboard
+                </a>
+
+                <a href="{% url 'admin_logout' %}">
+                    Logout
                 </a>
 
             {% endif %}

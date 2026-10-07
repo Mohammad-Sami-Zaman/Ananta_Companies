@@ -12,6 +12,7 @@
 {% block css %}
 
 <link rel="stylesheet" href="{% static 'css/admin_news.css' %}">
+<link rel="stylesheet" href="{% static 'css/admin_activities.css' %}">
 
 {% endblock css %}
 
@@ -93,4 +94,13 @@
 
 </section>
 
+
+
+
+
+
+<a href="{% url 'admin_dashboard' %}" class="admin-return-button">
+    <span>←</span>
+    <span>Return to Dashboard</span>
+</a>
 {% endblock body %}

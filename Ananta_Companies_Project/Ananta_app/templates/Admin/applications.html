@@ -9,6 +9,7 @@
 {% block css %}
 
 <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+<link rel="stylesheet" href="{% static 'css/admin_activities.css' %}">
 
 {% endblock css %}
 
@@ -20,6 +21,7 @@
 <!-- ========================================================= -->
 
 <section class="admin-page">
+    
 
     <div class="admin-container">
 
@@ -50,6 +52,13 @@
                 class="admin-secondary-btn"
             >
                 ← Manage Jobs
+            </a>
+
+
+
+            <a href="{% url 'admin_dashboard' %}" class="admin-return-button">
+                <span>←</span>
+                <span>Return to Dashboard</span>
             </a>
 
         </div>
@@ -249,5 +258,9 @@
     </div>
 
 </section>
+
+
+
+
 
 {% endblock body %}

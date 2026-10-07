@@ -19,6 +19,7 @@
 {% block css %}
 
 <link rel="stylesheet" href="{% static 'css/admin_news.css' %}">
+<link rel="stylesheet" href="{% static 'css/admin_activities.css' %}">
 
 {% endblock css %}
 
@@ -27,8 +28,23 @@
 {% block body %}
 
 <section class="admin-news-page">
+    <span class="admin-label">
+                
+                
+            </span>
+            <span class="admin-label">
+                
+                
+            </span>
+
+    <a href="{% url 'admin_dashboard' %}" class="admin-return-button">
+                    <span>←</span>
+                    <span>Return to Dashboard</span>
+                </a>
+    
 
     <div class="admin-news-container admin-form-container">
+                
 
 
         <!-- ===================================================== -->
@@ -36,10 +52,9 @@
         <!-- ===================================================== -->
 
         <div class="admin-form-header">
-
-            <span class="admin-label">
                 
-            </span>
+
+            
 
             <h1>
 
@@ -70,6 +85,7 @@
         <!-- ===================================================== -->
 
         <div class="admin-form-card">
+            
 
             <form
                 method="POST"
@@ -212,5 +228,10 @@
     </div>
 
 </section>
+
+
+
+
+
 
 {% endblock body %}

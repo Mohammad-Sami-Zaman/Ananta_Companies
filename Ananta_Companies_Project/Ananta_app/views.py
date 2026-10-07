@@ -15,8 +15,12 @@ from Ananta_app.models import *
 # =========================================================
 
 def admin_required(view_func):
+
     return user_passes_test(
-        lambda user: user.is_authenticated and user.is_staff,
+        lambda user:
+            user.is_authenticated
+            and user.is_active
+            and user.is_staff,
         login_url='admin_login'
     )(view_func)
 
@@ -46,7 +50,7 @@ def admin_login(request):
 
                 login(request, user)
 
-                return redirect("home")
+                return redirect("admin_dashboard")
 
             else:
 
@@ -76,7 +80,35 @@ def admin_logout(request):
     if request.user.is_authenticated and request.user.is_staff:
         logout(request)
 
-    return redirect('home')
+    return redirect('admin_dashboard')
+
+
+
+
+
+
+
+# =========================================================
+# ADMIN DASHBOARD
+# =========================================================
+
+@admin_required
+def admin_dashboard(request):
+
+    context = {
+        'job_count': Job.objects.count(),
+        'application_count': JobApplication.objects.count(),
+        'news_count': News.objects.count(),
+        'recognition_count': recognition.objects.count(),
+        'activity_count': activities.objects.count(),
+    }
+
+    return render(
+        request,
+        'Admin/dashboard.html',
+        context
+    )
+
 
 
 
