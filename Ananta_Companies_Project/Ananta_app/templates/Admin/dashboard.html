@@ -31,14 +31,24 @@
         <div class="admin-page-header-content">
 
             <span class="admin-page-label">
-                ANANTA Companies
+                
             </span>
+
+            <h1>
+                ANANTA Companies
+            </h1>
+
+            <p>
+                Welcome back,
+                
+            </p>
+
 
             <h1>
                 Admin Dashboard
             </h1>
 
-            <p>
+             <p>
                 Welcome back,
                 {{ request.user.get_full_name|default:request.user.username }}.
                 Manage your website content from this control panel.
