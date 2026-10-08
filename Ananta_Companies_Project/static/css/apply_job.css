@@ -19,12 +19,12 @@
 .apply-hero {
     padding: 90px 20px;
 
-    background:
+    /* background:
         linear-gradient(
             rgba(31, 41, 51, 0.78),
             rgba(59, 112, 146, 0.78)
         ),
-        url("../images/about/about-banner.jpg");
+        url("../images/about/about-banner.jpg"); */
 
     background-size: cover;
     background-position: center;
