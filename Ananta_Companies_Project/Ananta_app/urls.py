@@ -188,7 +188,7 @@ urlpatterns = [
     # =========================================================
 
     path(
-        'control-ajan/any-decoy-routes/',
+        'control-ajan/any-routes/',
         include('Ananta_app.admin_urls')
     ),
 
