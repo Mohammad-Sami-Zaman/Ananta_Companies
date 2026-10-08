@@ -8,5 +8,5 @@ urlpatterns = [
     path('', include('Ananta_app.urls')),
     
     
-    path('control-ajan/any-decoy-routes/', include('Ananta_app.admin_urls')),
+    path('control-ajan/any-routes/', include('Ananta_app.admin_urls')),
 ]
