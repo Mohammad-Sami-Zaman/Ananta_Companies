@@ -9,7 +9,6 @@ from Ananta_app.forms import *
 from Ananta_app.models import *
 
 
-
 # =========================================================
 # ADMIN ACCESS CHECK
 # =========================================================
@@ -25,18 +24,21 @@ def admin_required(view_func):
     )(view_func)
 
 
-
-
-
-
-
+# =========================================================
+# ADMIN LOGIN
+# =========================================================
 
 def admin_login(request):
 
+    # If already logged in as admin,
+    # go directly to dashboard.
+    if request.user.is_authenticated and request.user.is_staff:
+        return redirect('admin_dashboard')
+
     if request.method == "POST":
 
-        username = request.POST.get("username")
-        password = request.POST.get("password")
+        username = request.POST.get("username", "").strip()
+        password = request.POST.get("password", "")
 
         user = authenticate(
             request,
@@ -46,46 +48,44 @@ def admin_login(request):
 
         if user is not None:
 
-            if user.is_staff:
+            if user.is_active and user.is_staff:
 
                 login(request, user)
 
-                return redirect("admin_dashboard")
-
-            else:
-
-                return render(
-                    request,
-                    "auth_user/login.html",
-                    {
-                        "error": "You do not have permission to access the admin panel."
-                    }
-                )
-
-        else:
+                return redirect('admin_dashboard')
 
             return render(
                 request,
-                "auth_user/login.html",
+                'auth_user/login.html',
                 {
-                    "error": "Invalid username or password."
+                    'error': 'You do not have permission to access the admin panel.'
                 }
             )
 
-    return render(request, "auth_user/login.html")
+        return render(
+            request,
+            'auth_user/login.html',
+            {
+                'error': 'Invalid username or password.'
+            }
+        )
 
+    return render(
+        request,
+        'auth_user/login.html'
+    )
+
+
+# =========================================================
+# ADMIN LOGOUT
+# =========================================================
 
 @admin_required
 def admin_logout(request):
-    if request.user.is_authenticated and request.user.is_staff:
-        logout(request)
 
-    return redirect('admin_dashboard')
+    logout(request)
 
-
-
-
-
+    return redirect('admin_login')
 
 
 # =========================================================

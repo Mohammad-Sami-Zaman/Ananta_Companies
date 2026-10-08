@@ -188,12 +188,18 @@ LOGIN_URL = 'admin_login'
 
 SECURE_SSL_REDIRECT = True
 
-SESSION_COOKIE_SECURE = True
+SECURE_PROXY_SSL_HEADER = (
+    "HTTP_X_FORWARDED_PROTO",
+    "https"
+)
 
+SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
 
+CSRF_TRUSTED_ORIGINS = [
+    "https://ananta-companies.onrender.com",
+]
+
 SECURE_CONTENT_TYPE_NOSNIFF = True
-
 X_FRAME_OPTIONS = "DENY"
-
 SECURE_REFERRER_POLICY = "same-origin"
