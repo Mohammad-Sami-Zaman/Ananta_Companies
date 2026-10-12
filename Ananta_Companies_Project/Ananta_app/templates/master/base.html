@@ -1,35 +1,47 @@
+
+{% load static %}
 <!doctype html>
 <html lang="en">
-  <head>
-    <!-- Required meta tags -->
+<head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <!-- Shared Bootstrap CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+        crossorigin="anonymous"
+    >
 
-    <title>{% block title %}
-      
-    {% endblock title %}</title>
+    <title>{% block title %}{% endblock title %}</title>
 
-    {% load static %}
+    <!-- Shared website CSS -->
+    <link rel="stylesheet" href="{% static 'css/home.css'   data-global-css %}">
 
+    <!-- Individual page CSS -->
+    {% block css %}{% endblock css %}
+</head>
 
-      <link rel="stylesheet" href="{% static 'css/home.css' %}">
-    {% block css %}
-
-    {% endblock css %}
-  </head>
-  <body>
+<body>
     {% include "master/messages.html" %}
-    {% include 'master/nav.html' %}
-    {% block body %}
 
+    <!-- Keep the navbar outside the AJAX content area -->
+    {% include "master/nav.html" %}
 
+    <!-- Only this section is replaced during Fetch navigation -->
+    <main id="page-content">
+    {% block body %}{% endblock body %}
+    </main>
 
-    {% endblock body %}
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <!-- Shared Bootstrap JavaScript -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous">
+    </script>
 
-    
-  </body>
+    <!-- AJAX navigation: load once in the shared base template -->
+    <script src="{% static 'js/ajax-navigation.js' %}"></script>
+</body>
 </html>
