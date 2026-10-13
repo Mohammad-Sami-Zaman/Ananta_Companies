@@ -70,27 +70,6 @@ class machines(models.Model):
 
     def __str__(self):
         return self.name
-    
-    
-    
-    
-
-
-class environment(models.Model):
-    name = models.CharField(max_length=100, null=True, blank=True)
-
-    def __str__(self):
-        return self.name
-    
-class Ananta_Garments_Ltd_env_Model(models.Model):
-    
-    env_type = models.ForeignKey(environment, on_delete=models.CASCADE, null=True, blank=True)
-    title = models.CharField(max_length=100, null=True, blank=True)
-    pdf = models.FileField(upload_to='media/environment_pdf/Ananta_Garments_Ltd', null=True, blank=True)
-
-    def __str__(self):
-        return self.title
-
 
 
 
