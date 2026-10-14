@@ -1288,14 +1288,26 @@
 
 
 
+
 /* =========================================================
-   BUSINESS — PROFESSIONAL COMPANY CARDS
+   ANANTA GROUP — BUSINESS CARDS
+   Blue Background Corporate Design
+   ========================================================= */
+
+
+/* =========================================================
+   BUSINESS SECTION
    ========================================================= */
 
 .home-business {
     background: #F3F7FA;
     padding: 80px 0;
 }
+
+
+/* =========================================================
+   BUSINESS GRID
+   ========================================================= */
 
 .business-grid {
     display: grid;
@@ -1304,51 +1316,107 @@
     align-items: stretch;
 }
 
+
+/* =========================================================
+   BUSINESS CARD
+   ========================================================= */
+
 .business-card {
+    position: relative;
+    isolation: isolate;
+
     display: flex;
     flex-direction: column;
+
     height: 100%;
+    min-width: 0;
     box-sizing: border-box;
     overflow: hidden;
 
-    background: #FFFFFF;
-    border: 1px solid #DCE6EC;
-    border-top: 4px solid #3B7092;
+    background: #3B7092;
+    border: 1px solid #3B7092;
+    border-top: 4px solid #1F2933;
     border-radius: 5px;
 
     transition:
-        transform 0.3s ease,
-        border-color 0.3s ease,
-        box-shadow 0.3s ease;
+        transform 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
 }
+
+
+/* Card Hover */
 
 .business-card:hover {
-    transform: translateY(-5px);
-    border-color: #3B7092;
-    box-shadow: 0 12px 26px rgba(59, 112, 146, 0.10);
+    transform: translateY(-4px);
+    border-color: #1F2933;
+
+    box-shadow: 0 8px 18px rgba(31, 41, 51, 0.16);
 }
 
+
+/* =========================================================
+   CARD CONTENT
+   ========================================================= */
+
 .business-card-content {
+    position: relative;
+    z-index: 1;
+
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+
     flex: 1;
+    min-width: 0;
     padding: 28px;
 }
 
+
+/* =========================================================
+   CARD HEADING
+   ========================================================= */
+
 .business-card-content h3 {
     margin: 0 0 16px;
-    color: #3B7092;
+
+    color: #FFFFFF;
     font-size: 21px;
+    font-weight: 700;
     line-height: 1.45;
+
+    transition:
+        color 0.35s ease,
+        transform 0.35s ease;
 }
+
+
+/* Heading Hover */
+
+.business-card:hover .business-card-content h3 {
+    color: #DCE6EC;
+    transform: translateX(3px);
+}
+
+
+/* =========================================================
+   CARD PARAGRAPHS
+   ========================================================= */
 
 .business-card-content p {
     margin: 0 0 20px;
-    color: #4B5563;
+
+    color: #F3F7FA;
     font-size: 15px;
     line-height: 1.8;
+
+    transition: color 0.35s ease;
 }
+
+
+/* =========================================================
+   ABOUT / OVERSEAS SUBSECTION
+   ========================================================= */
 
 .business-card-content .about {
     width: 100%;
@@ -1356,36 +1424,129 @@
 
 .business-card-content .about h4 {
     margin: 0 0 10px;
-    color: #1F2933;
+
+    color: #DCE6EC;
     font-size: 16px;
+    font-weight: 600;
     line-height: 1.5;
 }
 
+
+/* =========================================================
+   LEARN MORE LINK
+   ========================================================= */
+
 .business-card-content .card-link {
+    position: relative;
+    z-index: 4;
+
     display: inline-flex;
     align-items: center;
     gap: 8px;
+
     margin-top: auto;
     padding-top: 8px;
 
-    color: #3B7092;
+    color: #FFFFFF;
     font-size: 14px;
     font-weight: 700;
     text-decoration: none;
+
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease;
 }
+
+
+/* Link Hover */
 
 .business-card-content .card-link:hover {
-    color: #1F2933;
+    color: #DCE6EC;
     text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
+
+/* Link Movement on Card Hover */
+
+.business-card:hover .business-card-content .card-link {
+    transform: translateX(4px);
+}
+
+
+/* =========================================================
+   BORDER DRAW HOVER ANIMATION
+   ========================================================= */
+
+.business-card-animated::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    border: 2px solid #FFFFFF;
+    border-radius: inherit;
+
+    pointer-events: none;
+    z-index: 2;
+
+    clip-path: inset(0 100% 100% 0);
+
+    transition:
+        clip-path 0.65s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+
+/* Small Top Accent */
+
+.business-card-animated::after {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 65px;
+    height: 3px;
+
+    background: #DCE6EC;
+
+    pointer-events: none;
+    z-index: 3;
+
+    transform: scaleX(0);
+    transform-origin: left;
+
+    transition: transform 0.45s ease;
+}
+
+
+/* Draw Border on Hover */
+
+.business-card-animated:hover::before {
+    clip-path: inset(0);
+}
+
+
+/* Reveal Accent on Hover */
+
+.business-card-animated:hover::after {
+    transform: scaleX(1);
+}
+
+
+/* =========================================================
+   TABLET AND MOBILE RESPONSIVENESS
+   ========================================================= */
+
 @media (max-width: 768px) {
+
     .home-business {
         padding: 55px 0;
     }
 
     .business-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 20px;
     }
 
@@ -1396,133 +1557,26 @@
     .business-card-content h3 {
         font-size: 19px;
     }
+
+    .business-card-content p {
+        font-size: 14px;
+        line-height: 1.8;
+    }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 /* =========================================================
-   BUSINESS CARDS — BORDER DRAW HOVER ANIMATION
-   Preserves existing card dimensions and grid layout
+   ACCESSIBILITY — REDUCED MOTION
    ========================================================= */
 
-.business-card-animated {
-    position: relative;
-    isolation: isolate;
-    box-sizing: border-box;
-    transition:
-        transform 0.4s ease,
-        box-shadow 0.4s ease;
-}
-
-/* Animated border */
-.business-card-animated::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border: 2px solid #3B7092;
-    pointer-events: none;
-    z-index: 2;
-
-    clip-path: inset(0 100% 100% 0);
-
-    transition:
-        clip-path 0.65s cubic-bezier(0.19, 1, 0.22, 1);
-}
-
-/* Small animated accent at the top */
-.business-card-animated::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 65px;
-    height: 3px;
-    background: #3B7092;
-    pointer-events: none;
-    z-index: 3;
-
-    transform: scaleX(0);
-    transform-origin: left;
-
-    transition: transform 0.45s ease;
-}
-
-/* Keep the existing card content above the border layer */
-.business-card-animated > .business-card-content {
-    position: relative;
-    z-index: 1;
-}
-
-/* Card hover */
-.business-card-animated:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 26px rgba(59, 112, 146, 0.12);
-}
-
-/* Draw the border */
-.business-card-animated:hover::before {
-    clip-path: inset(0);
-}
-
-/* Reveal the top accent */
-.business-card-animated:hover::after {
-    transform: scaleX(1);
-}
-
-/* Heading animation */
-.business-card-animated .business-card-content h3 {
-    transition:
-        color 0.35s ease,
-        transform 0.4s ease;
-}
-
-.business-card-animated:hover .business-card-content h3 {
-    color: #3B7092;
-    transform: translateX(3px);
-}
-
-/* Paragraph animation */
-.business-card-animated .business-card-content p {
-    transition: transform 0.4s ease;
-}
-
-.business-card-animated:hover .business-card-content p {
-    transform: translateX(2px);
-}
-
-/* Learn More link animation */
-.business-card-animated .card-link {
-    display: inline-block;
-    transition:
-        transform 0.3s ease,
-        color 0.3s ease;
-}
-
-.business-card-animated:hover .card-link {
-    transform: translateX(4px);
-    color: #3B7092;
-}
-
-/* Accessibility: respect reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
-    .business-card-animated,
-    .business-card-animated::before,
-    .business-card-animated::after,
-    .business-card-animated h3,
-    .business-card-animated p,
-    .business-card-animated .card-link {
+
+    .business-card,
+    .business-card::before,
+    .business-card::after,
+    .business-card h3,
+    .business-card p,
+    .business-card .card-link {
         transition: none !important;
         transform: none !important;
     }
@@ -2214,7 +2268,7 @@
 .news-image {
     position: relative;
     width: 100%;
-    height: 225px;
+    height: 330px;
     flex-shrink: 0;
     overflow: hidden;
     background: #DCE6EC;
