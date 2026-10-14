@@ -805,80 +805,73 @@
 
 
 
+
+
+
 <!-- ========================================================= -->
-<!-- CLIENTS -->
+<!-- CLIENTS — SEAMLESS INFINITE SLIDER -->
 <!-- ========================================================= -->
 
 <section id="clients" class="home-section home-clients">
 
-    <div class="home-container">
+<div class="home-container">
 
-        <div class="section-heading">
+    <div class="section-heading">
+        <span>OUR CLIENTS</span>
+        <h2>Our Trusted Clients</h2>
+        <div class="heading-line"></div>
+    </div>
 
-            <span>
-                OUR CLIENTS
-            </span>
+    <div class="client-slider-wrapper">
 
-            <h2>
-                Our Trusted Clients
-            </h2>
+        <div class="client-slider">
 
-            <div class="heading-line"></div>
-
-        </div>
-
-
-        <div class="client-slider-wrapper">
-
-            <div class="client-slider">
+            <!-- FIRST SET OF CLIENT LOGOS -->
+            <div class="client-group">
 
                 {% for client in clients %}
 
                     <div class="client-logo">
-
                         <img
                             src="{{ client.image.url }}"
                             alt="{{ client.name }}"
+                            loading="lazy"
                         >
-
                     </div>
 
                 {% empty %}
 
                     <div class="client-logo">
-
                         <img
                             src="{% static 'images/home/client1.png' %}"
                             alt="Client"
                         >
-
                     </div>
 
                 {% endfor %}
 
+            </div>
 
-                <!-- DUPLICATE CLIENTS FOR INFINITE LOOP -->
+            <!-- DUPLICATE SET FOR THE SEAMLESS LOOP -->
+            <div class="client-group" aria-hidden="true">
 
                 {% for client in clients %}
 
                     <div class="client-logo">
-
                         <img
                             src="{{ client.image.url }}"
-                            alt="{{ client.name }}"
+                            alt=""
+                            loading="lazy"
                         >
-
                     </div>
 
                 {% empty %}
 
                     <div class="client-logo">
-
                         <img
                             src="{% static 'images/home/client1.png' %}"
-                            alt="Client"
+                            alt=""
                         >
-
                     </div>
 
                 {% endfor %}
@@ -889,8 +882,9 @@
 
     </div>
 
-</section>
+</div>
 
+</section>
 
 
 

@@ -1,57 +1,20 @@
-
-{% load static %}
 <!doctype html>
 <html lang="en">
-<head>
+  <head>
+    <!-- Required meta tags -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<<<<<<< HEAD
-    <!-- Shared Bootstrap CSS -->
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
-        rel="stylesheet"
-        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
-        crossorigin="anonymous"
-    >
-=======
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" data-global-css rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
->>>>>>> 0a65bad (fixed the ajax and prfix url again)
 
-    <title>{% block title %}{% endblock title %}</title>
+    <title>{% block title %}
+      
+    {% endblock title %}</title>
 
-    <!-- Shared website CSS -->
-    <link rel="stylesheet" href="{% static 'css/home.css'   data-global-css %}">
+    {% load static %}
 
-    <!-- Individual page CSS -->
-    {% block css %}{% endblock css %}
-</head>
 
-<<<<<<< HEAD
-<body>
-    {% include "master/messages.html" %}
-
-    <!-- Keep the navbar outside the AJAX content area -->
-    {% include "master/nav.html" %}
-
-    <!-- Only this section is replaced during Fetch navigation -->
-    <main id="page-content">
-    {% block body %}{% endblock body %}
-    </main>
-
-    <!-- Shared Bootstrap JavaScript -->
-    <script
-        src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
-        crossorigin="anonymous">
-    </script>
-
-    <!-- AJAX navigation: load once in the shared base template -->
-    <script src="{% static 'js/ajax-navigation.js' %}"></script>
-</body>
-</html>
-=======
       <link rel="stylesheet" href="{% static 'css/home.css' data-global-css %}">
     {% block css %}
 
@@ -274,4 +237,3 @@
     
   </body>
 </html>
->>>>>>> 0a65bad (fixed the ajax and prfix url again)

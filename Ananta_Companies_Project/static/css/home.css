@@ -1,3 +1,4 @@
+
 /* ============================================================
    ANANTA — HOME PAGE
    Brand Color:
@@ -1337,188 +1338,202 @@
 
 
 
-/* ============================================================
-   BUSINESS
-   ============================================================ */
+/* =========================================================
+   BUSINESS — PROFESSIONAL COMPANY CARDS
+   ========================================================= */
 
 .home-business {
-
-    background: var(--light-color);
-
+    background: #F3F7FA;
+    padding: 80px 0;
 }
 
 .business-grid {
-
     display: grid;
-
-    grid-template-columns:
-        repeat(3, 1fr);
-
-    gap: 25px;
-
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px;
+    align-items: stretch;
 }
 
 .business-card {
-
-    background: var(--white);
-
-    border: 1px solid var(--border-color);
-
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-sizing: border-box;
     overflow: hidden;
 
-    transition:
-        transform var(--transition),
-        box-shadow var(--transition),
-        border-color var(--transition);
+    background: #FFFFFF;
+    border: 1px solid #DCE6EC;
+    border-top: 4px solid #3B7092;
+    border-radius: 5px;
 
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
 .business-card:hover {
-
-    transform: translateY(-6px);
-
-    border-color: var(--primary-color);
-
-    box-shadow:
-        0 12px 30px rgba(59, 112, 146, 0.15);
-
-}
-
-.business-card > img {
-
-    width: 100%;
-
-    height: 220px;
-
-    object-fit: cover;
-
-    display: block;
-
+    transform: translateY(-5px);
+    border-color: #3B7092;
+    box-shadow: 0 12px 26px rgba(59, 112, 146, 0.10);
 }
 
 .business-card-content {
-
-    padding: 25px;
-
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+    padding: 28px;
 }
 
 .business-card-content h3 {
-
-    margin: 0 0 12px;
-
-    color: var(--primary-color);
-
+    margin: 0 0 16px;
+    color: #3B7092;
+    font-size: 21px;
+    line-height: 1.45;
 }
 
 .business-card-content p {
-
-    color: var(--text-color);
-
-    line-height: 1.7;
-
+    margin: 0 0 20px;
+    color: #4B5563;
+    font-size: 15px;
+    line-height: 1.8;
 }
 
-.card-link {
+.business-card-content .about {
+    width: 100%;
+}
 
-    color: var(--primary-color);
+.business-card-content .about h4 {
+    margin: 0 0 10px;
+    color: #1F2933;
+    font-size: 16px;
+    line-height: 1.5;
+}
 
+.business-card-content .card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 8px;
+
+    color: #3B7092;
+    font-size: 14px;
+    font-weight: 700;
     text-decoration: none;
-
-    font-weight: 600;
-
 }
 
-.card-link:hover {
-
+.business-card-content .card-link:hover {
+    color: #1F2933;
     text-decoration: underline;
+}
 
+@media (max-width: 768px) {
+    .home-business {
+        padding: 55px 0;
+    }
+
+    .business-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .business-card-content {
+        padding: 23px;
+    }
+
+    .business-card-content h3 {
+        font-size: 19px;
+    }
 }
 
 
-/* ============================================================
-   PRODUCTS
-   ============================================================ */
+
+
+/* =========================================================
+   PRODUCTS — CORPORATE PRODUCT CARDS
+   ========================================================= */
 
 .home-products {
-
-    background: var(--white);
-
+    background: #FFFFFF;
+    padding: 80px 0;
 }
 
-
-/*
-    Horizontal product layout.
-
-    This keeps products moving from right to left if your
-    existing JavaScript/slider system is attached.
-*/
-
 .product-slider {
-
-    display: flex;
-
-    gap: 160px;
-
-    overflow: hidden;
-
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    width: 100%;
+    overflow: visible;
 }
 
 .product-slide {
-
-    flex: 0 0 380px;
-
-    background: var(--white);
-
-    border: 1px solid var(--light-color);
+    min-width: 0;
+    background: #FFFFFF;
+    border: 1px solid #DCE6EC;
+    border-radius: 5px;
+    overflow: hidden;
 
     transition:
-        transform var(--transition),
-        border-color var(--transition),
-        box-shadow var(--transition);
-
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
 .product-slide:hover {
-
-    transform: translateY(-5px);
-
-    border-color: var(--primary-color);
-
-    box-shadow:
-        0 10px 25px rgba(59, 112, 146, 0.12);
-
+    transform: translateY(-6px);
+    border-color: #3B7092;
+    box-shadow: 0 12px 28px rgba(59, 112, 146, 0.12);
 }
 
 .product-slide img {
-
-    width: 100%;
-
-    height: 230px;
-
-    object-fit: cover;
-
     display: block;
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
 
+.product-slide:hover img {
+    transform: scale(1.04);
 }
 
 .product-caption {
-
-    padding: 28px;
-
+    padding: 22px 18px;
     text-align: center;
-
-    border-top: 1px solid var(--light-color);
-
+    border-top: 1px solid #DCE6EC;
+    background: #FFFFFF;
 }
 
 .product-caption h3 {
-
     margin: 0;
+    color: #3B7092;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.5;
+}
 
-    color: var(--primary-color);
+@media (max-width: 992px) {
+    .product-slider {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+    }
+}
 
-    font-size: 1.05rem;
+@media (max-width: 576px) {
+    .home-products {
+        padding: 55px 0;
+    }
 
+    .product-slider {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .product-slide img {
+        height: 230px;
+    }
 }
 
 
@@ -1527,262 +1542,221 @@
 
 
 
-/* ============================================================
-   CLIENTS
-   ============================================================ */
+
+/* =========================================================
+   CLIENTS SECTION
+   Seamless Infinite Side-by-Side Logo Slider
+========================================================= */
 
 .home-clients {
-
-    background: var(--light-color);
-
-}
-
-
-/* ============================================================
-   SLIDER WRAPPER
-   ============================================================ */
-
-.client-slider-wrapper {
-
     width: 100%;
-
+    padding: 80px 0;
+    background: #FFFFFF;
     overflow: hidden;
-
 }
 
+/* Main container */
+.home-clients .home-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    box-sizing: border-box;
+}
 
-/* ============================================================
-   SLIDER
-   ============================================================ */
+/* Section heading */
+.home-clients .section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
 
-.client-slider {
+.home-clients .section-heading span {
+    display: inline-block;
+    color: #3B7092;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+}
 
+.home-clients .section-heading h2 {
+    margin: 0;
+    color: #1F2933;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.home-clients .heading-line {
+    width: 65px;
+    height: 4px;
+    margin: 18px auto 0;
+    background: #3B7092;
+    border-radius: 2px;
+}
+
+/* Slider viewport */
+.home-clients .client-slider-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 20px 0;
+    box-sizing: border-box;
+}
+
+/* Moving track */
+.home-clients .client-slider {
     display: flex;
-
-    align-items: center;
-
-    gap: 25px;
-
+    flex-wrap: nowrap;
     width: max-content;
-
-    /*
-       Smooth movement with a short pause after
-       each client position.
-    */
-
-    animation: clientSlide 12s infinite;
-
-}
-
-
-/* ============================================================
-   CLIENT LOGO
-   ============================================================ */
-
-.client-logo {
-
-    flex: 0 0 180px;
-
-    height: 110px;
-
-    padding: 20px;
-
-    background: var(--white);
-
-    border: 1px solid var(--border-color);
-
-    display: flex;
-
     align-items: center;
 
+    /* Constant speed, infinite animation */
+    animation: anantaClientInfinite 35s linear infinite;
+
+    will-change: transform;
+}
+
+/* Each identical set of logos */
+.home-clients .client-group {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-around;
+
+    gap: 55px;
+    padding-right: 55px;
+    box-sizing: border-box;
+}
+
+/* Individual logo container */
+.home-clients .client-logo {
+    display: flex;
+    flex: 0 0 150px;
+    width: 150px;
+    height: 100px;
+
+    align-items: center;
     justify-content: center;
 
-    transition:
-        border-color var(--transition),
-        box-shadow var(--transition);
-
+    padding: 12px;
+    box-sizing: border-box;
 }
 
-
-/* ============================================================
-   HOVER EFFECT
-   ============================================================ */
-
-.client-logo:hover {
-
-    border-color: var(--primary-color);
-
-    box-shadow:
-        0 8px 20px rgba(59, 112, 146, 0.12);
-
-}
-
-
-/* ============================================================
-   CLIENT IMAGE
-   ORIGINAL COLORS
-   ============================================================ */
-
-.client-logo img {
-
-    max-width: 100%;
-
-    max-height: 70px;
+/* Client logo image */
+.home-clients .client-logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 150px;
+    max-height: 80px;
 
     object-fit: contain;
+    object-position: center;
 
-    /*
-       Keep original image colors
-    */
+    opacity: 0.85;
+    transition: opacity 0.25s ease;
+}
 
-    filter: none;
-
+/* Subtle hover effect without stopping the slider */
+.home-clients .client-logo img:hover {
     opacity: 1;
-
-    transition: none;
-
 }
 
-
-/* ============================================================
-   NO COLOR CHANGE ON HOVER
-   ============================================================ */
-
-.client-logo:hover img {
-
-    filter: none;
-
-    opacity: 1;
-
-}
-
-
-/* ============================================================
-   RIGHT → LEFT
-   SMOOTH MOVE + STOP
-   ============================================================ */
-
-@keyframes clientSlide {
-
-    /* Position 1 */
-
-    0% {
-
+/* Seamless loop:
+   The track contains two identical groups.
+   Move exactly half of the complete track width. */
+@keyframes anantaClientInfinite {
+    from {
         transform: translateX(0);
-
     }
 
-    8% {
-
-        transform: translateX(0);
-
+    to {
+        transform: translateX(-50%);
     }
-
-
-    /* Move to Position 2 */
-
-    16% {
-
-        transform: translateX(-205px);
-
-    }
-
-    /* Stop */
-
-    24% {
-
-        transform: translateX(-205px);
-
-    }
-
-
-    /* Move to Position 3 */
-
-    32% {
-
-        transform: translateX(-410px);
-
-    }
-
-    /* Stop */
-
-    40% {
-
-        transform: translateX(-410px);
-
-    }
-
-
-    /* Move to Position 4 */
-
-    48% {
-
-        transform: translateX(-615px);
-
-    }
-
-    /* Stop */
-
-    56% {
-
-        transform: translateX(-615px);
-
-    }
-
-
-    /* Move to Position 5 */
-
-    64% {
-
-        transform: translateX(-820px);
-
-    }
-
-    /* Stop */
-
-    72% {
-
-        transform: translateX(-820px);
-
-    }
-
-
-    /* Move to Position 6 */
-
-    80% {
-
-        transform: translateX(-1025px);
-
-    }
-
-    /* Stop */
-
-    88% {
-
-        transform: translateX(-1025px);
-
-    }
-
-
-    /* Move to Position 7 */
-
-    100% {
-
-        transform: translateX(-1230px);
-
-    }
-
 }
 
+/* Keep moving when hovered */
+.home-clients .client-slider-wrapper:hover .client-slider {
+    animation-play-state: running;
+}
 
-/* ============================================================
-   SMOOTH ANIMATION
-   ============================================================ */
+/* Tablet */
+@media (max-width: 992px) {
+    .home-clients {
+        padding: 65px 0;
+    }
 
-.client-slider {
+    .home-clients .client-group {
+        gap: 40px;
+        padding-right: 40px;
+    }
 
-    animation-timing-function: ease-in-out;
+    .home-clients .client-logo {
+        flex-basis: 125px;
+        width: 125px;
+        height: 90px;
+    }
 
+    .home-clients .client-logo img {
+        max-width: 125px;
+        max-height: 70px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .home-clients {
+        padding: 50px 0;
+    }
+
+    .home-clients .home-container {
+        padding: 0 15px;
+    }
+
+    .home-clients .section-heading {
+        margin-bottom: 30px;
+    }
+
+    .home-clients .section-heading span {
+        font-size: 12px;
+        letter-spacing: 1.5px;
+    }
+
+    .home-clients .section-heading h2 {
+        font-size: 27px;
+    }
+
+    .home-clients .client-slider-wrapper {
+        padding: 12px 0;
+    }
+
+    .home-clients .client-group {
+        gap: 25px;
+        padding-right: 25px;
+    }
+
+    .home-clients .client-logo {
+        flex-basis: 105px;
+        width: 105px;
+        height: 75px;
+        padding: 8px;
+    }
+
+    .home-clients .client-logo img {
+        max-width: 105px;
+        max-height: 60px;
+    }
+}
+
+/* Accessibility: respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .home-clients .client-slider {
+        animation: none;
+        transform: translateX(0);
+    }
 }
 
 
