@@ -103,6 +103,153 @@
 
 
 
+<script>
+(function () {
+    function startStatistics(root) {
+        const counters = root.querySelectorAll(".stat-number");
+
+        counters.forEach(function (counter) {
+            if (counter.dataset.animationInitialized === "true") return;
+
+            const target = Number(counter.dataset.target);
+
+            if (!Number.isFinite(target)) {
+                console.error("Invalid statistics data-target:", counter);
+                return;
+            }
+
+            counter.dataset.animationInitialized = "true";
+
+            const circle = counter.closest(".stat-circle");
+            const format = counter.dataset.format || "";
+            const suffix = counter.dataset.suffix || "";
+            const decimals = Number(counter.dataset.decimals || 0);
+
+            function displayNumber(value, finished) {
+                if (format === "decimal") {
+                    return value.toFixed(decimals) + suffix;
+                }
+
+                if (format === "compact") {
+                    if (finished && target >= 1000) {
+                        return (target / 1000)
+                            .toFixed(target % 1000 === 0 ? 0 : 1)
+                            .replace(/\.0$/, "") + "K" + suffix;
+                    }
+
+                    if (value >= 1000) {
+                        return (value / 1000)
+                            .toFixed(1)
+                            .replace(/\.0$/, "") + "K" + suffix;
+                    }
+                }
+
+                return Math.floor(value).toLocaleString() + suffix;
+            }
+
+            function animate() {
+                if (counter.dataset.animationStarted === "true") return;
+                counter.dataset.animationStarted = "true";
+
+                if (circle) {
+                    circle.classList.add("is-counted");
+                }
+
+                const duration = 2000;
+                const startTime = performance.now();
+
+                function update(currentTime) {
+                    const progress = Math.min(
+                        (currentTime - startTime) / duration,
+                        1
+                    );
+
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    const currentValue = target * eased;
+
+                    counter.textContent = displayNumber(
+                        currentValue,
+                        progress === 1
+                    );
+
+                    if (progress < 1) {
+                        requestAnimationFrame(update);
+                    }
+                }
+
+                requestAnimationFrame(update);
+            }
+
+            if ("IntersectionObserver" in window) {
+                const observer = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            animate();
+                            observer.disconnect();
+                        }
+                    });
+                }, { threshold: 0.15 });
+
+                observer.observe(counter);
+            } else {
+                animate();
+            }
+        });
+    }
+
+    function initialize() {
+        startStatistics(document);
+
+        // Detect statistics inserted by AJAX navigation.
+        const page = document.getElementById("page-content");
+
+        if (page && !page.dataset.statisticsObserver) {
+            page.dataset.statisticsObserver = "true";
+
+            const observer = new MutationObserver(function (mutations) {
+                mutations.forEach(function (mutation) {
+                    mutation.addedNodes.forEach(function (node) {
+                        if (node.nodeType !== 1) return;
+
+                        if (node.matches?.(".stat-number")) {
+                            startStatistics(node.parentElement);
+                        }
+
+                        if (node.querySelectorAll) {
+                            startStatistics(node);
+                        }
+                    });
+                });
+            });
+
+            observer.observe(page, {
+                childList: true,
+                subtree: true
+            });
+        }
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initialize);
+    } else {
+        initialize();
+    }
+})();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
     <script>

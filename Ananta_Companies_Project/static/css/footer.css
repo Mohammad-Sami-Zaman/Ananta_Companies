@@ -2,14 +2,16 @@
 /* =========================================================
    ANANTA GROUP — GLOBAL FOOTER
    File: Ananta_app/static/css/footer.css
+   Brand colors: #3B7092, #F3F7FA, #1F2933
+   Solid backgrounds only — no gradients
 ========================================================= */
 
 .ananta-footer {
     --footer-blue: #3B7092;
     --footer-light-blue: #8CB7D0;
-    --footer-dark: #142A38;
-    --footer-text: #C3D0D8;
-    --footer-border: rgba(255, 255, 255, 0.12);
+    --footer-dark: #1F2933;
+    --footer-text: #DCE6EC;
+    --footer-border: #3B7092;
 
     position: relative;
     width: 100%;
@@ -35,17 +37,13 @@
     margin: 0 auto;
 }
 
-/* MAIN FOOTER */
+/* =========================================================
+   MAIN FOOTER
+========================================================= */
 
 .ananta-footer-main {
     padding: 76px 0 65px;
-    background:
-        linear-gradient(
-            115deg,
-            #142A38 0%,
-            #1B3546 55%,
-            #203F52 100%
-        );
+    background: #1F2933;
 }
 
 .ananta-footer-main .ananta-footer-container {
@@ -55,7 +53,9 @@
     align-items: start;
 }
 
-/* BRAND */
+/* =========================================================
+   BRAND
+========================================================= */
 
 .ananta-footer-logo {
     display: inline-flex;
@@ -71,9 +71,9 @@
     width: 52px;
     height: 52px;
     flex-shrink: 0;
-    border: 1px solid rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 5px;
-    background: var(--footer-blue);
+    background: #3B7092;
     color: #FFFFFF;
     font-size: 28px;
     font-weight: 700;
@@ -94,7 +94,7 @@
 
 .ananta-footer-logo-text small {
     margin-top: 5px;
-    color: var(--footer-light-blue);
+    color: #8CB7D0;
     font-size: 9px;
     font-weight: 600;
     letter-spacing: 1.5px;
@@ -103,45 +103,52 @@
 .ananta-footer-description {
     max-width: 330px;
     margin: 0 0 23px;
-    color: var(--footer-text);
+    color: #DCE6EC;
     font-size: 14px;
     line-height: 1.9;
 }
+
+/* FOOTER CTA */
 
 .ananta-footer-cta {
     display: inline-flex;
     align-items: center;
     gap: 14px;
     padding: 11px 17px;
-    border: 1px solid rgba(140, 183, 208, 0.55);
+    border: 1px solid #3B7092;
     border-radius: 3px;
     color: #FFFFFF;
     font-size: 13px;
     font-weight: 600;
-    transition: background 0.25s ease, border-color 0.25s ease;
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease;
 }
 
 .ananta-footer-cta span {
-    color: var(--footer-light-blue);
+    color: #8CB7D0;
     font-size: 19px;
     transition: transform 0.25s ease;
 }
 
 .ananta-footer-cta:hover {
-    background: var(--footer-blue);
-    border-color: var(--footer-blue);
+    background: #3B7092;
+    border-color: #3B7092;
 }
 
 .ananta-footer-cta:hover span {
     transform: translateX(4px);
 }
 
+/* SOCIAL LINK */
+
 .ananta-footer-social {
     display: flex;
     align-items: center;
     gap: 10px;
     margin-top: 23px;
-    color: var(--footer-text) !important;
+    color: #DCE6EC !important;
     font-size: 13px;
     transition: color 0.25s ease;
 }
@@ -153,7 +160,7 @@
     width: 29px;
     height: 29px;
     border-radius: 3px;
-    background: var(--footer-blue);
+    background: #3B7092;
     color: #FFFFFF;
     font-size: 19px;
     font-weight: 700;
@@ -163,7 +170,9 @@
     color: #FFFFFF !important;
 }
 
-/* COLUMNS */
+/* =========================================================
+   FOOTER COLUMNS
+========================================================= */
 
 .ananta-footer-column h3 {
     margin: 5px 0 12px;
@@ -179,7 +188,7 @@
     height: 3px;
     margin-bottom: 24px;
     border-radius: 2px;
-    background: var(--footer-blue);
+    background: #3B7092;
 }
 
 .ananta-footer-column ul {
@@ -193,17 +202,21 @@
 }
 
 .ananta-footer-column ul a {
-    color: var(--footer-text);
+    color: #DCE6EC;
     font-size: 13px;
-    transition: color 0.2s ease, padding-left 0.2s ease;
+    transition:
+        color 0.2s ease,
+        padding-left 0.2s ease;
 }
 
 .ananta-footer-column ul a:hover {
     padding-left: 4px;
-    color: #FFFFFF;
+    color: #8CB7D0;
 }
 
-/* OFFICE INFORMATION */
+/* =========================================================
+   OFFICE INFORMATION
+========================================================= */
 
 .ananta-footer-office {
     margin-bottom: 28px;
@@ -216,7 +229,7 @@
 .ananta-footer-office-label {
     display: block;
     margin-bottom: 9px;
-    color: var(--footer-light-blue);
+    color: #8CB7D0;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 1.2px;
@@ -231,7 +244,7 @@
 
 .ananta-footer-office p {
     margin: 0 0 10px;
-    color: var(--footer-text);
+    color: #DCE6EC;
     font-size: 12px;
     line-height: 1.9;
     overflow-wrap: anywhere;
@@ -242,16 +255,16 @@
     width: fit-content;
     max-width: 100%;
     margin-top: 7px;
-    color: var(--footer-text);
+    color: #DCE6EC;
     font-size: 12px;
     overflow-wrap: anywhere;
     transition: color 0.2s ease;
 }
 
 .ananta-footer-office a:hover {
-    color: #FFFFFF;
+    color: #8CB7D0;
     text-decoration: underline;
-    text-decoration-color: var(--footer-light-blue);
+    text-decoration-color: #8CB7D0;
     text-underline-offset: 4px;
 }
 
@@ -262,19 +275,21 @@
 }
 
 .ananta-footer-person span {
-    color: var(--footer-text);
+    color: #DCE6EC;
 }
 
 .ananta-footer-office .ananta-footer-fax {
     margin: 10px 0;
 }
 
-/* CONTACT STRIP */
+/* =========================================================
+   CONTACT STRIP
+========================================================= */
 
 .ananta-footer-contact-strip {
-    border-top: 1px solid var(--footer-border);
-    border-bottom: 1px solid var(--footer-border);
-    background: #102431;
+    border-top: 1px solid rgba(220, 230, 236, 0.18);
+    border-bottom: 1px solid rgba(220, 230, 236, 0.18);
+    background: #3B7092;
 }
 
 .ananta-footer-contact-strip .ananta-footer-container {
@@ -300,9 +315,9 @@
     width: 39px;
     height: 39px;
     flex-shrink: 0;
-    border: 1px solid rgba(140, 183, 208, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.45);
     border-radius: 4px;
-    color: var(--footer-light-blue);
+    color: #FFFFFF;
     font-size: 19px;
 }
 
@@ -314,7 +329,7 @@
 
 .ananta-footer-contact-item small {
     margin-bottom: 3px;
-    color: #9EAFBA;
+    color: #F3F7FA;
     font-size: 9px;
     font-weight: 600;
     letter-spacing: 1px;
@@ -328,8 +343,10 @@
 }
 
 .ananta-footer-contact-item a:hover {
-    color: var(--footer-light-blue);
+    color: #DCE6EC;
 }
+
+/* BACK TO TOP */
 
 .ananta-footer-top {
     display: inline-flex;
@@ -347,21 +364,31 @@
     justify-content: center;
     width: 32px;
     height: 32px;
-    border: 1px solid var(--footer-border);
+    border: 1px solid rgba(255, 255, 255, 0.45);
     border-radius: 3px;
-    color: var(--footer-light-blue);
+    color: #FFFFFF;
     font-size: 18px;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
 }
 
 .ananta-footer-top:hover {
-    color: var(--footer-light-blue);
+    color: #DCE6EC;
 }
 
-/* COPYRIGHT */
+.ananta-footer-top:hover span {
+    background: #FFFFFF;
+    color: #3B7092;
+}
+
+/* =========================================================
+   COPYRIGHT
+========================================================= */
 
 .ananta-footer-bottom {
     padding: 19px 0;
-    background: #0D202B;
+    background: #1F2933;
 }
 
 .ananta-footer-bottom .ananta-footer-container {
@@ -373,16 +400,18 @@
 
 .ananta-footer-bottom p {
     margin: 0;
-    color: #AABBC5;
+    color: #DCE6EC;
     font-size: 11px;
 }
 
 .ananta-footer-bottom .ananta-footer-tagline {
-    color: var(--footer-light-blue);
+    color: #8CB7D0;
     letter-spacing: 0.5px;
 }
 
-/* TABLETS */
+/* =========================================================
+   TABLETS
+========================================================= */
 
 @media (max-width: 1100px) {
     .ananta-footer-main .ananta-footer-container {
@@ -396,7 +425,9 @@
     }
 }
 
-/* SMALL TABLETS AND MOBILE */
+/* =========================================================
+   SMALL TABLETS AND MOBILE
+========================================================= */
 
 @media (max-width: 650px) {
     .ananta-footer-main {
@@ -443,7 +474,9 @@
     }
 }
 
-/* ACCESSIBILITY */
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
     .ananta-footer *,

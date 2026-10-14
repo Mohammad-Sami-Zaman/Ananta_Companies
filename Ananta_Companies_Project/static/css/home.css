@@ -836,48 +836,54 @@
 }
 
 
+
+
+
+
+
+
+
 /* ============================================================
-   GRAPHICAL COMPANY STATISTICS
-   ============================================================ */
+   ANANTA COMPANIES — GRAPHICAL COMPANY STATISTICS
+   Responsive Layout + Animated Counters
+============================================================ */
+
+
+/* ============================================================
+   STATISTICS CONTAINER
+============================================================ */
 
 .about-statistics {
     display: grid;
-
-    grid-template-columns: repeat(4, 1fr);
-
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0;
 
     margin-top: 65px;
 
     border-top: 1px solid var(--border-color);
-
     border-bottom: 1px solid var(--border-color);
 }
 
 
 /* ============================================================
    STATISTIC CARD
-   ============================================================ */
+============================================================ */
 
 .about-stat-card {
     position: relative;
-
+    min-width: 0;
     min-height: 260px;
 
     padding: 30px 25px;
 
     display: flex;
-
     flex-direction: column;
-
     align-items: center;
-
     justify-content: center;
 
     text-align: center;
 
     border-right: 1px solid var(--border-color);
-
     overflow: hidden;
 
     transition:
@@ -885,11 +891,9 @@
         transform var(--transition);
 }
 
-
 .about-stat-card:last-child {
     border-right: none;
 }
-
 
 .about-stat-card:hover {
     background: var(--light-color);
@@ -898,20 +902,19 @@
 
 /* ============================================================
    STATISTIC CIRCLE
-   ============================================================ */
+============================================================ */
 
 .stat-circle {
     position: relative;
 
     width: 145px;
     height: 145px;
+    flex-shrink: 0;
 
     margin-bottom: 20px;
 
-    transition:
-        transform 0.4s ease;
+    transition: transform 0.4s ease;
 }
-
 
 .about-stat-card:hover .stat-circle {
     transform: scale(1.05);
@@ -919,124 +922,130 @@
 
 
 /* ============================================================
-   SVG
-   ============================================================ */
+   SVG CIRCLE
+============================================================ */
 
 .stat-circle svg {
+    display: block;
+
     width: 100%;
     height: 100%;
 
-    display: block;
-
+    overflow: visible;
     transform: rotate(-90deg);
 }
 
 
 /* ============================================================
    BACKGROUND RING
-   ============================================================ */
+============================================================ */
 
 .stat-circle-bg {
     fill: none;
-
     stroke: var(--border-color);
-
     stroke-width: 5;
 }
 
 
 /* ============================================================
-   PROGRESS RING
-   ============================================================ */
+   ANIMATED PROGRESS RING
+============================================================ */
 
 .stat-circle-progress {
     fill: none;
 
     stroke: #3B7092;
-
     stroke-width: 5;
-
     stroke-linecap: round;
 
-    stroke-dasharray: 314;
+    /* Circumference for a circle with radius 50 */
+    stroke-dasharray: 314.16;
+    stroke-dashoffset: 314.16;
 
-    stroke-dashoffset: 314;
-
-    transition:
-        stroke-dashoffset 1.5s ease;
+    transition: stroke-dashoffset 1.8s ease;
 }
 
+/*
+   These classes are activated by the JavaScript when
+   the statistic enters the viewport.
+*/
 
-/* ============================================================
-   GRAPHICAL RING VALUES
-   ============================================================ */
-
-.stat-progress-1 {
+.stat-circle.is-counted .stat-progress-1 {
     stroke-dashoffset: 60;
 }
 
-
-.stat-progress-2 {
+.stat-circle.is-counted .stat-progress-2 {
     stroke-dashoffset: 95;
 }
 
-
-.stat-progress-3 {
+.stat-circle.is-counted .stat-progress-3 {
     stroke-dashoffset: 40;
 }
 
-
-.stat-progress-4 {
+.stat-circle.is-counted .stat-progress-4 {
     stroke-dashoffset: 75;
+}
+
+.about-stat-card:hover .stat-circle-progress {
+    stroke: #3B7092;
 }
 
 
 /* ============================================================
-   CIRCLE CENTER CONTENT
-   ============================================================ */
+   COUNTER CONTENT
+============================================================ */
 
 .stat-circle-content {
     position: absolute;
-
-    top: 50%;
-    left: 50%;
-
-    transform: translate(-50%, -50%);
+    inset: 0;
 
     width: 100%;
+    height: 100%;
 
     display: flex;
-
     flex-direction: column;
-
     align-items: center;
-
     justify-content: center;
+
+    text-align: center;
+    pointer-events: none;
 }
 
+
+/* ============================================================
+   ANIMATED NUMBER
+============================================================ */
 
 .stat-circle-content strong {
     display: block;
 
+    max-width: 100%;
+    padding: 0 3px;
+
     color: var(--dark);
 
     font-size: 25px;
-
     font-weight: 800;
+    line-height: 1.2;
 
-    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
 }
 
 
+/* ============================================================
+   COUNTER LABEL
+============================================================ */
+
 .stat-circle-content span {
+    display: block;
+
     margin-top: 5px;
 
     color: var(--text-color);
 
     font-size: 10px;
-
     font-weight: 600;
-
     letter-spacing: 1px;
 
     text-transform: uppercase;
@@ -1044,13 +1053,12 @@
 
 
 /* ============================================================
-   STAT INFORMATION
-   ============================================================ */
+   STATISTIC INFORMATION
+============================================================ */
 
 .stat-info {
     width: 100%;
 }
-
 
 .stat-index {
     display: block;
@@ -1060,12 +1068,9 @@
     color: #3B7092;
 
     font-size: 10px;
-
     font-weight: 700;
-
     letter-spacing: 2px;
 }
-
 
 .stat-info h4 {
     margin: 0 0 7px;
@@ -1073,12 +1078,9 @@
     color: var(--dark);
 
     font-size: 17px;
-
     font-weight: 700;
-
     line-height: 1.3;
 }
-
 
 .stat-info p {
     max-width: 210px;
@@ -1088,227 +1090,166 @@
     color: var(--text-color);
 
     font-size: 12px;
-
     line-height: 1.6;
 }
 
 
 /* ============================================================
-   STATISTIC HOVER
-   ============================================================ */
-
-.about-stat-card:hover .stat-circle-progress {
-    stroke: #3B7092;
-}
-
-
-/* ============================================================
-   TABLET
-   ============================================================ */
+   TABLET — TWO COLUMNS
+============================================================ */
 
 @media (max-width: 992px) {
-
-    /* About */
 
     .about-content {
         gap: 35px;
     }
-
 
     .about-image {
         height: 430px;
     }
 
-
     .about-text h3 {
         font-size: 28px;
     }
 
-
     .about-text p {
         font-size: 14px;
-
         line-height: 1.75;
     }
 
-
-    /* Statistics */
-
     .about-statistics {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-
 
     .about-stat-card {
         min-height: 270px;
     }
 
-
     .about-stat-card:nth-child(2) {
         border-right: none;
     }
-
 
     .about-stat-card:nth-child(1),
     .about-stat-card:nth-child(2) {
         border-bottom: 1px solid var(--border-color);
     }
-
 }
 
 
 /* ============================================================
-   MOBILE
-   ============================================================ */
+   MOBILE — TWO COLUMNS
+============================================================ */
 
 @media (max-width: 768px) {
 
-    /* About */
-
     .about-content {
         grid-template-columns: 1fr;
-
         gap: 35px;
-
         margin-top: 35px;
     }
-
 
     .about-image {
         height: 360px;
     }
 
-
     .about-text h3 {
         font-size: 27px;
     }
 
-
     .about-text p {
         font-size: 14px;
-
         line-height: 1.8;
     }
-
-
-    /* Statistics */
 
     .about-statistics {
         margin-top: 50px;
     }
 
-
     .about-stat-card {
         min-height: 250px;
-
         padding: 25px 18px;
     }
-
 
     .stat-circle {
         width: 130px;
         height: 130px;
     }
 
-
     .stat-circle-content strong {
         font-size: 23px;
     }
 
-
     .stat-info h4 {
         font-size: 16px;
     }
-
 }
 
 
 /* ============================================================
-   SMALL MOBILE
-   ============================================================ */
+   SMALL MOBILE — ONE COLUMN
+============================================================ */
 
 @media (max-width: 480px) {
-
-    /* About image */
 
     .about-image {
         height: 280px;
     }
 
-
-    /* About text */
-
     .about-text h3 {
         font-size: 24px;
     }
 
-
     .about-text p {
         font-size: 14px;
-
         line-height: 1.75;
     }
-
 
     .about-text .brand-button {
         padding: 12px 24px;
     }
 
-
-    /* Statistics */
-
     .about-statistics {
         grid-template-columns: 1fr;
-
         margin-top: 45px;
     }
-
 
     .about-stat-card,
     .about-stat-card:nth-child(1),
     .about-stat-card:nth-child(2) {
-
         min-height: 270px;
 
         padding: 30px 20px;
 
         border-right: none;
-
         border-bottom: 1px solid var(--border-color);
     }
-
 
     .about-stat-card:last-child {
         border-bottom: none;
     }
-
 
     .stat-circle {
         width: 140px;
         height: 140px;
     }
 
-
     .stat-circle-content strong {
         font-size: 25px;
     }
-
 
     .stat-info h4 {
         font-size: 17px;
     }
 
-
     .stat-info p {
         font-size: 13px;
     }
-
 }
 
 
 /* ============================================================
    VERY SMALL MOBILE
-   ============================================================ */
+============================================================ */
 
 @media (max-width: 365px) {
 
@@ -1316,19 +1257,29 @@
         height: 250px;
     }
 
-
     .stat-circle {
         width: 130px;
         height: 130px;
     }
 
-
     .stat-circle-content strong {
         font-size: 23px;
     }
-
 }
 
+
+/* ============================================================
+   ACCESSIBILITY — REDUCED MOTION
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .stat-circle,
+    .stat-circle-progress,
+    .about-stat-card {
+        transition: none !important;
+    }
+}
 
 
 
@@ -1446,6 +1397,150 @@
         font-size: 19px;
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   BUSINESS CARDS — BORDER DRAW HOVER ANIMATION
+   Preserves existing card dimensions and grid layout
+   ========================================================= */
+
+.business-card-animated {
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+/* Animated border */
+.business-card-animated::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid #3B7092;
+    pointer-events: none;
+    z-index: 2;
+
+    clip-path: inset(0 100% 100% 0);
+
+    transition:
+        clip-path 0.65s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* Small animated accent at the top */
+.business-card-animated::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 65px;
+    height: 3px;
+    background: #3B7092;
+    pointer-events: none;
+    z-index: 3;
+
+    transform: scaleX(0);
+    transform-origin: left;
+
+    transition: transform 0.45s ease;
+}
+
+/* Keep the existing card content above the border layer */
+.business-card-animated > .business-card-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* Card hover */
+.business-card-animated:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(59, 112, 146, 0.12);
+}
+
+/* Draw the border */
+.business-card-animated:hover::before {
+    clip-path: inset(0);
+}
+
+/* Reveal the top accent */
+.business-card-animated:hover::after {
+    transform: scaleX(1);
+}
+
+/* Heading animation */
+.business-card-animated .business-card-content h3 {
+    transition:
+        color 0.35s ease,
+        transform 0.4s ease;
+}
+
+.business-card-animated:hover .business-card-content h3 {
+    color: #3B7092;
+    transform: translateX(3px);
+}
+
+/* Paragraph animation */
+.business-card-animated .business-card-content p {
+    transition: transform 0.4s ease;
+}
+
+.business-card-animated:hover .business-card-content p {
+    transform: translateX(2px);
+}
+
+/* Learn More link animation */
+.business-card-animated .card-link {
+    display: inline-block;
+    transition:
+        transform 0.3s ease,
+        color 0.3s ease;
+}
+
+.business-card-animated:hover .card-link {
+    transform: translateX(4px);
+    color: #3B7092;
+}
+
+/* Accessibility: respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .business-card-animated,
+    .business-card-animated::before,
+    .business-card-animated::after,
+    .business-card-animated h3,
+    .business-card-animated p,
+    .business-card-animated .card-link {
+        transition: none !important;
+        transform: none !important;
+    }
+
+    .business-card-animated::before {
+        clip-path: inset(0);
+    }
+}
+
+
+
+
+
+
+
+
+
+
 
 
 
