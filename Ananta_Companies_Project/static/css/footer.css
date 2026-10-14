@@ -1,0 +1,455 @@
+
+/* =========================================================
+   ANANTA GROUP — GLOBAL FOOTER
+   File: Ananta_app/static/css/footer.css
+========================================================= */
+
+.ananta-footer {
+    --footer-blue: #3B7092;
+    --footer-light-blue: #8CB7D0;
+    --footer-dark: #142A38;
+    --footer-text: #C3D0D8;
+    --footer-border: rgba(255, 255, 255, 0.12);
+
+    position: relative;
+    width: 100%;
+    background: var(--footer-dark);
+    color: #FFFFFF;
+    font-family: inherit;
+    line-height: 1.7;
+}
+
+.ananta-footer *,
+.ananta-footer *::before,
+.ananta-footer *::after {
+    box-sizing: border-box;
+}
+
+.ananta-footer a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.ananta-footer-container {
+    width: min(1320px, 92%);
+    margin: 0 auto;
+}
+
+/* MAIN FOOTER */
+
+.ananta-footer-main {
+    padding: 76px 0 65px;
+    background:
+        linear-gradient(
+            115deg,
+            #142A38 0%,
+            #1B3546 55%,
+            #203F52 100%
+        );
+}
+
+.ananta-footer-main .ananta-footer-container {
+    display: grid;
+    grid-template-columns: 1.25fr 0.8fr 1.25fr 1fr;
+    gap: 42px;
+    align-items: start;
+}
+
+/* BRAND */
+
+.ananta-footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 23px;
+}
+
+.ananta-footer-logo-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 5px;
+    background: var(--footer-blue);
+    color: #FFFFFF;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+.ananta-footer-logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+}
+
+.ananta-footer-logo-text strong {
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.ananta-footer-logo-text small {
+    margin-top: 5px;
+    color: var(--footer-light-blue);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+.ananta-footer-description {
+    max-width: 330px;
+    margin: 0 0 23px;
+    color: var(--footer-text);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.ananta-footer-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 11px 17px;
+    border: 1px solid rgba(140, 183, 208, 0.55);
+    border-radius: 3px;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.ananta-footer-cta span {
+    color: var(--footer-light-blue);
+    font-size: 19px;
+    transition: transform 0.25s ease;
+}
+
+.ananta-footer-cta:hover {
+    background: var(--footer-blue);
+    border-color: var(--footer-blue);
+}
+
+.ananta-footer-cta:hover span {
+    transform: translateX(4px);
+}
+
+.ananta-footer-social {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 23px;
+    color: var(--footer-text) !important;
+    font-size: 13px;
+    transition: color 0.25s ease;
+}
+
+.ananta-footer-social > span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 29px;
+    height: 29px;
+    border-radius: 3px;
+    background: var(--footer-blue);
+    color: #FFFFFF;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.ananta-footer-social:hover {
+    color: #FFFFFF !important;
+}
+
+/* COLUMNS */
+
+.ananta-footer-column h3 {
+    margin: 5px 0 12px;
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.ananta-footer-heading-line {
+    display: block;
+    width: 43px;
+    height: 3px;
+    margin-bottom: 24px;
+    border-radius: 2px;
+    background: var(--footer-blue);
+}
+
+.ananta-footer-column ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ananta-footer-column ul li {
+    margin-bottom: 12px;
+}
+
+.ananta-footer-column ul a {
+    color: var(--footer-text);
+    font-size: 13px;
+    transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.ananta-footer-column ul a:hover {
+    padding-left: 4px;
+    color: #FFFFFF;
+}
+
+/* OFFICE INFORMATION */
+
+.ananta-footer-office {
+    margin-bottom: 28px;
+}
+
+.ananta-footer-office:last-child {
+    margin-bottom: 0;
+}
+
+.ananta-footer-office-label {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--footer-light-blue);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.ananta-footer-office h4 {
+    margin: 0 0 8px;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.ananta-footer-office p {
+    margin: 0 0 10px;
+    color: var(--footer-text);
+    font-size: 12px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.ananta-footer-office a {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 7px;
+    color: var(--footer-text);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+    transition: color 0.2s ease;
+}
+
+.ananta-footer-office a:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+    text-decoration-color: var(--footer-light-blue);
+    text-underline-offset: 4px;
+}
+
+.ananta-footer-office .ananta-footer-person {
+    margin-bottom: 10px;
+    color: #FFFFFF;
+    font-size: 12px;
+}
+
+.ananta-footer-person span {
+    color: var(--footer-text);
+}
+
+.ananta-footer-office .ananta-footer-fax {
+    margin: 10px 0;
+}
+
+/* CONTACT STRIP */
+
+.ananta-footer-contact-strip {
+    border-top: 1px solid var(--footer-border);
+    border-bottom: 1px solid var(--footer-border);
+    background: #102431;
+}
+
+.ananta-footer-contact-strip .ananta-footer-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    padding-top: 23px;
+    padding-bottom: 23px;
+}
+
+.ananta-footer-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+}
+
+.ananta-footer-contact-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    border: 1px solid rgba(140, 183, 208, 0.35);
+    border-radius: 4px;
+    color: var(--footer-light-blue);
+    font-size: 19px;
+}
+
+.ananta-footer-contact-item div {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.ananta-footer-contact-item small {
+    margin-bottom: 3px;
+    color: #9EAFBA;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.ananta-footer-contact-item a {
+    color: #FFFFFF;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+    transition: color 0.2s ease;
+}
+
+.ananta-footer-contact-item a:hover {
+    color: var(--footer-light-blue);
+}
+
+.ananta-footer-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    color: #FFFFFF;
+    font-size: 12px;
+    transition: color 0.2s ease;
+}
+
+.ananta-footer-top span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--footer-border);
+    border-radius: 3px;
+    color: var(--footer-light-blue);
+    font-size: 18px;
+}
+
+.ananta-footer-top:hover {
+    color: var(--footer-light-blue);
+}
+
+/* COPYRIGHT */
+
+.ananta-footer-bottom {
+    padding: 19px 0;
+    background: #0D202B;
+}
+
+.ananta-footer-bottom .ananta-footer-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.ananta-footer-bottom p {
+    margin: 0;
+    color: #AABBC5;
+    font-size: 11px;
+}
+
+.ananta-footer-bottom .ananta-footer-tagline {
+    color: var(--footer-light-blue);
+    letter-spacing: 0.5px;
+}
+
+/* TABLETS */
+
+@media (max-width: 1100px) {
+    .ananta-footer-main .ananta-footer-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 50px;
+        row-gap: 45px;
+    }
+
+    .ananta-footer-description {
+        max-width: 390px;
+    }
+}
+
+/* SMALL TABLETS AND MOBILE */
+
+@media (max-width: 650px) {
+    .ananta-footer-main {
+        padding: 48px 0 38px;
+    }
+
+    .ananta-footer-container {
+        width: 90%;
+    }
+
+    .ananta-footer-main .ananta-footer-container {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 35px;
+    }
+
+    .ananta-footer-description {
+        max-width: 100%;
+    }
+
+    .ananta-footer-column h3 {
+        font-size: 16px;
+    }
+
+    .ananta-footer-heading-line {
+        margin-bottom: 17px;
+    }
+
+    .ananta-footer-office {
+        margin-bottom: 24px;
+    }
+
+    .ananta-footer-contact-strip .ananta-footer-container {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 22px;
+        padding-top: 24px;
+        padding-bottom: 24px;
+    }
+
+    .ananta-footer-bottom .ananta-footer-container {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .ananta-footer *,
+    .ananta-footer *::before,
+    .ananta-footer *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}

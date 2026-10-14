@@ -1,3 +1,4 @@
+
 {% extends "master/base.html" %}
 {% load static %}
 
@@ -718,87 +719,164 @@
 </section>
 
 
+
+
+
+
+
+
+
+
+
+
+
+
 <!-- ========================================================= -->
-<!-- PRODUCTS -->
+<!-- PRODUCTS — 3D HOVER CARDS -->
 <!-- ========================================================= -->
 
 <section id="products" class="home-section home-products">
 
     <div class="home-container">
 
+        <!-- Section Heading -->
         <div class="section-heading">
-
-            <span>
-                OUR PRODUCTS
-            </span>
-
-            <h2>
-                Featured Products
-            </h2>
-
+            <span>OUR PRODUCTS</span>
+            <h2>Featured Products</h2>
             <div class="heading-line"></div>
-
+            <p class="products-intro">
+                Discover our diverse apparel collections, crafted with
+                quality, precision, and attention to detail.
+            </p>
         </div>
 
-
-        <!--
-            Keep your existing Django product context here.
-
-            If your view uses:
-                products
-
-            then this loop will work directly.
-        -->
-
-        <div class="product-slider">
+        <!-- Product Cards -->
+        <div class="ananta-product-grid">
 
             {% for product in products %}
 
-                <div class="product-slide">
+            <article class="ananta-product-card {% cycle 'product-card-primary' 'product-card-secondary' %}">
 
+                <!-- Product Image -->
+                <div class="ananta-product-image">
+
+                    {% if product.image %}
                     <img
                         src="{{ product.image.url }}"
                         alt="{{ product.name }}"
+                        loading="lazy"
+                        draggable="false"
                     >
-
-                    <div class="product-caption">
-
-                        <h3>
-                            {{ product.name }}
-                        </h3>
-
+                    {% else %}
+                    <div class="ananta-product-no-image">
+                        <span>ANANTA</span>
+                        <p>Product Image</p>
                     </div>
+                    {% endif %}
 
                 </div>
+
+                <!-- Product Information -->
+                <div class="ananta-product-info">
+
+                    <span class="ananta-product-label">
+                        ANANTA COLLECTION
+                    </span>
+
+                    <h3>{{ product.name }}</h3>
+
+                    <p>
+                        Explore our quality apparel, developed with
+                        precision and made to meet international standards.
+                    </p>
+
+                </div>
+
+
+                <!-- Product Action: One button per card -->
+                <div class="ananta-product-actions">
+
+                    {% with product_name=product.name|lower %}
+
+                        {% if 'short' in product_name %}
+
+                            <a href="{% url 'shorts' %}" class="ananta-product-btn">
+                                Explore Shorts
+                                <span aria-hidden="true">→</span>
+                            </a>
+
+                        {% elif 'kid' in product_name or 'child' in product_name %}
+
+                            <a href="{% url 'kids' %}" class="ananta-product-btn">
+                                Explore Kids Wear
+                                <span aria-hidden="true">→</span>
+                            </a>
+
+                        {% else %}
+
+                            <a href="{% url 'jeans' %}" class="ananta-product-btn">
+                                Explore Long Pants
+                                <span aria-hidden="true">→</span>
+                            </a>
+
+                        {% endif %}
+
+                    {% endwith %}
+
+                </div>
+
+                <!-- Decorative Background Shape -->
+                <div class="ananta-product-decoration"></div>
+
+            </article>
 
             {% empty %}
 
-                <!-- Temporary fallback -->
+            <!-- Fallback Card -->
+            <article class="ananta-product-card product-card-primary">
 
-                <div class="product-slide">
-
+                <div class="ananta-product-image">
                     <img
                         src="{% static 'images/home/product1.jpg' %}"
-                        alt="Product"
+                        alt="Ananta apparel collection"
+                        loading="lazy"
+                        draggable="false"
                     >
-
-                    <div class="product-caption">
-
-                        <h3>
-                            Our Product
-                        </h3>
-
-                    </div>
-
                 </div>
 
+                <div class="ananta-product-info">
+                    <span class="ananta-product-label">
+                        ANANTA COLLECTION
+                    </span>
+
+                    <h3>Our Apparel Collection</h3>
+
+                    <p>
+                        Quality garments manufactured with care,
+                        precision, and international standards.
+                    </p>
+                </div>
+
+                <div class="ananta-product-actions">
+                    <a href="#contact" class="ananta-product-btn">
+                        Explore Collection
+                        <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+
+                <div class="ananta-product-decoration"></div>
+
+            </article>
+
             {% endfor %}
+            
 
         </div>
 
     </div>
 
 </section>
+
 
 
 
@@ -898,47 +976,292 @@
 
 
 
-<!-- ========================================================= -->
-<!-- CONTACT / CTA -->
-<!-- ========================================================= -->
 
-<section id="contact" class="home-contact">
+
+<!-- =========================================================
+     ANANTA COMPANIES — LATEST NEWS CAROUSEL
+========================================================= -->
+
+<section id="news" class="home-section home-news">
 
     <div class="home-container">
 
-        <div class="contact-content">
+        <!-- Section Heading -->
+        <div class="section-heading">
+            <span>NEWS &amp; UPDATES</span>
+            <h2>Latest News</h2>
+            <div class="heading-line"></div>
 
-            <div>
+            <p class="news-intro">
+                Discover the latest updates, activities, and developments
+                from Ananta Companies.
+            </p>
+        </div>
 
-                <span>
-                    GET IN TOUCH
-                </span>
+        {% if news %}
 
-                <h2>
-                    Let's Work Together
-                </h2>
+        <!-- News Carousel -->
+        <div class="news-carousel">
 
-                <p>
-                    Have a question or want to learn more
-                    about our products and services?
-                </p>
+            <div class="news-viewport">
+
+                <div class="news-track" id="newsTrack">
+
+                    {% for news_item in news %}
+
+                    <!-- Entire News Card Is Clickable -->
+                    <a href="{% url 'news' %}"
+                       class="news-card-link"
+                       aria-label="Read news: {{ news_item.title }}">
+
+                        <article class="news-card">
+
+                            <!-- News Image -->
+                            <div class="news-image">
+
+                                {% if news_item.image %}
+
+                                    <img
+                                        src="{{ news_item.image.url }}"
+                                        alt="{{ news_item.title }}"
+                                        loading="lazy"
+                                    >
+
+                                {% else %}
+
+                                    <div class="news-image-placeholder">
+                                        <span>ANANTA Companies</span>
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+                            <!-- News Content -->
+                            <div class="news-card-content">
+
+                                <span class="news-label">
+                                    LATEST UPDATE
+                                </span>
+
+                                <h3>{{ news_item.title }}</h3>
+
+                                {% if news_item.describtion %}
+                                    <p>
+                                        {{ news_item.describtion|striptags|truncatechars:150 }}
+                                    </p>
+                                {% endif %}
+
+                                <span class="news-read-more">
+                                    Read More <span aria-hidden="true">→</span>
+                                </span>
+
+                            </div>
+
+                        </article>
+
+                    </a>
+
+                    {% endfor %}
+
+                </div>
 
             </div>
 
+            <!-- Carousel Controls -->
+            <div class="news-controls">
 
-            <div>
+                <button
+                    type="button"
+                    class="news-arrow"
+                    id="newsPrev"
+                    aria-label="Previous news"
+                >
+                    &#8592;
+                </button>
 
-                <a href="{% url 'contact' %}" class="brand-button light-button">
-                    Contact Us
-                </a>
+                <span class="news-controls-label">
+                    LATEST UPDATES
+                </span>
+
+                <button
+                    type="button"
+                    class="news-arrow"
+                    id="newsNext"
+                    aria-label="Next news"
+                >
+                    &#8594;
+                </button>
 
             </div>
 
         </div>
 
+        {% else %}
+
+        <!-- Empty State -->
+        <div class="news-empty">
+            <h3>No news available yet</h3>
+            <p>
+                Please check back soon for updates from Ananta Companies.
+            </p>
+        </div>
+
+        {% endif %}
+
     </div>
 
 </section>
+
+
+<script>
+(function () {
+    const track = document.getElementById("newsTrack");
+
+    if (!track) return;
+
+    const previousButton = document.getElementById("newsPrev");
+    const nextButton = document.getElementById("newsNext");
+    const originalCards = Array.from(track.children);
+
+    if (originalCards.length === 0) return;
+
+    // Clone enough cards to make the end of the carousel loop smoothly.
+    const cloneCount = Math.min(originalCards.length, 3);
+
+    originalCards.slice(0, cloneCount).forEach(function (card) {
+        const clone = card.cloneNode(true);
+        clone.setAttribute("aria-hidden", "true");
+        track.appendChild(clone);
+    });
+
+    let currentIndex = 0;
+    let autoPlay;
+    let isAnimating = false;
+
+    function getGap() {
+        const styles = window.getComputedStyle(track);
+        return parseFloat(styles.columnGap || styles.gap) || 0;
+    }
+
+    function getStep() {
+        const firstCard = track.querySelector(".news-card");
+
+        if (!firstCard) return 0;
+
+        return firstCard.getBoundingClientRect().width + getGap();
+    }
+
+    function moveTo(index, animate = true) {
+        const step = getStep();
+
+        if (!step) return;
+
+        track.style.transition = animate
+            ? "transform 0.55s ease"
+            : "none";
+
+        track.style.transform = `translateX(-${index * step}px)`;
+        currentIndex = index;
+    }
+
+    function nextSlide() {
+        if (isAnimating) return;
+
+        isAnimating = true;
+        moveTo(currentIndex + 1);
+    }
+
+    function previousSlide() {
+        if (isAnimating) return;
+
+        if (currentIndex === 0) {
+            // Jump to the cloned ending, then move back one card.
+            moveTo(originalCards.length, false);
+
+            requestAnimationFrame(function () {
+                requestAnimationFrame(function () {
+                    moveTo(originalCards.length - 1, true);
+                });
+            });
+
+            return;
+        }
+
+        moveTo(currentIndex - 1);
+    }
+
+    track.addEventListener("transitionend", function () {
+        isAnimating = false;
+
+        // Once the cloned cards are reached, reset to the real first card.
+        if (currentIndex >= originalCards.length) {
+            moveTo(0, false);
+        }
+    });
+
+    function stopAutoPlay() {
+        clearInterval(autoPlay);
+    }
+
+    function startAutoPlay() {
+        stopAutoPlay();
+
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            return;
+        }
+
+        autoPlay = setInterval(nextSlide, 4000);
+    }
+
+    if (nextButton) {
+        nextButton.addEventListener("click", function () {
+            nextSlide();
+            startAutoPlay();
+        });
+    }
+
+    if (previousButton) {
+        previousButton.addEventListener("click", function () {
+            previousSlide();
+            startAutoPlay();
+        });
+    }
+
+    // Pause autoplay while the visitor interacts with the carousel.
+    const carousel = track.closest(".news-carousel");
+
+    if (carousel) {
+        carousel.addEventListener("mouseenter", stopAutoPlay);
+        carousel.addEventListener("mouseleave", startAutoPlay);
+        carousel.addEventListener("focusin", stopAutoPlay);
+        carousel.addEventListener("focusout", startAutoPlay);
+    }
+
+    window.addEventListener("resize", function () {
+        moveTo(currentIndex, false);
+    });
+
+    moveTo(0, false);
+    startAutoPlay();
+})();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 <!-- ========================================================= -->

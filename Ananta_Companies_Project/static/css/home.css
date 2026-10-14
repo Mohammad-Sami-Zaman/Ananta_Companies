@@ -1,4 +1,3 @@
-
 /* ============================================================
    ANANTA — HOME PAGE
    Brand Color:
@@ -58,7 +57,7 @@
 
     z-index: 9999;
 
-    background: rgba(255, 255, 255, 0.96);
+    background: #DCE6EC;
 
     border-bottom: 1px solid var(--light-color);
 
@@ -1451,90 +1450,332 @@
 
 
 
-/* =========================================================
-   PRODUCTS — CORPORATE PRODUCT CARDS
-   ========================================================= */
+
+
+
+
+
+
+/* ============================================================
+   ANANTA GROUP — 3D PRODUCT COLLECTION
+   Brand: #3B7092
+   ============================================================ */
 
 .home-products {
-    background: #FFFFFF;
+    background: #F3F7FA;
     padding: 80px 0;
+    overflow: hidden;
 }
 
-.product-slider {
+.home-products .products-intro {
+    max-width: 650px;
+    margin: 18px auto 0;
+    color: #4B5563;
+    font-size: 15px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+/* Product Grid */
+
+.ananta-product-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 28px;
-    width: 100%;
-    overflow: visible;
+    gap: 30px;
+    margin-top: 55px;
+    align-items: stretch;
 }
 
-.product-slide {
+/* Individual Card */
+
+.ananta-product-card {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
     min-width: 0;
-    background: #FFFFFF;
-    border: 1px solid #DCE6EC;
-    border-radius: 5px;
+    min-height: 450px;
+    padding: 25px 24px 24px;
+    border-radius: 12px;
     overflow: hidden;
-
+    color: #FFFFFF;
+    box-shadow: 0 12px 28px rgba(31, 41, 51, 0.13);
     transition:
-        transform 0.3s ease,
-        border-color 0.3s ease,
-        box-shadow 0.3s ease;
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
 }
 
-.product-slide:hover {
-    transform: translateY(-6px);
-    border-color: #3B7092;
-    box-shadow: 0 12px 28px rgba(59, 112, 146, 0.12);
+/* Ananta corporate colors */
+
+.product-card-primary {
+    background: #3B7092;
 }
 
-.product-slide img {
+.product-card-secondary {
+    background: #1F2933;
+}
+
+/* Subtle background decoration */
+
+.ananta-product-decoration {
+    position: absolute;
+    z-index: -1;
+    width: 260px;
+    height: 260px;
+    top: -100px;
+    right: -90px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 50%;
+    transition:
+        transform 0.6s ease,
+        background 0.4s ease;
+}
+
+.ananta-product-decoration::after {
+    content: "";
+    position: absolute;
+    inset: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 50%;
+}
+
+.ananta-product-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 20px 38px rgba(31, 41, 51, 0.20);
+}
+
+.ananta-product-card:hover .ananta-product-decoration {
+    transform: scale(1.18) rotate(18deg);
+    background: rgba(255, 255, 255, 0.025);
+}
+
+/* Product Image */
+
+.ananta-product-image {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 225px;
+    margin-bottom: 5px;
+    flex-shrink: 0;
+    filter: drop-shadow(5px 10px 12px rgba(0, 0, 0, 0.20));
+    transform: translateY(0) rotate(0deg);
+    transform-origin: center center;
+    transition:
+        transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+        filter 0.5s ease;
+}
+
+.ananta-product-image img {
     display: block;
     width: 100%;
-    height: 250px;
-    object-fit: cover;
-    transition: transform 0.4s ease;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    user-select: none;
+    pointer-events: none;
 }
 
-.product-slide:hover img {
-    transform: scale(1.04);
+/* Reference-inspired floating image hover */
+
+.ananta-product-card:hover .ananta-product-image {
+    transform: translate(-8px, -22px) rotate(-8deg) scale(1.04);
+    filter: drop-shadow(10px 18px 14px rgba(0, 0, 0, 0.25));
 }
 
-.product-caption {
-    padding: 22px 18px;
-    text-align: center;
-    border-top: 1px solid #DCE6EC;
-    background: #FFFFFF;
+/* Empty image fallback */
+
+.ananta-product-no-image {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    border: 1px dashed rgba(255, 255, 255, 0.4);
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.85);
 }
 
-.product-caption h3 {
-    margin: 0;
-    color: #3B7092;
-    font-size: 18px;
+.ananta-product-no-image span {
+    font-size: 30px;
     font-weight: 700;
-    line-height: 1.5;
+    letter-spacing: 5px;
 }
+
+.ananta-product-no-image p {
+    margin-top: 8px;
+    font-size: 12px;
+}
+
+/* Product Information */
+
+.ananta-product-info {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    text-align: center;
+    padding-top: 10px;
+}
+
+.ananta-product-label {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.ananta-product-info h3 {
+    margin: 0 0 12px;
+    color: #FFFFFF;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.ananta-product-info p {
+    max-width: 290px;
+    margin: 0 auto;
+    color: rgba(255, 255, 255, 0.84);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.8;
+}
+
+/* Product Button */
+
+.ananta-product-actions {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+.ananta-product-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 12px 22px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 5px;
+    background: #FFFFFF;
+    color: #3B7092;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.product-card-secondary .ananta-product-btn {
+    color: #1F2933;
+}
+
+.ananta-product-btn span {
+    display: inline-block;
+    font-size: 18px;
+    line-height: 1;
+    transition: transform 0.3s ease;
+}
+
+.ananta-product-btn:hover {
+    background: transparent;
+    border-color: #FFFFFF;
+    color: #FFFFFF;
+}
+
+.ananta-product-btn:hover span {
+    transform: translateX(4px);
+}
+
+/* Keyboard accessibility */
+
+.ananta-product-btn:focus-visible {
+    outline: 3px solid #FFFFFF;
+    outline-offset: 4px;
+}
+
+/* Tablet */
 
 @media (max-width: 992px) {
-    .product-slider {
+    .ananta-product-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 22px;
+        gap: 24px;
+    }
+
+    .ananta-product-card {
+        min-height: 440px;
     }
 }
+
+/* Mobile */
 
 @media (max-width: 576px) {
     .home-products {
         padding: 55px 0;
     }
 
-    .product-slider {
-        grid-template-columns: 1fr;
-        gap: 20px;
+    .ananta-product-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 25px;
+        margin-top: 35px;
     }
 
-    .product-slide img {
-        height: 230px;
+    .ananta-product-card {
+        width: 100%;
+        max-width: 390px;
+        min-height: 430px;
+        margin: 0 auto;
+        padding: 22px 20px;
+    }
+
+    .ananta-product-image {
+        height: 205px;
+    }
+
+    .ananta-product-card:hover .ananta-product-image {
+        transform: translate(-5px, -12px) rotate(-5deg) scale(1.02);
+    }
+
+    .ananta-product-info h3 {
+        font-size: 20px;
+    }
+
+    .ananta-product-info p {
+        font-size: 12px;
     }
 }
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    .ananta-product-card,
+    .ananta-product-image,
+    .ananta-product-decoration,
+    .ananta-product-btn,
+    .ananta-product-btn span {
+        transition: none;
+    }
+
+    .ananta-product-card:hover,
+    .ananta-product-card:hover .ananta-product-image {
+        transform: none;
+    }
+}
+
 
 
 
@@ -1758,6 +1999,384 @@
         transform: translateX(0);
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ============================================================
+   ANANTA COMPANIES — LATEST NEWS CAROUSEL
+============================================================ */
+
+.home-news {
+    padding: 80px 0;
+    background: #F3F7FA;
+    overflow: hidden;
+}
+
+.home-news .section-heading {
+    margin-bottom: 42px;
+}
+
+.home-news .heading-line {
+    width: 60px;
+    height: 4px;
+    margin: 15px auto 0;
+    background: #3B7092;
+    border: 0;
+    border-radius: 2px;
+}
+
+.news-intro {
+    max-width: 620px;
+    margin: 18px auto 0;
+    color: #4B5563;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* Carousel */
+
+.news-carousel {
+    width: 100%;
+}
+
+.news-viewport {
+    width: 100%;
+    overflow: hidden;
+}
+
+.news-track {
+    display: flex;
+    align-items: stretch;
+    gap: 24px;
+    will-change: transform;
+    transition: transform 0.55s ease;
+}
+
+/* Clickable Link */
+
+.news-card-link {
+    display: block;
+    flex: 0 0 calc((100% - 48px) / 3);
+    min-width: 0;
+    color: inherit;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.news-card-link:hover,
+.news-card-link:focus {
+    color: inherit;
+    text-decoration: none;
+}
+
+.news-card-link:focus-visible {
+    outline: 3px solid #3B7092;
+    outline-offset: 4px;
+    border-radius: 5px;
+}
+
+/* News Card */
+
+.news-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+
+    background: #FFFFFF;
+    border: 1px solid #DCE6EC;
+    border-radius: 5px;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+}
+
+.news-card-link:hover .news-card {
+    transform: translateY(-4px);
+    border-color: #3B7092;
+    box-shadow: 0 12px 26px rgba(31, 41, 51, 0.09);
+}
+
+/* News Image */
+
+.news-image {
+    position: relative;
+    width: 100%;
+    height: 225px;
+    flex-shrink: 0;
+    overflow: hidden;
+    background: #DCE6EC;
+}
+
+.news-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s ease;
+}
+
+.news-card-link:hover .news-image img {
+    transform: scale(1.04);
+}
+
+/* Image Placeholder */
+
+.news-image-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+
+    background: #3B7092;
+    color: #FFFFFF;
+
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* News Content */
+
+.news-card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px;
+}
+
+.news-label {
+    display: inline-block;
+    margin-bottom: 12px;
+
+    color: #3B7092;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.news-card-content h3 {
+    margin: 0 0 13px;
+    color: #1F2933;
+    font-size: 20px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    transition: color 0.3s ease;
+}
+
+.news-card-link:hover .news-card-content h3 {
+    color: #3B7092;
+}
+
+.news-card-content p {
+    margin: 0 0 18px;
+    color: #4B5563;
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+/* Read More */
+
+.news-read-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 8px;
+
+    color: #3B7092;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.news-read-more span {
+    transition: transform 0.3s ease;
+}
+
+.news-card-link:hover .news-read-more span {
+    transform: translateX(5px);
+}
+
+/* Previous / Next Controls */
+
+.news-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    margin-top: 35px;
+}
+
+.news-controls-label {
+    color: #4B5563;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.news-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+
+    border: 1px solid #3B7092;
+    border-radius: 3px;
+
+    background: #FFFFFF;
+    color: #3B7092;
+
+    font-size: 21px;
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease;
+}
+
+.news-arrow:hover {
+    background: #3B7092;
+    color: #FFFFFF;
+}
+
+.news-arrow:focus-visible {
+    outline: 3px solid rgba(59, 112, 146, 0.35);
+    outline-offset: 3px;
+}
+
+/* Empty State */
+
+.news-empty {
+    padding: 45px 20px;
+    text-align: center;
+    background: #FFFFFF;
+    border: 1px solid #DCE6EC;
+}
+
+.news-empty h3 {
+    margin: 0 0 10px;
+    color: #1F2933;
+}
+
+.news-empty p {
+    margin: 0;
+    color: #4B5563;
+    line-height: 1.8;
+}
+
+/* Tablet */
+
+@media (max-width: 992px) {
+    .home-news {
+        padding: 65px 0;
+    }
+
+    .news-card-link {
+        flex-basis: calc((100% - 24px) / 2);
+    }
+
+    .news-image {
+        height: 210px;
+    }
+
+    .news-card-content {
+        padding: 21px;
+    }
+
+    .news-card-content h3 {
+        font-size: 18px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 576px) {
+    .home-news {
+        padding: 55px 0;
+    }
+
+    .news-track {
+        gap: 16px;
+    }
+
+    .news-card-link {
+        flex-basis: 100%;
+    }
+
+    .news-image {
+        height: 220px;
+    }
+
+    .news-card-content {
+        padding: 20px;
+    }
+
+    .news-card-content h3 {
+        font-size: 19px;
+    }
+
+    .news-controls {
+        gap: 16px;
+        margin-top: 25px;
+    }
+
+    .news-arrow {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .news-track,
+    .news-card,
+    .news-image img,
+    .news-read-more span {
+        transition: none;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -2012,3 +2631,74 @@
 
 
 
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   ANANTA GROUP — SCROLL REVEAL ANIMATIONS
+   Add at the bottom of home.css
+   ========================================================= */
+
+/* Initial hidden state */
+.scroll-reveal {
+    opacity: 0;
+    translate: 0 32px;
+    transition:
+        opacity 0.75s ease,
+        translate 0.75s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--scroll-delay, 0ms);
+    will-change: opacity, translate;
+}
+
+/* Reveal when entering the viewport */
+.scroll-reveal.is-visible {
+    opacity: 1;
+    translate: 0 0;
+}
+
+/* Image reveal */
+.scroll-image {
+    opacity: 0;
+    scale: 0.97;
+    transition:
+        opacity 0.8s ease,
+        scale 0.8s ease;
+}
+
+.scroll-image.is-visible {
+    opacity: 1;
+    scale: 1;
+}
+
+/* Gentle section-heading entrance */
+.section-heading.scroll-reveal {
+    translate: 0 24px;
+}
+
+/* Prevent animation from interfering with hover effects */
+.ananta-product-card,
+.business-card,
+.news-card,
+.ananta-product-image {
+    transform-origin: center;
+}
+
+/* Accessibility: disable animations when requested */
+@media (prefers-reduced-motion: reduce) {
+    .scroll-reveal,
+    .scroll-image,
+    .scroll-reveal.is-visible,
+    .scroll-image.is-visible {
+        opacity: 1;
+        translate: none;
+        scale: 1;
+        transition: none;
+        will-change: auto;
+    }
+}

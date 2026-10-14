@@ -120,10 +120,12 @@ def admin_dashboard(request):
 def home(request):
     products = product.objects.all()
     clients = client.objects.all()
+    news = News.objects.all()
     
     context = {
         'products': products,
-        'clients': clients
+        'clients': clients,
+        'news': news
     }
     return render(request, 'Home/home.html', context)
 
