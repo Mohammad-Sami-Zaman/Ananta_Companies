@@ -1,4 +1,3 @@
-
 {% extends "master/base.html" %}
 {% load static %}
 
@@ -8,1217 +7,643 @@
 
 
 {% block css %}
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+<!-- home.css first (variables, navbar), then the page styles -->
 <link rel="stylesheet" href="{% static 'css/home.css' %}">
+
+
+<!-- Scroll reveal: turned on early so nothing flashes.
+     If the main script below does not run, it is turned off after 3s
+     so content is never left invisible. -->
+<script>
+    document.documentElement.classList.add("ah-reveal-on");
+    setTimeout(function () {
+        if (!window.__ahReveal) document.documentElement.classList.remove("ah-reveal-on");
+    }, 3000);
+</script>
+<noscript>
+    <style>html.ah-reveal-on [data-aos]{opacity:1 !important;transform:none !important;}</style>
+</noscript>
 {% endblock css %}
 
 
 {% block body %}
-
-
-
+<div class="ah-page">
 
 <!-- ========================================================= -->
-<!-- HERO SLIDESHOW -->
+<!-- HERO -->
 <!-- ========================================================= -->
-
-<section id="home" class="home-hero">
-
-    <!--
-        =====================================================
-        MANUALLY SELECT YOUR BACKGROUND IMAGES HERE
-        =====================================================
-
-        Change only the image path.
-
-        Example:
-        {% static 'images/home/hero1.jpg' %}
-
-        Your images should be inside:
-
-        static/
-            images/
-                home/
-                    hero1.jpg
-                    hero2.jpg
-                    hero3.jpg
-    -->
-
-    <div class="hero-slide active"
-         style="background-image: url('{% static 'images/intro_pic.jpg' %}');">
-
-        <div class="hero-overlay"></div>
-
-        <div class="hero-content">
-
-            <h1>
-                Welcome to Ananta Companies
-            </h1>
-
-            <p>
-                Creating innovative solutions with quality,
-                experience, and dedication.
-            </p>
-
-            <!-- <a href="{% url 'about' %}" class="brand-button">
-                Discover More
-            </a> -->
-
+<section id="home"
+         style="background-image: url('{% static 'images/Intro_pic.jpg' %}')"
+         class="bg-cover hero-section">
+    <div class="overlay"></div>
+    <div class="container text-white text-center">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="display-4" data-aos="zoom-in">
+                    Welcome to<br>Ananta Companies
+                </h1>
+                <p class="my-4" data-aos="fade-up" data-aos-delay="150">
+                    Excellence in merchandising, product development, production<br>
+                    and logistics for the global apparel industry.
+                </p>
+                <div data-aos="fade-up" data-aos-delay="300">
+                    <a class="btn btn-main" href="#business">Discover More</a>
+                </div>
+            </div>
         </div>
-
     </div>
-
-
-    <div class="hero-slide"
-         style="background-image: url('{% static 'images/kids/heading_kid.webp' %}');">
-
-        <div class="hero-overlay"></div>
-
-        <div class="hero-content">
-
-            <h1>
-                Innovation & Excellence
-            </h1>
-
-            <p>
-                Delivering reliable solutions for a better future.
-            </p>
-
-            <!-- <a href="#products" class="brand-button">
-                Our Products
-            </a> -->
-
-        </div>
-
-    </div>
-
-
-    <div class="hero-slide"
-         style="background-image: url('{% static 'images/about_us.jfif' %}');">
-
-        <div class="hero-overlay"></div>
-
-        <div class="hero-content">
-
-            <h1>
-                Quality You Can Trust
-            </h1>
-
-            <p>
-                We are committed to creating value for our
-                customers and partners.
-            </p>
-
-            <!-- <a href="{% url 'contact' %}" class="brand-button">
-                Contact Us
-            </a> -->
-
-        </div>
-
-    </div>
-
-
-    <!-- Previous / Next Buttons -->
-
-    <!-- <button class="hero-prev" onclick="changeHeroSlide(-1)">
-        &#10094;
-    </button>
-
-    <button class="hero-next" onclick="changeHeroSlide(1)">
-        &#10095;
-    </button> -->
-
-
-    <!-- Slide Indicators -->
-
-    <!-- <div class="hero-dots">
-
-        <span class="hero-dot active"
-              onclick="showHeroSlide(0)">
-        </span>
-
-        <span class="hero-dot"
-              onclick="showHeroSlide(1)">
-        </span>
-
-        <span class="hero-dot"
-              onclick="showHeroSlide(2)">
-        </span>
-
-    </div> -->
-
 </section>
 
 
-
-
-
 <!-- ========================================================= -->
-<!-- ABOUT SECTION -->
+<!-- OUR BUSINESS -->
 <!-- ========================================================= -->
-
-<section id="about" class="home-section home-about">
-
-    <div class="home-container">
-
-        <!-- ===================================================== -->
-        <!-- SECTION HEADING -->
-        <!-- ===================================================== -->
-
-        <div class="section-heading">
-
-            <span>
-                ABOUT ANANTA
-            </span>
-
-            <h2>
-                Who We Are
-            </h2>
-
-            <div class="heading-line"></div>
-
+<section id="business" class="text-center">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 section-intro text-center" data-aos="fade-up">
+                <h1>What We Do</h1>
+                <div class="divider"></div>
+                <p>Our family of companies works together to deliver quality, timely and compliant garments.</p>
+            </div>
         </div>
 
+        <div class="row g-4">
 
-        <!-- ===================================================== -->
-        <!-- ABOUT CONTENT -->
-        <!-- ===================================================== -->
-
-        <div class="about-content">
-
-
-            <!-- ================================================= -->
-            <!-- TEXT -->
-            <!-- ================================================= -->
-
-            <div class="about-text">
-
-                <h3>
-                    Building Excellence Since 1992
-                </h3>
-
-                <p>
-                    In 1992, Ananta started its voyage on Elephant Road,
-                    Dhaka, with a vision to embrace the spirit of global
-                    trade. The name “Ananta”, meaning infinite or unlimited
-                    in Bengali, reflects our commitment to continuous growth
-                    and excellence.
-                </p>
-
-                <p>
-                    Today, Ananta is dedicated to excellence in merchandising,
-                    product development, production, and logistics. We have
-                    earned a reputation throughout the global apparel industry
-                    for our commitment to quality, timely delivery, and total
-                    value. Our extensive sourcing network enables us to
-                    effectively procure high-quality materials and provide
-                    dependable service to our customers.
-                </p>
-
-                <p>
-                    In 2005, Ananta shifted its operations to Ashulia with
-                    broader facilities and capabilities. Our factories are
-                    equipped with modern facilities including dedicated power
-                    supply, open grounds, dormitories, medical centers,
-                    workshops, water supply, and trained security teams.
-                </p>
-
-                <a href="{% url 'about' %}" class="brand-button">
-                    Read More
-                </a>
-
+            <div class="col-md-6 col-lg-3" data-aos="zoom-in">
+                <div class="service">
+                    <div class="service-img">
+                        <img src="{% static 'images/home/jins.jpg' %}" alt="">
+                        <div class="icon"><i class="bx bx-cut"></i></div>
+                        <h5 class="mt-5 pt-4">Ananta Jeanswear Limited</h5>
+                        <p>A rising project with 20 sewing lines, built under the close supervision of our in-house engineers.</p>
+                        <a href="{% url 'ananta_jeanswear' %}#business-details">Learn More →</a>
+                    </div>
+                </div>
             </div>
 
+            <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="100">
+                <div class="service">
+                    <div class="service-img">
+                        <img src="{% static 'images/home/garment2.jpg' %}" alt="">
+                        <div class="icon"><i class="bx bx-building-house"></i></div>
+                        <h5 class="mt-5 pt-4">Ananta Garments &amp; Sportswear</h5>
+                        <p>A state-of-the-art building with nine production floors of 42,000 sq ft each, on 8 acres of land.</p>
+                        <a href="{% url 'ananta_garments' %}#business-details">Learn More →</a>
+                    </div>
+                </div>
+            </div>
 
+            <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="200">
+                <div class="service">
+                    <div class="service-img">
+                        <img src="{% static 'images/home/image1.jpg' %}" alt="">
+                        <div class="icon"><i class="bx bx-water"></i></div>
+                        <h5 class="mt-5 pt-4">Paradise Washing Plant Limited</h5>
+                        <p>A pioneer wash plant with a fully functional ETP and expert personnel for the most critical washes.</p>
+                        <a href="{% url 'paradise_washing' %}#business-details">Learn More →</a>
+                    </div>
+                </div>
+            </div>
 
-
-            <!-- ================================================= -->
-            <!-- IMAGE -->
-            <!-- ================================================= -->
-
-            <div class="about-image">
-
-                <video
-                    controls
-                    autoplay
-                    loop
-                    muted
-                    playsinline
-                    preload="auto"
-                >
-                    <source
-                        src="{% static 'video/MD_Sir_Video.mp4' %}"
-                        type="video/mp4"
-                    >
-
-                    Your browser does not support the video tag.
-                </video>
-
+            <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="300">
+                <div class="service">
+                    <div class="service-img">
+                        <img src="{% static 'images/home/worker.jpg' %}" alt="">
+                        <div class="icon"><i class="bx bx-world"></i></div>
+                        <h5 class="mt-5 pt-4">Ananta Overseas</h5>
+                        <p>Bimpex Limited Inc. in Dallas, Texas is our marketing arm for the USA.</p>
+                        <a href="{% url 'ananta_overseas' %}#business-details">Learn More →</a>
+                    </div>
+                </div>
             </div>
 
         </div>
-
-
-        <!-- =========================================================
-     ANANTA — ANIMATED COMPANY STATISTICS
-        ========================================================= -->
-
-        <div class="about-statistics">
-
-            <!-- STATISTIC 01: ESTABLISHED -->
-            <div class="about-stat-card">
-
-                <div class="stat-circle">
-
-                    <svg viewBox="0 0 120 120" aria-hidden="true">
-                        <circle
-                            class="stat-circle-bg"
-                            cx="60" cy="60" r="50">
-                        </circle>
-
-                        <circle
-                            class="stat-circle-progress stat-progress-1"
-                            cx="60" cy="60" r="50">
-                        </circle>
-                    </svg>
-
-                    <div class="stat-circle-content">
-                        <strong
-                            class="stat-number"
-                            data-target="1992"
-                            data-format="year">0</strong>
-
-                        <span>Since</span>
-                    </div>
-
-                </div>
-
-                <div class="stat-info">
-                    <span class="stat-index">01</span>
-                    <h4>Established</h4>
-                    <p>Building experience and excellence since our beginning.</p>
-                </div>
-
-            </div>
-
-
-            <!-- STATISTIC 02: MACHINES -->
-            <div class="about-stat-card">
-
-                <div class="stat-circle">
-
-                    <svg viewBox="0 0 120 120" aria-hidden="true">
-                        <circle
-                            class="stat-circle-bg"
-                            cx="60" cy="60" r="50">
-                        </circle>
-
-                        <circle
-                            class="stat-circle-progress stat-progress-2"
-                            cx="60" cy="60" r="50">
-                        </circle>
-                    </svg>
-
-                    <div class="stat-circle-content">
-                        <strong
-                            class="stat-number"
-                            data-target="8000"
-                            data-format="compact"
-                            data-suffix="+">0</strong>
-
-                        <span>Machines</span>
-                    </div>
-
-                </div>
-
-                <div class="stat-info">
-                    <span class="stat-index">02</span>
-                    <h4>Modern Machines</h4>
-                    <p>Advanced machinery supporting efficient production.</p>
-                </div>
-
-            </div>
-
-
-            <!-- STATISTIC 03: MONTHLY PRODUCTION -->
-            <div class="about-stat-card">
-
-                <div class="stat-circle">
-
-                    <svg viewBox="0 0 120 120" aria-hidden="true">
-                        <circle
-                            class="stat-circle-bg"
-                            cx="60" cy="60" r="50">
-                        </circle>
-
-                        <circle
-                            class="stat-circle-progress stat-progress-3"
-                            cx="60" cy="60" r="50">
-                        </circle>
-                    </svg>
-
-                    <div class="stat-circle-content">
-                        <strong
-                            class="stat-number"
-                            data-target="2.5"
-                            data-decimals="1"
-                            data-format="decimal"
-                            data-suffix="M">0</strong>
-
-                        <span>/ Month</span>
-                    </div>
-
-                </div>
-
-                <div class="stat-info">
-                    <span class="stat-index">03</span>
-                    <h4>Garments / Month</h4>
-                    <p>High-volume production capacity across our facilities.</p>
-                </div>
-
-            </div>
-
-
-            <!-- STATISTIC 04: EMPLOYEES -->
-            <div class="about-stat-card">
-
-                <div class="stat-circle">
-
-                    <svg viewBox="0 0 120 120" aria-hidden="true">
-                        <circle
-                            class="stat-circle-bg"
-                            cx="60" cy="60" r="50">
-                        </circle>
-
-                        <circle
-                            class="stat-circle-progress stat-progress-4"
-                            cx="60" cy="60" r="50">
-                        </circle>
-                    </svg>
-
-                    <div class="stat-circle-content">
-                        <strong
-                            class="stat-number"
-                            data-target="15000"
-                            data-format="compact"
-                            data-suffix="+">0</strong>
-
-                        <span>People</span>
-                    </div>
-
-                </div>
-
-                <div class="stat-info">
-                    <span class="stat-index">04</span>
-                    <h4>Employees</h4>
-                    <p>A skilled workforce supporting our operations.</p>
-                </div>
-
-            </div>
-
-        </div>
-
-
     </div>
-
 </section>
 
 
-
-
-
-
-
-
-
-
 <!-- ========================================================= -->
-<!-- BUSINESS / MEMBERS -->
+<!-- ABOUT: text on the left, looping video on the right       -->
 <!-- ========================================================= -->
+<section id="about" class="ah-about">
+    <div class="container">
 
-<section id="business" class="home-section home-business">
-
-    <div class="home-container">
-
-        <div class="section-heading">
-
-            <span>
-                OUR BUSINESS
-            </span>
-
-            <h2>
-                What We Do
-            </h2>
-
-            <div class="heading-line"></div>
-
+        <div class="row">
+            <div class="col-12 section-intro text-center" data-aos="fade-up">
+                <h1>Who We Are</h1>
+                <div class="divider"></div>
+            </div>
         </div>
 
+        <div class="row align-items-center g-5">
 
-        <div class="business-grid">
+            <!-- TEXT (left) -->
+            <div class="col-lg-6 about-copy" data-aos="fade-right">
 
-            <!-- Business 1 -->
+                <h3>Building Excellence Since 1992</h3>
 
-            <div class="business-card business-card-animated">
+                <p>
+                    Founded in 1992 on Elephant Road, Dhaka, Ananta has evolved 
+                    into a trusted name in the global apparel industry. Guided 
+                    by a commitment to quality, innovation, and operational 
+                    excellence, we deliver reliable, end-to-end apparel solutions.
+                </p>
 
-                <!-- <img
-                    src="{% static 'images/home/business1.jpg' %}"
-                    alt="Business Unit"
-                > -->
+                <p>
+                    Since expanding to Ashulia in 2005, we have strengthened 
+                    our end-to-end capabilities across product development, 
+                    CAD-CAM, merchandising, precision cutting, garment manufacturing, 
+                    finishing, and logistics. Supported by modern production 
+                    facilities, dedicated power infrastructure, and a skilled 
+                    workforce, we deliver consistent quality, scalable production, 
+                    and reliable on-time delivery to global apparel brands.
+                </p>
 
-                <div class="business-card-content">
-
-                    <h3>
-                        Ananta Jeanswear Limited
-                    </h3>
-
-                    <p>
-                        Ananta Jeanswear Ltd. is a rising project of the company. 
-                        At present 20 sewing lines have been operated. Keeping 
-                        conformity with our tradition this factory has been built 
-                        under close supervision of the in house ingineers in colaboration 
-                        with external experts. Having the company Chairman as the Chief
-                         Architect of the factory complex we have been able to provice 
-                         the employees here with another compliant and purpose built 
-                         factory complex.
-                    </p>
-
-                    <a href="{% url 'ananta_jeanswear' %}#business-details" class="card-link">
-                        Learn More →
-                    </a>
-
-                </div>
+                <a href="{% url 'about' %}" class="btn btn-main">Read More</a>
 
             </div>
 
-
-            <!-- Business 2 -->
-
-            <div class="business-card business-card-animated">
-
-                <!-- <img
-                    src="{% static 'images/home/business2.jpg' %}"
-                    alt="Business Unit"
-                > -->
-
-                <div class="business-card-content">
-
-                    <h3>
-                        Ananta Garments Limited and Ananta Sportswear Limited
-                    </h3>
-
-                    <p>
-                        Ananta Garments Ltd. & Ananta Sportswear Ltd. 
-                        are housed in a state of the art building, 
-                        having nine production floors each floor with 
-                        an area of 42,000 square feet. The building is 
-                        built on a land area of 8 acres, to accommodate 
-                        current needs & future growth. The structural 
-                        compliance of the building has been certified 
-                        by number of foreign and local organizations 
-                        including ACCORD & ALLIANCE.
-                    </p>
-
-                    <a href="{% url 'ananta_garments' %}#business-details" class="card-link">
-                        Learn More →
-                    </a>
-
+            <!-- VIDEO (right): autoplay + loop + muted by default;
+                 sound, play/pause, seek, fullscreen are in the controls -->
+            <div class="col-lg-6" data-aos="fade-left">
+                <div class="ah-video-frame">
+                    <video controls autoplay loop muted playsinline preload="auto">
+                        <source src="{% static 'video/MD_Sir_Video.mp4' %}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
                 </div>
-
             </div>
-
-
-
-            
-
-
-            <!-- Business 3 -->
-
-            <div class="business-card business-card-animated">
-
-                <!-- <img
-                    src="{% static 'images/home/business3.jpg' %}"
-                    alt="Business Unit"
-                > -->
-
-                <div class="business-card-content">
-
-                    <h3>
-                        Paradise Washing Plant Limited
-                    </h3>
-
-                    <p>
-                        PWPL is one of the sister concerns of Ananta. 
-                        It started iourney in the year 2001 and Ananta 
-                        has taken over it in the year 2009.  Since then,  
-                        the plant has been expanded and upgraded rapidly 
-                        in its equipment and facilities. The company is 
-                        enhancing its technical, structural capability to 
-                        a huge extent. It has a fully functional  ETP. It 
-                        has a group of expert personnel to handle the most 
-                        critical washes required in the industry. As a result, 
-                        today PWPL is recognized as a pioneer wash plant in this arena. 
-                    </p>
-
-                    <a href="{% url 'paradise_washing' %}#business-details" class="card-link">
-                        Learn More →
-                    </a>
-
-                </div>
-
-            </div>
-
-            
-
-            <div class="business-card business-card-animated">
-
-    <!--
-    <img
-        src="{% static 'images/home/business-overseas.jpg' %}"
-        alt="Ananta Overseas"
-    >
-    -->
-
-                    <div class="business-card-content">
-
-                        <h3>
-                            Ananta Overseas
-                        </h3>
-
-                        <div class="about">
-
-                            <h4>
-                                Bimpex Limited Incorporation
-                            </h4>
-
-                            <p>
-                                Bimpex Limited Inc., a joint-venture company
-                                of Ananta, is located in Dallas, Texas and
-                                serves as the marketing arm for customers
-                                in the United States. It provides scheduling,
-                                quality control and product development
-                                services. With the addition of shipping and
-                                import logistics services, it offers complete
-                                Landed Duty Paid (LDP) and embellished package
-                                programs for customers.
-                            </p>
-
-                        </div>
-
-                        <a href="{% url 'ananta_overseas' %}#business-details" class="card-link">
-                            Learn More →
-                        </a>
-
-                    </div>
-
-                </div>
-
-
-            
 
         </div>
-
     </div>
-
 </section>
 
 
-
-
-
-
-
-
-
-
-
-
-
-
 <!-- ========================================================= -->
-<!-- PRODUCTS — 3D HOVER CARDS -->
+<!-- FEATURES -->
 <!-- ========================================================= -->
-
-<section id="products" class="home-section home-products">
-
-    <div class="home-container">
-
-        <!-- Section Heading -->
-        <div class="section-heading">
-            <span>OUR PRODUCTS</span>
-            <h2>Featured Products</h2>
-            <div class="heading-line"></div>
-            <p class="products-intro">
-                Discover our diverse apparel collections, crafted with
-                quality, precision, and attention to detail.
-            </p>
+<section id="features" class="text-center">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 section-intro text-center" data-aos="fade-up">
+                <h1>Our Strengths</h1>
+                <div class="divider"></div>
+                <p>What has earned us a reputation across the global apparel industry.</p>
+            </div>
         </div>
 
-        <!-- Product Cards -->
-        <div class="ananta-product-grid">
+        <div class="row gx-4 gy-5">
 
+            <div class="col-md-4 feature" data-aos="fade-up">
+                <div class="icon"><i class="bx bx-medal"></i></div>
+                <h5 class="mt-4 mb-3">Quality</h5>
+                <p>Commitment to quality in every product we make.</p>
+            </div>
+
+            <div class="col-md-4 feature" data-aos="fade-up" data-aos-delay="100">
+                <div class="icon"><i class="bx bx-time-five"></i></div>
+                <h5 class="mt-4 mb-3">Timely Delivery</h5>
+                <p>Dependable service and on-time delivery to our customers.</p>
+            </div>
+
+            <div class="col-md-4 feature" data-aos="fade-up" data-aos-delay="200">
+                <div class="icon"><i class="bx bx-network-chart"></i></div>
+                <h5 class="mt-4 mb-3">Sourcing Network</h5>
+                <p>An extensive network to procure high-quality materials.</p>
+            </div>
+
+            <div class="col-md-4 feature" data-aos="fade-up">
+                <div class="icon"><i class="bx bx-shield-quarter"></i></div>
+                <h5 class="mt-4 mb-3">Compliance</h5>
+                <p>Building certified by ACCORD &amp; ALLIANCE, with strong safety standards.</p>
+            </div>
+
+            <div class="col-md-4 feature" data-aos="fade-up" data-aos-delay="100">
+                <div class="icon"><i class="bx bx-buildings"></i></div>
+                <h5 class="mt-4 mb-3">Modern Facilities</h5>
+                <p>Power supply, dormitories, medical centers, workshops and trained security.</p>
+            </div>
+
+            <div class="col-md-4 feature" data-aos="fade-up" data-aos-delay="200">
+                <div class="icon"><i class="bx bx-group"></i></div>
+                <h5 class="mt-4 mb-3">Skilled Workforce</h5>
+                <p>Thousands of trained people supporting our operations.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ========================================================= -->
+<!-- COUNTERS -->
+<!-- ========================================================= -->
+<section style="background-image: url('{% static 'images/overview.jpg' %}')" class="bg-cover">
+    <div class="overlay"></div>
+    <div class="container text-white text-center">
+        <div class="row gy-4" data-aos="fade-up">
+
+            <div class="col-md-3">
+                <i class="bx bx-calendar h1"></i>
+                <h1 class="mt-3 mb-2 ah-count" data-target="1992" data-suffix="">0</h1>
+                <p>Established</p>
+            </div>
+
+            <div class="col-md-3">
+                <i class="bx bx-cog h1"></i>
+                <h1 class="mt-3 mb-2 ah-count" data-target="8" data-suffix="K+">0</h1>
+                <p>Modern Machines</p>
+            </div>
+
+            <div class="col-md-3">
+                <i class="bx bx-package h1"></i>
+                <h1 class="mt-3 mb-2 ah-count" data-target="2.5" data-suffix="M">0</h1>
+                <p>Garments / Month</p>
+            </div>
+
+            <div class="col-md-3">
+                <i class="bx bx-user h1"></i>
+                <h1 class="mt-3 mb-2 ah-count" data-target="15" data-suffix="K">0</h1>
+                <p>Employees</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ========================================================= -->
+<!-- PRODUCTS (from your database) -->
+<!-- ========================================================= -->
+{% url 'shorts' as shorts_url %}
+{% url 'kids' as kids_url %}
+{% url 'jeans' as jeans_url %}
+
+<section id="products" class="text-center">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 section-intro text-center" data-aos="fade-up">
+                <h1>Our Products</h1>
+                <div class="divider"></div>
+                <p>A look at what we manufacture for brands around the world.</p>
+            </div>
+        </div>
+
+        <div class="row g-4 justify-content-center product-grid">
             {% for product in products %}
-
-            <article class="ananta-product-card {% cycle 'product-card-primary' 'product-card-secondary' %}">
-
-                <!-- Product Image -->
-                <div class="ananta-product-image">
-
-                    {% if product.image %}
-                    <img
-                        src="{{ product.image.url }}"
-                        alt="{{ product.name }}"
-                        loading="lazy"
-                        draggable="false"
-                    >
-                    {% else %}
-                    <div class="ananta-product-no-image">
-                        <span>ANANTA</span>
-                        <p>Product Image</p>
-                    </div>
-                    {% endif %}
-
-                </div>
-
-                <!-- Product Information -->
-                <div class="ananta-product-info">
-
-                    <span class="ananta-product-label">
-                        ANANTA COLLECTION
-                    </span>
-
-                    <h3>{{ product.name }}</h3>
-
-                    <p>
-                        Explore our quality apparel, developed with
-                        precision and made to meet international standards.
-                    </p>
-
-                </div>
-
-
-                <!-- Product Action: One button per card -->
-                <div class="ananta-product-actions">
-
-                    {% with product_name=product.name|lower %}
-
-                        {% if 'short' in product_name %}
-
-                            <a href="{% url 'shorts' %}" class="ananta-product-btn">
-                                Explore Shorts
-                                <span aria-hidden="true">→</span>
-                            </a>
-
-                        {% elif 'kid' in product_name or 'child' in product_name %}
-
-                            <a href="{% url 'kids' %}" class="ananta-product-btn">
-                                Explore Kids Wear
-                                <span aria-hidden="true">→</span>
-                            </a>
-
-                        {% else %}
-
-                            <a href="{% url 'jeans' %}" class="ananta-product-btn">
-                                Explore Long Pants
-                                <span aria-hidden="true">→</span>
-                            </a>
-
-                        {% endif %}
-
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="{% cycle '0' '120' '240' %}">
+                    {% with n=product.name|lower %}
+                    <a class="product-box"
+                       href="{% if 'short' in n %}{{ shorts_url }}{% elif 'kid' in n or 'child' in n %}{{ kids_url }}{% else %}{{ jeans_url }}{% endif %}">
                     {% endwith %}
-
+                        <div class="product-img">
+                            {% if product.image %}
+                                <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy" draggable="false">
+                            {% endif %}
+                        </div>
+                        <h5>{{ product.name }}</h5>
+                        <span class="product-more">Explore →</span>
+                    </a>
                 </div>
-
-                <!-- Decorative Background Shape -->
-                <div class="ananta-product-decoration"></div>
-
-            </article>
-
             {% empty %}
-
-            <!-- Fallback Card -->
-            <article class="ananta-product-card product-card-primary">
-
-                <div class="ananta-product-image">
-                    <img
-                        src="{% static 'images/home/product1.jpg' %}"
-                        alt="Ananta apparel collection"
-                        loading="lazy"
-                        draggable="false"
-                    >
-                </div>
-
-                <div class="ananta-product-info">
-                    <span class="ananta-product-label">
-                        ANANTA COLLECTION
-                    </span>
-
-                    <h3>Our Apparel Collection</h3>
-
-                    <p>
-                        Quality garments manufactured with care,
-                        precision, and international standards.
-                    </p>
-                </div>
-
-                <div class="ananta-product-actions">
-                    <a href="#contact" class="ananta-product-btn">
-                        Explore Collection
-                        <span aria-hidden="true">→</span>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up">
+                    <a class="product-box is-photo" href="{{ jeans_url }}#">
+                        <div class="product-img"><img src="{% static 'images/home/jins.jpg' %}" alt="Jeans"></div>
+                        <h5>Jeans</h5><span class="product-more">Explore →</span>
                     </a>
                 </div>
-
-                <div class="ananta-product-decoration"></div>
-
-            </article>
-
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="120">
+                    <a class="product-box is-photo" href="{{ shorts_url }}#">
+                        <div class="product-img"><img src="{% static 'images/home/cargo_shorts.jpg' %}" alt="Shorts"></div>
+                        <h5>Shorts</h5><span class="product-more">Explore →</span>
+                    </a>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="240">
+                    <a class="product-box is-photo" href="{{ kids_url }}#">
+                        <div class="product-img"><img src="{% static 'images/home/kid_shorts.jpg' %}" alt="Kids Wear"></div>
+                        <h5>Kids Wear</h5><span class="product-more">Explore →</span>
+                    </a>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="360">
+                    <a class="product-box is-photo" href="#contact">
+                        <div class="product-img"><img src="{% static 'images/home/shirt.jpg' %}" alt="Shirts"></div>
+                        <h5>Shirts</h5><span class="product-more">Enquire →</span>
+                    </a>
+                </div>
             {% endfor %}
-            
-
         </div>
+    </div>
+</section>
 
+
+
+<!-- ========================================================= -->
+<!-- CLIENTS: Background Image + Overlay + Infinite Slider -->
+<!-- ========================================================= -->
+
+<section id="clients"
+         style="background-image: url('{% static 'images/design_pic.jfif' %}')"
+         class="bg-cover text-white text-center">
+
+    <!-- Background overlay -->
+    <div class="overlay"></div>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-12 section-intro text-center" data-aos="fade-up">
+                <h1>Our Trusted Clients</h1>
+                <div class="divider"></div>
+                <p>Leading global brands trust Ananta for quality and delivery.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Seamless Infinite Logo Slider -->
+    <div class="ah-marquee" id="ahMarquee" data-aos="fade-up">
+        <div class="ah-marquee-track">
+            <div class="ah-marquee-group">
+                {% for client in clients %}
+                    <div class="ah-logo">
+                        <img src="{{ client.image.url }}"
+                             alt="{{ client.name }}"
+                             draggable="false">
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
     </div>
 
 </section>
 
 
 
-
-
-
-
-
-
-
 <!-- ========================================================= -->
-<!-- CLIENTS — SEAMLESS INFINITE SLIDER -->
+<!-- LATEST NEWS: slideshow, 3 at a time (hidden if empty)     -->
 <!-- ========================================================= -->
-
-<section id="clients" class="home-section home-clients">
-
-<div class="home-container">
-
-    <div class="section-heading">
-        <span>OUR CLIENTS</span>
-        <h2>Our Trusted Clients</h2>
-        <div class="heading-line"></div>
-    </div>
-
-    <div class="client-slider-wrapper">
-
-        <div class="client-slider">
-
-            <!-- FIRST SET OF CLIENT LOGOS -->
-            <div class="client-group">
-
-                {% for client in clients %}
-
-                    <div class="client-logo">
-                        <img
-                            src="{{ client.image.url }}"
-                            alt="{{ client.name }}"
-                            loading="lazy"
-                        >
-                    </div>
-
-                {% empty %}
-
-                    <div class="client-logo">
-                        <img
-                            src="{% static 'images/home/client1.png' %}"
-                            alt="Client"
-                        >
-                    </div>
-
-                {% endfor %}
-
+{% if news %}
+<section id="news">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 section-intro text-center" data-aos="fade-up">
+                <h1>Latest News</h1>
+                <div class="divider"></div>
+                <p>The latest updates from Ananta Companies.</p>
             </div>
-
-            <!-- DUPLICATE SET FOR THE SEAMLESS LOOP -->
-            <div class="client-group" aria-hidden="true">
-
-                {% for client in clients %}
-
-                    <div class="client-logo">
-                        <img
-                            src="{{ client.image.url }}"
-                            alt=""
-                            loading="lazy"
-                        >
-                    </div>
-
-                {% empty %}
-
-                    <div class="client-logo">
-                        <img
-                            src="{% static 'images/home/client1.png' %}"
-                            alt=""
-                        >
-                    </div>
-
-                {% endfor %}
-
-            </div>
-
         </div>
 
-    </div>
+        <div class="news-slider" data-aos="fade-up">
 
-</div>
-
-</section>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!-- =========================================================
-     ANANTA COMPANIES — LATEST NEWS CAROUSEL
-========================================================= -->
-
-<section id="news" class="home-section home-news">
-
-    <div class="home-container">
-
-        <!-- Section Heading -->
-        <div class="section-heading">
-            <span>NEWS &amp; UPDATES</span>
-            <h2>Latest News</h2>
-            <div class="heading-line"></div>
-
-            <p class="news-intro">
-                Discover the latest updates, activities, and developments
-                from Ananta Companies.
-            </p>
-        </div>
-
-        {% if news %}
-
-        <!-- News Carousel -->
-        <div class="news-carousel">
-
-            <div class="news-viewport">
-
-                <div class="news-track" id="newsTrack">
-
-                    {% for news_item in news %}
-
-                    <!-- Entire News Card Is Clickable -->
-                    <a href="{% url 'news' %}"
-                       class="news-card-link"
-                       aria-label="Read news: {{ news_item.title }}">
-
-                        <article class="news-card">
-
-                            <!-- News Image -->
-                            <div class="news-image">
-
-                                {% if news_item.image %}
-
-                                    <img
-                                        src="{{ news_item.image.url }}"
-                                        alt="{{ news_item.title }}"
-                                        loading="lazy"
-                                    >
-
-                                {% else %}
-
-                                    <div class="news-image-placeholder">
-                                        <span>ANANTA Companies</span>
-                                    </div>
-
-                                {% endif %}
-
-                            </div>
-
-                            <!-- News Content -->
-                            <div class="news-card-content">
-
-                                <span class="news-label">
-                                    LATEST UPDATE
-                                </span>
-
-                                <h3>{{ news_item.title }}</h3>
-
-                                {% if news_item.describtion %}
-                                    <p>
-                                        {{ news_item.describtion|striptags|truncatechars:150 }}
-                                    </p>
-                                {% endif %}
-
-                                <span class="news-read-more">
-                                    Read More <span aria-hidden="true">→</span>
-                                </span>
-
-                            </div>
-
-                        </article>
-
+            <div class="news-track" id="ahNewsTrack">
+                {% for item in news %}
+                    <a class="news-card" href="{% url 'news' %}">
+                        <div class="news-img{% if not item.image %} is-empty{% endif %}">
+                            {% if item.image %}
+                                <img src="{{ item.image.url }}" alt="{{ item.title }}" loading="lazy" draggable="false">
+                            {% else %}
+                                <span>ANANTA</span>
+                            {% endif %}
+                        </div>
+                        <div class="news-body">
+                            <h5>{{ item.title }}</h5>
+                            <p>{{ item.describtion|striptags|truncatewords:20 }}</p>
+                            <span class="news-more">Read more <span aria-hidden="true">→</span></span>
+                        </div>
                     </a>
-
-                    {% endfor %}
-
-                </div>
-
+                {% endfor %}
             </div>
 
-            <!-- Carousel Controls -->
-            <div class="news-controls">
-
-                <button
-                    type="button"
-                    class="news-arrow"
-                    id="newsPrev"
-                    aria-label="Previous news"
-                >
-                    &#8592;
-                </button>
-
-                <span class="news-controls-label">
-                    LATEST UPDATES
-                </span>
-
-                <button
-                    type="button"
-                    class="news-arrow"
-                    id="newsNext"
-                    aria-label="Next news"
-                >
-                    &#8594;
-                </button>
-
+            <div class="news-controls" id="ahNewsControls">
+                <button type="button" class="news-arrow" id="ahNewsPrev" aria-label="Previous news">&#8592;</button>
+                <button type="button" class="news-arrow" id="ahNewsNext" aria-label="Next news">&#8594;</button>
             </div>
 
         </div>
-
-        {% else %}
-
-        <!-- Empty State -->
-        <div class="news-empty">
-            <h3>No news available yet</h3>
-            <p>
-                Please check back soon for updates from Ananta Companies.
-            </p>
-        </div>
-
-        {% endif %}
-
     </div>
+</section>
+{% endif %}
 
+
+<!-- ========================================================= -->
+<!-- CONTACT (opens the visitor's email app) -->
+<!-- ========================================================= -->
+<!-- <section id="contact"
+         style="background-image: url('{% static 'images/Factory.jpg' %}')"
+         class="bg-cover text-white">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row">
+            <div class="col-12 section-intro text-center" data-aos="fade-up">
+                <h1>Get in Touch</h1>
+                <div class="divider"></div>
+                <p>Have a question or want to learn more about our products and services?</p>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-8 mx-auto" data-aos="fade-up">
+                <form id="ahContactForm" class="row g-4">
+                    <div class="form-group col-md-6">
+                        <input type="text" name="name" placeholder="Full Name" class="form-control" required>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <input type="email" name="email" placeholder="Email Address" class="form-control" required>
+                    </div>
+                    <div class="form-group col-md-12">
+                        <input type="text" name="subject" placeholder="Subject" class="form-control">
+                    </div>
+                    <div class="form-group col-md-12">
+                        <textarea name="message" rows="6" class="form-control" placeholder="Message" required></textarea>
+                    </div>
+                    <div class="text-center">
+                        <button class="btn btn-white" type="submit">Send Message</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
 </section>
 
+</div> -->
 
+<!-- /.ah-page -->
+
+
+<!-- ========================================================= -->
+<!-- JAVASCRIPT (AOS is no longer used) -->
+<!-- ========================================================= -->
 <script>
 (function () {
-    const track = document.getElementById("newsTrack");
 
-    if (!track) return;
+    /* ---------- Scroll reveal ----------
+       Visible elements get .is-in. When an element leaves the screen it
+       is reset, and data-from remembers which edge it left through:
+         left through the BOTTOM (scrolled up past it) -> returns by scrolling down: normal effect
+         left through the TOP    (scrolled down past it) -> returns by scrolling up: opposite effect */
+    var items = document.querySelectorAll("[data-aos]");
+    window.__ahReveal = true;
 
-    const previousButton = document.getElementById("newsPrev");
-    const nextButton = document.getElementById("newsNext");
-    const originalCards = Array.from(track.children);
-
-    if (originalCards.length === 0) return;
-
-    // Clone enough cards to make the end of the carousel loop smoothly.
-    const cloneCount = Math.min(originalCards.length, 3);
-
-    originalCards.slice(0, cloneCount).forEach(function (card) {
-        const clone = card.cloneNode(true);
-        clone.setAttribute("aria-hidden", "true");
-        track.appendChild(clone);
-    });
-
-    let currentIndex = 0;
-    let autoPlay;
-    let isAnimating = false;
-
-    function getGap() {
-        const styles = window.getComputedStyle(track);
-        return parseFloat(styles.columnGap || styles.gap) || 0;
-    }
-
-    function getStep() {
-        const firstCard = track.querySelector(".news-card");
-
-        if (!firstCard) return 0;
-
-        return firstCard.getBoundingClientRect().width + getGap();
-    }
-
-    function moveTo(index, animate = true) {
-        const step = getStep();
-
-        if (!step) return;
-
-        track.style.transition = animate
-            ? "transform 0.55s ease"
-            : "none";
-
-        track.style.transform = `translateX(-${index * step}px)`;
-        currentIndex = index;
-    }
-
-    function nextSlide() {
-        if (isAnimating) return;
-
-        isAnimating = true;
-        moveTo(currentIndex + 1);
-    }
-
-    function previousSlide() {
-        if (isAnimating) return;
-
-        if (currentIndex === 0) {
-            // Jump to the cloned ending, then move back one card.
-            moveTo(originalCards.length, false);
-
-            requestAnimationFrame(function () {
-                requestAnimationFrame(function () {
-                    moveTo(originalCards.length - 1, true);
-                });
+    if (!("IntersectionObserver" in window)) {
+        document.documentElement.classList.remove("ah-reveal-on");
+    } else {
+        var reveal = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                var el = entry.target;
+                if (entry.isIntersecting) {
+                    el.classList.add("is-in");
+                } else {
+                    el.setAttribute("data-from", entry.boundingClientRect.top < 0 ? "top" : "bottom");
+                    el.classList.remove("is-in");
+                }
             });
+        }, { rootMargin: "0px 0px -60px 0px", threshold: 0 });
 
-            return;
-        }
-
-        moveTo(currentIndex - 1);
-    }
-
-    track.addEventListener("transitionend", function () {
-        isAnimating = false;
-
-        // Once the cloned cards are reached, reset to the real first card.
-        if (currentIndex >= originalCards.length) {
-            moveTo(0, false);
-        }
-    });
-
-    function stopAutoPlay() {
-        clearInterval(autoPlay);
-    }
-
-    function startAutoPlay() {
-        stopAutoPlay();
-
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            return;
-        }
-
-        autoPlay = setInterval(nextSlide, 4000);
-    }
-
-    if (nextButton) {
-        nextButton.addEventListener("click", function () {
-            nextSlide();
-            startAutoPlay();
+        items.forEach(function (el) {
+            var delay = el.getAttribute("data-aos-delay");
+            if (delay) el.style.setProperty("--ah-delay", delay + "ms");
+            reveal.observe(el);
         });
     }
 
-    if (previousButton) {
-        previousButton.addEventListener("click", function () {
-            previousSlide();
-            startAutoPlay();
+    /* ---------- Counters ---------- */
+    function runCounter(el) {
+        var target = parseFloat(el.dataset.target);
+        var suffix = el.dataset.suffix || "";
+        var start = null;
+        function step(time) {
+            if (!start) start = time;
+            var p = Math.min((time - start) / 1800, 1);
+            var eased = 1 - Math.pow(1 - p, 3);
+            var v = target * eased;
+            el.textContent = (target % 1 ? v.toFixed(1) : Math.floor(v)) + suffix;
+            if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+    }
+
+    var counters = document.querySelectorAll(".ah-count");
+    if ("IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                runCounter(entry.target);
+                observer.unobserve(entry.target);
+            });
+        }, { threshold: 0.4 });
+        counters.forEach(function (el) { observer.observe(el); });
+    } else {
+        counters.forEach(function (el) {
+            el.textContent = el.dataset.target + (el.dataset.suffix || "");
         });
     }
 
-    // Pause autoplay while the visitor interacts with the carousel.
-    const carousel = track.closest(".news-carousel");
+    /* ---------- Clients: seamless infinite slider ---------- */
+    var marquee = document.getElementById("ahMarquee");
+    var track = marquee ? marquee.querySelector(".ah-marquee-track") : null;
 
-    if (carousel) {
-        carousel.addEventListener("mouseenter", stopAutoPlay);
-        carousel.addEventListener("mouseleave", startAutoPlay);
-        carousel.addEventListener("focusin", stopAutoPlay);
-        carousel.addEventListener("focusout", startAutoPlay);
+    function buildMarquee() {
+        if (!track) return;
+        var group = track.querySelector(".ah-marquee-group");
+        if (!group || !group.children.length) return;
+
+        track.querySelectorAll(".is-clone").forEach(function (n) { n.remove(); });
+
+        var groupWidth = group.getBoundingClientRect().width;
+        if (!groupWidth) return;
+
+        var copies = Math.ceil(marquee.clientWidth / groupWidth) + 1;
+        for (var i = 0; i < copies; i++) {
+            var clone = group.cloneNode(true);
+            clone.classList.add("is-clone");
+            clone.setAttribute("aria-hidden", "true");
+            track.appendChild(clone);
+        }
+
+        track.style.setProperty("--ah-shift", "-" + groupWidth + "px");
+        track.style.setProperty("--ah-duration", Math.max(15, groupWidth / 60) + "s");
     }
 
+    buildMarquee();
+    window.addEventListener("load", buildMarquee);
+    var resizeTimer;
     window.addEventListener("resize", function () {
-        moveTo(currentIndex, false);
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(buildMarquee, 200);
     });
 
-    moveTo(0, false);
-    startAutoPlay();
+    /* ---------- News slideshow ---------- */
+    var newsTrack = document.getElementById("ahNewsTrack");
+    if (newsTrack) {
+        var prev = document.getElementById("ahNewsPrev");
+        var next = document.getElementById("ahNewsNext");
+        var controls = document.getElementById("ahNewsControls");
+        var timer;
+
+        var newsStep = function () {
+            var card = newsTrack.querySelector(".news-card");
+            if (!card) return newsTrack.clientWidth;
+            var gap = parseFloat(getComputedStyle(newsTrack).columnGap) || 0;
+            return card.getBoundingClientRect().width + gap;
+        };
+
+        var go = function (dir) {
+            var atEnd = newsTrack.scrollLeft + newsTrack.clientWidth >= newsTrack.scrollWidth - 4;
+            var atStart = newsTrack.scrollLeft <= 4;
+            if (dir > 0 && atEnd) {
+                newsTrack.scrollTo({ left: 0, behavior: "smooth" });
+            } else if (dir < 0 && atStart) {
+                newsTrack.scrollTo({ left: newsTrack.scrollWidth, behavior: "smooth" });
+            } else {
+                newsTrack.scrollBy({ left: dir * newsStep(), behavior: "smooth" });
+            }
+        };
+
+        var stop = function () { clearInterval(timer); };
+        var begin = function () {
+            stop();
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            if (newsTrack.scrollWidth <= newsTrack.clientWidth + 4) return;
+            timer = setInterval(function () { go(1); }, 5000);
+        };
+
+        var updateControls = function () {
+            var scrollable = newsTrack.scrollWidth > newsTrack.clientWidth + 4;
+            controls.style.display = scrollable ? "flex" : "none";
+            if (!scrollable) stop();
+        };
+
+        next.addEventListener("click", function () { go(1); begin(); });
+        prev.addEventListener("click", function () { go(-1); begin(); });
+
+        var slider = newsTrack.parentElement;
+        slider.addEventListener("mouseenter", stop);
+        slider.addEventListener("mouseleave", begin);
+        slider.addEventListener("focusin", stop);
+        slider.addEventListener("focusout", begin);
+        slider.addEventListener("touchstart", stop, { passive: true });
+        slider.addEventListener("touchend", begin, { passive: true });
+
+        window.addEventListener("resize", function () { updateControls(); begin(); });
+        window.addEventListener("load", updateControls);
+
+        updateControls();
+        begin();
+    }
+
+    /* ---------- Contact form: opens the visitor's email app ---------- */
+    document.getElementById("ahContactForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var f = e.target;
+        var body = "Name: " + f.name.value + "\nEmail: " + f.email.value + "\n\n" + f.message.value;
+        window.location.href = "mailto:info@ananta.com.bd?subject=" +
+            encodeURIComponent(f.subject.value || "Website enquiry") +
+            "&body=" + encodeURIComponent(body);
+    });
+
 })();
 </script>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!-- ========================================================= -->
-<!-- HERO SLIDER JAVASCRIPT -->
-<!-- ========================================================= -->
-
-<script>
-
-let currentHeroSlide = 0;
-
-const heroSlides = document.querySelectorAll(".hero-slide");
-const heroDots = document.querySelectorAll(".hero-dot");
-
-function showHeroSlide(index) {
-
-    if (index >= heroSlides.length) {
-        currentHeroSlide = 0;
-    }
-    else if (index < 0) {
-        currentHeroSlide = heroSlides.length - 1;
-    }
-    else {
-        currentHeroSlide = index;
-    }
-
-    heroSlides.forEach(function(slide) {
-        slide.classList.remove("active");
-    });
-
-    heroDots.forEach(function(dot) {
-        dot.classList.remove("active");
-    });
-
-    heroSlides[currentHeroSlide].classList.add("active");
-    heroDots[currentHeroSlide].classList.add("active");
-}
-
-
-function changeHeroSlide(direction) {
-
-    showHeroSlide(currentHeroSlide + direction);
-
-}
-
-
-/* Automatic slideshow */
-
-setInterval(function() {
-
-    changeHeroSlide(1);
-
-}, 5000);
-
-</script>
-
 
 {% endblock body %}

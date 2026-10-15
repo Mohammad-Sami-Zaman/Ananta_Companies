@@ -1,2853 +1,692 @@
 /* ============================================================
-   ANANTA — HOME PAGE
-   Brand Color:
-   Primary: #3B7092
-   Light:   #F3F7FA
-   ============================================================ */
+   ANANTA HOME PAGE  (static/css/home_page.css)
+   Everything is inside ".ah-page" so other pages are not affected.
 
-
-/* ============================================================
-   GLOBAL HOME VARIABLES
+   Section backgrounds (top to bottom):
+   Hero (photo) > What We Do (blue) > About (gray) > Strengths (blue)
+   > Counters (photo) > Products (blue) > Clients (gray)
+   > News (blue) > Contact (photo)
    ============================================================ */
 
 :root {
-
+    /* Same values as home.css: safe fallback if home.css is not loaded */
     --primary-color: #3B7092;
     --light-color: #F3F7FA;
-
     --white: #FFFFFF;
     --dark: #1F2933;
     --text-color: #4B5563;
     --border-color: #DCE6EC;
-
-    --section-padding: 80px 0;
-
     --transition: 0.3s ease;
 
+    /* Section backgrounds */
+    --ah-gray: #4B5563;
+    --ah-gray-dark: #374151;
+    --ah-blue: #3B7092;
+
+    --ah-primary-dark: color-mix(in srgb, var(--primary-color) 65%, black);
+    --ah-gradient: linear-gradient(to right, var(--primary-color), var(--ah-primary-dark));
 }
 
-
-/* ============================================================
-   GENERAL
-   ============================================================ */
-
-.home-section {
-    padding: var(--section-padding);
-}
-
-.home-container {
-    width: 90%;
-    max-width: 1500px;
-    margin: 0 auto;
-}
-
-
-/* ============================================================
-   NAVIGATION
-   ============================================================ */
-
-.home-navbar {
-
-    position: fixed;
-
-    top: 0;
-    left: 0;
-
-    width: 100%;
-
-    z-index: 9999;
-
-    background: #DCE6EC;
-
-    border-bottom: 1px solid var(--light-color);
-
-    box-shadow: 0 2px 12px rgba(31, 41, 51, 0.08);
-
-}
-
-.home-navbar-container {
-
-    width: 90%;
-    max-width: 1200px;
-
-    margin: auto;
-
-    min-height: 75px;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: space-between;
-
-    gap: 30px;
-
-}
-
-
-/* Logo */
-
-.home-logo {
-
-    display: flex;
-
-    align-items: center;
-
-    text-decoration: none;
-
-}
-
-.home-logo img {
-
-    max-height: 82px;
-
-    width: auto;
-
-    display: block;
-
-}
-
-
-/* Navigation */
-
-.home-nav-links {
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 5px;
-
-}
-
-.home-nav-links a {
-
-    position: relative;
-
-    padding: 27px 15px;
-
-    color: var(--dark);
-
-    text-decoration: none;
-
-    font-size: 15px;
-
-    font-weight: 600;
-
-    transition: color var(--transition);
-
-}
-
-.home-nav-links a::after {
-
-    content: "";
-
-    position: absolute;
-
-    left: 15px;
-
-    right: 15px;
-
-    bottom: 18px;
-
-    height: 2px;
-
-    background: var(--primary-color);
-
-    transform: scaleX(0);
-
-    transform-origin: center;
-
-    transition: transform var(--transition);
-
-}
-
-.home-nav-links a:hover {
-
-    color: var(--primary-color);
-
-}
-
-.home-nav-links a:hover::after {
-
-    transform: scaleX(1);
-
-}
-
-
-
-/* ============================================================
-   PRODUCTS DROPDOWN
-   ============================================================ */
-
-.home-nav-dropdown {
-
-    position: relative;
-
-}
-
-
-/* ============================================================
-   PRODUCTS MAIN LINK
-   ============================================================ */
-
-.home-nav-dropdown-link {
-
-    display: flex !important;
-
-    align-items: center;
-
-    gap: 6px;
-
-}
-
-
-/* ============================================================
-   DROPDOWN ARROW
-   ============================================================ */
-
-.home-dropdown-arrow {
-
-    display: inline-block;
-
-    font-size: 16px;
-
-    line-height: 1;
-
-    color: var(--dark);
-
-    transition: transform var(--transition);
-
-}
-
-
-/* ============================================================
-   DROPDOWN MENU
-   ============================================================ */
-
-.home-dropdown-menu {
-
-    position: absolute;
-
-    top: calc(100% - 5px);
-
-    left: 0;
-
-    min-width: 200px;
-
-    padding: 8px 0;
-
-    background: var(--white);
-
-    border: 1px solid var(--border-color);
-
-    box-shadow:
-        0 8px 25px rgba(31, 41, 51, 0.12);
-
-    opacity: 0;
-
-    visibility: hidden;
-
-    transform: translateY(10px);
-
-    transition:
-        opacity var(--transition),
-        visibility var(--transition),
-        transform var(--transition);
-
-    z-index: 10000;
-
-}
-
-
-/* ============================================================
-   DROPDOWN LINKS
-   ============================================================ */
-
-.home-dropdown-menu a {
-
-    display: block;
-
-    padding: 12px 18px !important;
-
-    color: var(--text-color) !important;
-
-    font-size: 14px !important;
-
-    font-weight: 500 !important;
-
-    text-decoration: none;
-
-    white-space: nowrap;
-
-}
-
-
-/* Remove main navbar underline from dropdown items */
-
-.home-dropdown-menu a::after {
-
-    display: none !important;
-
-}
-
-
-/* ============================================================
-   DROPDOWN HOVER
-   ============================================================ */
-
-.home-dropdown-menu a:hover {
-
-    color: var(--primary-color) !important;
-
-    background: var(--light-color);
-
-}
-
-
-/* ============================================================
-   SHOW DROPDOWN
-   ============================================================ */
-
-.home-nav-dropdown:hover .home-dropdown-menu {
-
-    opacity: 1;
-
-    visibility: visible;
-
-    transform: translateY(0);
-
-}
-
-
-/* ============================================================
-   ROTATE ARROW
-   ============================================================ */
-
-.home-nav-dropdown:hover .home-dropdown-arrow {
-
-    transform: rotate(180deg);
-
-    color: var(--primary-color);
-
-}
-
-
-/* ============================================================
-   PRODUCTS LINK HOVER
-   ============================================================ */
-
-.home-nav-dropdown:hover > .home-nav-dropdown-link {
-
-    color: var(--primary-color);
-
-}
-
-
-/* ============================================================
-   PRODUCTS LINK UNDERLINE
-   ============================================================ */
-
-.home-nav-dropdown:hover > .home-nav-dropdown-link::after {
-
-    transform: scaleX(1);
-
-}
-
-
-
-
-
-/* ============================================================
-   HERO
-   ============================================================ */
-
-.home-hero {
-
-    position: relative;
-
-    width: 100%;
-
-    height: 100vh;
-
-    min-height: 600px;
-
-    overflow: hidden;
-
-    margin-top: 75px;
-
-}
-
-
-/* Individual slide */
-
-.hero-slide {
-
-    position: absolute;
-
-    inset: 0;
-
-    width: 100%;
-    height: 100%;
-
-    background-size: cover;
-
-    background-position: center;
-
-    background-repeat: no-repeat;
-
-    opacity: 0;
-
-    visibility: hidden;
-
-    transform: scale(1.04);
-
-    transition:
-        opacity 1s ease,
-        transform 6s ease;
-
-}
-
-
-/* Active slide */
-
-.hero-slide.active {
-
-    opacity: 1;
-
-    visibility: visible;
-
-    transform: scale(1);
-
-}
-
-
-/* Dark/brand overlay */
-
-.hero-overlay {
-
-    position: absolute;
-
-    inset: 0;
-
-    background:
-        linear-gradient(
-            90deg,
-            rgba(31, 41, 51, 0.78),
-            rgba(59, 112, 146, 0.45)
-        );
-
-}
-
-
-/* Hero content */
-
-.hero-content {
-
-    position: absolute;
-
-    z-index: 3;
-
-    left: 8%;
-
-    top: 50%;
-
-    transform: translateY(-50%);
-
-    max-width: 700px;
-
-    color: var(--white);
-
-}
-
-.hero-content h1 {
-
-    margin: 0 0 20px;
-
-    color: var(--white);
-
-    font-size: clamp(2.5rem, 5vw, 4.5rem);
-
-    line-height: 1.1;
-
-    font-weight: 700;
-
-}
-
-.hero-content p {
-
-    max-width: 600px;
-
-    margin: 0 0 30px;
-
-    color: rgba(255, 255, 255, 0.92);
-
-    font-size: 1.1rem;
-
+/* "clip" hides sideways overflow WITHOUT turning body into a scroll box
+   (that was interfering with scroll animations). Older browsers keep the
+   "hidden" value from home.css. */
+html { scroll-behavior: smooth; overflow-x: clip; }
+body { overflow-x: clip; }
+
+.ah-page {
+    font-family: "Roboto", sans-serif;
     line-height: 1.8;
-
+    color: var(--text-color);
 }
 
-
-/* ============================================================
-   BRAND BUTTON
-   ============================================================ */
-
-.brand-button {
-
-    display: inline-block;
-
-    padding: 12px 28px;
-
-    border: 2px solid var(--primary-color);
-
-    background: var(--primary-color);
-
-    color: var(--white);
-
-    text-decoration: none;
-
-    font-weight: 600;
-
-    border-radius: 3px;
-
-    transition:
-        background var(--transition),
-        color var(--transition),
-        border-color var(--transition),
-        transform var(--transition);
-
-}
-
-.brand-button:hover {
-
-    background: var(--white);
-
-    color: var(--primary-color);
-
-    border-color: var(--white);
-
-    transform: translateY(-2px);
-
-}
-
-
-/* ============================================================
-   HERO CONTROLS
-   ============================================================ */
-
-.hero-prev,
-.hero-next {
-
-    position: absolute;
-
-    z-index: 10;
-
-    top: 50%;
-
-    transform: translateY(-50%);
-
-    width: 48px;
-    height: 48px;
-
-    border: 1px solid rgba(255, 255, 255, 0.5);
-
-    background: rgba(59, 112, 146, 0.65);
-
-    color: var(--white);
-
-    font-size: 25px;
-
-    cursor: pointer;
-
-    transition: all var(--transition);
-
-}
-
-.hero-prev {
-
-    left: 25px;
-
-}
-
-.hero-next {
-
-    right: 25px;
-
-}
-
-.hero-prev:hover,
-.hero-next:hover {
-
-    background: var(--white);
-
-    color: var(--primary-color);
-
-}
-
-
-/* ============================================================
-   HERO DOTS
-   ============================================================ */
-
-.hero-dots {
-
-    position: absolute;
-
-    z-index: 10;
-
-    bottom: 30px;
-
-    left: 50%;
-
-    transform: translateX(-50%);
-
-    display: flex;
-
-    gap: 10px;
-
-}
-
-.hero-dot {
-
-    width: 11px;
-    height: 11px;
-
-    border-radius: 50%;
-
-    background: rgba(255, 255, 255, 0.6);
-
-    border: 2px solid var(--white);
-
-    cursor: pointer;
-
-    transition: all var(--transition);
-
-}
-
-.hero-dot.active,
-.hero-dot:hover {
-
-    background: var(--primary-color);
-
-    transform: scale(1.2);
-
-}
-
-
-/* ============================================================
-   SECTION HEADINGS
-   ============================================================ */
-
-.section-heading {
-
-    text-align: center;
-
-    margin-bottom: 50px;
-
-}
-
-.section-heading span {
-
-    display: block;
-
-    margin-bottom: 10px;
-
-    color: var(--primary-color);
-
-    font-size: 13px;
-
-    font-weight: 700;
-
-    letter-spacing: 2px;
-
-}
-
-.section-heading h2 {
-
-    margin: 0;
-
+.ah-page h1, .ah-page h2, .ah-page h3,
+.ah-page h4, .ah-page h5, .ah-page h6 {
+    font-weight: 900;
     color: var(--dark);
-
-    font-size: 2.3rem;
-
 }
 
-.heading-line {
-
-    width: 55px;
-
-    height: 3px;
-
-    margin: 15px auto 0;
-
-    background: var(--light-color);
-
-    border-left: 25px solid var(--primary-color);
-
+.ah-page a {
+    text-decoration: none;
+    transition: all 0.4s ease;
+    font-weight: 800;
+    color: var(--dark);
 }
 
+.ah-page img { width: 100%; }
+
+/* ---------- Sections ---------- */
+.ah-page section {
+    padding-top: 80px;
+    padding-bottom: 80px;
+    z-index: 2;
+    position: relative;
+    /* anchor links stop below the fixed navbar */
+    scroll-margin-top: 75px;
+}
+
+/* Clients section background: gray */
+.ah-page .bg-light { background: var(--ah-gray) !important; }
+
+.ah-page .overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(
+        color-mix(in srgb, var(--primary-color) 75%, transparent),
+        color-mix(in srgb, var(--ah-primary-dark) 80%, transparent)
+    );
+    z-index: -1;
+}
+
+.ah-page .bg-cover {
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+.ah-page .hero-section {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 120px;
+}
+
+.ah-page .text-white h1,
+.ah-page .text-white h2,
+.ah-page .text-white h5,
+.ah-page .text-white h6,
+.ah-page .text-white p { color: var(--white); }
+
+/* ---------- Buttons ---------- */
+.ah-page .btn {
+    padding: 14px 28px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.ah-page .btn-main {
+    background: var(--ah-gradient);
+    border-radius: 100px;
+    border: none;
+    font-weight: 600;
+    color: var(--white);
+}
+.ah-page .btn-main:hover {
+    color: var(--white);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25);
+}
+
+/* "Send Message" button: gray background, white text */
+.ah-page .btn-white {
+    background: var(--ah-gray);
+    border-radius: 100px;
+    border: none;
+    font-weight: 600;
+    color: var(--white);
+}
+.ah-page .btn-white:hover {
+    color: var(--white);
+    background: var(--ah-gray-dark);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- Section heading ---------- */
+.ah-page .section-intro { margin-bottom: 40px; }
+.ah-page .section-intro .divider {
+    height: 4px;
+    width: 70px;
+    background: var(--ah-gradient);
+    margin: 16px auto;
+}
+.ah-page .text-white .divider { background: var(--white); }
+
+/* ---------- Light text on the gray sections (About + Clients) ---------- */
+.ah-page .bg-light h1,
+.ah-page .bg-light h2,
+.ah-page .bg-light h3,
+.ah-page .bg-light h5,
+.ah-page .ah-about h1,
+.ah-page .ah-about h2,
+.ah-page .ah-about h3,
+.ah-page .ah-about h5 { color: var(--white); }
+
+.ah-page .ah-about p,
+.ah-page .bg-light p { color: rgba(255, 255, 255, 0.88); }
+
+.ah-page .bg-light .divider,
+.ah-page .ah-about .divider { background: var(--white); }
 
 /* ============================================================
-   ABOUT SECTION
+   BLUE SECTIONS: What We Do, Strengths, Products, News
+   background #3B7092 with light text
    ============================================================ */
+.ah-page :is(#business, #features, #products, #news) {
+    background: var(--ah-blue);
+}
 
-.home-about {
+.ah-page :is(#business, #features, #products, #news) h1,
+.ah-page :is(#business, #features, #products, #news) h5 {
+    color: var(--white);
+}
+
+.ah-page :is(#business, #features, #products, #news) p {
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.ah-page :is(#business, #features, #products, #news) .divider {
     background: var(--white);
 }
 
-
-/* ============================================================
-   ABOUT CONTENT
-   ============================================================ */
-
-.about-content {
-    display: grid;
-
-    grid-template-columns: 1fr 1fr;
-
-    align-items: stretch;
-
-    gap: 60px;
-
-    margin-top: 45px;
+/* What We Do: links + icon circle must stand out from the blue */
+.ah-page #business .service a { color: var(--white); }
+.ah-page #business .service a:hover { color: var(--border-color); letter-spacing: 0.5px; }
+.ah-page #business .service .service-img .icon {
+    background: var(--ah-gray);
+    border: 3px solid var(--white);
 }
 
+/* Strengths: icons are white on blue */
+.ah-page #features .feature i {
+    background: none;
+    -webkit-text-fill-color: var(--white);
+    color: var(--white);
+}
 
-/* ============================================================
-   ABOUT IMAGE
-   ============================================================ */
+/* ---------- Services / Business ---------- */
+.ah-page .service {
+    transition: transform 0.4s ease;
+}
+.ah-page .service:hover { transform: translateY(-8px); }
 
-.about-image {
-    position: relative;
-    width: 100%;
-    min-height: 500px;
-    overflow: hidden;
-    border-radius: 8px;
-    background: #000;
+.ah-page .service .service-img { position: relative; }
+.ah-page .service .service-img img {
+    height: 220px;
+    object-fit: cover;
+}
+.ah-page .service .service-img .icon {
+    width: 90px;
+    height: 90px;
+    background: var(--ah-gradient);
+    color: var(--white);
+    border-radius: 100px;
     display: flex;
     align-items: center;
     justify-content: center;
+    position: absolute;
+    margin-top: -45px;
+    left: 50%;
+    transform: translate(-50%);
+    transition: transform 0.4s ease;
 }
+.ah-page .service:hover .service-img .icon { transform: translate(-50%) scale(1.1); }
+.ah-page .service .service-img .icon i { font-size: 36px; }
 
-.about-image video {
-    width: 100%;
-    height: 100%;
-    min-height: 500px;
-    display: block;
+/* ---------- About: text left, video right ---------- */
+.ah-page .ah-about { background: var(--ah-gray); }
 
-    /*
-     * Show the COMPLETE video.
-     * Nothing will be cropped.
-     */
-    object-fit: contain;
-
-    background: #000;
-}
-
-
-/* .about-image:hover img {
-    transform: scale(1.04);
-} */
-
-
-/* ============================================================
-   ABOUT TEXT
-   ============================================================ */
-
-.about-text {
-    display: flex;
-
-    flex-direction: column;
-
-    justify-content: center;
-}
-
-
-.about-text h3 {
-    margin: 0 0 20px;
-
-    color: var(--dark);
-
+.ah-page .about-copy h3 {
+    margin-bottom: 20px;
     font-size: 32px;
-
     font-weight: 700;
-
     line-height: 1.3;
 }
 
-
-.about-text p {
-    margin: 0 0 17px;
-
-    color: var(--text-color);
-
+.ah-page .about-copy p {
+    margin-bottom: 16px;
     font-size: 15px;
-
     line-height: 1.85;
 }
 
+.ah-page .about-copy .btn { margin-top: 8px; }
+
+.ah-page .ah-video-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #000;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.ah-page .ah-video-frame video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;   /* whole video visible, nothing cropped */
+    background: #000;
+}
+
+@media (max-width: 991px) {
+    .ah-page .about-copy h3 { font-size: 27px; }
+}
+
+/* ---------- Features ---------- */
+.ah-page .feature .icon { transition: transform 0.4s ease; }
+.ah-page .feature:hover .icon { transform: translateY(-8px); }
+.ah-page .feature i {
+    background: -webkit-linear-gradient(var(--primary-color), var(--ah-primary-dark));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 54px;
+}
 
 /* ============================================================
-   READ MORE BUTTON
+   PRODUCTS
+   Floating image + rotating ring on hover.
+   Cards sit on the blue section, so they use gray / dark tones.
    ============================================================ */
+.ah-page .product-grid > div { display: flex; }
 
-.about-text .brand-button {
-    display: inline-flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    width: fit-content;
-
-    margin-top: 10px;
-
-    padding: 13px 28px;
-
-    background: #3B7092;
-
-    color: var(--white);
-
-    border: 1px solid #3B7092;
-
-    text-decoration: none;
-
-    font-size: 14px;
-
-    font-weight: 600;
-
-    transition:
-        background var(--transition),
-        color var(--transition),
-        border-color var(--transition),
-        transform var(--transition);
-}
-
-
-.about-text .brand-button:hover {
-    background: var(--dark);
-
-    border-color: var(--dark);
-
-    color: var(--white);
-
-    transform: translateY(-2px);
-}
-
-
-
-
-
-
-
-
-
-/* ============================================================
-   ANANTA COMPANIES — GRAPHICAL COMPANY STATISTICS
-   Responsive Layout + Animated Counters
-============================================================ */
-
-
-/* ============================================================
-   STATISTICS CONTAINER
-============================================================ */
-
-.about-statistics {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0;
-
-    margin-top: 65px;
-
-    border-top: 1px solid var(--border-color);
-    border-bottom: 1px solid var(--border-color);
-}
-
-
-/* ============================================================
-   STATISTIC CARD
-============================================================ */
-
-.about-stat-card {
-    position: relative;
-    min-width: 0;
-    min-height: 260px;
-
-    padding: 30px 25px;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    text-align: center;
-
-    border-right: 1px solid var(--border-color);
-    overflow: hidden;
-
-    transition:
-        background var(--transition),
-        transform var(--transition);
-}
-
-.about-stat-card:last-child {
-    border-right: none;
-}
-
-.about-stat-card:hover {
-    background: var(--light-color);
-}
-
-
-/* ============================================================
-   STATISTIC CIRCLE
-============================================================ */
-
-.stat-circle {
-    position: relative;
-
-    width: 145px;
-    height: 145px;
-    flex-shrink: 0;
-
-    margin-bottom: 20px;
-
-    transition: transform 0.4s ease;
-}
-
-.about-stat-card:hover .stat-circle {
-    transform: scale(1.05);
-}
-
-
-/* ============================================================
-   SVG CIRCLE
-============================================================ */
-
-.stat-circle svg {
-    display: block;
-
-    width: 100%;
-    height: 100%;
-
-    overflow: visible;
-    transform: rotate(-90deg);
-}
-
-
-/* ============================================================
-   BACKGROUND RING
-============================================================ */
-
-.stat-circle-bg {
-    fill: none;
-    stroke: var(--border-color);
-    stroke-width: 5;
-}
-
-
-/* ============================================================
-   ANIMATED PROGRESS RING
-============================================================ */
-
-.stat-circle-progress {
-    fill: none;
-
-    stroke: #3B7092;
-    stroke-width: 5;
-    stroke-linecap: round;
-
-    /* Circumference for a circle with radius 50 */
-    stroke-dasharray: 314.16;
-    stroke-dashoffset: 314.16;
-
-    transition: stroke-dashoffset 1.8s ease;
-}
-
-/*
-   These classes are activated by the JavaScript when
-   the statistic enters the viewport.
-*/
-
-.stat-circle.is-counted .stat-progress-1 {
-    stroke-dashoffset: 60;
-}
-
-.stat-circle.is-counted .stat-progress-2 {
-    stroke-dashoffset: 95;
-}
-
-.stat-circle.is-counted .stat-progress-3 {
-    stroke-dashoffset: 40;
-}
-
-.stat-circle.is-counted .stat-progress-4 {
-    stroke-dashoffset: 75;
-}
-
-.about-stat-card:hover .stat-circle-progress {
-    stroke: #3B7092;
-}
-
-
-/* ============================================================
-   COUNTER CONTENT
-============================================================ */
-
-.stat-circle-content {
-    position: absolute;
-    inset: 0;
-
-    width: 100%;
-    height: 100%;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    text-align: center;
-    pointer-events: none;
-}
-
-
-/* ============================================================
-   ANIMATED NUMBER
-============================================================ */
-
-.stat-circle-content strong {
-    display: block;
-
-    max-width: 100%;
-    padding: 0 3px;
-
-    color: var(--dark);
-
-    font-size: 25px;
-    font-weight: 800;
-    line-height: 1.2;
-
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-}
-
-
-/* ============================================================
-   COUNTER LABEL
-============================================================ */
-
-.stat-circle-content span {
-    display: block;
-
-    margin-top: 5px;
-
-    color: var(--text-color);
-
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 1px;
-
-    text-transform: uppercase;
-}
-
-
-/* ============================================================
-   STATISTIC INFORMATION
-============================================================ */
-
-.stat-info {
-    width: 100%;
-}
-
-.stat-index {
-    display: block;
-
-    margin-bottom: 5px;
-
-    color: #3B7092;
-
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 2px;
-}
-
-.stat-info h4 {
-    margin: 0 0 7px;
-
-    color: var(--dark);
-
-    font-size: 17px;
-    font-weight: 700;
-    line-height: 1.3;
-}
-
-.stat-info p {
-    max-width: 210px;
-
-    margin: 0 auto;
-
-    color: var(--text-color);
-
-    font-size: 12px;
-    line-height: 1.6;
-}
-
-
-/* ============================================================
-   TABLET — TWO COLUMNS
-============================================================ */
-
-@media (max-width: 992px) {
-
-    .about-content {
-        gap: 35px;
-    }
-
-    .about-image {
-        height: 430px;
-    }
-
-    .about-text h3 {
-        font-size: 28px;
-    }
-
-    .about-text p {
-        font-size: 14px;
-        line-height: 1.75;
-    }
-
-    .about-statistics {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .about-stat-card {
-        min-height: 270px;
-    }
-
-    .about-stat-card:nth-child(2) {
-        border-right: none;
-    }
-
-    .about-stat-card:nth-child(1),
-    .about-stat-card:nth-child(2) {
-        border-bottom: 1px solid var(--border-color);
-    }
-}
-
-
-/* ============================================================
-   MOBILE — TWO COLUMNS
-============================================================ */
-
-@media (max-width: 768px) {
-
-    .about-content {
-        grid-template-columns: 1fr;
-        gap: 35px;
-        margin-top: 35px;
-    }
-
-    .about-image {
-        height: 360px;
-    }
-
-    .about-text h3 {
-        font-size: 27px;
-    }
-
-    .about-text p {
-        font-size: 14px;
-        line-height: 1.8;
-    }
-
-    .about-statistics {
-        margin-top: 50px;
-    }
-
-    .about-stat-card {
-        min-height: 250px;
-        padding: 25px 18px;
-    }
-
-    .stat-circle {
-        width: 130px;
-        height: 130px;
-    }
-
-    .stat-circle-content strong {
-        font-size: 23px;
-    }
-
-    .stat-info h4 {
-        font-size: 16px;
-    }
-}
-
-
-/* ============================================================
-   SMALL MOBILE — ONE COLUMN
-============================================================ */
-
-@media (max-width: 480px) {
-
-    .about-image {
-        height: 280px;
-    }
-
-    .about-text h3 {
-        font-size: 24px;
-    }
-
-    .about-text p {
-        font-size: 14px;
-        line-height: 1.75;
-    }
-
-    .about-text .brand-button {
-        padding: 12px 24px;
-    }
-
-    .about-statistics {
-        grid-template-columns: 1fr;
-        margin-top: 45px;
-    }
-
-    .about-stat-card,
-    .about-stat-card:nth-child(1),
-    .about-stat-card:nth-child(2) {
-        min-height: 270px;
-
-        padding: 30px 20px;
-
-        border-right: none;
-        border-bottom: 1px solid var(--border-color);
-    }
-
-    .about-stat-card:last-child {
-        border-bottom: none;
-    }
-
-    .stat-circle {
-        width: 140px;
-        height: 140px;
-    }
-
-    .stat-circle-content strong {
-        font-size: 25px;
-    }
-
-    .stat-info h4 {
-        font-size: 17px;
-    }
-
-    .stat-info p {
-        font-size: 13px;
-    }
-}
-
-
-/* ============================================================
-   VERY SMALL MOBILE
-============================================================ */
-
-@media (max-width: 365px) {
-
-    .about-image {
-        height: 250px;
-    }
-
-    .stat-circle {
-        width: 130px;
-        height: 130px;
-    }
-
-    .stat-circle-content strong {
-        font-size: 23px;
-    }
-}
-
-
-/* ============================================================
-   ACCESSIBILITY — REDUCED MOTION
-============================================================ */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .stat-circle,
-    .stat-circle-progress,
-    .about-stat-card {
-        transition: none !important;
-    }
-}
-
-
-
-
-
-
-
-
-
-/* =========================================================
-   ANANTA GROUP — BUSINESS CARDS
-   Blue Background Corporate Design
-   ========================================================= */
-
-
-/* =========================================================
-   BUSINESS SECTION
-   ========================================================= */
-
-.home-business {
-    background: #F3F7FA;
-    padding: 80px 0;
-}
-
-
-/* =========================================================
-   BUSINESS GRID
-   ========================================================= */
-
-.business-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 26px;
-    align-items: stretch;
-}
-
-
-/* =========================================================
-   BUSINESS CARD
-   ========================================================= */
-
-.business-card {
-    position: relative;
-    isolation: isolate;
-
-    display: flex;
-    flex-direction: column;
-
-    height: 100%;
-    min-width: 0;
-    box-sizing: border-box;
-    overflow: hidden;
-
-    background: #3B7092;
-    border: 1px solid #3B7092;
-    border-top: 4px solid #1F2933;
-    border-radius: 5px;
-
-    transition:
-        transform 0.4s ease,
-        border-color 0.4s ease,
-        box-shadow 0.4s ease;
-}
-
-
-/* Card Hover */
-
-.business-card:hover {
-    transform: translateY(-4px);
-    border-color: #1F2933;
-
-    box-shadow: 0 8px 18px rgba(31, 41, 51, 0.16);
-}
-
-
-/* =========================================================
-   CARD CONTENT
-   ========================================================= */
-
-.business-card-content {
-    position: relative;
-    z-index: 1;
-
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-
-    flex: 1;
-    min-width: 0;
-    padding: 28px;
-}
-
-
-/* =========================================================
-   CARD HEADING
-   ========================================================= */
-
-.business-card-content h3 {
-    margin: 0 0 16px;
-
-    color: #FFFFFF;
-    font-size: 21px;
-    font-weight: 700;
-    line-height: 1.45;
-
-    transition:
-        color 0.35s ease,
-        transform 0.35s ease;
-}
-
-
-/* Heading Hover */
-
-.business-card:hover .business-card-content h3 {
-    color: #DCE6EC;
-    transform: translateX(3px);
-}
-
-
-/* =========================================================
-   CARD PARAGRAPHS
-   ========================================================= */
-
-.business-card-content p {
-    margin: 0 0 20px;
-
-    color: #F3F7FA;
-    font-size: 15px;
-    line-height: 1.8;
-
-    transition: color 0.35s ease;
-}
-
-
-/* =========================================================
-   ABOUT / OVERSEAS SUBSECTION
-   ========================================================= */
-
-.business-card-content .about {
-    width: 100%;
-}
-
-.business-card-content .about h4 {
-    margin: 0 0 10px;
-
-    color: #DCE6EC;
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 1.5;
-}
-
-
-/* =========================================================
-   LEARN MORE LINK
-   ========================================================= */
-
-.business-card-content .card-link {
-    position: relative;
-    z-index: 4;
-
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-
-    margin-top: auto;
-    padding-top: 8px;
-
-    color: #FFFFFF;
-    font-size: 14px;
-    font-weight: 700;
-    text-decoration: none;
-
-    transition:
-        color 0.3s ease,
-        transform 0.3s ease;
-}
-
-
-/* Link Hover */
-
-.business-card-content .card-link:hover {
-    color: #DCE6EC;
-    text-decoration: underline;
-    text-underline-offset: 4px;
-}
-
-
-/* Link Movement on Card Hover */
-
-.business-card:hover .business-card-content .card-link {
-    transform: translateX(4px);
-}
-
-
-/* =========================================================
-   BORDER DRAW HOVER ANIMATION
-   ========================================================= */
-
-.business-card-animated::before {
-    content: "";
-
-    position: absolute;
-    inset: 0;
-
-    border: 2px solid #FFFFFF;
-    border-radius: inherit;
-
-    pointer-events: none;
-    z-index: 2;
-
-    clip-path: inset(0 100% 100% 0);
-
-    transition:
-        clip-path 0.65s cubic-bezier(0.19, 1, 0.22, 1);
-}
-
-
-/* Small Top Accent */
-
-.business-card-animated::after {
-    content: "";
-
-    position: absolute;
-    top: 0;
-    left: 0;
-
-    width: 65px;
-    height: 3px;
-
-    background: #DCE6EC;
-
-    pointer-events: none;
-    z-index: 3;
-
-    transform: scaleX(0);
-    transform-origin: left;
-
-    transition: transform 0.45s ease;
-}
-
-
-/* Draw Border on Hover */
-
-.business-card-animated:hover::before {
-    clip-path: inset(0);
-}
-
-
-/* Reveal Accent on Hover */
-
-.business-card-animated:hover::after {
-    transform: scaleX(1);
-}
-
-
-/* =========================================================
-   TABLET AND MOBILE RESPONSIVENESS
-   ========================================================= */
-
-@media (max-width: 768px) {
-
-    .home-business {
-        padding: 55px 0;
-    }
-
-    .business-grid {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 20px;
-    }
-
-    .business-card-content {
-        padding: 23px;
-    }
-
-    .business-card-content h3 {
-        font-size: 19px;
-    }
-
-    .business-card-content p {
-        font-size: 14px;
-        line-height: 1.8;
-    }
-}
-
-
-/* =========================================================
-   ACCESSIBILITY — REDUCED MOTION
-   ========================================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .business-card,
-    .business-card::before,
-    .business-card::after,
-    .business-card h3,
-    .business-card p,
-    .business-card .card-link {
-        transition: none !important;
-        transform: none !important;
-    }
-
-    .business-card-animated::before {
-        clip-path: inset(0);
-    }
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* ============================================================
-   ANANTA GROUP — 3D PRODUCT COLLECTION
-   Brand: #3B7092
-   ============================================================ */
-
-.home-products {
-    background: #F3F7FA;
-    padding: 80px 0;
-    overflow: hidden;
-}
-
-.home-products .products-intro {
-    max-width: 650px;
-    margin: 18px auto 0;
-    color: #4B5563;
-    font-size: 15px;
-    line-height: 1.8;
-    text-align: center;
-}
-
-/* Product Grid */
-
-.ananta-product-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 30px;
-    margin-top: 55px;
-    align-items: stretch;
-}
-
-/* Individual Card */
-
-.ananta-product-card {
+.ah-page .product-box {
     position: relative;
     isolation: isolate;
     display: flex;
     flex-direction: column;
-    min-width: 0;
-    min-height: 450px;
-    padding: 25px 24px 24px;
+    align-items: center;
+    width: 100%;
+    min-height: 380px;
+    padding: 26px 20px 22px;
     border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
     overflow: hidden;
-    color: #FFFFFF;
-    box-shadow: 0 12px 28px rgba(31, 41, 51, 0.13);
-    transition:
-        transform 0.35s ease,
-        box-shadow 0.35s ease;
+    background: linear-gradient(to right, var(--ah-gray), var(--ah-gray-dark));
+    color: var(--white);
+    text-align: center;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
 
-/* Ananta corporate colors */
-
-.product-card-primary {
-    background: #3B7092;
+/* every second card uses the darkest tone */
+.ah-page .product-grid > div:nth-child(even) .product-box {
+    background: linear-gradient(to right, #1F2933, #34414d);
 }
 
-.product-card-secondary {
-    background: #1F2933;
+.ah-page .product-box:hover {
+    color: var(--white);
+    transform: translateY(-8px);
+    box-shadow: 0 22px 40px rgba(0, 0, 0, 0.32);
 }
 
-/* Subtle background decoration */
-
-.ananta-product-decoration {
+/* decorative ring */
+.ah-page .product-box::before {
+    content: "";
     position: absolute;
     z-index: -1;
-    width: 260px;
-    height: 260px;
     top: -100px;
     right: -90px;
-    border: 1px solid rgba(255, 255, 255, 0.13);
+    width: 260px;
+    height: 260px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 50%;
-    transition:
-        transform 0.6s ease,
-        background 0.4s ease;
+    box-shadow: inset 0 0 0 25px rgba(255, 255, 255, 0.03);
+    transition: transform 0.7s ease;
 }
+.ah-page .product-box:hover::before { transform: scale(1.2) rotate(25deg); }
 
-.ananta-product-decoration::after {
-    content: "";
-    position: absolute;
-    inset: 25px;
-    border: 1px solid rgba(255, 255, 255, 0.10);
-    border-radius: 50%;
-}
-
-.ananta-product-card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 20px 38px rgba(31, 41, 51, 0.20);
-}
-
-.ananta-product-card:hover .ananta-product-decoration {
-    transform: scale(1.18) rotate(18deg);
-    background: rgba(255, 255, 255, 0.025);
-}
-
-/* Product Image */
-
-.ananta-product-image {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.ah-page .product-img {
     width: 100%;
-    height: 225px;
-    margin-bottom: 5px;
+    height: 230px;
     flex-shrink: 0;
-    filter: drop-shadow(5px 10px 12px rgba(0, 0, 0, 0.20));
-    transform: translateY(0) rotate(0deg);
-    transform-origin: center center;
-    transition:
-        transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
-        filter 0.5s ease;
+    filter: drop-shadow(5px 10px 12px rgba(0, 0, 0, 0.25));
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.5s ease;
 }
-
-.ananta-product-image img {
+.ah-page .product-img img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: contain;
     object-position: center;
     user-select: none;
-    pointer-events: none;
+}
+.ah-page .product-box:hover .product-img {
+    transform: translate(-8px, -16px) rotate(-7deg) scale(1.06);
+    filter: drop-shadow(10px 18px 14px rgba(0, 0, 0, 0.3));
 }
 
-/* Reference-inspired floating image hover */
+/* photo style (fallback products without cut-out images) */
+.ah-page .product-box.is-photo .product-img { filter: none; border-radius: 8px; overflow: hidden; }
+.ah-page .product-box.is-photo .product-img img { object-fit: cover; }
+.ah-page .product-box.is-photo:hover .product-img { transform: scale(1.04); filter: none; }
 
-.ananta-product-card:hover .ananta-product-image {
-    transform: translate(-8px, -22px) rotate(-8deg) scale(1.04);
-    filter: drop-shadow(10px 18px 14px rgba(0, 0, 0, 0.25));
+.ah-page .product-box h5 {
+    margin: 20px 0 6px;
+    color: var(--white);
+    font-size: 21px;
 }
 
-/* Empty image fallback */
-
-.ananta-product-no-image {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 100%;
-    border: 1px dashed rgba(255, 255, 255, 0.4);
-    border-radius: 8px;
-    color: rgba(255, 255, 255, 0.85);
-}
-
-.ananta-product-no-image span {
-    font-size: 30px;
-    font-weight: 700;
-    letter-spacing: 5px;
-}
-
-.ananta-product-no-image p {
-    margin-top: 8px;
-    font-size: 12px;
-}
-
-/* Product Information */
-
-.ananta-product-info {
-    position: relative;
-    z-index: 2;
-    flex: 1;
-    text-align: center;
+.ah-page .product-more {
+    margin-top: auto;
     padding-top: 10px;
-}
-
-.ananta-product-label {
-    display: inline-block;
-    margin-bottom: 12px;
-    color: rgba(255, 255, 255, 0.78);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-
-.ananta-product-info h3 {
-    margin: 0 0 12px;
-    color: #FFFFFF;
-    font-size: 22px;
-    font-weight: 700;
-    line-height: 1.35;
-    overflow-wrap: anywhere;
-}
-
-.ananta-product-info p {
-    max-width: 290px;
-    margin: 0 auto;
-    color: rgba(255, 255, 255, 0.84);
     font-size: 13px;
-    font-weight: 400;
-    line-height: 1.8;
-}
-
-/* Product Button */
-
-.ananta-product-actions {
-    position: relative;
-    z-index: 3;
-    display: flex;
-    justify-content: center;
-    margin-top: 25px;
-}
-
-.ananta-product-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    min-height: 44px;
-    padding: 12px 22px;
-    border: 1px solid rgba(255, 255, 255, 0.65);
-    border-radius: 5px;
-    background: #FFFFFF;
-    color: #3B7092;
-    font-size: 12px;
     font-weight: 700;
-    text-align: center;
-    text-decoration: none;
-    transition:
-        background 0.3s ease,
-        color 0.3s ease,
-        border-color 0.3s ease;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.ah-page .product-box:hover .product-more,
+.ah-page .product-box:focus-visible .product-more {
+    opacity: 1;
+    transform: translateY(0);
+}
+.ah-page .product-box:focus-visible { outline: 3px solid var(--white); outline-offset: 4px; }
+
+/* phones/tablets have no hover, so always show the link text */
+@media (hover: none) {
+    .ah-page .product-more { opacity: 1; transform: none; }
 }
 
-.product-card-secondary .ananta-product-btn {
-    color: #1F2933;
-}
-
-.ananta-product-btn span {
-    display: inline-block;
-    font-size: 18px;
-    line-height: 1;
-    transition: transform 0.3s ease;
-}
-
-.ananta-product-btn:hover {
-    background: transparent;
-    border-color: #FFFFFF;
-    color: #FFFFFF;
-}
-
-.ananta-product-btn:hover span {
-    transform: translateX(4px);
-}
-
-/* Keyboard accessibility */
-
-.ananta-product-btn:focus-visible {
-    outline: 3px solid #FFFFFF;
-    outline-offset: 4px;
-}
-
-/* Tablet */
-
-@media (max-width: 992px) {
-    .ananta-product-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 24px;
-    }
-
-    .ananta-product-card {
-        min-height: 440px;
-    }
-}
-
-/* Mobile */
-
-@media (max-width: 576px) {
-    .home-products {
-        padding: 55px 0;
-    }
-
-    .ananta-product-grid {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 25px;
-        margin-top: 35px;
-    }
-
-    .ananta-product-card {
-        width: 100%;
-        max-width: 390px;
-        min-height: 430px;
-        margin: 0 auto;
-        padding: 22px 20px;
-    }
-
-    .ananta-product-image {
-        height: 205px;
-    }
-
-    .ananta-product-card:hover .ananta-product-image {
-        transform: translate(-5px, -12px) rotate(-5deg) scale(1.02);
-    }
-
-    .ananta-product-info h3 {
-        font-size: 20px;
-    }
-
-    .ananta-product-info p {
-        font-size: 12px;
-    }
-}
-
-/* Respect reduced-motion preferences */
-
-@media (prefers-reduced-motion: reduce) {
-    .ananta-product-card,
-    .ananta-product-image,
-    .ananta-product-decoration,
-    .ananta-product-btn,
-    .ananta-product-btn span {
-        transition: none;
-    }
-
-    .ananta-product-card:hover,
-    .ananta-product-card:hover .ananta-product-image {
-        transform: none;
-    }
-}
-
-
-
-
-
-
-
-
-
-/* =========================================================
-   CLIENTS SECTION
-   Seamless Infinite Side-by-Side Logo Slider
-========================================================= */
-
-.home-clients {
-    width: 100%;
-    padding: 80px 0;
-    background: #FFFFFF;
-    overflow: hidden;
-}
-
-/* Main container */
-.home-clients .home-container {
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 24px;
-    box-sizing: border-box;
-}
-
-/* Section heading */
-.home-clients .section-heading {
-    text-align: center;
-    margin-bottom: 45px;
-}
-
-.home-clients .section-heading span {
-    display: inline-block;
-    color: #3B7092;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    margin-bottom: 12px;
-    text-transform: uppercase;
-}
-
-.home-clients .section-heading h2 {
-    margin: 0;
-    color: #1F2933;
-    font-size: clamp(28px, 4vw, 40px);
-    font-weight: 700;
-    line-height: 1.3;
-}
-
-.home-clients .heading-line {
-    width: 65px;
-    height: 4px;
-    margin: 18px auto 0;
-    background: #3B7092;
-    border-radius: 2px;
-}
-
-/* Slider viewport */
-.home-clients .client-slider-wrapper {
-    position: relative;
+/* ============================================================
+   CLIENTS: seamless infinite slider
+   JS (in home.html) copies the group and sets --ah-shift and
+   --ah-duration, so the loop never has a gap.
+   ============================================================ */
+.ah-page .ah-marquee {
     width: 100%;
     overflow: hidden;
-    padding: 20px 0;
-    box-sizing: border-box;
+    padding: 10px 0;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+            mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
 }
 
-/* Moving track */
-.home-clients .client-slider {
+.ah-page .ah-marquee-track {
     display: flex;
     flex-wrap: nowrap;
     width: max-content;
-    align-items: center;
-
-    /* Constant speed, infinite animation */
-    animation: anantaClientInfinite 35s linear infinite;
-
+    animation: ahMarquee var(--ah-duration, 30s) linear infinite;
     will-change: transform;
 }
 
-/* Each identical set of logos */
-.home-clients .client-group {
+.ah-page .ah-marquee-group {
     display: flex;
     flex: 0 0 auto;
     flex-wrap: nowrap;
-    align-items: center;
-    justify-content: space-around;
-
-    gap: 55px;
-    padding-right: 55px;
-    box-sizing: border-box;
 }
 
-/* Individual logo container */
-.home-clients .client-logo {
-    display: flex;
+.ah-page .ah-logo {
     flex: 0 0 150px;
     width: 150px;
-    height: 100px;
-
+    height: 110px;
+    margin-right: 55px;      /* spacing is inside the group, so one group = exact loop distance */
+    display: flex;
     align-items: center;
     justify-content: center;
-
-    padding: 12px;
-    box-sizing: border-box;
 }
 
-/* Client logo image */
-.home-clients .client-logo img {
-    display: block;
+.ah-page .ah-logo img {
     width: 100%;
     height: 100%;
-    max-width: 150px;
-    max-height: 80px;
-
     object-fit: contain;
-    object-position: center;
-
     opacity: 0.85;
-    transition: opacity 0.25s ease;
+    transition: transform 0.35s ease, opacity 0.35s ease;
 }
-
-/* Subtle hover effect without stopping the slider */
-.home-clients .client-logo img:hover {
-    opacity: 1;
-}
-
-/* Seamless loop:
-   The track contains two identical groups.
-   Move exactly half of the complete track width. */
-@keyframes anantaClientInfinite {
-    from {
-        transform: translateX(0);
-    }
-
-    to {
-        transform: translateX(-50%);
-    }
-}
-
-/* Keep moving when hovered */
-.home-clients .client-slider-wrapper:hover .client-slider {
-    animation-play-state: running;
-}
-
-/* Tablet */
-@media (max-width: 992px) {
-    .home-clients {
-        padding: 65px 0;
-    }
-
-    .home-clients .client-group {
-        gap: 40px;
-        padding-right: 40px;
-    }
-
-    .home-clients .client-logo {
-        flex-basis: 125px;
-        width: 125px;
-        height: 90px;
-    }
-
-    .home-clients .client-logo img {
-        max-width: 125px;
-        max-height: 70px;
-    }
-}
-
-/* Mobile */
-@media (max-width: 576px) {
-    .home-clients {
-        padding: 50px 0;
-    }
-
-    .home-clients .home-container {
-        padding: 0 15px;
-    }
-
-    .home-clients .section-heading {
-        margin-bottom: 30px;
-    }
-
-    .home-clients .section-heading span {
-        font-size: 12px;
-        letter-spacing: 1.5px;
-    }
-
-    .home-clients .section-heading h2 {
-        font-size: 27px;
-    }
-
-    .home-clients .client-slider-wrapper {
-        padding: 12px 0;
-    }
-
-    .home-clients .client-group {
-        gap: 25px;
-        padding-right: 25px;
-    }
-
-    .home-clients .client-logo {
-        flex-basis: 105px;
-        width: 105px;
-        height: 75px;
-        padding: 8px;
-    }
-
-    .home-clients .client-logo img {
-        max-width: 105px;
-        max-height: 60px;
-    }
-}
-
-/* Accessibility: respect reduced-motion preferences */
-@media (prefers-reduced-motion: reduce) {
-    .home-clients .client-slider {
-        animation: none;
-        transform: translateX(0);
-    }
-}
-
-
-
-
-
-
-
-
-
-
-
+.ah-page .ah-logo:hover img { opacity: 1; transform: scale(1.12); }
 
 
 
 
 /* ============================================================
-   ANANTA COMPANIES — LATEST NEWS CAROUSEL
-============================================================ */
+   CLIENTS SECTION — BACKGROUND IMAGE OVERLAY
+   ============================================================ */
 
-.home-news {
-    padding: 80px 0;
-    background: #F3F7FA;
+.ah-page #clients {
+    position: relative;
+    isolation: isolate;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
     overflow: hidden;
 }
 
-.home-news .section-heading {
-    margin-bottom: 42px;
-}
-
-.home-news .heading-line {
-    width: 60px;
-    height: 4px;
-    margin: 15px auto 0;
-    background: #3B7092;
-    border: 0;
-    border-radius: 2px;
-}
-
-.news-intro {
-    max-width: 620px;
-    margin: 18px auto 0;
-    color: #4B5563;
-    font-size: 15px;
-    line-height: 1.8;
-}
-
-/* Carousel */
-
-.news-carousel {
-    width: 100%;
-}
-
-.news-viewport {
-    width: 100%;
-    overflow: hidden;
-}
-
-.news-track {
-    display: flex;
-    align-items: stretch;
-    gap: 24px;
-    will-change: transform;
-    transition: transform 0.55s ease;
-}
-
-/* Clickable Link */
-
-.news-card-link {
-    display: block;
-    flex: 0 0 calc((100% - 48px) / 3);
-    min-width: 0;
-    color: inherit;
-    text-decoration: none;
-    -webkit-tap-highlight-color: transparent;
-}
-
-.news-card-link:hover,
-.news-card-link:focus {
-    color: inherit;
-    text-decoration: none;
-}
-
-.news-card-link:focus-visible {
-    outline: 3px solid #3B7092;
-    outline-offset: 4px;
-    border-radius: 5px;
-}
-
-/* News Card */
-
-.news-card {
-    display: flex;
-    flex-direction: column;
+/* Dark blue overlay over the background image */
+.ah-page #clients > .overlay {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    min-width: 0;
-    overflow: hidden;
-    box-sizing: border-box;
-
-    background: #FFFFFF;
-    border: 1px solid #DCE6EC;
-    border-radius: 5px;
-
-    transition:
-        border-color 0.3s ease,
-        box-shadow 0.3s ease,
-        transform 0.3s ease;
+    background: rgba(20, 40, 55, 0.78);
+    z-index: -1;
+    pointer-events: none;
 }
 
-.news-card-link:hover .news-card {
-    transform: translateY(-4px);
-    border-color: #3B7092;
-    box-shadow: 0 12px 26px rgba(31, 41, 51, 0.09);
-}
-
-/* News Image */
-
-.news-image {
+/* Keep the client content above the overlay */
+.ah-page #clients > .container,
+.ah-page #clients > .ah-marquee {
     position: relative;
-    width: 100%;
-    height: 330px;
-    flex-shrink: 0;
-    overflow: hidden;
-    background: #DCE6EC;
+    z-index: 1;
 }
 
-.news-image img {
+/* White text for contrast */
+.ah-page #clients h1 {
+    color: #FFFFFF;
+}
+
+.ah-page #clients p {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.ah-page #clients .divider {
+    background: #FFFFFF;
+}
+
+
+
+
+
+@keyframes ahMarquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(var(--ah-shift, -50%)); }
+}
+
+/* The slider is a core part of the page, so it keeps running even when
+   a global "reduce motion" rule from home.css is active. */
+.ah-page .ah-marquee-track {
+    animation-duration: var(--ah-duration, 30s) !important;
+    animation-iteration-count: infinite !important;
+}
+
+@media (max-width: 576px) {
+    .ah-page .ah-logo { flex-basis: 110px; width: 110px; height: 80px; margin-right: 30px; }
+}
+
+/* ============================================================
+   NEWS SLIDESHOW
+   3 cards on desktop, 2 on tablet, 1 on phone.
+   Uses native scroll-snap, so touch swiping works too.
+   ============================================================ */
+.ah-page .news-track {
+    display: flex;
+    gap: 24px;
+    padding: 12px 4px 18px;          /* room for the hover lift and shadow */
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;           /* hide scrollbar (Firefox) */
+    -webkit-overflow-scrolling: touch;
+}
+.ah-page .news-track::-webkit-scrollbar { display: none; }
+
+.ah-page .news-card {
+    flex: 0 0 calc((100% - 48px) / 3);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    scroll-snap-align: start;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(31, 41, 51, 0.28);
+    color: var(--white);
+    font-weight: 400;
+    text-align: left;
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.ah-page .news-card:hover {
+    color: var(--white);
+    transform: translateY(-6px);
+    border-color: rgba(255, 255, 255, 0.55);
+    box-shadow: 0 16px 30px rgba(0, 0, 0, 0.28);
+}
+.ah-page .news-card:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
+
+.ah-page .news-img {
+    height: 220px;
+    overflow: hidden;
+    background: var(--ah-gray);
+}
+.ah-page .news-img img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.45s ease;
+    user-select: none;
+    transition: transform 0.6s ease;
 }
+.ah-page .news-card:hover .news-img img { transform: scale(1.06); }
 
-.news-card-link:hover .news-image img {
-    transform: scale(1.04);
-}
-
-/* Image Placeholder */
-
-.news-image-placeholder {
+/* shown when a news item has no image */
+.ah-page .news-img.is-empty {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 100%;
-    height: 100%;
-
-    background: #3B7092;
-    color: #FFFFFF;
-
-    font-size: 14px;
+    color: var(--white);
     font-weight: 700;
-    letter-spacing: 2px;
+    letter-spacing: 4px;
 }
 
-/* News Content */
-
-.news-card-content {
+.ah-page .news-body {
     display: flex;
     flex: 1;
     flex-direction: column;
-    align-items: flex-start;
-    padding: 24px;
+    padding: 22px;
 }
-
-.news-label {
-    display: inline-block;
-    margin-bottom: 12px;
-
-    color: #3B7092;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-}
-
-.news-card-content h3 {
-    margin: 0 0 13px;
-    color: #1F2933;
-    font-size: 20px;
-    line-height: 1.45;
+.ah-page .news-body h5 {
+    margin: 0 0 10px;
+    color: var(--white);
+    font-size: 19px;
+    line-height: 1.4;
     overflow-wrap: anywhere;
-    transition: color 0.3s ease;
 }
-
-.news-card-link:hover .news-card-content h3 {
-    color: #3B7092;
-}
-
-.news-card-content p {
-    margin: 0 0 18px;
-    color: #4B5563;
+.ah-page .news-body p {
+    margin: 0 0 16px;
     font-size: 14px;
-    line-height: 1.8;
+    line-height: 1.75;
     overflow-wrap: anywhere;
 }
-
-/* Read More */
-
-.news-read-more {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
+.ah-page .news-more {
     margin-top: auto;
-    padding-top: 8px;
-
-    color: #3B7092;
     font-size: 13px;
     font-weight: 700;
-    letter-spacing: 0.3px;
+    color: var(--white);
 }
-
-.news-read-more span {
+.ah-page .news-more span {
+    display: inline-block;
     transition: transform 0.3s ease;
 }
+.ah-page .news-card:hover .news-more span { transform: translateX(5px); }
 
-.news-card-link:hover .news-read-more span {
-    transform: translateX(5px);
-}
-
-/* Previous / Next Controls */
-
-.news-controls {
+/* Previous / Next buttons */
+.ah-page .news-controls {
     display: flex;
-    align-items: center;
     justify-content: center;
-    gap: 22px;
-    margin-top: 35px;
+    gap: 16px;
+    margin-top: 14px;
 }
-
-.news-controls-label {
-    color: #4B5563;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-}
-
-.news-arrow {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 44px;
-    height: 44px;
-    flex-shrink: 0;
-
-    border: 1px solid #3B7092;
-    border-radius: 3px;
-
-    background: #FFFFFF;
-    color: #3B7092;
-
-    font-size: 21px;
-    cursor: pointer;
-
-    transition:
-        background 0.3s ease,
-        color 0.3s ease;
-}
-
-.news-arrow:hover {
-    background: #3B7092;
-    color: #FFFFFF;
-}
-
-.news-arrow:focus-visible {
-    outline: 3px solid rgba(59, 112, 146, 0.35);
-    outline-offset: 3px;
-}
-
-/* Empty State */
-
-.news-empty {
-    padding: 45px 20px;
-    text-align: center;
-    background: #FFFFFF;
-    border: 1px solid #DCE6EC;
-}
-
-.news-empty h3 {
-    margin: 0 0 10px;
-    color: #1F2933;
-}
-
-.news-empty p {
-    margin: 0;
-    color: #4B5563;
-    line-height: 1.8;
-}
-
-/* Tablet */
-
-@media (max-width: 992px) {
-    .home-news {
-        padding: 65px 0;
-    }
-
-    .news-card-link {
-        flex-basis: calc((100% - 24px) / 2);
-    }
-
-    .news-image {
-        height: 210px;
-    }
-
-    .news-card-content {
-        padding: 21px;
-    }
-
-    .news-card-content h3 {
-        font-size: 18px;
-    }
-}
-
-/* Mobile */
-
-@media (max-width: 576px) {
-    .home-news {
-        padding: 55px 0;
-    }
-
-    .news-track {
-        gap: 16px;
-    }
-
-    .news-card-link {
-        flex-basis: 100%;
-    }
-
-    .news-image {
-        height: 220px;
-    }
-
-    .news-card-content {
-        padding: 20px;
-    }
-
-    .news-card-content h3 {
-        font-size: 19px;
-    }
-
-    .news-controls {
-        gap: 16px;
-        margin-top: 25px;
-    }
-
-    .news-arrow {
-        width: 40px;
-        height: 40px;
-    }
-}
-
-/* Accessibility */
-
-@media (prefers-reduced-motion: reduce) {
-    .news-track,
-    .news-card,
-    .news-image img,
-    .news-read-more span {
-        transition: none;
-    }
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* ============================================================
-   CONTACT / CTA
-   ============================================================ */
-
-.home-contact {
-
-    padding: 65px 0;
-
-    background: var(--primary-color);
-
-}
-
-.contact-content {
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: space-between;
-
-    gap: 30px;
-
-}
-
-.contact-content span {
-
-    color: var(--light-color);
-
-    font-size: 13px;
-
-    font-weight: 700;
-
-    letter-spacing: 2px;
-
-}
-
-.contact-content h2 {
-
-    margin: 8px 0 12px;
-
-    color: var(--white);
-
-    font-size: 2.2rem;
-
-}
-
-.contact-content p {
-
-    margin: 0;
-
-    color: rgba(255, 255, 255, 0.85);
-
-}
-
-.light-button {
-
-    background: var(--white);
-
-    color: var(--primary-color);
-
-    border-color: var(--white);
-
-    white-space: nowrap;
-
-}
-
-.light-button:hover {
-
+.ah-page .news-arrow {
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--white);
+    border-radius: 50%;
     background: transparent;
-
     color: var(--white);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+.ah-page .news-arrow:hover {
+    background: var(--white);
+    color: var(--primary-color);
+    transform: scale(1.08);
+}
+.ah-page .news-arrow:active { transform: scale(0.94); }
+.ah-page .news-arrow:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
 
+/* Tablet: 2 cards */
+@media (max-width: 991px) {
+    .ah-page .news-card { flex-basis: calc((100% - 24px) / 2); }
+}
+
+/* Phone: 1 card */
+@media (max-width: 576px) {
+    .ah-page .news-card { flex-basis: 100%; }
+    .ah-page .news-img { height: 200px; }
+}
+
+/* ---------- Contact form ---------- */
+.ah-page form .form-control {
+    border-radius: 0;
+    background: transparent;
+    color: var(--white);
+    border-color: rgba(255, 255, 255, 0.5);
+    transition: border-color 0.3s ease;
+}
+.ah-page form .form-control::placeholder { color: var(--white); }
+.ah-page form input.form-control { height: 54px; }
+.ah-page form .form-control:focus {
+    color: var(--white);
+    background: transparent;
     border-color: var(--white);
+    box-shadow: none;
+}
 
+/* fixed backgrounds do not work well on phones */
+@media (max-width: 991px) {
+    .ah-page .bg-cover { background-attachment: scroll; }
 }
 
 
 /* ============================================================
-   RESPONSIVE
+   SCROLL REVEAL (replaces AOS)
+   Elements with data-aos="..." fade/slide/zoom in when they enter
+   the screen.
+   - Entering from the BOTTOM (scrolling down): normal effect.
+   - Entering from the TOP    (scrolling up):   the opposite effect.
+   The script in home.html sets data-from="top" on elements that
+   left the screen through the top edge, and adds .is-in when an
+   element is visible. The "ah-reveal-on" class on <html> is added
+   in <head>, so nothing flashes, and removed if the script fails.
    ============================================================ */
-
-@media (max-width: 991px) {
-
-    .home-navbar-container {
-
-        flex-direction: column;
-
-        padding: 12px 0;
-
-    }
-
-    .home-navbar {
-
-        position: relative;
-
-    }
-
-    .home-nav-links {
-
-        flex-wrap: wrap;
-
-        justify-content: center;
-
-    }
-
-    .home-nav-links a {
-
-        padding: 8px 10px;
-
-    }
-
-    .home-nav-links a::after {
-
-        bottom: 2px;
-
-        left: 10px;
-        right: 10px;
-
-    }
-
-    .home-hero {
-
-        margin-top: 0;
-
-        min-height: 520px;
-
-        height: 75vh;
-
-    }
-
-    .about-content {
-
-        grid-template-columns: 1fr;
-
-        gap: 35px;
-
-    }
-
-    .business-grid {
-
-        grid-template-columns:
-            repeat(2, 1fr);
-
-    }
-
-    .contact-content {
-
-        flex-direction: column;
-
-        text-align: center;
-
-    }
-
-}
-
-
-@media (max-width: 600px) {
-
-    .home-container {
-
-        width: 92%;
-
-    }
-
-    .home-section {
-
-        padding: 60px 0;
-
-    }
-
-    .home-nav-links {
-
-        gap: 0;
-
-    }
-
-    .home-nav-links a {
-
-        font-size: 13px;
-
-        padding: 7px 8px;
-
-    }
-
-    .hero-content {
-
-        left: 6%;
-
-        right: 6%;
-
-    }
-
-    .hero-content h1 {
-
-        font-size: 2.3rem;
-
-    }
-
-    .hero-content p {
-
-        font-size: 0.95rem;
-
-    }
-
-    .hero-prev,
-    .hero-next {
-
-        width: 38px;
-        height: 38px;
-
-        font-size: 18px;
-
-    }
-
-    .hero-prev {
-
-        left: 10px;
-
-    }
-
-    .hero-next {
-
-        right: 10px;
-
-    }
-
-    .business-grid {
-
-        grid-template-columns: 1fr;
-
-    }
-
-    .section-heading h2 {
-
-        font-size: 1.9rem;
-
-    }
-
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* =========================================================
-   ANANTA GROUP — SCROLL REVEAL ANIMATIONS
-   Add at the bottom of home.css
-   ========================================================= */
-
-/* Initial hidden state */
-.scroll-reveal {
+html.ah-reveal-on [data-aos] {
+    --ah-from:     translate3d(0, 60px, 0);
+    --ah-from-top: translate3d(0, -60px, 0);
     opacity: 0;
-    translate: 0 32px;
-    transition:
-        opacity 0.75s ease,
-        translate 0.75s cubic-bezier(0.2, 0.7, 0.2, 1);
-    transition-delay: var(--scroll-delay, 0ms);
-    will-change: opacity, translate;
+    transform: var(--ah-from);
+    transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: 0ms;               /* hides instantly while off-screen */
+    will-change: opacity, transform;
 }
 
-/* Reveal when entering the viewport */
-.scroll-reveal.is-visible {
+html.ah-reveal-on [data-aos="fade-up"]    { --ah-from: translate3d(0, 60px, 0);  --ah-from-top: translate3d(0, -60px, 0); }
+html.ah-reveal-on [data-aos="fade-down"]  { --ah-from: translate3d(0, -60px, 0); --ah-from-top: translate3d(0, 60px, 0); }
+html.ah-reveal-on [data-aos="fade-left"]  { --ah-from: translate3d(60px, 0, 0);  --ah-from-top: translate3d(-60px, 0, 0); }
+html.ah-reveal-on [data-aos="fade-right"] { --ah-from: translate3d(-60px, 0, 0); --ah-from-top: translate3d(60px, 0, 0); }
+html.ah-reveal-on [data-aos="zoom-in"]    { --ah-from: scale(0.7);               --ah-from-top: scale(1.25); }
+
+/* element left through the top edge: next time it appears while scrolling up */
+html.ah-reveal-on [data-aos][data-from="top"] { --ah-from: var(--ah-from-top); }
+
+/* visible */
+html.ah-reveal-on [data-aos].is-in {
     opacity: 1;
-    translate: 0 0;
+    transform: none;
+    transition-delay: var(--ah-delay, 0ms);
 }
 
-/* Image reveal */
-.scroll-image {
-    opacity: 0;
-    scale: 0.97;
-    transition:
-        opacity 0.8s ease,
-        scale 0.8s ease;
-}
-
-.scroll-image.is-visible {
-    opacity: 1;
-    scale: 1;
-}
-
-/* Gentle section-heading entrance */
-.section-heading.scroll-reveal {
-    translate: 0 24px;
-}
-
-/* Prevent animation from interfering with hover effects */
-.ananta-product-card,
-.business-card,
-.news-card,
-.ananta-product-image {
-    transform-origin: center;
-}
-
-/* Accessibility: disable animations when requested */
 @media (prefers-reduced-motion: reduce) {
-    .scroll-reveal,
-    .scroll-image,
-    .scroll-reveal.is-visible,
-    .scroll-image.is-visible {
-        opacity: 1;
-        translate: none;
-        scale: 1;
-        transition: none;
-        will-change: auto;
-    }
+    html.ah-reveal-on [data-aos] { opacity: 1; transform: none; transition: none; }
 }

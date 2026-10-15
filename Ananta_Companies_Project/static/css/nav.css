@@ -1,0 +1,261 @@
+/* ============================================================
+   ANANTA — NAVBAR  (static/css/navbar.css)
+   Matches the nav markup using: home-navbar, home-navbar-container,
+   home-logo, home-nav-links, home-nav-dropdown, home-nav-dropdown-link,
+   home-dropdown-arrow, home-dropdown-menu.
+
+   Remove the old NAVIGATION / PRODUCTS DROPDOWN blocks from home.css
+   (and their navbar rules in the RESPONSIVE blocks) so they do not clash.
+   ============================================================ */
+
+:root {
+    --nav-primary: #3B7092;
+    --nav-light:   #F3F7FA;
+    --nav-bg:      #DCE6EC;
+    --nav-dark:    #1F2933;
+    --nav-text:    #4B5563;
+    --nav-border:  #DCE6EC;
+    --nav-height:  75px;
+    --nav-ease:    0.3s ease;
+}
+
+/* ---------- Bar ---------- */
+.home-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 9999;
+    background: var(--nav-bg);
+    border-bottom: 1px solid var(--nav-border);
+    box-shadow: 0 2px 12px rgba(31, 41, 51, 0.08);
+}
+
+.home-navbar-container {
+    width: 92%;
+    max-width: 1300px;
+    min-height: var(--nav-height);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+/* ---------- Logo ---------- */
+.home-logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+.home-logo img {
+    display: block;
+    width: auto;
+    max-height: 62px;
+}
+
+/* ---------- Links ---------- */
+.home-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.home-nav-links > a,
+.home-nav-dropdown-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 14px;
+    height: var(--nav-height);
+    color: var(--nav-dark);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color var(--nav-ease);
+}
+
+/* underline that grows from the centre */
+.home-nav-links > a::after,
+.home-nav-dropdown-link::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 20px;
+    height: 2px;
+    background: var(--nav-primary);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform var(--nav-ease);
+}
+
+.home-nav-links > a:hover,
+.home-nav-dropdown:hover > .home-nav-dropdown-link,
+.home-nav-dropdown:focus-within > .home-nav-dropdown-link {
+    color: var(--nav-primary);
+}
+
+.home-nav-links > a:hover::after,
+.home-nav-dropdown:hover > .home-nav-dropdown-link::after,
+.home-nav-dropdown:focus-within > .home-nav-dropdown-link::after {
+    transform: scaleX(1);
+}
+
+.home-nav-links a:focus-visible {
+    outline: 2px solid var(--nav-primary);
+    outline-offset: -4px;
+}
+
+/* ---------- Dropdown arrow (the "^" character) ---------- */
+.home-dropdown-arrow {
+    display: inline-block;
+    font-size: 14px;
+    line-height: 1;
+    transform: rotate(180deg);            /* points down when closed */
+    transition: transform var(--nav-ease);
+}
+
+.home-nav-dropdown:hover .home-dropdown-arrow,
+.home-nav-dropdown:focus-within .home-dropdown-arrow {
+    transform: rotate(0deg);              /* points up when open */
+}
+
+/* ---------- Dropdown ---------- */
+.home-nav-dropdown {
+    position: relative;
+}
+
+.home-dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 230px;
+    padding: 8px 0;
+    background: #FFFFFF;
+    border: 1px solid var(--nav-border);
+    border-top: 3px solid var(--nav-primary);
+    box-shadow: 0 10px 28px rgba(31, 41, 51, 0.14);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity var(--nav-ease), transform var(--nav-ease), visibility var(--nav-ease);
+    z-index: 10000;
+}
+
+.home-nav-dropdown:hover .home-dropdown-menu,
+.home-nav-dropdown:focus-within .home-dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.home-nav-links .home-dropdown-menu a {
+    display: block;
+    height: auto;
+    padding: 11px 20px;
+    color: var(--nav-text);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: nowrap;
+    transition: color var(--nav-ease), background var(--nav-ease), padding-left var(--nav-ease);
+}
+
+.home-nav-links .home-dropdown-menu a::after { display: none; }
+
+.home-nav-links .home-dropdown-menu a:hover {
+    color: var(--nav-primary);
+    background: var(--nav-light);
+    padding-left: 26px;
+}
+
+/* keep the last dropdowns inside the screen on narrower desktops */
+.home-nav-links .home-nav-dropdown:nth-last-of-type(-n+2) .home-dropdown-menu {
+    left: auto;
+    right: 0;
+}
+
+/* ---------- Medium screens: tighten spacing ---------- */
+@media (max-width: 1199px) {
+    .home-navbar-container { gap: 16px; }
+    .home-nav-links > a,
+    .home-nav-dropdown-link { padding: 0 10px; font-size: 14px; }
+    .home-nav-links > a::after,
+    .home-nav-dropdown-link::after { left: 10px; right: 10px; }
+}
+
+/* ---------- Tablet / phone: stacked bar, menus open inline ---------- */
+@media (max-width: 991px) {
+    .home-navbar { position: relative; }
+
+    .home-navbar-container {
+        flex-direction: column;
+        gap: 6px;
+        padding: 10px 0;
+    }
+
+    .home-logo img { max-height: 54px; }
+
+    .home-nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0;
+    }
+
+    .home-nav-links > a,
+    .home-nav-dropdown-link {
+        height: auto;
+        padding: 10px 12px;
+    }
+
+    .home-nav-links > a::after,
+    .home-nav-dropdown-link::after {
+        bottom: 4px;
+        left: 12px;
+        right: 12px;
+    }
+
+    /* menu opens in the page flow instead of floating */
+    .home-nav-dropdown { text-align: center; }
+
+    .home-dropdown-menu,
+    .home-nav-links .home-nav-dropdown:nth-last-of-type(-n+2) .home-dropdown-menu {
+        position: static;
+        display: none;
+        min-width: 0;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        border: 0;
+        border-top: 0;
+        background: rgba(255, 255, 255, 0.6);
+    }
+
+    .home-nav-dropdown:hover .home-dropdown-menu,
+    .home-nav-dropdown:focus-within .home-dropdown-menu {
+        display: block;
+    }
+
+    .home-nav-links .home-dropdown-menu a { text-align: center; }
+    .home-nav-links .home-dropdown-menu a:hover { padding-left: 20px; }
+}
+
+@media (max-width: 600px) {
+    .home-nav-links > a,
+    .home-nav-dropdown-link { padding: 8px 9px; font-size: 13px; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .home-nav-links a,
+    .home-nav-links a::after,
+    .home-dropdown-arrow,
+    .home-dropdown-menu { transition: none; }
+}
