@@ -275,110 +275,409 @@ body { overflow-x: clip; }
     font-size: 54px;
 }
 
-/* ============================================================
-   PRODUCTS
-   Floating image + rotating ring on hover.
-   Cards sit on the blue section, so they use gray / dark tones.
-   ============================================================ */
-.ah-page .product-grid > div { display: flex; }
 
-.ah-page .product-box {
-    position: relative;
-    isolation: isolate;
+/* =========================================================
+   ANANTA Companies — EXPANDABLE PRODUCT CARDS
+   Scoped to the Products section
+   Brand: #3B7092
+   ========================================================= */
+
+.ah-page .ah-products-section {
+    padding: 90px 0;
+    background: #3B7092;
+    overflow: hidden;
+}
+
+/* ---------- Section heading ---------- */
+
+.ah-page .ah-products-section .section-intro {
+    max-width: 520px;
+    margin: 0 auto 48px;
+}
+
+.ah-page .ah-products-eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #DCEAF2;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.ah-page .ah-products-section .section-intro h1 {
+    margin-bottom: 18px;
+    color: #FFFFFF;
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.ah-page .ah-products-section .section-intro p {
+    max-width: 620px;
+    margin: 18px auto 0;
+    color: #E8F0F5;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.ah-page .ah-products-section .divider {
+    width: 60px;
+    height: 3px;
+    margin: 0 auto;
+    background: #FFFFFF;
+    border-radius: 5px;
+}
+
+/* ---------- Cards wrapper ---------- */
+
+.ah-page .product-cards {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    gap: 14px;
     width: 100%;
-    min-height: 380px;
-    padding: 26px 20px 22px;
-    border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    overflow: hidden;
-    background: linear-gradient(to right, var(--ah-gray), var(--ah-gray-dark));
-    color: var(--white);
-    text-align: center;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
-    transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
 
-/* every second card uses the darkest tone */
-.ah-page .product-grid > div:nth-child(even) .product-box {
-    background: linear-gradient(to right, #1F2933, #34414d);
-}
+/* ---------- Individual card ---------- */
 
-.ah-page .product-box:hover {
-    color: var(--white);
-    transform: translateY(-8px);
-    box-shadow: 0 22px 40px rgba(0, 0, 0, 0.32);
-}
-
-/* decorative ring */
-.ah-page .product-box::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    top: -100px;
-    right: -90px;
-    width: 260px;
-    height: 260px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 50%;
-    box-shadow: inset 0 0 0 25px rgba(255, 255, 255, 0.03);
-    transition: transform 0.7s ease;
-}
-.ah-page .product-box:hover::before { transform: scale(1.2) rotate(25deg); }
-
-.ah-page .product-img {
+.ah-page .product-card {
+    position: relative;
+    isolation: isolate;
+    display: block;
+    flex: 0 0 230px;
     width: 100%;
+    min-width: 0;
     height: 230px;
-    flex-shrink: 0;
-    filter: drop-shadow(5px 10px 12px rgba(0, 0, 0, 0.25));
-    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.5s ease;
+    overflow: hidden;
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 20px;
+
+    background: #1F2933;
+    color: #FFFFFF;
+    text-decoration: none;
+
+    box-shadow: 0 8px 24px rgba(15, 35, 50, 0.16);
+
+    transition:
+        height 0.45s ease,
+        flex 0.5s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
 }
-.ah-page .product-img img {
+
+/* ---------- Product image ---------- */
+
+.ah-page .product-card__img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+
     display: block;
     width: 100%;
     height: 100%;
+
     object-fit: contain;
     object-position: center;
-    user-select: none;
-}
-.ah-page .product-box:hover .product-img {
-    transform: translate(-8px, -16px) rotate(-7deg) scale(1.06);
-    filter: drop-shadow(10px 18px 14px rgba(0, 0, 0, 0.3));
+
+    transform: scale(1);
+    transition: transform 0.7s ease;
 }
 
-/* photo style (fallback products without cut-out images) */
-.ah-page .product-box.is-photo .product-img { filter: none; border-radius: 8px; overflow: hidden; }
-.ah-page .product-box.is-photo .product-img img { object-fit: cover; }
-.ah-page .product-box.is-photo:hover .product-img { transform: scale(1.04); filter: none; }
+/* ---------- Dark image overlay ---------- */
 
-.ah-page .product-box h5 {
-    margin: 20px 0 6px;
-    color: var(--white);
-    font-size: 21px;
+.ah-page .product-card__shadow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(15, 30, 42, 0.04) 0%,
+            rgba(15, 30, 42, 0.20) 35%,
+            rgba(12, 24, 35, 0.88) 100%
+        );
+
+    transition: background 0.35s ease;
 }
 
-.ah-page .product-more {
-    margin-top: auto;
-    padding-top: 10px;
-    font-size: 13px;
-    font-weight: 700;
-    opacity: 0;
-    transform: translateY(10px);
-    transition: opacity 0.35s ease, transform 0.35s ease;
-}
-.ah-page .product-box:hover .product-more,
-.ah-page .product-box:focus-visible .product-more {
+/* ---------- Content positioning ---------- */
+
+.ah-page .product-card__data {
+    position: absolute;
+    inset: auto 20px 20px;
+
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+
+    color: #FFFFFF;
     opacity: 1;
     transform: translateY(0);
-}
-.ah-page .product-box:focus-visible { outline: 3px solid var(--white); outline-offset: 4px; }
 
-/* phones/tablets have no hover, so always show the link text */
-@media (hover: none) {
-    .ah-page .product-more { opacity: 1; transform: none; }
+    transition:
+        opacity 0.35s ease,
+        transform 0.4s ease;
 }
+
+.ah-page .product-card__icon {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+    background: #FFFFFF;
+    color: #3B7092;
+
+    font-size: 22px;
+    transition:
+        color 0.3s ease,
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+.ah-page .product-card__info {
+    min-width: 0;
+}
+
+.ah-page .product-card__title {
+    margin: 0 0 8px;
+
+    color: #FFFFFF;
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.25;
+
+    overflow-wrap: anywhere;
+}
+
+.ah-page .product-card__description {
+    max-width: 380px;
+    margin: 0 0 12px;
+
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.ah-page .product-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.ah-page .product-card__link i {
+    font-size: 16px;
+    transition: transform 0.3s ease;
+}
+
+/* ---------- Active and hover states ---------- */
+
+.ah-page .product-card--active {
+    border-color: rgba(255, 255, 255, 0.7);
+    box-shadow: 0 14px 32px rgba(12, 24, 35, 0.24);
+}
+
+.ah-page .product-card:hover,
+.ah-page .product-card:focus-visible {
+    border-color: #FFFFFF;
+    box-shadow: 0 18px 38px rgba(12, 24, 35, 0.3);
+}
+
+.ah-page .product-card:hover .product-card__img,
+.ah-page .product-card:focus-visible .product-card__img {
+    transform: scale(1.08);
+}
+
+.ah-page .product-card:hover .product-card__icon,
+.ah-page .product-card:focus-visible .product-card__icon {
+    color: #FFFFFF;
+    background: #3B7092;
+    transform: translateY(-3px);
+}
+
+.ah-page .product-card:hover .product-card__link i,
+.ah-page .product-card:focus-visible .product-card__link i {
+    transform: translateX(4px);
+}
+
+/* ---------- Tablet ---------- */
+
+@media (min-width: 600px) and (max-width: 1149px) {
+    .ah-page .product-cards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .ah-page .product-card,
+    .ah-page .product-card--active {
+        height: 300px;
+        min-height: 300px;
+    }
+
+    .ah-page .product-card__data {
+        inset: auto 22px 22px;
+    }
+
+    .ah-page .product-card__title {
+        font-size: 25px;
+    }
+}
+
+/* ---------- Desktop: horizontal expanding cards ---------- */
+
+@media (min-width: 1150px) {
+    .ah-page .product-cards {
+        flex-direction: row;
+        align-items: stretch;
+        gap: 14px;
+        min-height: 450px;
+    }
+
+    .ah-page .product-card {
+        flex: 0 0 306px;
+        width: auto;
+        height: 450px;
+        min-height: 450px;
+        border-radius: 22px;
+    }
+
+    .ah-page .product-card--active {
+        flex: 5 1 0;
+    }
+
+    /* Expand the card under the pointer */
+    .ah-page .product-card:hover,
+    .ah-page .product-card:focus-visible {
+        flex: 5 1 0;
+    }
+
+    /* Collapse the initially active card when another is hovered */
+    .ah-page .product-cards:has(
+        .product-card:not(.product-card--active):hover
+    ) .product-card--active {
+        flex: 0 0 306px;
+    }
+
+    /* Hide text on collapsed cards */
+    .ah-page .product-card__data {
+        inset: auto 22px 24px;
+        gap: 14px;
+        opacity: 0;
+        transform: translateY(12px);
+        pointer-events: none;
+    }
+
+    .ah-page .product-card--active .product-card__data {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .ah-page .product-card:hover .product-card__data,
+    .ah-page .product-card:focus-visible .product-card__data {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* When another card is hovered, hide the old active card's text */
+    .ah-page .product-cards:has(
+        .product-card:not(.product-card--active):hover
+    ) .product-card--active .product-card__data {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    .ah-page .product-card__icon {
+        flex-basis: 48px;
+        width: 48px;
+        height: 48px;
+        font-size: 23px;
+    }
+
+    .ah-page .product-card__title {
+        font-size: clamp(22px, 2vw, 30px);
+        white-space: normal;
+    }
+
+    .ah-page .product-card__description {
+        font-size: 14px;
+    }
+}
+
+/* ---------- Smaller phones ---------- */
+
+@media (max-width: 599px) {
+    .ah-page .ah-products-section {
+        padding: 65px 0;
+    }
+
+    .ah-page .ah-products-section .section-intro {
+        margin-bottom: 32px;
+    }
+
+    .ah-page .ah-products-eyebrow {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .ah-page .product-cards {
+        gap: 12px;
+    }
+
+    .ah-page .product-card {
+        height: 220px;
+        min-height: 220px;
+        border-radius: 16px;
+    }
+
+    .ah-page .product-card__data {
+        inset: auto 16px 17px;
+        gap: 11px;
+    }
+
+    .ah-page .product-card__icon {
+        flex-basis: 38px;
+        width: 38px;
+        height: 38px;
+        font-size: 19px;
+    }
+
+    .ah-page .product-card__title {
+        font-size: 20px;
+    }
+
+    .ah-page .product-card__description {
+        margin-bottom: 8px;
+        font-size: 12px;
+        line-height: 1.55;
+    }
+
+    .ah-page .product-card__link {
+        font-size: 10px;
+    }
+}
+
+/* ---------- Accessibility ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .ah-page .product-card,
+    .ah-page .product-card *,
+    .ah-page .product-card::before {
+        transition: none !important;
+    }
+}
+
 
 /* ============================================================
    CLIENTS: seamless infinite slider

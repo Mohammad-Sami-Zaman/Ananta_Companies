@@ -276,68 +276,222 @@
 </section>
 
 
+
 <!-- ========================================================= -->
-<!-- PRODUCTS (from your database) -->
+<!-- OUR PRODUCTS — EXPANDABLE IMAGE CARDS -->
 <!-- ========================================================= -->
+
 {% url 'shorts' as shorts_url %}
 {% url 'kids' as kids_url %}
 {% url 'jeans' as jeans_url %}
 
-<section id="products" class="text-center">
+<section id="products" class="ah-products-section">
+
     <div class="container">
-        <div class="row">
-            <div class="col-12 section-intro text-center" data-aos="fade-up">
-                <h1>Our Products</h1>
-                <div class="divider"></div>
-                <p>A look at what we manufacture for brands around the world.</p>
-            </div>
+
+        <!-- Section Heading -->
+        <div class="section-intro text-center">
+            <span class="ah-products-eyebrow">WHAT WE MANUFACTURE</span>
+            <h1>Our Products</h1>
+            <div class="divider"></div>
+            <p>
+                Discover our apparel manufacturing capabilities,
+                designed to meet the needs of global fashion brands.
+            </p>
         </div>
 
-        <div class="row g-4 justify-content-center product-grid">
+        <!-- Expandable Product Cards -->
+        <div class="product-cards">
+
             {% for product in products %}
-                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="{% cycle '0' '120' '240' %}">
-                    {% with n=product.name|lower %}
-                    <a class="product-box"
-                       href="{% if 'short' in n %}{{ shorts_url }}{% elif 'kid' in n or 'child' in n %}{{ kids_url }}{% else %}{{ jeans_url }}{% endif %}">
-                    {% endwith %}
-                        <div class="product-img">
-                            {% if product.image %}
-                                <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy" draggable="false">
-                            {% endif %}
+                {% with n=product.name|lower %}
+
+                <a
+                   class="product-card{% if forloop.counter == 2 %} product-card--active{% endif %}"
+                    href="{% if 'short' in n %}{{ shorts_url }}{% elif 'kid' in n or 'child' in n %}{{ kids_url }}{% else %}{{ jeans_url }}{% endif %}"
+                    aria-label="Explore {{ product.name }}"
+                >
+
+                    {% if product.image %}
+                        <img
+                            src="{{ product.image.url }}"
+                            alt="{{ product.name }}"
+                            class="product-card__img"
+                            loading="lazy"
+                            draggable="false"
+                        >
+                    {% else %}
+                        <img
+                            src="{% static 'images/home/jins.jpg' %}"
+                            alt="{{ product.name }}"
+                            class="product-card__img"
+                            loading="lazy"
+                            draggable="false"
+                        >
+                    {% endif %}
+
+                    <div class="product-card__shadow"></div>
+
+                    <div class="product-card__data">
+
+                        <div class="product-card__icon">
+                            <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
                         </div>
-                        <h5>{{ product.name }}</h5>
-                        <span class="product-more">Explore →</span>
-                    </a>
-                </div>
+
+                        <div class="product-card__info">
+                            <h2 class="product-card__title">
+                                {{ product.name }}
+                            </h2>
+
+                            <p class="product-card__description">
+                                Explore our {{ product.name|lower }}
+                                manufacturing capabilities.
+                            </p>
+
+                            <span class="product-card__link">
+                                Explore Product
+                                <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                            </span>
+                        </div>
+
+                    </div>
+
+                </a>
+
+                {% endwith %}
             {% empty %}
-                <div class="col-md-6 col-lg-3" data-aos="fade-up">
-                    <a class="product-box is-photo" href="{{ jeans_url }}#">
-                        <div class="product-img"><img src="{% static 'images/home/jins.jpg' %}" alt="Jeans"></div>
-                        <h5>Jeans</h5><span class="product-more">Explore →</span>
-                    </a>
-                </div>
-                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="120">
-                    <a class="product-box is-photo" href="{{ shorts_url }}#">
-                        <div class="product-img"><img src="{% static 'images/home/cargo_shorts.jpg' %}" alt="Shorts"></div>
-                        <h5>Shorts</h5><span class="product-more">Explore →</span>
-                    </a>
-                </div>
-                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="240">
-                    <a class="product-box is-photo" href="{{ kids_url }}#">
-                        <div class="product-img"><img src="{% static 'images/home/kid_shorts.jpg' %}" alt="Kids Wear"></div>
-                        <h5>Kids Wear</h5><span class="product-more">Explore →</span>
-                    </a>
-                </div>
-                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="360">
-                    <a class="product-box is-photo" href="#contact">
-                        <div class="product-img"><img src="{% static 'images/home/shirt.jpg' %}" alt="Shirts"></div>
-                        <h5>Shirts</h5><span class="product-more">Enquire →</span>
-                    </a>
-                </div>
+
+                <!-- Fallback cards when the database has no products -->
+
+                <a href="{{ jeans_url }}"
+                   class="product-card product-card--active">
+
+                    <img
+                        src="{% static 'images/home/jins.jpg' %}"
+                        alt="Jeans manufacturing"
+                        class="product-card__img"
+                        loading="lazy"
+                    >
+
+                    <div class="product-card__shadow"></div>
+
+                    <div class="product-card__data">
+                        <div class="product-card__icon">
+                            <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+                        </div>
+
+                        <div class="product-card__info">
+                            <h2 class="product-card__title">Jeans</h2>
+                            <p class="product-card__description">
+                                Denim apparel manufactured for global brands.
+                            </p>
+                            <span class="product-card__link">
+                                Explore Product
+                                <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                </a>
+
+                <a href="{{ shorts_url }}" class="product-card">
+
+                    <img
+                        src="{% static 'images/home/cargo_shorts.jpg' %}"
+                        alt="Shorts manufacturing"
+                        class="product-card__img"
+                        loading="lazy"
+                    >
+
+                    <div class="product-card__shadow"></div>
+
+                    <div class="product-card__data">
+                        <div class="product-card__icon">
+                            <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+                        </div>
+
+                        <div class="product-card__info">
+                            <h2 class="product-card__title">Shorts</h2>
+                            <p class="product-card__description">
+                                Versatile shorts designed for quality and comfort.
+                            </p>
+                            <span class="product-card__link">
+                                Explore Product
+                                <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                </a>
+
+                <a href="{{ kids_url }}" class="product-card">
+
+                    <img
+                        src="{% static 'images/home/kid_shorts.jpg' %}"
+                        alt="Kids wear manufacturing"
+                        class="product-card__img"
+                        loading="lazy"
+                    >
+
+                    <div class="product-card__shadow"></div>
+
+                    <div class="product-card__data">
+                        <div class="product-card__icon">
+                            <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+                        </div>
+
+                        <div class="product-card__info">
+                            <h2 class="product-card__title">Kids Wear</h2>
+                            <p class="product-card__description">
+                                Carefully manufactured apparel for children.
+                            </p>
+                            <span class="product-card__link">
+                                Explore Product
+                                <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                </a>
+
+                <a href="#contact" class="product-card">
+
+                    <img
+                        src="{% static 'images/home/shirt.jpg' %}"
+                        alt="Shirt manufacturing"
+                        class="product-card__img"
+                        loading="lazy"
+                    >
+
+                    <div class="product-card__shadow"></div>
+
+                    <div class="product-card__data">
+                        <div class="product-card__icon">
+                            <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+                        </div>
+
+                        <div class="product-card__info">
+                            <h2 class="product-card__title">Shirts</h2>
+                            <p class="product-card__description">
+                                Quality shirts developed for international buyers.
+                            </p>
+                            <span class="product-card__link">
+                                Enquire Now
+                                <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                </a>
+
             {% endfor %}
+
         </div>
+
     </div>
+
 </section>
+
 
 
 
