@@ -12,6 +12,7 @@
 
 <!-- home.css first (variables, navbar), then the page styles -->
 <link rel="stylesheet" href="{% static 'css/home.css' %}">
+<link rel="stylesheet" href="{% static "css/footer.css" %}">
 
 
 <!-- Scroll reveal: turned on early so nothing flashes.
@@ -58,78 +59,218 @@
 </section>
 
 
+
+
+
 <!-- ========================================================= -->
-<!-- OUR BUSINESS -->
+<!-- OUR BUSINESS — ZIGZAG COMPANY CARDS -->
 <!-- ========================================================= -->
-<section id="business" class="text-center">
+
+<section id="business" class="business-zigzag">
+
     <div class="container">
+
+        <!-- Section heading -->
         <div class="row">
             <div class="col-12 section-intro text-center" data-aos="fade-up">
+                <span class="business-eyebrow">OUR COMPANIES</span>
                 <h1>What We Do</h1>
                 <div class="divider"></div>
-                <p>Our family of companies works together to deliver quality, timely and compliant garments.</p>
+                <p>
+                    Our family of companies works together to deliver
+                    quality, timely and compliant apparel solutions.
+                </p>
             </div>
         </div>
 
-        <div class="row g-4">
+        <!-- Zigzag company cards -->
+        <div class="business-zigzag-grid">
 
-            <div class="col-md-6 col-lg-3" data-aos="zoom-in">
-                <div class="service">
-                    <div class="service-img">
-                        <img src="{% static 'images/home/jins.jpg' %}" alt="">
-                        <div class="icon"><i class="bx bx-cut"></i></div>
-                        <h5 class="mt-5 pt-4">Ananta Jeanswear Limited</h5>
-                        <p>A rising project with 20 sewing lines, built under the close supervision of our in-house engineers.</p>
-                        <a href="{% url 'ananta_jeanswear' %}#business-details">Learn More →</a>
+            <!-- Company 1: Higher -->
+            <div class="business-zigzag-item business-item-up"
+                 data-aos="fade-up">
+
+                <article class="service business-card">
+
+                    <div class="service-img business-card-image">
+                        <img
+                            src="{% static 'images/home/jins.jpg' %}"
+                            alt="Ananta Jeanswear Limited manufacturing"
+                            loading="lazy"
+                        >
+
+                        <span class="business-card-number">01</span>
+
+                        <div class="icon business-card-icon">
+                            <i class="bx bx-cut" aria-hidden="true"></i>
+                        </div>
                     </div>
-                </div>
+
+                    <div class="business-card-content">
+                        <span class="business-card-category">DENIM &amp; APPAREL</span>
+
+                        <h5>Ananta Jeanswear Limited</h5>
+
+                        <p>
+                            A growing manufacturing operation with 20 sewing
+                            lines, developed under the close supervision of
+                            our in-house engineers.
+                        </p>
+
+                        <a href="{% url 'ananta_jeanswear' %}#business-details"
+                           class="business-card-link">
+                            Learn More
+                            <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>
+                        </a>
+                    </div>
+
+                </article>
             </div>
 
-            <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="100">
-                <div class="service">
-                    <div class="service-img">
-                        <img src="{% static 'images/home/garment2.jpg' %}" alt="">
-                        <div class="icon"><i class="bx bx-building-house"></i></div>
-                        <h5 class="mt-5 pt-4">Ananta Garments &amp; Sportswear</h5>
-                        <p>A state-of-the-art building with nine production floors of 42,000 sq ft each, on 8 acres of land.</p>
-                        <a href="{% url 'ananta_garments' %}#business-details">Learn More →</a>
+
+            <!-- Company 2: Lower -->
+            <div class="business-zigzag-item business-item-down"
+                 data-aos="fade-up"
+                 data-aos-delay="100">
+
+                <article class="service business-card">
+
+                    <div class="service-img business-card-image">
+                        <img
+                            src="{% static 'images/home/garment2.jpg' %}"
+                            alt="Ananta Garments and Sportswear manufacturing facility"
+                            loading="lazy"
+                        >
+
+                        <span class="business-card-number">02</span>
+
+                        <div class="icon business-card-icon">
+                            <i class="bx bx-building-house" aria-hidden="true"></i>
+                        </div>
                     </div>
-                </div>
+
+                    <div class="business-card-content">
+                        <span class="business-card-category">GARMENTS &amp; SPORTSWEAR</span>
+
+                        <h5>Ananta Garments &amp; Sportswear</h5>
+
+                        <p>
+                            A modern manufacturing facility featuring nine
+                            production floors of 42,000 sq ft each across
+                            an eight-acre site.
+                        </p>
+
+                        <a href="{% url 'ananta_garments' %}#business-details"
+                           class="business-card-link">
+                            Learn More
+                            <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>
+                        </a>
+                    </div>
+
+                </article>
             </div>
 
-            <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="200">
-                <div class="service">
-                    <div class="service-img">
-                        <img src="{% static 'images/washing1.jpg' %}" alt="">
-                        <div class="icon"><i class="bx bx-water"></i></div>
-                        <h5 class="mt-5 pt-4">Paradise Washing Plant Limited</h5>
-                        <p>A pioneer wash plant with a fully functional ETP and expert personnel for the most critical washes.</p>
-                        <a href="{% url 'paradise_washing' %}#business-details">Learn More →</a>
+
+
+         
+
+
+            <!-- Company 3: Higher -->
+            <div class="business-zigzag-item business-item-up"
+                 data-aos="fade-up"
+                 data-aos-delay="200">
+
+                <article class="service business-card">
+
+                    <div class="service-img business-card-image">
+                        <img
+                            src="{% static 'images/washing1.jpg' %}"
+                            alt="Paradise Washing Plant Limited"
+                            loading="lazy"
+                        >
+
+                        <span class="business-card-number">03</span>
+
+                        <div class="icon business-card-icon">
+                            <i class="bx bx-water" aria-hidden="true"></i>
+                        </div>
                     </div>
-                </div>
+
+                    <div class="business-card-content">
+                        <span class="business-card-category">WASHING &amp; FINISHING</span>
+
+                        <h5>Paradise Washing Plant Limited</h5>
+
+                        <p>
+                            A specialist washing facility with a functional
+                            effluent treatment plant and experienced teams
+                            for demanding garment washes.
+                        </p>
+
+                        <a href="{% url 'paradise_washing' %}#business-details"
+                           class="business-card-link">
+                            Learn More
+                            <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>
+                        </a>
+                    </div>
+
+                </article>
             </div>
 
-            <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="300">
-                <div class="service">
-                    <div class="service-img">
-                        <img src="{% static 'images/home/worker.jpg' %}" alt="">
-                        <div class="icon"><i class="bx bx-world"></i></div>
-                        <h5 class="mt-5 pt-4">Ananta Overseas</h5>
-                        <p>Bimpex Limited Inc. in Dallas, Texas is our marketing arm for the USA.</p>
-                        <a href="{% url 'ananta_overseas' %}#business-details">Learn More →</a>
+
+            <!-- Company 4: Lower -->
+            <div class="business-zigzag-item business-item-down"
+                 data-aos="fade-up"
+                 data-aos-delay="300">
+
+                <article class="service business-card">
+
+                    <div class="service-img business-card-image">
+                        <img
+                            src="{% static 'images/home/worker.jpg' %}"
+                            alt="Ananta Overseas international marketing"
+                            loading="lazy"
+                        >
+
+                        <span class="business-card-number">04</span>
+
+                        <div class="icon business-card-icon">
+                            <i class="bx bx-world" aria-hidden="true"></i>
+                        </div>
                     </div>
-                </div>
+
+                    <div class="business-card-content">
+                        <span class="business-card-category">GLOBAL MARKETING</span>
+
+                        <h5>Ananta Overseas</h5>
+
+                        <p>
+                            Bimpex Limited Inc., based in Dallas, Texas,
+                            supports Ananta's marketing activities
+                            for the United States market.
+                        </p>
+
+                        <a href="{% url 'ananta_overseas' %}#business-details"
+                           class="business-card-link">
+                            Learn More
+                            <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>
+                        </a>
+                    </div>
+
+                </article>
             </div>
 
         </div>
+
     </div>
 </section>
+
 
 
 <!-- ========================================================= -->
 <!-- ABOUT: text on the left, looping video on the right       -->
 <!-- ========================================================= -->
-<section id="about" class="ah-about">
+<section id="about" class="ah-about ah-about-bg">
     <div class="container">
 
         <div class="row">
@@ -581,6 +722,10 @@
 {% endif %}
 
 
+
+
+
+
 <!-- ========================================================= -->
 <!-- CONTACT (opens the visitor's email app) -->
 <!-- ========================================================= -->
@@ -800,4 +945,6 @@
 })();
 </script>
 
+
+{% include "master/footer.html" %}
 {% endblock body %}

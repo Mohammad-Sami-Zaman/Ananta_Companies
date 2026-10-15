@@ -1,15 +1,12 @@
-/* ============================================================
-   ANANTA HOME PAGE  (static/css/home_page.css)
-   Everything is inside ".ah-page" so other pages are not affected.
 
-   Section backgrounds (top to bottom):
-   Hero (photo) > What We Do (blue) > About (gray) > Strengths (blue)
-   > Counters (photo) > Products (blue) > Clients (gray)
-   > News (blue) > Contact (photo)
+/* ============================================================
+   ANANTA HOME PAGE
+   File: Ananta_app/static/css/home.css
+   Brand: #3B7092
+   Scoped homepage styles
    ============================================================ */
 
 :root {
-    /* Same values as home.css: safe fallback if home.css is not loaded */
     --primary-color: #3B7092;
     --light-color: #F3F7FA;
     --white: #FFFFFF;
@@ -18,20 +15,23 @@
     --border-color: #DCE6EC;
     --transition: 0.3s ease;
 
-    /* Section backgrounds */
     --ah-gray: #4B5563;
     --ah-gray-dark: #374151;
     --ah-blue: #3B7092;
-
-    --ah-primary-dark: color-mix(in srgb, var(--primary-color) 65%, black);
-    --ah-gradient: linear-gradient(to right, var(--primary-color), var(--ah-primary-dark));
+    --ah-primary-dark: #28516A;
+    --ah-gradient: linear-gradient(110deg, #3B7092, #28516A);
 }
 
-/* "clip" hides sideways overflow WITHOUT turning body into a scroll box
-   (that was interfering with scroll animations). Older browsers keep the
-   "hidden" value from home.css. */
-html { scroll-behavior: smooth; overflow-x: clip; }
-body { overflow-x: clip; }
+/* ---------- Base ---------- */
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+}
+
+body {
+    overflow-x: clip;
+}
 
 .ah-page {
     font-family: "Roboto", sans-serif;
@@ -39,44 +39,40 @@ body { overflow-x: clip; }
     color: var(--text-color);
 }
 
-.ah-page h1, .ah-page h2, .ah-page h3,
-.ah-page h4, .ah-page h5, .ah-page h6 {
-    font-weight: 900;
+.ah-page *,
+.ah-page *::before,
+.ah-page *::after {
+    box-sizing: border-box;
+}
+
+.ah-page h1,
+.ah-page h2,
+.ah-page h3,
+.ah-page h4,
+.ah-page h5,
+.ah-page h6 {
+    font-weight: 800;
     color: var(--dark);
 }
 
 .ah-page a {
     text-decoration: none;
-    transition: all 0.4s ease;
-    font-weight: 800;
-    color: var(--dark);
+    transition: color .3s ease, background .3s ease,
+                transform .3s ease;
 }
 
-.ah-page img { width: 100%; }
+.ah-page img {
+    max-width: 100%;
+}
 
-/* ---------- Sections ---------- */
 .ah-page section {
-    padding-top: 80px;
-    padding-bottom: 80px;
-    z-index: 2;
     position: relative;
-    /* anchor links stop below the fixed navbar */
+    z-index: 1;
+    padding: 80px 0;
     scroll-margin-top: 75px;
 }
 
-/* Clients section background: gray */
-.ah-page .bg-light { background: var(--ah-gray) !important; }
-
-.ah-page .overlay {
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    background: linear-gradient(
-        color-mix(in srgb, var(--primary-color) 75%, transparent),
-        color-mix(in srgb, var(--ah-primary-dark) 80%, transparent)
-    );
-    z-index: -1;
-}
+/* ---------- Backgrounds and overlays ---------- */
 
 .ah-page .bg-cover {
     background-position: center;
@@ -85,202 +81,443 @@ body { overflow-x: clip; }
     background-attachment: fixed;
 }
 
+.ah-page .overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        135deg,
+        rgba(59, 112, 146, .78),
+        rgba(31, 41, 51, .82)
+    );
+    z-index: -1;
+    pointer-events: none;
+}
+
 .ah-page .hero-section {
     min-height: 100vh;
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
     padding-top: 120px;
+    background-position: center;
 }
 
-.ah-page .text-white h1,
-.ah-page .text-white h2,
-.ah-page .text-white h5,
-.ah-page .text-white h6,
-.ah-page .text-white p { color: var(--white); }
+.ah-page .hero-section h1 {
+    color: #FFFFFF;
+    font-size: clamp(2.5rem, 5vw, 4.6rem);
+    line-height: 1.12;
+    font-weight: 900;
+}
+
+.ah-page .hero-section p {
+    color: rgba(255, 255, 255, .94);
+    font-size: clamp(1rem, 1.7vw, 1.2rem);
+}
 
 /* ---------- Buttons ---------- */
+
 .ah-page .btn {
-    padding: 14px 28px;
-    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    display: inline-block;
+    padding: 13px 27px;
+    border-radius: 999px;
+    font-weight: 700;
+    transition: transform .3s ease, box-shadow .3s ease,
+                background .3s ease;
 }
 
 .ah-page .btn-main {
+    border: 0;
+    color: #FFFFFF;
     background: var(--ah-gradient);
-    border-radius: 100px;
-    border: none;
-    font-weight: 600;
-    color: var(--white);
-}
-.ah-page .btn-main:hover {
-    color: var(--white);
-    transform: translateY(-5px);
-    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25);
 }
 
-/* "Send Message" button: gray background, white text */
-.ah-page .btn-white {
-    background: var(--ah-gray);
-    border-radius: 100px;
-    border: none;
-    font-weight: 600;
-    color: var(--white);
-}
-.ah-page .btn-white:hover {
-    color: var(--white);
-    background: var(--ah-gray-dark);
-    transform: translateY(-5px);
-    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25);
+.ah-page .btn-main:hover,
+.ah-page .btn-main:focus-visible {
+    color: #FFFFFF;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .22);
 }
 
-/* ---------- Section heading ---------- */
-.ah-page .section-intro { margin-bottom: 40px; }
-.ah-page .section-intro .divider {
+/* ---------- Shared section headings ---------- */
+
+.ah-page .section-intro {
+    margin-bottom: 40px;
+}
+
+.ah-page .section-intro h1 {
+    margin-bottom: 12px;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    line-height: 1.2;
+}
+
+.ah-page .section-intro p {
+    max-width: 720px;
+    margin: 18px auto 0;
+    line-height: 1.8;
+}
+
+.ah-page .divider {
+    width: 65px;
     height: 4px;
-    width: 70px;
-    background: var(--ah-gradient);
     margin: 16px auto;
+    border-radius: 5px;
+    background: var(--ah-gradient);
 }
-.ah-page .text-white .divider { background: var(--white); }
-
-/* ---------- Light text on the gray sections (About + Clients) ---------- */
-.ah-page .bg-light h1,
-.ah-page .bg-light h2,
-.ah-page .bg-light h3,
-.ah-page .bg-light h5,
-.ah-page .ah-about h1,
-.ah-page .ah-about h2,
-.ah-page .ah-about h3,
-.ah-page .ah-about h5 { color: var(--white); }
-
-.ah-page .ah-about p,
-.ah-page .bg-light p { color: rgba(255, 255, 255, 0.88); }
-
-.ah-page .bg-light .divider,
-.ah-page .ah-about .divider { background: var(--white); }
 
 /* ============================================================
-   BLUE SECTIONS: What We Do, Strengths, Products, News
-   background #3B7092 with light text
+   OUR BUSINESS — ZIGZAG COMPANY CARDS
+   HTML classes already used in your template:
+   business-zigzag-grid, business-zigzag-item,
+   business-item-up, business-item-down,
+   business-card, business-card-image, business-card-content
    ============================================================ */
-.ah-page :is(#business, #features, #products, #news) {
+
+.ah-page #business.business-zigzag {
     background: var(--ah-blue);
+    padding: 90px 0 100px;
 }
 
-.ah-page :is(#business, #features, #products, #news) h1,
-.ah-page :is(#business, #features, #products, #news) h5 {
-    color: var(--white);
+.ah-page #business .section-intro h1 {
+    color: #FFFFFF;
 }
 
-.ah-page :is(#business, #features, #products, #news) p {
-    color: rgba(255, 255, 255, 0.88);
+.ah-page #business .section-intro p {
+    color: rgba(255, 255, 255, .88);
 }
 
-.ah-page :is(#business, #features, #products, #news) .divider {
-    background: var(--white);
+.ah-page #business .section-intro .divider {
+    background: #FFFFFF;
 }
 
-/* What We Do: links + icon circle must stand out from the blue */
-.ah-page #business .service a { color: var(--white); }
-.ah-page #business .service a:hover { color: var(--border-color); letter-spacing: 0.5px; }
-.ah-page #business .service .service-img .icon {
-    background: var(--ah-gray);
-    border: 3px solid var(--white);
+.ah-page #business .business-eyebrow {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #DCEAF2;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
 }
 
-/* Strengths: icons are white on blue */
-.ah-page #features .feature i {
-    background: none;
-    -webkit-text-fill-color: var(--white);
-    color: var(--white);
+/* Four columns on wide screens */
+
+.ah-page #business .business-zigzag-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
 }
 
-/* ---------- Services / Business ---------- */
-.ah-page .service {
-    transition: transform 0.4s ease;
+.ah-page #business .business-zigzag-item {
+    min-width: 0;
 }
-.ah-page .service:hover { transform: translateY(-8px); }
 
-.ah-page .service .service-img { position: relative; }
-.ah-page .service .service-img img {
-    height: 220px;
+/* Alternate cards sit lower */
+
+@media (min-width: 1200px) {
+    .ah-page #business .business-item-up {
+        padding-top: 0;
+    }
+
+    .ah-page #business .business-item-down {
+        padding-top: 140px;
+    }
+}
+
+/* Individual card */
+
+.ah-page #business .business-card {
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .45);
+    border-radius: 14px;
+    background: #FFFFFF;
+    box-shadow: 0 12px 30px rgba(16, 38, 52, .18);
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.ah-page #business .business-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(16, 38, 52, .28);
+}
+
+/* Image */
+
+.ah-page #business .business-card-image {
+    position: relative;
+    height: 310px;
+    overflow: hidden;
+    text-align: left;
+    background: #DCE6EC;
+}
+
+.ah-page #business .business-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
+    transition: transform .55s ease;
 }
-.ah-page .service .service-img .icon {
-    width: 90px;
-    height: 90px;
-    background: var(--ah-gradient);
-    color: var(--white);
-    border-radius: 100px;
+
+.ah-page #business .business-card:hover
+.business-card-image img {
+    transform: scale(1.05);
+}
+
+/* Number badge */
+
+.ah-page #business .business-card-number {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    border: 1px solid rgba(255, 255, 255, .65);
+    border-radius: 50%;
+    background: rgba(31, 41, 51, .78);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* Icon badge */
+
+.ah-page #business .business-card .business-card-icon {
+    position: relative;
+    left: auto;
+    margin: -60px 0 0 22px;
+    width: 62px;
+    height: 62px;
     display: flex;
     align-items: center;
     justify-content: center;
-    position: absolute;
-    margin-top: -45px;
-    left: 50%;
-    transform: translate(-50%);
-    transition: transform 0.4s ease;
+    border: 4px solid #FFFFFF;
+    border-radius: 50%;
+    background: #3B7092;
+    color: #FFFFFF;
+    transform: none;
+    box-shadow: 0 4px 12px rgba(31, 41, 51, .15);
 }
-.ah-page .service:hover .service-img .icon { transform: translate(-50%) scale(1.1); }
-.ah-page .service .service-img .icon i { font-size: 36px; }
 
-/* ---------- About: text left, video right ---------- */
-.ah-page .ah-about { background: var(--ah-gray); }
+.ah-page #business .business-card-icon i {
+    font-size: 27px;
+    line-height: 1;
+}
 
-.ah-page .about-copy h3 {
+/* Card text */
+
+.ah-page #business .business-card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px 22px 24px;
+    text-align: left;
+}
+
+.ah-page #business .business-card-category {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #3B7092;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    line-height: 1.5;
+}
+
+.ah-page #business .business-card-content h5 {
+    margin: 0 0 12px;
+    color: #1F2933;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.ah-page #business .business-card-content p {
+    margin: 0 0 18px;
+    color: #4B5563;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.ah-page #business .business-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: auto;
+    color: #3B7092;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.ah-page #business .business-card-link i {
+    font-size: 18px;
+    transition: transform .3s ease;
+}
+
+.ah-page #business .business-card-link:hover {
+    color: #1F2933;
+}
+
+.ah-page #business .business-card-link:hover i {
+    transform: translateX(4px);
+}
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+
+.ah-page .ah-about {
+    background: #4B5563;
+}
+
+.ah-page .ah-about .section-intro h1,
+.ah-page .ah-about .about-copy h3 {
+    color: #f7f9fc;
+}
+
+.ah-page .ah-about .about-copy h3 {
     margin-bottom: 20px;
-    font-size: 32px;
-    font-weight: 700;
-    line-height: 1.3;
+    font-size: clamp(1.7rem, 2.6vw, 2.1rem);
+    font-weight: 800;
+    line-height: 1.35;
 }
 
-.ah-page .about-copy p {
+.ah-page .ah-about .about-copy p {
     margin-bottom: 16px;
+    color: #f7f9fc;
     font-size: 15px;
-    line-height: 1.85;
+    line-height: 1.9;
 }
-
-.ah-page .about-copy .btn { margin-top: 8px; }
 
 .ah-page .ah-video-frame {
     position: relative;
     width: 100%;
     aspect-ratio: 16 / 9;
     overflow: hidden;
-    border-radius: 10px;
-    background: #000;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    border-radius: 12px;
+    background: #f7f9fc;
+    box-shadow: 0 16px 38px rgba(31, 41, 51, .2);
 }
 
 .ah-page .ah-video-frame video {
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: contain;   /* whole video visible, nothing cropped */
-    background: #000;
-}
-
-@media (max-width: 991px) {
-    .ah-page .about-copy h3 { font-size: 27px; }
-}
-
-/* ---------- Features ---------- */
-.ah-page .feature .icon { transition: transform 0.4s ease; }
-.ah-page .feature:hover .icon { transform: translateY(-8px); }
-.ah-page .feature i {
-    background: -webkit-linear-gradient(var(--primary-color), var(--ah-primary-dark));
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    font-size: 54px;
+    object-fit: contain;
+    background: #000000;
 }
 
 
-/* =========================================================
-   ANANTA Companies — EXPANDABLE PRODUCT CARDS
-   Scoped to the Products section
-   Brand: #3B7092
-   ========================================================= */
+
+/* =========================================
+   ABOUT SECTION — BACKGROUND IMAGE
+========================================= */
+
+.ah-page #about.ah-about-bg {
+    position: relative;
+    isolation: isolate;
+    background-image:
+    linear-gradient(
+        rgba(59, 112, 146, 0.88),
+        rgba(59, 112, 146, 0.88)
+    ),
+        url("../images/about_us.jfif");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+
+    padding: 80px 0;
+}
+
+/* Keep text and video above the background */
+.ah-page #about.ah-about-bg .container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Responsive spacing */
+@media (max-width: 768px) {
+    .ah-page #about.ah-about-bg {
+        padding: 55px 0;
+        background-position: center;
+    }
+}
+
+/* ============================================================
+   OUR STRENGTHS
+   ============================================================ */
+
+.ah-page #features {
+    background: #3B7092;
+    color: #FFFFFF;
+}
+
+.ah-page #features .section-intro h1,
+.ah-page #features h5 {
+    color: #FFFFFF;
+}
+
+.ah-page #features .section-intro p,
+.ah-page #features .feature p {
+    color: rgba(255, 255, 255, .88);
+}
+
+.ah-page #features .divider {
+    background: #FFFFFF;
+}
+
+.ah-page #features .feature {
+    padding: 12px 18px;
+}
+
+.ah-page #features .feature .icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    border: 1px solid rgba(255, 255, 255, .45);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .1);
+    transition: transform .3s ease, background .3s ease;
+}
+
+.ah-page #features .feature:hover .icon {
+    transform: translateY(-7px);
+    background: rgba(255, 255, 255, .18);
+}
+
+.ah-page #features .feature .icon i {
+    color: #FFFFFF;
+    font-size: 38px;
+}
+
+/* ============================================================
+   COUNTERS
+   ============================================================ */
+
+.ah-page .ah-count {
+    color: #FFFFFF;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900;
+}
+
+.ah-page .bg-cover .container.text-white,
+.ah-page .bg-cover .container.text-white h1,
+.ah-page .bg-cover .container.text-white p,
+.ah-page .bg-cover .container.text-white i {
+    color: #FFFFFF;
+}
+
+/* ============================================================
+   PRODUCTS — EXPANDABLE IMAGE CARDS
+   ============================================================ */
 
 .ah-page .ah-products-section {
     padding: 90px 0;
@@ -288,10 +525,8 @@ body { overflow-x: clip; }
     overflow: hidden;
 }
 
-/* ---------- Section heading ---------- */
-
 .ah-page .ah-products-section .section-intro {
-    max-width: 520px;
+    max-width: 700px;
     margin: 0 auto 48px;
 }
 
@@ -300,36 +535,27 @@ body { overflow-x: clip; }
     margin-bottom: 12px;
     color: #DCEAF2;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 3px;
     text-transform: uppercase;
 }
 
 .ah-page .ah-products-section .section-intro h1 {
-    margin-bottom: 18px;
     color: #FFFFFF;
     font-size: clamp(30px, 4vw, 46px);
-    font-weight: 700;
-    letter-spacing: -1px;
+    font-weight: 800;
+    letter-spacing: -.7px;
 }
 
 .ah-page .ah-products-section .section-intro p {
-    max-width: 620px;
-    margin: 18px auto 0;
     color: #E8F0F5;
     font-size: 15px;
     line-height: 1.8;
 }
 
 .ah-page .ah-products-section .divider {
-    width: 60px;
-    height: 3px;
-    margin: 0 auto;
     background: #FFFFFF;
-    border-radius: 5px;
 }
-
-/* ---------- Cards wrapper ---------- */
 
 .ah-page .product-cards {
     display: flex;
@@ -337,8 +563,6 @@ body { overflow-x: clip; }
     gap: 14px;
     width: 100%;
 }
-
-/* ---------- Individual card ---------- */
 
 .ah-page .product-card {
     position: relative;
@@ -349,95 +573,65 @@ body { overflow-x: clip; }
     min-width: 0;
     height: 230px;
     overflow: hidden;
-
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    border: 1px solid rgba(255, 255, 255, .25);
     border-radius: 20px;
-
     background: #1F2933;
     color: #FFFFFF;
     text-decoration: none;
-
-    box-shadow: 0 8px 24px rgba(15, 35, 50, 0.16);
-
-    transition:
-        height 0.45s ease,
-        flex 0.5s ease,
-        box-shadow 0.35s ease,
-        border-color 0.35s ease;
+    box-shadow: 0 8px 24px rgba(15, 35, 50, .16);
+    transition: height .45s ease, flex .5s ease,
+                box-shadow .35s ease, border-color .35s ease;
 }
-
-/* ---------- Product image ---------- */
 
 .ah-page .product-card__img {
     position: absolute;
     inset: 0;
     z-index: -2;
-
     display: block;
     width: 100%;
     height: 100%;
-
     object-fit: contain;
     object-position: center;
-
     transform: scale(1);
-    transition: transform 0.7s ease;
+    transition: transform .7s ease;
 }
-
-/* ---------- Dark image overlay ---------- */
 
 .ah-page .product-card__shadow {
     position: absolute;
     inset: 0;
     z-index: -1;
-
-    background:
-        linear-gradient(
-            180deg,
-            rgba(15, 30, 42, 0.04) 0%,
-            rgba(15, 30, 42, 0.20) 35%,
-            rgba(12, 24, 35, 0.88) 100%
-        );
-
-    transition: background 0.35s ease;
+    background: linear-gradient(
+        180deg,
+        rgba(15, 30, 42, .04) 0%,
+        rgba(15, 30, 42, .20) 35%,
+        rgba(12, 24, 35, .9) 100%
+    );
 }
-
-/* ---------- Content positioning ---------- */
 
 .ah-page .product-card__data {
     position: absolute;
     inset: auto 20px 20px;
-
     display: flex;
     align-items: flex-end;
     gap: 14px;
-
     color: #FFFFFF;
     opacity: 1;
     transform: translateY(0);
-
-    transition:
-        opacity 0.35s ease,
-        transform 0.4s ease;
+    transition: opacity .35s ease, transform .4s ease;
 }
 
 .ah-page .product-card__icon {
     flex: 0 0 44px;
     width: 44px;
     height: 44px;
-
     display: grid;
     place-items: center;
-
     border-radius: 50%;
     background: #FFFFFF;
     color: #3B7092;
-
     font-size: 22px;
-    transition:
-        color 0.3s ease,
-        background 0.3s ease,
-        transform 0.3s ease;
+    transition: color .3s ease, background .3s ease,
+                transform .3s ease;
 }
 
 .ah-page .product-card__info {
@@ -446,20 +640,17 @@ body { overflow-x: clip; }
 
 .ah-page .product-card__title {
     margin: 0 0 8px;
-
     color: #FFFFFF;
     font-size: 23px;
-    font-weight: 700;
+    font-weight: 800;
     line-height: 1.25;
-
     overflow-wrap: anywhere;
 }
 
 .ah-page .product-card__description {
     max-width: 380px;
     margin: 0 0 12px;
-
-    color: rgba(255, 255, 255, 0.88);
+    color: rgba(255, 255, 255, .88);
     font-size: 13px;
     line-height: 1.7;
 }
@@ -468,30 +659,27 @@ body { overflow-x: clip; }
     display: inline-flex;
     align-items: center;
     gap: 8px;
-
     color: #FFFFFF;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 1px;
     text-transform: uppercase;
 }
 
 .ah-page .product-card__link i {
     font-size: 16px;
-    transition: transform 0.3s ease;
+    transition: transform .3s ease;
 }
 
-/* ---------- Active and hover states ---------- */
-
 .ah-page .product-card--active {
-    border-color: rgba(255, 255, 255, 0.7);
-    box-shadow: 0 14px 32px rgba(12, 24, 35, 0.24);
+    border-color: rgba(255, 255, 255, .7);
+    box-shadow: 0 14px 32px rgba(12, 24, 35, .24);
 }
 
 .ah-page .product-card:hover,
 .ah-page .product-card:focus-visible {
     border-color: #FFFFFF;
-    box-shadow: 0 18px 38px rgba(12, 24, 35, 0.3);
+    box-shadow: 0 18px 38px rgba(12, 24, 35, .3);
 }
 
 .ah-page .product-card:hover .product-card__img,
@@ -511,7 +699,297 @@ body { overflow-x: clip; }
     transform: translateX(4px);
 }
 
-/* ---------- Tablet ---------- */
+/* ============================================================
+   CLIENTS — BACKGROUND IMAGE AND INFINITE LOGO SLIDER
+   ============================================================ */
+
+.ah-page #clients {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    text-align: center;
+}
+
+.ah-page #clients > .overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgba(20, 40, 55, .78);
+    pointer-events: none;
+}
+
+.ah-page #clients > .container,
+.ah-page #clients > .ah-marquee {
+    position: relative;
+    z-index: 1;
+}
+
+.ah-page #clients h1 {
+    color: #FFFFFF;
+}
+
+.ah-page #clients p {
+    color: rgba(255, 255, 255, .9);
+}
+
+.ah-page #clients .divider {
+    background: #FFFFFF;
+}
+
+.ah-page .ah-marquee {
+    width: 100%;
+    overflow: hidden;
+    padding: 10px 0;
+    -webkit-mask-image: linear-gradient(
+        to right, transparent, #000 8%, #000 92%, transparent
+    );
+    mask-image: linear-gradient(
+        to right, transparent, #000 8%, #000 92%, transparent
+    );
+}
+
+.ah-page .ah-marquee-track {
+    display: flex;
+    flex-wrap: nowrap;
+    width: max-content;
+    animation: ahMarquee var(--ah-duration, 30s) linear infinite;
+    will-change: transform;
+}
+
+.ah-page .ah-marquee-group {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+}
+
+.ah-page .ah-logo {
+    flex: 0 0 150px;
+    width: 150px;
+    height: 110px;
+    margin-right: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ah-page .ah-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: .88;
+    transition: transform .35s ease, opacity .35s ease;
+}
+
+.ah-page .ah-logo:hover img {
+    opacity: 1;
+    transform: scale(1.08);
+}
+
+@keyframes ahMarquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(var(--ah-shift, -50%)); }
+}
+
+/* ============================================================
+   NEWS SLIDESHOW
+   ============================================================ */
+
+.ah-page #news {
+    background: #3B7092;
+    min-height: 700px;
+    padding: 100px 0 120px;
+}
+
+.ah-page #news .section-intro h1 {
+    color: #FFFFFF;
+}
+
+.ah-page #news .section-intro p {
+    color: rgba(255, 255, 255, .88);
+}
+
+.ah-page #news .divider {
+    background: #FFFFFF;
+}
+
+.ah-page .news-track {
+    display: flex;
+    gap: 24px;
+    padding: 12px 4px 18px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.ah-page .news-track::-webkit-scrollbar {
+    display: none;
+}
+
+.ah-page .news-card {
+    flex: 0 0 calc((100% - 48px) / 3);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    scroll-snap-align: start;
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 10px;
+    background: #374151;
+    color: #FFFFFF;
+    font-weight: 400;
+    text-align: left;
+    transition: transform .35s ease, box-shadow .35s ease,
+                border-color .35s ease;
+}
+
+.ah-page .news-card:hover {
+    color: #FFFFFF;
+    transform: translateY(-6px);
+    border-color: rgba(255, 255, 255, .55);
+    box-shadow: 0 16px 30px rgba(0, 0, 0, .28);
+}
+
+.ah-page .news-card:focus-visible {
+    outline: 3px solid #FFFFFF;
+    outline-offset: 3px;
+}
+
+.ah-page .news-img {
+    height: 220px;
+    overflow: hidden;
+    background: #374151;
+}
+
+.ah-page .news-img img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s ease;
+}
+
+.ah-page .news-card:hover .news-img img {
+    transform: scale(1.06);
+}
+
+.ah-page .news-img.is-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.ah-page .news-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 22px;
+}
+
+.ah-page .news-body h5 {
+    margin: 0 0 10px;
+    color: #FFFFFF;
+    font-size: 19px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.ah-page .news-body p {
+    margin: 0 0 16px;
+    color: rgba(255, 255, 255, .88);
+    font-size: 14px;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+}
+
+.ah-page .news-more {
+    margin-top: auto;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.ah-page .news-more span {
+    display: inline-block;
+    transition: transform .3s ease;
+}
+
+.ah-page .news-card:hover .news-more span {
+    transform: translateX(5px);
+}
+
+.ah-page .news-controls {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 14px;
+}
+
+.ah-page .news-arrow {
+    width: 48px;
+    height: 48px;
+    border: 2px solid #FFFFFF;
+    border-radius: 50%;
+    background: transparent;
+    color: #FFFFFF;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .3s ease, color .3s ease,
+                transform .3s ease;
+}
+
+.ah-page .news-arrow:hover {
+    background: #FFFFFF;
+    color: #3B7092;
+    transform: scale(1.08);
+}
+
+.ah-page .news-arrow:active {
+    transform: scale(.94);
+}
+
+.ah-page .news-arrow:focus-visible {
+    outline: 3px solid #FFFFFF;
+    outline-offset: 3px;
+}
+
+/* ---------- Contact form, if enabled ---------- */
+
+.ah-page form .form-control {
+    border-radius: 0;
+    background: transparent;
+    color: #FFFFFF;
+    border-color: rgba(255, 255, 255, .5);
+}
+
+.ah-page form .form-control::placeholder {
+    color: rgba(255, 255, 255, .85);
+}
+
+.ah-page form input.form-control {
+    height: 54px;
+}
+
+.ah-page form .form-control:focus {
+    color: #FFFFFF;
+    background: transparent;
+    border-color: #FFFFFF;
+    box-shadow: none;
+}
+
+/* ============================================================
+   RESPONSIVE LAYOUT
+   ============================================================ */
+
+/* Tablet product cards */
 
 @media (min-width: 600px) and (max-width: 1149px) {
     .ah-page .product-cards {
@@ -526,16 +1004,12 @@ body { overflow-x: clip; }
         min-height: 300px;
     }
 
-    .ah-page .product-card__data {
-        inset: auto 22px 22px;
-    }
-
     .ah-page .product-card__title {
         font-size: 25px;
     }
 }
 
-/* ---------- Desktop: horizontal expanding cards ---------- */
+/* Desktop expandable product cards */
 
 @media (min-width: 1150px) {
     .ah-page .product-cards {
@@ -546,31 +1020,25 @@ body { overflow-x: clip; }
     }
 
     .ah-page .product-card {
-        flex: 0 0 306px;
+        flex: 0 0 180px;
         width: auto;
         height: 450px;
         min-height: 450px;
         border-radius: 22px;
     }
 
-    .ah-page .product-card--active {
-        flex: 5 1 0;
-    }
-
-    /* Expand the card under the pointer */
+    .ah-page .product-card--active,
     .ah-page .product-card:hover,
     .ah-page .product-card:focus-visible {
         flex: 5 1 0;
     }
 
-    /* Collapse the initially active card when another is hovered */
     .ah-page .product-cards:has(
         .product-card:not(.product-card--active):hover
     ) .product-card--active {
-        flex: 0 0 306px;
+        flex: 0 0 180px;
     }
 
-    /* Hide text on collapsed cards */
     .ah-page .product-card__data {
         inset: auto 22px 24px;
         gap: 14px;
@@ -579,18 +1047,13 @@ body { overflow-x: clip; }
         pointer-events: none;
     }
 
-    .ah-page .product-card--active .product-card__data {
-        opacity: 1;
-        transform: translateY(0);
-    }
-
+    .ah-page .product-card--active .product-card__data,
     .ah-page .product-card:hover .product-card__data,
     .ah-page .product-card:focus-visible .product-card__data {
         opacity: 1;
         transform: translateY(0);
     }
 
-    /* When another card is hovered, hide the old active card's text */
     .ah-page .product-cards:has(
         .product-card:not(.product-card--active):hover
     ) .product-card--active .product-card__data {
@@ -607,7 +1070,6 @@ body { overflow-x: clip; }
 
     .ah-page .product-card__title {
         font-size: clamp(22px, 2vw, 30px);
-        white-space: normal;
     }
 
     .ah-page .product-card__description {
@@ -615,9 +1077,50 @@ body { overflow-x: clip; }
     }
 }
 
-/* ---------- Smaller phones ---------- */
+/* Business cards: two columns on tablet */
 
-@media (max-width: 599px) {
+@media (min-width: 768px) and (max-width: 1199px) {
+    .ah-page #business .business-zigzag-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+    }
+
+    .ah-page #business .business-item-down {
+        padding-top: 35px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+    .ah-page section {
+        padding: 65px 0;
+    }
+
+    .ah-page .hero-section {
+        min-height: 82vh;
+        padding-top: 100px;
+    }
+
+    .ah-page #business.business-zigzag {
+        padding: 65px 0;
+    }
+
+    .ah-page #business .business-zigzag-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 26px;
+        max-width: 520px;
+        margin: 0 auto;
+    }
+
+    .ah-page #business .business-item-down {
+        padding-top: 0;
+    }
+
+    .ah-page #business .business-card-image {
+        height: 230px;
+    }
+
     .ah-page .ah-products-section {
         padding: 65px 0;
     }
@@ -666,326 +1169,130 @@ body { overflow-x: clip; }
     .ah-page .product-card__link {
         font-size: 10px;
     }
-}
 
-/* ---------- Accessibility ---------- */
+    .ah-page .news-card {
+        flex-basis: 100%;
+    }
 
-@media (prefers-reduced-motion: reduce) {
-    .ah-page .product-card,
-    .ah-page .product-card *,
-    .ah-page .product-card::before {
-        transition: none !important;
+    .ah-page .news-img {
+        height: 200px;
     }
 }
 
+/* About and news tablet refinements */
 
-/* ============================================================
-   CLIENTS: seamless infinite slider
-   JS (in home.html) copies the group and sets --ah-shift and
-   --ah-duration, so the loop never has a gap.
-   ============================================================ */
-.ah-page .ah-marquee {
-    width: 100%;
-    overflow: hidden;
-    padding: 10px 0;
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-            mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+@media (min-width: 768px) and (max-width: 991px) {
+    .ah-page .about-copy h3 {
+        font-size: 27px;
+    }
+
+    .ah-page .news-card {
+        flex-basis: calc((100% - 24px) / 2);
+    }
 }
 
-.ah-page .ah-marquee-track {
-    display: flex;
-    flex-wrap: nowrap;
-    width: max-content;
-    animation: ahMarquee var(--ah-duration, 30s) linear infinite;
-    will-change: transform;
-}
-
-.ah-page .ah-marquee-group {
-    display: flex;
-    flex: 0 0 auto;
-    flex-wrap: nowrap;
-}
-
-.ah-page .ah-logo {
-    flex: 0 0 150px;
-    width: 150px;
-    height: 110px;
-    margin-right: 55px;      /* spacing is inside the group, so one group = exact loop distance */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.ah-page .ah-logo img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    opacity: 0.85;
-    transition: transform 0.35s ease, opacity 0.35s ease;
-}
-.ah-page .ah-logo:hover img { opacity: 1; transform: scale(1.12); }
-
-
-
-
-/* ============================================================
-   CLIENTS SECTION — BACKGROUND IMAGE OVERLAY
-   ============================================================ */
-
-.ah-page #clients {
-    position: relative;
-    isolation: isolate;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-    overflow: hidden;
-}
-
-/* Dark blue overlay over the background image */
-.ah-page #clients > .overlay {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(20, 40, 55, 0.78);
-    z-index: -1;
-    pointer-events: none;
-}
-
-/* Keep the client content above the overlay */
-.ah-page #clients > .container,
-.ah-page #clients > .ah-marquee {
-    position: relative;
-    z-index: 1;
-}
-
-/* White text for contrast */
-.ah-page #clients h1 {
-    color: #FFFFFF;
-}
-
-.ah-page #clients p {
-    color: rgba(255, 255, 255, 0.9);
-}
-
-.ah-page #clients .divider {
-    background: #FFFFFF;
-}
-
-
-
-
-
-@keyframes ahMarquee {
-    from { transform: translateX(0); }
-    to   { transform: translateX(var(--ah-shift, -50%)); }
-}
-
-/* The slider is a core part of the page, so it keeps running even when
-   a global "reduce motion" rule from home.css is active. */
-.ah-page .ah-marquee-track {
-    animation-duration: var(--ah-duration, 30s) !important;
-    animation-iteration-count: infinite !important;
-}
+/* Small phones */
 
 @media (max-width: 576px) {
-    .ah-page .ah-logo { flex-basis: 110px; width: 110px; height: 80px; margin-right: 30px; }
+    .ah-page .ah-logo {
+        flex-basis: 110px;
+        width: 110px;
+        height: 80px;
+        margin-right: 30px;
+    }
+
+    .ah-page .news-card {
+        flex-basis: 100%;
+    }
+}
+
+@media (max-width: 380px) {
+    .ah-page #business .business-card-content {
+        padding-right: 17px;
+        padding-left: 17px;
+    }
+
+    .ah-page #business .business-card-content h5 {
+        font-size: 17px;
+    }
+
+    .ah-page .product-card__data {
+        inset: auto 12px 14px;
+    }
+}
+
+/* Fixed backgrounds can be uncomfortable on smaller devices */
+
+@media (max-width: 991px) {
+    .ah-page .bg-cover {
+        background-attachment: scroll;
+    }
 }
 
 /* ============================================================
-   NEWS SLIDESHOW
-   3 cards on desktop, 2 on tablet, 1 on phone.
-   Uses native scroll-snap, so touch swiping works too.
+   SCROLL REVEAL
+   Works with the IntersectionObserver script in home.html
    ============================================================ */
-.ah-page .news-track {
-    display: flex;
-    gap: 24px;
-    padding: 12px 4px 18px;          /* room for the hover lift and shadow */
-    overflow-x: auto;
-    overflow-y: hidden;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;           /* hide scrollbar (Firefox) */
-    -webkit-overflow-scrolling: touch;
-}
-.ah-page .news-track::-webkit-scrollbar { display: none; }
 
-.ah-page .news-card {
-    flex: 0 0 calc((100% - 48px) / 3);
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    scroll-snap-align: start;
-    overflow: hidden;
-    border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    background: rgba(31, 41, 51, 0.28);
-    color: var(--white);
-    font-weight: 400;
-    text-align: left;
-    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
-}
-.ah-page .news-card:hover {
-    color: var(--white);
-    transform: translateY(-6px);
-    border-color: rgba(255, 255, 255, 0.55);
-    box-shadow: 0 16px 30px rgba(0, 0, 0, 0.28);
-}
-.ah-page .news-card:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
-
-.ah-page .news-img {
-    height: 220px;
-    overflow: hidden;
-    background: var(--ah-gray);
-}
-.ah-page .news-img img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    user-select: none;
-    transition: transform 0.6s ease;
-}
-.ah-page .news-card:hover .news-img img { transform: scale(1.06); }
-
-/* shown when a news item has no image */
-.ah-page .news-img.is-empty {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--white);
-    font-weight: 700;
-    letter-spacing: 4px;
-}
-
-.ah-page .news-body {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    padding: 22px;
-}
-.ah-page .news-body h5 {
-    margin: 0 0 10px;
-    color: var(--white);
-    font-size: 19px;
-    line-height: 1.4;
-    overflow-wrap: anywhere;
-}
-.ah-page .news-body p {
-    margin: 0 0 16px;
-    font-size: 14px;
-    line-height: 1.75;
-    overflow-wrap: anywhere;
-}
-.ah-page .news-more {
-    margin-top: auto;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--white);
-}
-.ah-page .news-more span {
-    display: inline-block;
-    transition: transform 0.3s ease;
-}
-.ah-page .news-card:hover .news-more span { transform: translateX(5px); }
-
-/* Previous / Next buttons */
-.ah-page .news-controls {
-    display: flex;
-    justify-content: center;
-    gap: 16px;
-    margin-top: 14px;
-}
-.ah-page .news-arrow {
-    width: 48px;
-    height: 48px;
-    border: 2px solid var(--white);
-    border-radius: 50%;
-    background: transparent;
-    color: var(--white);
-    font-size: 22px;
-    line-height: 1;
-    cursor: pointer;
-    transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
-}
-.ah-page .news-arrow:hover {
-    background: var(--white);
-    color: var(--primary-color);
-    transform: scale(1.08);
-}
-.ah-page .news-arrow:active { transform: scale(0.94); }
-.ah-page .news-arrow:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
-
-/* Tablet: 2 cards */
-@media (max-width: 991px) {
-    .ah-page .news-card { flex-basis: calc((100% - 24px) / 2); }
-}
-
-/* Phone: 1 card */
-@media (max-width: 576px) {
-    .ah-page .news-card { flex-basis: 100%; }
-    .ah-page .news-img { height: 200px; }
-}
-
-/* ---------- Contact form ---------- */
-.ah-page form .form-control {
-    border-radius: 0;
-    background: transparent;
-    color: var(--white);
-    border-color: rgba(255, 255, 255, 0.5);
-    transition: border-color 0.3s ease;
-}
-.ah-page form .form-control::placeholder { color: var(--white); }
-.ah-page form input.form-control { height: 54px; }
-.ah-page form .form-control:focus {
-    color: var(--white);
-    background: transparent;
-    border-color: var(--white);
-    box-shadow: none;
-}
-
-/* fixed backgrounds do not work well on phones */
-@media (max-width: 991px) {
-    .ah-page .bg-cover { background-attachment: scroll; }
-}
-
-
-/* ============================================================
-   SCROLL REVEAL (replaces AOS)
-   Elements with data-aos="..." fade/slide/zoom in when they enter
-   the screen.
-   - Entering from the BOTTOM (scrolling down): normal effect.
-   - Entering from the TOP    (scrolling up):   the opposite effect.
-   The script in home.html sets data-from="top" on elements that
-   left the screen through the top edge, and adds .is-in when an
-   element is visible. The "ah-reveal-on" class on <html> is added
-   in <head>, so nothing flashes, and removed if the script fails.
-   ============================================================ */
 html.ah-reveal-on [data-aos] {
-    --ah-from:     translate3d(0, 60px, 0);
+    --ah-from: translate3d(0, 60px, 0);
     --ah-from-top: translate3d(0, -60px, 0);
     opacity: 0;
     transform: var(--ah-from);
-    transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-    transition-delay: 0ms;               /* hides instantly while off-screen */
+    transition: opacity .8s ease-out,
+                transform .8s cubic-bezier(.22, 1, .36, 1);
+    transition-delay: 0ms;
     will-change: opacity, transform;
 }
 
-html.ah-reveal-on [data-aos="fade-up"]    { --ah-from: translate3d(0, 60px, 0);  --ah-from-top: translate3d(0, -60px, 0); }
-html.ah-reveal-on [data-aos="fade-down"]  { --ah-from: translate3d(0, -60px, 0); --ah-from-top: translate3d(0, 60px, 0); }
-html.ah-reveal-on [data-aos="fade-left"]  { --ah-from: translate3d(60px, 0, 0);  --ah-from-top: translate3d(-60px, 0, 0); }
-html.ah-reveal-on [data-aos="fade-right"] { --ah-from: translate3d(-60px, 0, 0); --ah-from-top: translate3d(60px, 0, 0); }
-html.ah-reveal-on [data-aos="zoom-in"]    { --ah-from: scale(0.7);               --ah-from-top: scale(1.25); }
+html.ah-reveal-on [data-aos="fade-up"] {
+    --ah-from: translate3d(0, 60px, 0);
+    --ah-from-top: translate3d(0, -60px, 0);
+}
 
-/* element left through the top edge: next time it appears while scrolling up */
-html.ah-reveal-on [data-aos][data-from="top"] { --ah-from: var(--ah-from-top); }
+html.ah-reveal-on [data-aos="fade-down"] {
+    --ah-from: translate3d(0, -60px, 0);
+    --ah-from-top: translate3d(0, 60px, 0);
+}
 
-/* visible */
+html.ah-reveal-on [data-aos="fade-left"] {
+    --ah-from: translate3d(60px, 0, 0);
+    --ah-from-top: translate3d(-60px, 0, 0);
+}
+
+html.ah-reveal-on [data-aos="fade-right"] {
+    --ah-from: translate3d(-60px, 0, 0);
+    --ah-from-top: translate3d(60px, 0, 0);
+}
+
+html.ah-reveal-on [data-aos="zoom-in"] {
+    --ah-from: scale(.7);
+    --ah-from-top: scale(1.25);
+}
+
+html.ah-reveal-on [data-aos][data-from="top"] {
+    --ah-from: var(--ah-from-top);
+}
+
 html.ah-reveal-on [data-aos].is-in {
     opacity: 1;
     transform: none;
     transition-delay: var(--ah-delay, 0ms);
 }
 
+/* Accessibility */
+
 @media (prefers-reduced-motion: reduce) {
-    html.ah-reveal-on [data-aos] { opacity: 1; transform: none; transition: none; }
+    html.ah-reveal-on [data-aos] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .ah-page .product-card,
+    .ah-page .product-card *,
+    .ah-page .business-card,
+    .ah-page .business-card * {
+        transition: none !important;
+    }
 }
