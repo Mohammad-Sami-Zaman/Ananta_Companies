@@ -1,24 +1,90 @@
 
 {% load static %}
 
-<!-- =====================================================
-     ANANTA Companies — GLOBAL FOOTER
-====================================================== -->
-
 <footer class="ananta-footer" id="site-footer">
 
-    <div class="ananta-footer-main">
-        <div class="ananta-footer-container">
+    <!-- FLOATING CONTACT STRIP -->
+<div class="ananta-footer-contact-strip">
+    <div class="ananta-footer-contact-inner">
 
-            <!-- COMPANY BRAND -->
+        <div class="ananta-footer-contact-details">
+            <span class="ananta-footer-contact-label">
+                LET'S CONNECT
+            </span>
+
+            <h3>Partner with Ananta for Excellence</h3>
+
+            <p>
+                Connect with Ananta to discuss your apparel manufacturing needs.
+            </p>
+        </div>
+
+        <a href="{% url 'contact' %}" class="ananta-footer-contact-link">
+            Contact Us
+            <span aria-hidden="true">→</span>
+        </a>
+
+    </div>
+</div>
+
+    <!-- =====================================================
+         MAIN FOOTER
+         ===================================================== -->
+    <div class="ananta-footer-main">
+
+    <div class="ananta-footer-container">
+
+        <!-- MAIN FOOTER CONTACT INFORMATION -->
+        <div class="ananta-footer-contact-info">
+
+            <div class="ananta-footer-contact-item">
+                <span class="ananta-footer-contact-icon" aria-hidden="true">@</span>
+
+                <div>
+                    <small>GENERAL INQUIRIES</small>
+                    <a href="mailto:info@ananta.com.bd">
+                        info@ananta.com.bd
+                    </a>
+                </div>
+            </div>
+
+            <div class="ananta-footer-contact-item">
+                <span class="ananta-footer-contact-icon" aria-hidden="true">↗</span>
+
+                <div>
+                    <small>VISIT OUR WEBSITE</small>
+                    <a href="https://www.ananta.com.bd/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        www.ananta.com.bd
+                    </a>
+                </div>
+            </div>
+
+            <a href="#site-footer"
+               class="ananta-footer-top"
+               onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+                Back to top <span aria-hidden="true">↑</span>
+            </a>
+
+        </div>
+
+        <div class="ananta-footer-container ananta-footer-grid">
+
+            <!-- BRAND -->
             <div class="ananta-footer-brand">
 
-                <a href="/" class="ananta-footer-logo" aria-label="Ananta Companies Home">
+                <a href="/"
+                   class="ananta-footer-logo"
+                   aria-label="Ananta Companies Home">
+
                     <span class="ananta-footer-logo-mark">A</span>
+
                     <span class="ananta-footer-logo-text">
                         <strong>ANANTA</strong>
                         <small>COMPANIES</small>
                     </span>
+
                 </a>
 
                 <p class="ananta-footer-description">
@@ -30,24 +96,23 @@
 
                 <a href="{% url 'contact' %}" class="ananta-footer-cta">
                     Connect with us
-                    <span aria-hidden="true">&rarr;</span>
+                    <span aria-hidden="true">→</span>
                 </a>
 
-                <a
-                    href="https://www.facebook.com/AnantaCompaniesOfCompanies"
-                    class="ananta-footer-social"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Ananta Companies on Facebook"
-                >
+                <a href="https://www.facebook.com/AnantaGroupOfCompanies"
+                   class="ananta-footer-social"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
                     <span aria-hidden="true">f</span>
                     Follow us on Facebook
+
                 </a>
 
             </div>
 
 
-            <!-- QUICK LINKS -->
+            <!-- EXPLORE ANANTA -->
             <div class="ananta-footer-column">
 
                 <h3>Explore Ananta</h3>
@@ -158,42 +223,6 @@
         </div>
     </div>
 
-
-    <!-- FOOTER CONTACT STRIP -->
-    <div class="ananta-footer-contact-strip">
-
-        <div class="ananta-footer-container">
-
-            <div class="ananta-footer-contact-item">
-                <span class="ananta-footer-contact-icon" aria-hidden="true">@</span>
-                <div>
-                    <small>GENERAL INQUIRIES</small>
-                    <a href="mailto:info@ananta.com.bd">
-                        info@ananta.com.bd
-                    </a>
-                </div>
-            </div>
-
-            <div class="ananta-footer-contact-item">
-                <span class="ananta-footer-contact-icon" aria-hidden="true">↗</span>
-                <div>
-                    <small>VISIT OUR WEBSITE</small>
-                    <a href="https://www.ananta.com.bd/"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        www.ananta.com.bd
-                    </a>
-                </div>
-            </div>
-
-            <a href="#site-footer" class="ananta-footer-top"
-               onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
-                Back to top <span aria-hidden="true">↑</span>
-            </a>
-
-        </div>
-
-    </div>
 
 
 </footer>

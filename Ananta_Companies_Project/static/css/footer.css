@@ -1,24 +1,28 @@
 
 /* =========================================================
-   ANANTA GROUP — GLOBAL FOOTER
-   File: Ananta_app/static/css/footer.css
-   Brand colors: #3B7092, #F3F7FA, #1F2933
-   Solid backgrounds only — no gradients
-========================================================= */
+   ANANTA COMPANIES — RESPONSIVE FOOTER
+   Primary: #3B7092
+   Light:   #F3F7FA
+   Dark:    #1F2933
+
+   Supports:
+   Desktop | Laptop | Tablet | Mobile
+   ========================================================= */
+
+
+/* =========================================================
+   1. FOOTER BASE
+   ========================================================= */
 
 .ananta-footer {
-    --footer-blue: #3B7092;
-    --footer-light-blue: #8CB7D0;
-    --footer-dark: #1F2933;
-    --footer-text: #DCE6EC;
-    --footer-border: #3B7092;
-
     position: relative;
+    z-index: 2;
     width: 100%;
-    background: var(--footer-dark);
+    margin: 0;
+    background: #1F2933;
     color: #FFFFFF;
     font-family: inherit;
-    line-height: 1.7;
+    overflow: visible;
 }
 
 .ananta-footer *,
@@ -33,34 +37,247 @@
 }
 
 .ananta-footer-container {
-    width: min(1320px, 92%);
-    margin: 0 auto;
+    width: min(1380px, 94%);
+    margin-right: auto;
+    margin-left: auto;
 }
 
+
 /* =========================================================
-   MAIN FOOTER
-========================================================= */
+   2. FLOATING CONTACT STRIP
+   ========================================================= */
+
+.ananta-footer-contact-strip {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 20;
+
+    width: min(900px, 90%);
+    background: #3B7092;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    box-shadow: 0 12px 30px rgba(31, 41, 51, 0.2);
+}
+
+.ananta-footer-contact-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 24px 30px;
+}
+
+.ananta-footer-contact-details {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.ananta-footer-contact-label {
+    display: block;
+    margin-bottom: 7px;
+
+    color: #DCEAF2;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+}
+
+.ananta-footer-contact-details h3 {
+    margin: 0 0 6px;
+    color: #FFFFFF;
+    font-size: 22px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.ananta-footer-contact-details p {
+    margin: 0;
+    color: #F3F7FA;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.ananta-footer-contact-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex: 0 0 auto;
+
+    padding: 13px 20px;
+    background: #FFFFFF;
+    border: 1px solid #FFFFFF;
+    border-radius: 4px;
+
+    color: #3B7092 !important;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease;
+}
+
+.ananta-footer-contact-link:hover {
+    background: #1F2933;
+    border-color: #1F2933;
+    color: #FFFFFF !important;
+}
+
+.ananta-footer-contact-link span {
+    font-size: 18px;
+    line-height: 1;
+}
+
+
+/* =========================================================
+   3. MAIN FOOTER AREA
+   ========================================================= */
 
 .ananta-footer-main {
-    padding: 76px 0 65px;
+    position: relative;
+    padding: 100px 0 55px;
     background: #1F2933;
 }
 
-.ananta-footer-main .ananta-footer-container {
-    display: grid;
-    grid-template-columns: 1.25fr 0.8fr 1.25fr 1fr;
-    gap: 42px;
-    align-items: start;
-}
 
 /* =========================================================
-   BRAND
-========================================================= */
+   4. MAIN FOOTER CONTACT INFORMATION
+   General inquiries | Website | Back to top
+   ========================================================= */
+
+.ananta-footer-contact-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+
+    padding: 0 0 30px;
+    margin-bottom: 38px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.ananta-footer-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    flex: 1 1 220px;
+    min-width: 0;
+}
+
+.ananta-footer-contact-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 40px;
+
+    width: 40px;
+    height: 40px;
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 4px;
+
+    color: #FFFFFF;
+    font-size: 19px;
+}
+
+.ananta-footer-contact-item > div {
+    min-width: 0;
+}
+
+.ananta-footer-contact-item small {
+    display: block;
+    margin-bottom: 7px;
+
+    color: #B9CEDB;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    line-height: 1.5;
+}
+
+.ananta-footer-contact-item a {
+    display: inline-block;
+    max-width: 100%;
+
+    color: #FFFFFF;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+
+    transition: color 0.25s ease;
+}
+
+.ananta-footer-contact-item a:hover {
+    color: #B9CEDB;
+}
+
+.ananta-footer-top {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex: 0 0 auto;
+
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: color 0.25s ease;
+}
+
+.ananta-footer-top span {
+    font-size: 19px;
+    line-height: 1;
+}
+
+.ananta-footer-top:hover {
+    color: #B9CEDB;
+}
+
+
+/* =========================================================
+   5. FOUR-COLUMN FOOTER GRID
+   Brand | Explore | Bangladesh Offices | USA Office
+
+   Wider container and smaller gaps help long text wrap less.
+   ========================================================= */
+
+.ananta-footer-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.35fr)
+        minmax(0, 0.85fr)
+        minmax(0, 1.35fr)
+        minmax(0, 1.1fr);
+
+    align-items: start;
+    column-gap: 24px;
+    row-gap: 38px;
+}
+
+.ananta-footer-brand,
+.ananta-footer-column {
+    min-width: 0;
+}
+
+
+/* =========================================================
+   6. BRAND AND LOGO
+   ========================================================= */
 
 .ananta-footer-logo {
     display: inline-flex;
     align-items: center;
-    gap: 13px;
+    gap: 12px;
+    max-width: 100%;
     margin-bottom: 23px;
 }
 
@@ -68,158 +285,200 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 52px;
-    height: 52px;
-    flex-shrink: 0;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    border-radius: 5px;
+    flex: 0 0 48px;
+
+    width: 48px;
+    height: 48px;
+
     background: #3B7092;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+
     color: #FFFFFF;
-    font-size: 28px;
+    font-family: Georgia, serif;
+    font-size: 30px;
     font-weight: 700;
-    letter-spacing: 0;
 }
 
 .ananta-footer-logo-text {
     display: flex;
     flex-direction: column;
-    line-height: 1.25;
+    min-width: 0;
+    gap: 3px;
 }
 
 .ananta-footer-logo-text strong {
-    font-size: 23px;
-    font-weight: 700;
+    color: #FFFFFF;
+    font-size: 22px;
+    font-weight: 800;
     letter-spacing: 2px;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
 }
 
 .ananta-footer-logo-text small {
-    margin-top: 5px;
-    color: #8CB7D0;
-    font-size: 9px;
-    font-weight: 600;
-    letter-spacing: 1.5px;
+    color: #A9C9DE;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
 }
 
 .ananta-footer-description {
-    max-width: 330px;
-    margin: 0 0 23px;
-    color: #DCE6EC;
-    font-size: 14px;
+    margin: 0 0 22px;
+
+    color: #C3CDD5;
+    font-size: 13px;
     line-height: 1.9;
+    overflow-wrap: anywhere;
 }
 
-/* FOOTER CTA */
+
+/* =========================================================
+   7. CONNECT WITH US LINK
+   ========================================================= */
 
 .ananta-footer-cta {
     display: inline-flex;
     align-items: center;
-    gap: 14px;
-    padding: 11px 17px;
-    border: 1px solid #3B7092;
-    border-radius: 3px;
+    gap: 10px;
+    max-width: 100%;
+
+    margin-bottom: 24px;
+    padding-bottom: 7px;
+
+    border-bottom: 1px solid #3B7092;
+
     color: #FFFFFF;
     font-size: 13px;
-    font-weight: 600;
-    transition:
-        background 0.25s ease,
-        border-color 0.25s ease,
-        transform 0.25s ease;
-}
+    font-weight: 700;
 
-.ananta-footer-cta span {
-    color: #8CB7D0;
-    font-size: 19px;
-    transition: transform 0.25s ease;
+    transition: color 0.25s ease;
 }
 
 .ananta-footer-cta:hover {
-    background: #3B7092;
-    border-color: #3B7092;
+    color: #A9C9DE;
 }
 
-.ananta-footer-cta:hover span {
-    transform: translateX(4px);
+.ananta-footer-cta span {
+    color: #A9C9DE;
+    font-size: 18px;
 }
 
-/* SOCIAL LINK */
+
+/* =========================================================
+   8. FACEBOOK / SOCIAL LINK
+   ========================================================= */
 
 .ananta-footer-social {
     display: flex;
     align-items: center;
     gap: 10px;
-    margin-top: 23px;
-    color: #DCE6EC !important;
-    font-size: 13px;
+    width: fit-content;
+    max-width: 100%;
+
+    color: #C3CDD5;
+    font-size: 12px;
+
     transition: color 0.25s ease;
 }
 
-.ananta-footer-social > span {
+.ananta-footer-social:hover {
+    color: #FFFFFF;
+}
+
+.ananta-footer-social span {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 29px;
-    height: 29px;
-    border-radius: 3px;
+    flex: 0 0 27px;
+
+    width: 27px;
+    height: 27px;
+
     background: #3B7092;
+    border-radius: 50%;
+
     color: #FFFFFF;
-    font-size: 19px;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
     font-weight: 700;
 }
 
-.ananta-footer-social:hover {
-    color: #FFFFFF !important;
-}
 
 /* =========================================================
-   FOOTER COLUMNS
-========================================================= */
+   9. FOOTER COLUMN HEADINGS
+   ========================================================= */
 
 .ananta-footer-column h3 {
-    margin: 5px 0 12px;
+    margin: 0 0 13px;
+
     color: #FFFFFF;
-    font-size: 16px;
-    font-weight: 600;
+    font-size: 15px;
+    font-weight: 700;
     line-height: 1.5;
+    overflow-wrap: anywhere;
 }
 
 .ananta-footer-heading-line {
     display: block;
-    width: 43px;
+
+    width: 38px;
     height: 3px;
-    margin-bottom: 24px;
-    border-radius: 2px;
+    margin-bottom: 23px;
+
     background: #3B7092;
 }
 
+
+/* =========================================================
+   10. FOOTER COLUMN LINKS
+   ========================================================= */
+
 .ananta-footer-column ul {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
 .ananta-footer-column ul li {
-    margin-bottom: 12px;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
 }
 
 .ananta-footer-column ul a {
-    color: #DCE6EC;
+    display: inline-block;
+    max-width: 100%;
+
+    color: #C3CDD5;
     font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+
     transition:
-        color 0.2s ease,
-        padding-left 0.2s ease;
+        color 0.25s ease,
+        transform 0.25s ease;
 }
 
 .ananta-footer-column ul a:hover {
-    padding-left: 4px;
-    color: #8CB7D0;
+    color: #FFFFFF;
+    transform: translateX(3px);
 }
 
+
 /* =========================================================
-   OFFICE INFORMATION
-========================================================= */
+   11. OFFICE DETAILS
+   ========================================================= */
 
 .ananta-footer-office {
-    margin-bottom: 28px;
+    min-width: 0;
+    margin-bottom: 27px;
 }
 
 .ananta-footer-office:last-child {
@@ -228,23 +487,30 @@
 
 .ananta-footer-office-label {
     display: block;
-    margin-bottom: 9px;
-    color: #8CB7D0;
+    margin-bottom: 12px;
+
+    color: #A9C9DE;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 1.2px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
 }
 
 .ananta-footer-office h4 {
-    margin: 0 0 8px;
+    margin: 0 0 10px;
+
     color: #FFFFFF;
-    font-size: 15px;
-    font-weight: 600;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
 }
 
 .ananta-footer-office p {
-    margin: 0 0 10px;
-    color: #DCE6EC;
+    margin: 0 0 11px;
+
+    color: #C3CDD5;
     font-size: 12px;
     line-height: 1.9;
     overflow-wrap: anywhere;
@@ -254,235 +520,395 @@
     display: block;
     width: fit-content;
     max-width: 100%;
-    margin-top: 7px;
-    color: #DCE6EC;
+    margin-top: 8px;
+
+    color: #C3CDD5;
     font-size: 12px;
+    line-height: 1.8;
     overflow-wrap: anywhere;
-    transition: color 0.2s ease;
+    word-break: normal;
+
+    transition: color 0.25s ease;
 }
 
 .ananta-footer-office a:hover {
-    color: #8CB7D0;
-    text-decoration: underline;
-    text-decoration-color: #8CB7D0;
-    text-underline-offset: 4px;
+    color: #FFFFFF;
 }
 
 .ananta-footer-office .ananta-footer-person {
     margin-bottom: 10px;
+
     color: #FFFFFF;
-    font-size: 12px;
+    font-weight: 600;
 }
 
 .ananta-footer-person span {
-    color: #DCE6EC;
+    color: #A9C9DE;
+    font-weight: 400;
 }
 
 .ananta-footer-office .ananta-footer-fax {
-    margin: 10px 0;
+    margin: 8px 0;
 }
+
 
 /* =========================================================
-   CONTACT STRIP
-========================================================= */
-
-.ananta-footer-contact-strip {
-    border-top: 1px solid rgba(220, 230, 236, 0.18);
-    border-bottom: 1px solid rgba(220, 230, 236, 0.18);
-    background: #3B7092;
-}
-
-.ananta-footer-contact-strip .ananta-footer-container {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 28px;
-    padding-top: 23px;
-    padding-bottom: 23px;
-}
-
-.ananta-footer-contact-item {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    min-width: 0;
-}
-
-.ananta-footer-contact-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 39px;
-    height: 39px;
-    flex-shrink: 0;
-    border: 1px solid rgba(255, 255, 255, 0.45);
-    border-radius: 4px;
-    color: #FFFFFF;
-    font-size: 19px;
-}
-
-.ananta-footer-contact-item div {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-}
-
-.ananta-footer-contact-item small {
-    margin-bottom: 3px;
-    color: #F3F7FA;
-    font-size: 9px;
-    font-weight: 600;
-    letter-spacing: 1px;
-}
-
-.ananta-footer-contact-item a {
-    color: #FFFFFF;
-    font-size: 13px;
-    overflow-wrap: anywhere;
-    transition: color 0.2s ease;
-}
-
-.ananta-footer-contact-item a:hover {
-    color: #DCE6EC;
-}
-
-/* BACK TO TOP */
-
-.ananta-footer-top {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    flex-shrink: 0;
-    color: #FFFFFF;
-    font-size: 12px;
-    transition: color 0.2s ease;
-}
-
-.ananta-footer-top span {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    border: 1px solid rgba(255, 255, 255, 0.45);
-    border-radius: 3px;
-    color: #FFFFFF;
-    font-size: 18px;
-    transition:
-        background 0.2s ease,
-        color 0.2s ease;
-}
-
-.ananta-footer-top:hover {
-    color: #DCE6EC;
-}
-
-.ananta-footer-top:hover span {
-    background: #FFFFFF;
-    color: #3B7092;
-}
-
-/* =========================================================
-   COPYRIGHT
-========================================================= */
+   12. COPYRIGHT BAR
+   ========================================================= */
 
 .ananta-footer-bottom {
-    padding: 19px 0;
-    background: #1F2933;
+    padding: 20px 0;
+
+    background: #18212A;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.ananta-footer-bottom .ananta-footer-container {
+.ananta-footer-bottom-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 15px;
+    gap: 20px;
 }
 
 .ananta-footer-bottom p {
     margin: 0;
-    color: #DCE6EC;
+
+    color: #AEBBC5;
     font-size: 11px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
 }
 
-.ananta-footer-bottom .ananta-footer-tagline {
-    color: #8CB7D0;
-    letter-spacing: 0.5px;
+.ananta-footer-tagline {
+    text-align: right;
 }
+
 
 /* =========================================================
-   TABLETS
-========================================================= */
+   13. LARGE LAPTOPS AND SMALL DESKTOPS
+   ========================================================= */
 
-@media (max-width: 1100px) {
-    .ananta-footer-main .ananta-footer-container {
+@media (max-width: 1200px) {
+    .ananta-footer-container {
+        width: 94%;
+    }
+
+    .ananta-footer-grid {
+        grid-template-columns:
+            minmax(0, 1.15fr)
+            minmax(0, 0.8fr)
+            minmax(0, 1.25fr)
+            minmax(0, 1fr);
+
+        column-gap: 20px;
+    }
+
+    .ananta-footer-logo-text strong {
+        font-size: 20px;
+    }
+
+    .ananta-footer-logo-text small {
+        letter-spacing: 2px;
+    }
+}
+
+
+/* =========================================================
+   14. TABLETS AND NARROW LAPTOPS
+   ========================================================= */
+
+@media (max-width: 1000px) {
+    .ananta-footer-main {
+        padding-top: 100px;
+        padding-bottom: 45px;
+    }
+
+    .ananta-footer-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: 50px;
-        row-gap: 45px;
+        column-gap: 40px;
+        row-gap: 42px;
     }
 
-    .ananta-footer-description {
-        max-width: 390px;
+    .ananta-footer-contact-info {
+        justify-content: flex-start;
+        gap: 24px;
+    }
+
+    .ananta-footer-contact-item {
+        flex: 1 1 240px;
+    }
+
+    .ananta-footer-top {
+        margin-right: auto;
     }
 }
 
+
 /* =========================================================
-   SMALL TABLETS AND MOBILE
-========================================================= */
+   15. TABLETS AND LARGE PHONES
+   ========================================================= */
+
+@media (max-width: 768px) {
+    .ananta-footer-container {
+        width: 92%;
+    }
+
+    .ananta-footer-contact-strip {
+        width: 92%;
+    }
+
+    .ananta-footer-contact-inner {
+        gap: 18px;
+        padding: 22px 24px;
+    }
+
+    .ananta-footer-contact-details h3 {
+        font-size: 20px;
+    }
+
+    .ananta-footer-contact-info {
+        gap: 24px 20px;
+        padding-bottom: 27px;
+        margin-bottom: 32px;
+    }
+
+    .ananta-footer-contact-item {
+        flex: 1 1 220px;
+    }
+
+    .ananta-footer-grid {
+        column-gap: 28px;
+        row-gap: 38px;
+    }
+
+    .ananta-footer-bottom-inner {
+        align-items: flex-start;
+    }
+}
+
+
+/* =========================================================
+   16. MOBILE PHONES
+   ========================================================= */
 
 @media (max-width: 650px) {
-    .ananta-footer-main {
-        padding: 48px 0 38px;
-    }
-
     .ananta-footer-container {
         width: 90%;
     }
 
-    .ananta-footer-main .ananta-footer-container {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 35px;
+    /* Floating strip */
+
+    .ananta-footer-contact-strip {
+        width: 90%;
+        border-radius: 5px;
     }
 
-    .ananta-footer-description {
-        max-width: 100%;
+    .ananta-footer-contact-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 20px;
+    }
+
+    .ananta-footer-contact-details {
+        width: 100%;
+    }
+
+    .ananta-footer-contact-details h3 {
+        font-size: 19px;
+        line-height: 1.45;
+    }
+
+    .ananta-footer-contact-details p {
+        font-size: 12px;
+    }
+
+    .ananta-footer-contact-link {
+        align-self: flex-start;
+        padding: 12px 17px;
+    }
+
+    /* Main footer */
+
+    .ananta-footer-main {
+        padding-top: 175px;
+        padding-bottom: 40px;
+    }
+
+    /* Contact information */
+
+    .ananta-footer-contact-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+
+        padding-bottom: 27px;
+        margin-bottom: 32px;
+    }
+
+    .ananta-footer-contact-item {
+        width: 100%;
+        flex: none;
+    }
+
+    .ananta-footer-top {
+        align-self: flex-start;
+        margin: 0;
+    }
+
+    /* Four columns become one column */
+
+    .ananta-footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 35px;
     }
 
     .ananta-footer-column h3 {
         font-size: 16px;
     }
 
-    .ananta-footer-heading-line {
-        margin-bottom: 17px;
+    .ananta-footer-description {
+        max-width: 540px;
     }
 
-    .ananta-footer-office {
-        margin-bottom: 24px;
+    /* Copyright */
+
+    .ananta-footer-bottom {
+        padding: 18px 0;
     }
 
-    .ananta-footer-contact-strip .ananta-footer-container {
-        align-items: flex-start;
+    .ananta-footer-bottom-inner {
         flex-direction: column;
-        gap: 22px;
-        padding-top: 24px;
-        padding-bottom: 24px;
+        align-items: flex-start;
+        gap: 8px;
     }
 
-    .ananta-footer-bottom .ananta-footer-container {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 7px;
+    .ananta-footer-tagline {
+        text-align: left;
     }
 }
 
+
 /* =========================================================
-   ACCESSIBILITY
-========================================================= */
+   17. SMALL MOBILE PHONES
+   ========================================================= */
+
+@media (max-width: 420px) {
+    .ananta-footer-contact-inner {
+        padding: 17px;
+        gap: 14px;
+    }
+
+    .ananta-footer-contact-label {
+        font-size: 9px;
+        letter-spacing: 1.3px;
+    }
+
+    .ananta-footer-contact-details h3 {
+        font-size: 17px;
+    }
+
+    .ananta-footer-contact-details p {
+        font-size: 12px;
+        line-height: 1.65;
+    }
+
+    .ananta-footer-main {
+        padding-top: 185px;
+    }
+
+    .ananta-footer-contact-icon {
+        flex-basis: 36px;
+        width: 36px;
+        height: 36px;
+    }
+
+    .ananta-footer-contact-item {
+        gap: 10px;
+    }
+
+    .ananta-footer-contact-item a {
+        font-size: 12px;
+    }
+
+    .ananta-footer-logo {
+        gap: 10px;
+    }
+
+    .ananta-footer-logo-mark {
+        flex-basis: 42px;
+        width: 42px;
+        height: 42px;
+        font-size: 26px;
+    }
+
+    .ananta-footer-logo-text strong {
+        font-size: 18px;
+        letter-spacing: 1.5px;
+    }
+
+    .ananta-footer-logo-text small {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+
+    .ananta-footer-grid {
+        gap: 30px;
+    }
+}
+
+
+/* =========================================================
+   18. VERY SMALL SCREENS
+   ========================================================= */
+
+@media (max-width: 350px) {
+    .ananta-footer-container {
+        width: 92%;
+    }
+
+    .ananta-footer-contact-strip {
+        width: 92%;
+    }
+
+    .ananta-footer-contact-inner {
+        padding: 14px;
+    }
+
+    .ananta-footer-main {
+        padding-top: 195px;
+    }
+
+    .ananta-footer-contact-details h3 {
+        font-size: 16px;
+    }
+
+    .ananta-footer-contact-link {
+        padding: 11px 14px;
+        font-size: 12px;
+    }
+
+    .ananta-footer-logo-text strong {
+        font-size: 16px;
+    }
+
+    .ananta-footer-office p,
+    .ananta-footer-office a {
+        font-size: 12px;
+    }
+}
+
+
+/* =========================================================
+   19. ACCESSIBILITY
+   ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
-    .ananta-footer *,
-    .ananta-footer *::before,
-    .ananta-footer *::after {
-        scroll-behavior: auto !important;
-        transition: none !important;
+    .ananta-footer a {
+        transition: none;
+    }
+
+    .ananta-footer-column ul a:hover {
+        transform: none;
     }
 }

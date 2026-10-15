@@ -26,8 +26,8 @@
     left: 0;
     width: 100%;
     z-index: 9999;
-    background: var(--nav-bg);
-    border-bottom: 1px solid var(--nav-border);
+    background: var(--nav-primary);
+    border-bottom: 1px solid var(--nav-primary);
     box-shadow: 0 2px 12px rgba(31, 41, 51, 0.08);
 }
 
@@ -71,7 +71,7 @@
     gap: 6px;
     padding: 0 14px;
     height: var(--nav-height);
-    color: var(--nav-dark);
+    color: var(--nav-light);
     font-size: 15px;
     font-weight: 600;
     line-height: 1;
@@ -89,7 +89,7 @@
     right: 14px;
     bottom: 20px;
     height: 2px;
-    background: var(--nav-primary);
+    background: var(--nav-dark);
     transform: scaleX(0);
     transform-origin: center;
     transition: transform var(--nav-ease);
@@ -98,7 +98,7 @@
 .home-nav-links > a:hover,
 .home-nav-dropdown:hover > .home-nav-dropdown-link,
 .home-nav-dropdown:focus-within > .home-nav-dropdown-link {
-    color: var(--nav-primary);
+    color: var(--nav-dark);
 }
 
 .home-nav-links > a:hover::after,
