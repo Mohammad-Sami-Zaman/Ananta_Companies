@@ -3190,3 +3190,1319 @@
         opacity: 1 !important;
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ============================================================
+   ANANTA HOME — COMPLETE DECORATIVE SHAPE SYSTEM
+   File: static/css/home.css
+
+   Brand:
+   Primary: #3B7092
+   Light:   #F3F7FA
+   Grey:    #697783
+   Dark:    #1F2933
+
+   Goals:
+   - Keep decorative shapes near section edges
+   - Preserve central text and card readability
+   - Reduce overlapping decorations
+   - Support desktop, tablet, and mobile
+   ============================================================ */
+
+
+/* ============================================================
+   1. SECTION AND DECORATION LAYERS
+   ============================================================ */
+
+.ananta-home .ah-facts,
+.ananta-home .ah-capabilities,
+.ananta-home .ah-about,
+.ananta-home .ah-process,
+.ananta-home .ah-products,
+.ananta-home .ah-clients,
+.ananta-home .ah-news {
+    position: relative;
+    isolation: isolate;
+}
+
+.ananta-home .ah-bg-shapes {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+}
+
+.ananta-home .ah-bg-shapes .ah-shape,
+.ananta-home .ah-bg-shapes .ah-garment {
+    position: absolute;
+    display: none;
+    flex-shrink: 0;
+    pointer-events: none;
+    user-select: none;
+    box-sizing: border-box;
+    transform-origin: center;
+}
+
+/* Keep normal section content above decorations */
+.ananta-home .ah-facts > :not(.ah-bg-shapes),
+.ananta-home .ah-capabilities > :not(.ah-bg-shapes),
+.ananta-home .ah-about > :not(.ah-bg-shapes),
+.ananta-home .ah-process > :not(.ah-bg-shapes),
+.ananta-home .ah-products > :not(.ah-bg-shapes),
+.ananta-home .ah-clients > :not(.ah-bg-shapes),
+.ananta-home .ah-news > :not(.ah-bg-shapes) {
+    position: relative;
+    z-index: 1;
+}
+
+.ananta-home .ah-bg-shapes::before,
+.ananta-home .ah-bg-shapes::after {
+    content: none;
+}
+
+
+/* ============================================================
+   2. TAILORING TOOLS
+   ============================================================ */
+
+/* Measuring tape */
+.ananta-home .ah-measuring {
+    width: 250px;
+    height: 76px;
+    border: 10px solid #3B7092;
+    border-radius: 45px;
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 10px,
+            #1F2933 10px 12px,
+            transparent 12px 20px
+        ),
+        #F3F7FA;
+    box-shadow: 0 5px 0 rgba(31, 41, 51, .12);
+    opacity: .35;
+}
+
+.ananta-home .ah-measuring::before {
+    content: "";
+    position: absolute;
+    right: -20px;
+    top: 15px;
+    width: 34px;
+    height: 34px;
+    border: 8px solid #697783;
+    border-radius: 50%;
+    background: #F3F7FA;
+}
+
+.ananta-home .ah-measuring::after {
+    content: "10 20 30 40 50";
+    position: absolute;
+    left: 12px;
+    top: 20px;
+    color: #1F2933;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+/* Tailor's chalk / fabric marker */
+.ananta-home .ah-marking {
+    width: 58px;
+    height: 100px;
+    border: 3px solid #697783;
+    border-radius: 10px 10px 6px 6px;
+    background: linear-gradient(110deg, #DCE6EC 0%, #FFFFFF 35%, #AABAC5 100%);
+    box-shadow: 7px 7px 0 rgba(59, 112, 146, .18);
+    opacity: .48;
+}
+
+.ananta-home .ah-marking::before {
+    content: "";
+    position: absolute;
+    width: 145px;
+    left: -82px;
+    top: 43px;
+    border-top: 4px dashed #3B7092;
+    transform: rotate(-35deg);
+}
+
+.ananta-home .ah-marking::after {
+    content: "";
+    position: absolute;
+    width: 19px;
+    height: 19px;
+    top: -10px;
+    left: 17px;
+    border-radius: 50% 50% 50% 0;
+    background: #3B7092;
+    transform: rotate(-45deg);
+}
+
+/* Fabric shears */
+.ananta-home .ah-cutting {
+    width: 145px;
+    height: 145px;
+    opacity: .35;
+}
+
+.ananta-home .ah-cutting::before {
+    content: "✂";
+    position: absolute;
+    inset: -14px 0 0 -8px;
+    font-family: Arial, sans-serif;
+    font-size: 140px;
+    line-height: 1;
+    color: #3B7092;
+    text-shadow: 2px 3px 0 rgba(31, 41, 51, .18);
+    transform: rotate(-18deg);
+}
+
+.ananta-home .ah-cutting::after {
+    content: "";
+    position: absolute;
+    left: 42px;
+    top: 84px;
+    width: 95px;
+    height: 5px;
+    border-radius: 5px;
+    background: #697783;
+    transform: rotate(32deg);
+}
+
+/* Stitching detail */
+.ananta-home .ah-stitching {
+    width: 240px;
+    height: 105px;
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 10px,
+            #3B7092 10px 14px,
+            transparent 14px 24px
+        );
+    background-size: 100% 4px;
+    background-repeat: repeat-y;
+    background-position: center;
+    opacity: .20;
+}
+
+.ananta-home .ah-stitching::before {
+    content: "";
+    position: absolute;
+    width: 125px;
+    height: 5px;
+    top: 50px;
+    left: 55px;
+    border-radius: 5px;
+    background: #697783;
+    transform: rotate(-20deg);
+}
+
+.ananta-home .ah-stitching::after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    top: 34px;
+    right: 32px;
+    border: 4px solid #3B7092;
+    border-radius: 50%;
+}
+
+/* Clothes iron */
+.ananta-home .ah-pressing {
+    width: 160px;
+    height: 120px;
+    opacity: .38;
+}
+
+.ananta-home .ah-pressing::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    bottom: 10px;
+    width: 145px;
+    height: 55px;
+    border: 4px solid #1F2933;
+    border-radius: 75% 18% 10% 15%;
+    background: linear-gradient(155deg, #FFFFFF, #DCE6EC 48%, #697783);
+}
+
+.ananta-home .ah-pressing::after {
+    content: "";
+    position: absolute;
+    left: 44px;
+    top: 12px;
+    width: 67px;
+    height: 42px;
+    border: 8px solid #3B7092;
+    border-bottom: 0;
+    border-radius: 35px 35px 0 0;
+}
+
+/* Sewing needle */
+.ananta-home .ah-needle {
+    width: 180px;
+    height: 18px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #DCE6EC, #697783, #DCE6EC);
+    opacity: .30;
+}
+
+.ananta-home .ah-needle::before {
+    content: "";
+    position: absolute;
+    right: -2px;
+    top: 3px;
+    width: 14px;
+    height: 7px;
+    border: 2px solid #697783;
+    border-radius: 50%;
+}
+
+.ananta-home .ah-needle::after {
+    content: "";
+    position: absolute;
+    left: -24px;
+    top: 7px;
+    width: 35px;
+    border-top: 3px solid #3B7092;
+    border-radius: 50%;
+    transform: rotate(35deg);
+}
+
+/* Thread spool */
+.ananta-home .ah-spool {
+    width: 78px;
+    height: 120px;
+    border-left: 12px solid #697783;
+    border-right: 12px solid #697783;
+    background: repeating-linear-gradient(
+        0deg,
+        #3B7092 0 6px,
+        #DCE6EC 6px 9px,
+        #3B7092 9px 15px
+    );
+    opacity: .25;
+}
+
+.ananta-home .ah-spool::before,
+.ananta-home .ah-spool::after {
+    content: "";
+    position: absolute;
+    left: -16px;
+    width: 74px;
+    height: 13px;
+    border-radius: 50%;
+    background: #697783;
+}
+
+.ananta-home .ah-spool::before { top: -5px; }
+.ananta-home .ah-spool::after { bottom: -5px; }
+
+/* Button */
+.ananta-home .ah-button {
+    width: 78px;
+    height: 78px;
+    border: 12px solid #3B7092;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #F3F7FA, #DCE6EC);
+    opacity: .25;
+}
+
+.ananta-home .ah-button::before {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    left: 17px;
+    top: 17px;
+    border-radius: 50%;
+    background: #697783;
+    box-shadow: 25px 0 #697783, 0 25px #697783, 25px 25px #697783;
+}
+
+/* Clothes hanger */
+.ananta-home .ah-hanger {
+    width: 170px;
+    height: 105px;
+    opacity: .28;
+}
+
+.ananta-home .ah-hanger::before {
+    content: "";
+    position: absolute;
+    left: 75px;
+    top: -4px;
+    width: 26px;
+    height: 40px;
+    border: 6px solid #697783;
+    border-bottom: 0;
+    border-left-color: transparent;
+    border-radius: 50% 50% 0 0;
+    transform: rotate(20deg);
+}
+
+.ananta-home .ah-hanger::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 32px;
+    width: 155px;
+    height: 65px;
+    border-top: 9px solid #3B7092;
+    border-left: 7px solid #3B7092;
+    border-right: 7px solid #3B7092;
+    transform: perspective(100px) rotateX(15deg);
+    clip-path: polygon(0 0, 50% 100%, 100% 0, 94% 0, 50% 82%, 6% 0);
+}
+
+/* Pattern ruler */
+.ananta-home .ah-ruler {
+    width: 190px;
+    height: 34px;
+    border: 3px solid #697783;
+    background: repeating-linear-gradient(
+        90deg,
+        #3B7092 0 3px,
+        #F3F7FA 3px 14px,
+        #697783 14px 16px,
+        #F3F7FA 16px 25px
+    );
+    opacity: .24;
+}
+
+.ananta-home .ah-ruler::before {
+    content: "";
+    position: absolute;
+    inset: 5px 0 auto;
+    border-top: 2px solid rgba(31, 41, 51, .5);
+}
+
+/* Fabric swatch */
+.ananta-home .ah-fabric {
+    width: 105px;
+    height: 120px;
+    border: 5px solid #3B7092;
+    background: repeating-linear-gradient(
+        45deg,
+        #DCE6EC 0 8px,
+        #F3F7FA 8px 16px,
+        #AABAC5 16px 20px
+    );
+    clip-path: polygon(8% 0, 100% 8%, 92% 100%, 0 90%);
+    opacity: .24;
+}
+
+.ananta-home .ah-fabric::before {
+    content: "";
+    position: absolute;
+    inset: 15px;
+    border: 3px dashed #3B7092;
+}
+
+/* Thread loop */
+.ananta-home .ah-thread {
+    width: 130px;
+    height: 95px;
+    border: 5px dashed #3B7092;
+    border-radius: 50%;
+    opacity: .22;
+}
+
+.ananta-home .ah-thread::before {
+    content: "";
+    position: absolute;
+    width: 75px;
+    height: 58px;
+    left: 25px;
+    top: 15px;
+    border: 4px solid #697783;
+    border-radius: 50%;
+}
+
+/* Seam ripper */
+.ananta-home .ah-seam-ripper {
+    width: 42px;
+    height: 130px;
+    opacity: .38;
+}
+
+.ananta-home .ah-seam-ripper::before {
+    content: "";
+    position: absolute;
+    left: 5px;
+    bottom: 0;
+    width: 30px;
+    height: 83px;
+    border: 3px solid #1F2933;
+    border-radius: 12px 12px 8px 8px;
+    background: linear-gradient(90deg, #AABAC5, #FFFFFF 45%, #3B7092);
+}
+
+.ananta-home .ah-seam-ripper::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    top: 0;
+    width: 12px;
+    height: 48px;
+    border-left: 4px solid #697783;
+    border-right: 4px solid #697783;
+    border-radius: 50% 50% 0 0;
+    clip-path: polygon(0 0, 100% 0, 100% 82%, 50% 100%, 0 82%);
+}
+
+/* Straight pins */
+.ananta-home .ah-pins {
+    width: 130px;
+    height: 130px;
+    opacity: .25;
+    background:
+        linear-gradient(120deg, transparent 47%, #697783 48% 50%, transparent 51%) 15px 20px / 65px 100px no-repeat,
+        linear-gradient(55deg, transparent 47%, #3B7092 48% 50%, transparent 51%) 48px 8px / 65px 105px no-repeat,
+        linear-gradient(95deg, transparent 47%, #697783 48% 50%, transparent 51%) 70px 30px / 40px 90px no-repeat;
+}
+
+.ananta-home .ah-pins::before {
+    content: "";
+    position: absolute;
+    left: 23px;
+    top: 13px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #3B7092;
+    box-shadow: 42px -2px #697783, 66px 29px #3B7092;
+}
+
+/* Pincushion */
+.ananta-home .ah-pincushion {
+    width: 115px;
+    height: 85px;
+    border: 5px solid #697783;
+    border-radius: 42% 42% 30% 30%;
+    background: repeating-linear-gradient(
+        135deg,
+        #3B7092 0 8px,
+        #DCE6EC 8px 13px,
+        #697783 13px 18px
+    );
+    opacity: .25;
+}
+
+.ananta-home .ah-pincushion::before {
+    content: "";
+    position: absolute;
+    left: 12px;
+    top: -17px;
+    width: 8px;
+    height: 40px;
+    background: #697783;
+    transform: rotate(-30deg);
+    box-shadow: 29px -7px #3B7092, 56px 0 #697783;
+}
+
+.ananta-home .ah-pincushion::after {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    left: 9px;
+    top: -20px;
+    border-radius: 50%;
+    background: #3B7092;
+    box-shadow: 29px -7px #697783, 56px 0 #3B7092;
+}
+
+/* Rotary cutter */
+.ananta-home .ah-rotary-cutter {
+    width: 100px;
+    height: 120px;
+    opacity: .35;
+}
+
+.ananta-home .ah-rotary-cutter::before {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 3px;
+    width: 65px;
+    height: 65px;
+    border: 7px solid #1F2933;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        #F3F7FA 0 15%,
+        #697783 17% 25%,
+        #DCE6EC 28% 100%
+    );
+}
+
+.ananta-home .ah-rotary-cutter::after {
+    content: "";
+    position: absolute;
+    left: 39px;
+    top: 57px;
+    width: 32px;
+    height: 59px;
+    border: 4px solid #1F2933;
+    border-radius: 8px 8px 14px 14px;
+    background: linear-gradient(90deg, #697783, #F3F7FA, #3B7092);
+    transform: rotate(-12deg);
+}
+
+/* Cutting mat */
+.ananta-home .ah-cutting-mat {
+    width: 180px;
+    height: 135px;
+    border: 5px solid #3B7092;
+    border-radius: 5px;
+    background:
+        repeating-linear-gradient(0deg, transparent 0 14px, rgba(31, 41, 51, .32) 14px 15px),
+        repeating-linear-gradient(90deg, transparent 0 14px, rgba(31, 41, 51, .32) 14px 15px),
+        #DCE6EC;
+    box-shadow: 5px 6px 0 rgba(31, 41, 51, .16);
+    opacity: .32;
+}
+
+.ananta-home .ah-cutting-mat::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 2px dashed #3B7092;
+}
+
+/* Ironing board */
+.ananta-home .ah-ironing-board {
+    width: 190px;
+    height: 120px;
+    opacity: .34;
+}
+
+.ananta-home .ah-ironing-board::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 15px;
+    width: 180px;
+    height: 32px;
+    border: 4px solid #1F2933;
+    border-radius: 50%;
+    background: repeating-linear-gradient(90deg, #DCE6EC 0 8px, #F3F7FA 8px 16px);
+}
+
+.ananta-home .ah-ironing-board::after {
+    content: "";
+    position: absolute;
+    left: 65px;
+    top: 47px;
+    width: 58px;
+    height: 65px;
+    border-left: 6px solid #697783;
+    border-right: 6px solid #697783;
+    transform: skewX(-12deg);
+}
+
+/* Bodkin / loop turner */
+.ananta-home .ah-bodkin {
+    width: 32px;
+    height: 165px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, #AABAC5, #F3F7FA 45%, #697783);
+    opacity: .30;
+}
+
+.ananta-home .ah-bodkin::before {
+    content: "";
+    position: absolute;
+    left: -9px;
+    top: -8px;
+    width: 43px;
+    height: 32px;
+    border: 5px solid #3B7092;
+    border-radius: 50%;
+    background: transparent;
+}
+
+.ananta-home .ah-bodkin::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    bottom: -7px;
+    width: 12px;
+    height: 15px;
+    background: #697783;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+/* Thimble */
+.ananta-home .ah-thimble {
+    width: 72px;
+    height: 82px;
+    border: 4px solid #697783;
+    border-radius: 45% 45% 20% 20%;
+    background:
+        radial-gradient(circle at 12px 13px, #697783 0 2px, transparent 3px),
+        radial-gradient(circle at 30px 13px, #697783 0 2px, transparent 3px),
+        radial-gradient(circle at 48px 13px, #697783 0 2px, transparent 3px),
+        radial-gradient(circle at 20px 29px, #697783 0 2px, transparent 3px),
+        radial-gradient(circle at 40px 29px, #697783 0 2px, transparent 3px),
+        radial-gradient(circle at 12px 45px, #697783 0 2px, transparent 3px),
+        radial-gradient(circle at 30px 45px, #697783 0 2px, transparent 3px),
+        radial-gradient(circle at 48px 45px, #697783 0 2px, transparent 3px),
+        linear-gradient(110deg, #DCE6EC, #FFFFFF 45%, #AABAC5);
+    opacity: .30;
+}
+
+.ananta-home .ah-thimble::before {
+    content: "";
+    position: absolute;
+    left: -4px;
+    right: -4px;
+    bottom: -5px;
+    height: 10px;
+    border: 4px solid #697783;
+    border-radius: 50%;
+    background: #DCE6EC;
+}
+
+
+/* ============================================================
+   3. GARMENT SHAPES
+   ============================================================ */
+
+.ananta-home .ah-garment {
+    width: 150px;
+    height: 175px;
+    color: #3B7092;
+    opacity: .18;
+}
+
+/* T-shirt */
+.ananta-home .ah-shirt {
+    width: 155px;
+    height: 170px;
+    background: #3B7092;
+    clip-path: polygon(30% 8%, 42% 0, 58% 0, 70% 8%, 100% 25%, 84% 47%, 72% 39%, 72% 100%, 28% 100%, 28% 39%, 16% 47%, 0 25%);
+}
+
+.ananta-home .ah-shirt::before {
+    content: "";
+    position: absolute;
+    left: 39%;
+    top: -3px;
+    width: 22%;
+    height: 25px;
+    border: 5px solid #697783;
+    border-radius: 0 0 50% 50%;
+}
+
+/* Trousers */
+.ananta-home .ah-pants {
+    width: 145px;
+    height: 205px;
+    background: #697783;
+    clip-path: polygon(10% 0, 90% 0, 85% 35%, 75% 100%, 53% 100%, 48% 48%, 43% 100%, 20% 100%, 15% 35%);
+}
+
+.ananta-home .ah-pants::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 12%;
+    width: 76%;
+    border-top: 5px solid #3B7092;
+}
+
+/* Jeans */
+.ananta-home .ah-jeans {
+    width: 145px;
+    height: 210px;
+    background: #3B7092;
+    clip-path: polygon(8% 0, 92% 0, 86% 34%, 75% 100%, 53% 100%, 49% 48%, 44% 100%, 22% 100%, 14% 34%);
+}
+
+.ananta-home .ah-jeans::before {
+    content: "";
+    position: absolute;
+    left: 18%;
+    top: 18px;
+    width: 24%;
+    height: 34px;
+    border: 3px solid #F3F7FA;
+    border-radius: 0 0 9px 9px;
+}
+
+/* Kidswear */
+.ananta-home .ah-kidswear {
+    width: 105px;
+    height: 125px;
+    background: #697783;
+    clip-path: polygon(30% 8%, 42% 0, 58% 0, 70% 8%, 100% 25%, 84% 45%, 72% 38%, 72% 100%, 28% 100%, 28% 38%, 16% 45%, 0 25%);
+}
+
+/* Jacket */
+.ananta-home .ah-jacket {
+    width: 155px;
+    height: 195px;
+    background: #3B7092;
+    clip-path: polygon(28% 5%, 43% 0, 50% 12%, 57% 0, 72% 5%, 100% 25%, 84% 48%, 73% 39%, 76% 100%, 24% 100%, 27% 39%, 16% 48%, 0 25%);
+}
+
+.ananta-home .ah-jacket::before {
+    content: "";
+    position: absolute;
+    left: 48%;
+    top: 15px;
+    height: 160px;
+    border-left: 3px dashed #F3F7FA;
+}
+
+/* Shorts */
+.ananta-home .ah-shorts {
+    width: 155px;
+    height: 135px;
+    background: #697783;
+    clip-path: polygon(8% 0, 92% 0, 100% 78%, 58% 78%, 50% 45%, 42% 78%, 0 78%);
+}
+
+.ananta-home .ah-shorts::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 8px;
+    height: 95px;
+    border-left: 3px dashed #F3F7FA;
+}
+
+/* Dress */
+.ananta-home .ah-dress {
+    width: 150px;
+    height: 205px;
+    background: #3B7092;
+    clip-path: polygon(35% 0, 65% 0, 72% 20%, 88% 35%, 100% 100%, 0 100%, 12% 35%, 28% 20%);
+}
+
+.ananta-home .ah-dress::before {
+    content: "";
+    position: absolute;
+    left: 38%;
+    top: 0;
+    width: 24%;
+    height: 28px;
+    border: 4px solid #697783;
+    border-radius: 0 0 50% 50%;
+}
+
+/* Overalls */
+.ananta-home .ah-overalls {
+    width: 145px;
+    height: 200px;
+    background: #697783;
+    clip-path: polygon(25% 0, 40% 0, 42% 32%, 58% 32%, 60% 0, 75% 0, 100% 45%, 80% 55%, 75% 100%, 53% 100%, 50% 55%, 47% 100%, 25% 100%, 20% 55%, 0 45%);
+}
+
+/* Sweater */
+.ananta-home .ah-sweater {
+    width: 165px;
+    height: 180px;
+    background: #3B7092;
+    clip-path: polygon(30% 7%, 42% 0, 58% 0, 70% 7%, 100% 25%, 86% 48%, 72% 39%, 72% 92%, 28% 92%, 28% 39%, 14% 48%, 0 25%);
+}
+
+.ananta-home .ah-sweater::before {
+    content: "";
+    position: absolute;
+    left: 25%;
+    bottom: 7%;
+    width: 50%;
+    border-bottom: 7px solid #697783;
+}
+
+/* Polo shirt */
+.ananta-home .ah-polo {
+    width: 150px;
+    height: 170px;
+    background: #697783;
+    clip-path: polygon(30% 8%, 42% 0, 58% 0, 70% 8%, 100% 25%, 84% 45%, 72% 38%, 72% 100%, 28% 100%, 28% 38%, 16% 45%, 0 25%);
+}
+
+.ananta-home .ah-polo::before {
+    content: "";
+    position: absolute;
+    left: 43%;
+    top: 8px;
+    width: 14%;
+    height: 65px;
+    border-left: 3px dashed #F3F7FA;
+    border-right: 3px dashed #F3F7FA;
+}
+
+/* Long-sleeve shirt */
+.ananta-home .ah-longshirt {
+    width: 165px;
+    height: 180px;
+    background: #3B7092;
+    clip-path: polygon(30% 8%, 42% 0, 58% 0, 70% 8%, 100% 18%, 95% 65%, 78% 62%, 74% 36%, 72% 100%, 28% 100%, 26% 36%, 22% 62%, 5% 65%, 0 18%);
+}
+
+/* Blazer */
+.ananta-home .ah-blazer {
+    width: 160px;
+    height: 195px;
+    background: #697783;
+    clip-path: polygon(25% 5%, 42% 0, 50% 12%, 58% 0, 75% 5%, 100% 25%, 85% 48%, 75% 40%, 78% 100%, 22% 100%, 25% 40%, 15% 48%, 0 25%);
+}
+
+.ananta-home .ah-blazer::before {
+    content: "";
+    position: absolute;
+    left: 49%;
+    top: 18px;
+    height: 155px;
+    border-left: 4px solid #F3F7FA;
+}
+
+/* Hoodie */
+.ananta-home .ah-hoodie {
+    width: 165px;
+    height: 185px;
+    background: #3B7092;
+    clip-path: polygon(30% 18%, 32% 5%, 42% 0, 58% 0, 68% 5%, 70% 18%, 100% 28%, 85% 48%, 72% 40%, 72% 100%, 28% 100%, 28% 40%, 15% 48%, 0 28%);
+}
+
+.ananta-home .ah-hoodie::before {
+    content: "";
+    position: absolute;
+    width: 30%;
+    height: 32px;
+    left: 35%;
+    top: 4px;
+    border: 4px solid #697783;
+    border-radius: 45% 45% 35% 35%;
+}
+
+/* Skirt */
+.ananta-home .ah-skirt {
+    width: 155px;
+    height: 160px;
+    background: #697783;
+    clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%);
+}
+
+.ananta-home .ah-skirt::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    left: 15%;
+    width: 70%;
+    border-top: 5px dashed #F3F7FA;
+}
+
+/* Vest */
+.ananta-home .ah-vest {
+    width: 135px;
+    height: 175px;
+    background: #3B7092;
+    clip-path: polygon(25% 0, 42% 0, 50% 18%, 58% 0, 75% 0, 100% 25%, 78% 45%, 68% 35%, 72% 100%, 28% 100%, 32% 35%, 22% 45%, 0 25%);
+}
+
+
+/* ============================================================
+   4. DESKTOP — KEEP SHAPES IN OUTER EDGE ZONES
+   Shapes are enabled individually to avoid clutter.
+   ============================================================ */
+
+/* FACTS */
+.ananta-home .ah-facts .ah-shirt {
+    display: block;
+    top: 3%;
+    left: 1%;
+    transform: rotate(-12deg) scale(.38);
+}
+
+.ananta-home .ah-facts .ah-thread {
+    display: block;
+    bottom: 3%;
+    left: 2%;
+    transform: rotate(-20deg) scale(.40);
+}
+
+.ananta-home .ah-facts .ah-button {
+    display: block;
+    top: 3%;
+    right: 2%;
+    transform: scale(.40);
+}
+
+.ananta-home .ah-facts .ah-spool {
+    display: block;
+    bottom: 3%;
+    right: 2%;
+    transform: rotate(10deg) scale(.38);
+}
+
+.ananta-home .ah-facts .ah-thimble {
+    display: block;
+    top: 68%;
+    left: 3%;
+    transform: scale(.55);
+}
+
+/* CAPABILITIES */
+.ananta-home .ah-capabilities .ah-pants {
+    display: block;
+    top: 2%;
+    right: 1%;
+    transform: rotate(8deg) scale(.36);
+}
+
+.ananta-home .ah-capabilities .ah-fabric {
+    display: block;
+    bottom: 3%;
+    left: 2%;
+    transform: rotate(12deg) scale(.40);
+}
+
+.ananta-home .ah-capabilities .ah-needle {
+    display: block;
+    top: 4%;
+    left: 2%;
+    transform: rotate(-35deg) scale(.40);
+}
+
+.ananta-home .ah-capabilities .ah-seam-ripper {
+    display: block;
+    top: 52%;
+    right: 2%;
+    transform: rotate(28deg) scale(.45);
+}
+
+/* ABOUT — decorations on the left only */
+.ananta-home .ah-about .ah-polo {
+    display: block;
+    top: 3%;
+    left: 1%;
+    transform: rotate(-8deg) scale(.36);
+}
+
+.ananta-home .ah-about .ah-marking {
+    display: block;
+    bottom: 4%;
+    left: 2%;
+    transform: rotate(35deg) scale(.42);
+}
+
+/* Do not put decorations behind the About video */
+.ananta-home .ah-about .ah-jacket {
+    display: none;
+}
+
+/* PROCESS */
+.ananta-home .ah-process .ah-kidswear {
+    display: block;
+    top: 3%;
+    left: 2%;
+    transform: rotate(-8deg) scale(.48);
+}
+
+.ananta-home .ah-process .ah-hoodie {
+    display: block;
+    bottom: 3%;
+    right: 2%;
+    transform: rotate(7deg) scale(.38);
+}
+
+.ananta-home .ah-process .ah-ironing-board {
+    display: block;
+    top: 3%;
+    right: 2%;
+    transform: rotate(-8deg) scale(.40);
+}
+
+/* PRODUCTS — corner decorations only */
+.ananta-home .ah-products .ah-jeans {
+    display: block;
+    top: 2%;
+    left: 1%;
+    transform: rotate(-6deg) scale(.36);
+}
+
+.ananta-home .ah-products .ah-blazer {
+    display: block;
+    top: 2%;
+    right: 1%;
+    transform: rotate(7deg) scale(.32);
+}
+
+.ananta-home .ah-products .ah-ruler {
+    display: block;
+    bottom: 2%;
+    left: 2%;
+    transform: rotate(-18deg) scale(.38);
+}
+
+.ananta-home .ah-products .ah-shorts {
+    display: block;
+    bottom: 2%;
+    right: 1%;
+    transform: rotate(7deg) scale(.36);
+}
+
+/* CLIENTS — keep logos unobstructed */
+.ananta-home .ah-clients .ah-button {
+    display: block;
+    top: 3%;
+    left: 2%;
+    transform: scale(.36);
+}
+
+.ananta-home .ah-clients .ah-dress {
+    display: block;
+    top: 3%;
+    right: 1%;
+    transform: rotate(7deg) scale(.32);
+}
+
+/* NEWS */
+.ananta-home .ah-news .ah-sweater {
+    display: block;
+    top: 2%;
+    right: 1%;
+    transform: rotate(8deg) scale(.34);
+}
+
+.ananta-home .ah-news .ah-seam-ripper {
+    display: block;
+    top: 3%;
+    left: 2%;
+    transform: rotate(28deg) scale(.42);
+}
+
+.ananta-home .ah-news .ah-spool {
+    display: block;
+    bottom: 3%;
+    right: 2%;
+    transform: rotate(-10deg) scale(.34);
+}
+
+
+/* ============================================================
+   5. MEDIUM DESKTOP / TABLET
+   ============================================================ */
+
+@media (min-width: 769px) and (max-width: 1100px) {
+    .ananta-home .ah-bg-shapes .ah-shape,
+    .ananta-home .ah-bg-shapes .ah-garment {
+        opacity: .12;
+    }
+
+    /* Remove larger decorations on narrower layouts */
+    .ananta-home .ah-capabilities .ah-pants,
+    .ananta-home .ah-capabilities .ah-seam-ripper,
+    .ananta-home .ah-process .ah-ironing-board,
+    .ananta-home .ah-products .ah-blazer,
+    .ananta-home .ah-products .ah-ruler,
+    .ananta-home .ah-news .ah-spool {
+        display: none;
+    }
+
+    /* Push remaining decorations toward edges */
+    .ananta-home .ah-facts .ah-shirt,
+    .ananta-home .ah-process .ah-kidswear,
+    .ananta-home .ah-products .ah-jeans {
+        left: -12px;
+    }
+
+    .ananta-home .ah-facts .ah-button,
+    .ananta-home .ah-products .ah-shorts,
+    .ananta-home .ah-news .ah-sweater {
+        right: -12px;
+    }
+}
+
+
+/* ============================================================
+   6. MOBILE — FEW, FAINT DECORATIONS
+   ============================================================ */
+
+@media (max-width: 768px) {
+    .ananta-home .ah-bg-shapes {
+        opacity: .40;
+    }
+
+    .ananta-home .ah-bg-shapes .ah-shape,
+    .ananta-home .ah-bg-shapes .ah-garment {
+        opacity: .08;
+    }
+
+    /* Hide larger or long shapes on mobile */
+    .ananta-home .ah-bg-shapes .ah-measuring,
+    .ananta-home .ah-bg-shapes .ah-cutting,
+    .ananta-home .ah-bg-shapes .ah-pressing,
+    .ananta-home .ah-bg-shapes .ah-hanger,
+    .ananta-home .ah-bg-shapes .ah-ruler,
+    .ananta-home .ah-bg-shapes .ah-needle,
+    .ananta-home .ah-bg-shapes .ah-ironing-board,
+    .ananta-home .ah-bg-shapes .ah-cutting-mat,
+    .ananta-home .ah-bg-shapes .ah-rotary-cutter,
+    .ananta-home .ah-bg-shapes .ah-bodkin,
+    .ananta-home .ah-bg-shapes .ah-pins,
+    .ananta-home .ah-bg-shapes .ah-pincushion,
+    .ananta-home .ah-bg-shapes .ah-stitching {
+        display: none;
+    }
+
+    /* FACTS */
+    .ananta-home .ah-facts .ah-shirt {
+        display: block;
+        top: 1%;
+        left: -35px;
+        transform: rotate(-10deg) scale(.28);
+    }
+
+    .ananta-home .ah-facts .ah-button {
+        display: block;
+        top: 2%;
+        right: -18px;
+        transform: scale(.28);
+    }
+
+    .ananta-home .ah-facts .ah-thread {
+        display: block;
+        bottom: 2%;
+        left: -12px;
+        transform: rotate(-15deg) scale(.30);
+    }
+
+    /* CAPABILITIES */
+    .ananta-home .ah-capabilities .ah-pants {
+        display: block;
+        top: 1%;
+        right: -35px;
+        transform: rotate(7deg) scale(.25);
+    }
+
+    .ananta-home .ah-capabilities .ah-fabric {
+        display: block;
+        bottom: 2%;
+        left: -15px;
+        transform: rotate(10deg) scale(.30);
+    }
+
+    /* ABOUT — no decorative shapes behind the media or text */
+    .ananta-home .ah-about .ah-bg-shapes {
+        display: none;
+    }
+
+    /* PROCESS */
+    .ananta-home .ah-process .ah-kidswear {
+        display: block;
+        top: 1%;
+        left: -22px;
+        transform: rotate(-8deg) scale(.32);
+    }
+
+    .ananta-home .ah-process .ah-hoodie {
+        display: block;
+        bottom: 1%;
+        right: -30px;
+        transform: rotate(7deg) scale(.28);
+    }
+
+    /* PRODUCTS */
+    .ananta-home .ah-products .ah-jeans {
+        display: block;
+        top: 1%;
+        left: -35px;
+        transform: rotate(-6deg) scale(.26);
+    }
+
+    .ananta-home .ah-products .ah-shorts {
+        display: block;
+        bottom: 1%;
+        right: -30px;
+        transform: rotate(7deg) scale(.27);
+    }
+
+    /* CLIENTS — keep logo strip completely clear */
+    .ananta-home .ah-clients .ah-bg-shapes {
+        display: none;
+    }
+
+    /* NEWS */
+    .ananta-home .ah-news .ah-sweater {
+        display: block;
+        top: 1%;
+        right: -35px;
+        transform: rotate(7deg) scale(.26);
+    }
+
+    .ananta-home .ah-news .ah-seam-ripper {
+        display: block;
+        top: 1%;
+        left: -20px;
+        transform: rotate(28deg) scale(.30);
+    }
+
+    .ananta-home .ah-news .ah-spool {
+        display: none;
+    }
+}
+
+
+/* ============================================================
+   7. SMALL MOBILE — HIDE ALL DECORATIVE SHAPES
+   ============================================================ */
+
+@media (max-width: 480px) {
+    .ananta-home .ah-bg-shapes {
+        display: none !important;
+    }
+}
+
+
+/* ============================================================
+   8. ACCESSIBILITY
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .ananta-home .ah-bg-shapes *,
+    .ananta-home .ah-bg-shapes *::before,
+    .ananta-home .ah-bg-shapes *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
