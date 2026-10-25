@@ -26,7 +26,7 @@
     left: 0;
     width: 100%;
     z-index: 9999;
-    background: var(--nav-primary);
+    background: var(--nav-light);
     border-bottom: 1px solid var(--nav-primary);
     box-shadow: 0 2px 12px rgba(31, 41, 51, 0.08);
 }
@@ -71,7 +71,7 @@
     gap: 6px;
     padding: 0 14px;
     height: var(--nav-height);
-    color: var(--nav-light);
+    color: var(--nav-primary);
     font-size: 15px;
     font-weight: 600;
     line-height: 1;
@@ -259,3 +259,352 @@
     .home-dropdown-arrow,
     .home-dropdown-menu { transition: none; }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   CONTACT INFORMATION — FAR RIGHT OF NAVBAR
+   ========================================================= */
+
+.home-navbar-container {
+    width: 96%;
+    max-width: 1800px;
+    gap: 14px;
+}
+
+/* Contact group */
+.ananta-nav-contact-info {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+    flex-shrink: 0;
+    margin-left: auto;
+    padding-left: 16px;
+    border-left: 1px solid #B8CBD7;
+}
+
+/* Individual contact items */
+.ananta-nav-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+}
+
+.ananta-nav-contact-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 27px;
+    height: 27px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #3B7092;
+    color: #FFFFFF;
+    font-size: 13px;
+}
+
+.ananta-nav-contact-item > div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.ananta-nav-contact-item small {
+    color: #647789;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.65px;
+}
+
+.ananta-nav-contact-item a {
+    color: #1F2933;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.ananta-nav-contact-item a:hover {
+    color: #3B7092;
+}
+
+/* Back to top */
+.ananta-nav-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-left: 14px;
+    border-left: 1px solid #B8CBD7;
+    color: #3B7092;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.ananta-nav-top span {
+    font-size: 19px;
+    line-height: 1;
+}
+
+.ananta-nav-top:hover {
+    color: #1F2933;
+}
+
+/* Keep navbar links compact enough to share the row */
+.home-nav-links {
+    flex-shrink: 1;
+    min-width: 0;
+}
+
+.home-nav-links > a,
+.home-nav-dropdown-link {
+    padding-left: 9px;
+    padding-right: 9px;
+    font-size: 13px;
+}
+
+/* Smaller desktop screens */
+@media (max-width: 1450px) {
+    .home-navbar-container {
+        width: 98%;
+        gap: 8px;
+    }
+
+    .home-logo img {
+        max-height: 52px;
+    }
+
+    .home-nav-links > a,
+    .home-nav-dropdown-link {
+        padding-left: 6px;
+        padding-right: 6px;
+        font-size: 12px;
+    }
+
+    .ananta-nav-contact-info {
+        gap: 9px;
+        padding-left: 9px;
+    }
+
+    .ananta-nav-contact-icon {
+        display: none;
+    }
+
+    .ananta-nav-contact-item a {
+        font-size: 10px;
+    }
+
+    .ananta-nav-contact-item small {
+        font-size: 7px;
+    }
+
+    .ananta-nav-top {
+        padding-left: 9px;
+        font-size: 10px;
+    }
+}
+
+/* Tablet and mobile: place contact details below navigation */
+@media (max-width: 991px) {
+    .home-navbar-container {
+        width: 94%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .ananta-nav-contact-info {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-left: 0;
+        padding: 10px 0;
+        border-left: none;
+        border-top: 1px solid #B8CBD7;
+    }
+
+    .ananta-nav-contact-icon {
+        display: flex;
+    }
+}
+
+@media (max-width: 480px) {
+    .ananta-nav-contact-info {
+        gap: 12px;
+    }
+
+    .ananta-nav-contact-item a {
+        font-size: 10px;
+    }
+
+    .ananta-nav-contact-item small {
+        font-size: 7px;
+    }
+
+    .ananta-nav-top {
+        border-left: none;
+        padding-left: 0;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   NAVBAR LAYOUT — LOGO LEFT, LINKS CENTER, CONTACT RIGHT
+   ========================================================= */
+
+@media (min-width: 992px) {
+
+    .home-navbar-container {
+        width: 96%;
+        max-width: 1800px;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 20px;
+    }
+
+    /* Logo stays on the left */
+    .home-logo {
+        justify-self: start;
+    }
+
+    /* All navigation buttons move to the center */
+    .home-nav-links {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        justify-self: center;
+        flex-wrap: nowrap;
+        min-width: 0;
+        gap: 2px;
+    }
+
+    /* Contact information stays at the far right */
+    .ananta-nav-contact-info {
+        justify-self: end;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        margin-left: 0;
+        padding-left: 14px;
+        gap: 12px;
+    }
+
+    /* Keep navigation buttons compact */
+    .home-nav-links > a,
+    .home-nav-dropdown-link {
+        padding-left: 8px;
+        padding-right: 8px;
+        font-size: 12px;
+    }
+}
+
+/* Tablet and mobile layout remains stacked */
+@media (max-width: 991px) {
+
+    .home-navbar-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .home-nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .ananta-nav-contact-info {
+        justify-content: center;
+        margin-left: 0;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   INCREASE NAVIGATION TEXT SIZE
+   ========================================================= */
+
+@media (min-width: 992px) {
+
+    .home-nav-links > a,
+    .home-nav-dropdown-link {
+        font-size: 14px;
+        font-weight: 600;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .home-dropdown-arrow {
+        font-size: 15px;
+    }
+
+    /* Dropdown menu text */
+    .home-nav-links .home-dropdown-menu a {
+        font-size: 14px;
+    }
+}
+
+/* Medium desktop screens */
+@media (min-width: 992px) and (max-width: 1450px) {
+
+    .home-nav-links > a,
+    .home-nav-dropdown-link {
+        font-size: 13px;
+        padding-left: 7px;
+        padding-right: 7px;
+    }
+}
+
+/* Tablet and mobile */
+@media (max-width: 991px) {
+
+    .home-nav-links > a,
+    .home-nav-dropdown-link {
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .home-nav-links .home-dropdown-menu a {
+        font-size: 14px;
+    }
+}
+

@@ -1,1298 +1,3192 @@
 
-/* ============================================================
-   ANANTA HOME PAGE
-   File: Ananta_app/static/css/home.css
-   Brand: #3B7092
-   Scoped homepage styles
-   ============================================================ */
+/* =========================================================
+   ANANTA Companies — HOMEPAGE
+   File: static/css/home.css
+   Primary: #3B7092
+   ========================================================= */
 
-:root {
-    --primary-color: #3B7092;
-    --light-color: #F3F7FA;
-    --white: #FFFFFF;
-    --dark: #1F2933;
-    --text-color: #4B5563;
-    --border-color: #DCE6EC;
-    --transition: 0.3s ease;
-
-    --ah-gray: #4B5563;
-    --ah-gray-dark: #374151;
+.ananta-home {
     --ah-blue: #3B7092;
-    --ah-primary-dark: #28516A;
-    --ah-gradient: linear-gradient(110deg, #3B7092, #28516A);
+    --ah-blue-dark: #244D68;
+    --ah-blue-deep: #17374D;
+    --ah-light: #F3F7FA;
+    --ah-white: #FFFFFF;
+    --ah-dark: #1F2933;
+    --ah-text: #4B5563;
+    --ah-muted: #697783;
+    --ah-border: #DCE6EC;
+    --ah-container: 1200px;
+
+    color: var(--ah-dark);
+    background: var(--ah-white);
+    font-family: "Roboto", "Arial", sans-serif;
+    overflow: clip;
 }
 
-/* ---------- Base ---------- */
-
-html {
-    scroll-behavior: smooth;
-    overflow-x: clip;
-}
-
-body {
-    overflow-x: clip;
-}
-
-.ah-page {
-    font-family: "Roboto", sans-serif;
-    line-height: 1.8;
-    color: var(--text-color);
-}
-
-.ah-page *,
-.ah-page *::before,
-.ah-page *::after {
+.ananta-home *,
+.ananta-home *::before,
+.ananta-home *::after {
     box-sizing: border-box;
 }
 
-.ah-page h1,
-.ah-page h2,
-.ah-page h3,
-.ah-page h4,
-.ah-page h5,
-.ah-page h6 {
-    font-weight: 800;
-    color: var(--dark);
-}
-
-.ah-page a {
-    text-decoration: none;
-    transition: color .3s ease, background .3s ease,
-                transform .3s ease;
-}
-
-.ah-page img {
+.ananta-home img,
+.ananta-home video {
+    display: block;
     max-width: 100%;
 }
 
-.ah-page section {
-    position: relative;
-    z-index: 1;
-    padding: 80px 0;
-    scroll-margin-top: 75px;
-}
-
-/* ---------- Backgrounds and overlays ---------- */
-
-.ah-page .bg-cover {
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-attachment: fixed;
-}
-
-.ah-page .overlay {
-    position: absolute;
-    inset: 0;
+.ananta-home img {
     width: 100%;
-    height: 100%;
-    background: linear-gradient(
-        135deg,
-        rgba(59, 112, 146, .78),
-        rgba(31, 41, 51, .82)
-    );
-    z-index: -1;
-    pointer-events: none;
 }
 
-.ah-page .hero-section {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding-top: 120px;
-    background-position: center;
+.ananta-home a {
+    color: inherit;
+    text-decoration: none;
 }
 
-.ah-page .hero-section h1 {
-    color: #FFFFFF;
-    font-size: clamp(2.5rem, 5vw, 4.6rem);
-    line-height: 1.12;
-    font-weight: 900;
+.ananta-home p {
+    margin: 0;
+    color: var(--ah-text);
+    font-size: 15px;
+    line-height: 1.85;
 }
 
-.ah-page .hero-section p {
-    color: rgba(255, 255, 255, .94);
-    font-size: clamp(1rem, 1.7vw, 1.2rem);
-}
-
-/* ---------- Buttons ---------- */
-
-.ah-page .btn {
-    display: inline-block;
-    padding: 13px 27px;
-    border-radius: 999px;
+.ananta-home h1,
+.ananta-home h2,
+.ananta-home h3 {
+    margin: 0;
+    color: var(--ah-dark);
     font-weight: 700;
-    transition: transform .3s ease, box-shadow .3s ease,
-                background .3s ease;
+    letter-spacing: -0.035em;
 }
 
-.ah-page .btn-main {
-    border: 0;
-    color: #FFFFFF;
-    background: var(--ah-gradient);
+.ananta-home h1 {
+    font-size: clamp(42px, 5.7vw, 76px);
+    line-height: 1.08;
 }
 
-.ah-page .btn-main:hover,
-.ah-page .btn-main:focus-visible {
-    color: #FFFFFF;
-    transform: translateY(-4px);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, .22);
+.ananta-home h2 {
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.16;
 }
 
-/* ---------- Shared section headings ---------- */
-
-.ah-page .section-intro {
-    margin-bottom: 40px;
-}
-
-.ah-page .section-intro h1 {
-    margin-bottom: 12px;
-    font-size: clamp(2rem, 3.5vw, 2.8rem);
-    line-height: 1.2;
-}
-
-.ah-page .section-intro p {
-    max-width: 720px;
-    margin: 18px auto 0;
-    line-height: 1.8;
-}
-
-.ah-page .divider {
-    width: 65px;
-    height: 4px;
-    margin: 16px auto;
-    border-radius: 5px;
-    background: var(--ah-gradient);
-}
-
-/* ============================================================
-   OUR BUSINESS — ZIGZAG COMPANY CARDS
-   HTML classes already used in your template:
-   business-zigzag-grid, business-zigzag-item,
-   business-item-up, business-item-down,
-   business-card, business-card-image, business-card-content
-   ============================================================ */
-
-.ah-page #business.business-zigzag {
-    background: var(--ah-blue);
-    padding: 90px 0 100px;
-}
-
-.ah-page #business .section-intro h1 {
-    color: #FFFFFF;
-}
-
-.ah-page #business .section-intro p {
-    color: rgba(255, 255, 255, .88);
-}
-
-.ah-page #business .section-intro .divider {
-    background: #FFFFFF;
-}
-
-.ah-page #business .business-eyebrow {
-    display: inline-block;
-    margin-bottom: 8px;
-    color: #DCEAF2;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 3px;
-}
-
-/* Four columns on wide screens */
-
-.ah-page #business .business-zigzag-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 24px;
-    align-items: start;
-}
-
-.ah-page #business .business-zigzag-item {
-    min-width: 0;
-}
-
-/* Alternate cards sit lower */
-
-@media (min-width: 1200px) {
-    .ah-page #business .business-item-up {
-        padding-top: 0;
-    }
-
-    .ah-page #business .business-item-down {
-        padding-top: 140px;
-    }
-}
-
-/* Individual card */
-
-.ah-page #business .business-card {
-    height: 100%;
-    overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, .45);
-    border-radius: 14px;
-    background: #FFFFFF;
-    box-shadow: 0 12px 30px rgba(16, 38, 52, .18);
-    transition: transform .35s ease, box-shadow .35s ease;
-}
-
-.ah-page #business .business-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 20px 40px rgba(16, 38, 52, .28);
-}
-
-/* Image */
-
-.ah-page #business .business-card-image {
-    position: relative;
-    height: 310px;
-    overflow: hidden;
-    text-align: left;
-    background: #DCE6EC;
-}
-
-.ah-page #business .business-card-image img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform .55s ease;
-}
-
-.ah-page #business .business-card:hover
-.business-card-image img {
-    transform: scale(1.05);
-}
-
-/* Number badge */
-
-.ah-page #business .business-card-number {
-    position: absolute;
-    top: 14px;
-    right: 14px;
-    display: grid;
-    place-items: center;
-    width: 43px;
-    height: 43px;
-    border: 1px solid rgba(255, 255, 255, .65);
-    border-radius: 50%;
-    background: rgba(31, 41, 51, .78);
-    color: #FFFFFF;
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 1px;
-}
-
-/* Icon badge */
-
-.ah-page #business .business-card .business-card-icon {
-    position: relative;
-    left: auto;
-    margin: -60px 0 0 22px;
-    width: 62px;
-    height: 62px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 4px solid #FFFFFF;
-    border-radius: 50%;
-    background: #3B7092;
-    color: #FFFFFF;
-    transform: none;
-    box-shadow: 0 4px 12px rgba(31, 41, 51, .15);
-}
-
-.ah-page #business .business-card-icon i {
-    font-size: 27px;
-    line-height: 1;
-}
-
-/* Card text */
-
-.ah-page #business .business-card-content {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 16px 22px 24px;
-    text-align: left;
-}
-
-.ah-page #business .business-card-category {
-    display: inline-block;
-    margin-bottom: 10px;
-    color: #3B7092;
-    font-size: 10px;
-    font-weight: 900;
-    letter-spacing: 1.5px;
-    line-height: 1.5;
-}
-
-.ah-page #business .business-card-content h5 {
-    margin: 0 0 12px;
-    color: #1F2933;
-    font-size: 19px;
-    font-weight: 800;
-    line-height: 1.4;
-}
-
-.ah-page #business .business-card-content p {
-    margin: 0 0 18px;
-    color: #4B5563;
-    font-size: 13px;
-    line-height: 1.8;
-}
-
-.ah-page #business .business-card-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    margin-top: auto;
-    color: #3B7092;
-    font-size: 13px;
-    font-weight: 800;
-}
-
-.ah-page #business .business-card-link i {
-    font-size: 18px;
-    transition: transform .3s ease;
-}
-
-.ah-page #business .business-card-link:hover {
-    color: #1F2933;
-}
-
-.ah-page #business .business-card-link:hover i {
-    transform: translateX(4px);
-}
-
-/* ============================================================
-   ABOUT
-   ============================================================ */
-
-.ah-page .ah-about {
-    background: #4B5563;
-}
-
-.ah-page .ah-about .section-intro h1,
-.ah-page .ah-about .about-copy h3 {
-    color: #f7f9fc;
-}
-
-.ah-page .ah-about .about-copy h3 {
-    margin-bottom: 20px;
-    font-size: clamp(1.7rem, 2.6vw, 2.1rem);
-    font-weight: 800;
+.ananta-home h3 {
+    font-size: 21px;
     line-height: 1.35;
 }
 
-.ah-page .ah-about .about-copy p {
-    margin-bottom: 16px;
-    color: #f7f9fc;
-    font-size: 15px;
-    line-height: 1.9;
+.ananta-home .ah-hero__content h3 {
+    color: #FFFFFF !important;
 }
 
-.ah-page .ah-video-frame {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-    border-radius: 12px;
-    background: #f7f9fc;
-    box-shadow: 0 16px 38px rgba(31, 41, 51, .2);
+.ananta-home h1 span,
+.ananta-home h2 span {
+    color: var(--ah-blue);
 }
 
-.ah-page .ah-video-frame video {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    background: #000000;
+.ah-container {
+    width: min(var(--ah-container), calc(100% - 48px));
+    margin-inline: auto;
 }
 
-
-
-/* =========================================
-   ABOUT SECTION — BACKGROUND IMAGE
-========================================= */
-
-.ah-page #about.ah-about-bg {
-    position: relative;
-    isolation: isolate;
-    background-image:
-    linear-gradient(
-        rgba(59, 112, 146, 0.88),
-        rgba(59, 112, 146, 0.88)
-    ),
-        url("../images/about_us.jfif");
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: scroll;
-
-    padding: 80px 0;
+.ah-section {
+    padding: 100px 0;
 }
 
-/* Keep text and video above the background */
-.ah-page #about.ah-about-bg .container {
-    position: relative;
-    z-index: 1;
-}
-
-/* Responsive spacing */
-@media (max-width: 768px) {
-    .ah-page #about.ah-about-bg {
-        padding: 55px 0;
-        background-position: center;
-    }
-}
-
-/* ============================================================
-   OUR STRENGTHS
-   ============================================================ */
-
-.ah-page #features {
-    background: #3B7092;
-    color: #FFFFFF;
-}
-
-.ah-page #features .section-intro h1,
-.ah-page #features h5 {
-    color: #FFFFFF;
-}
-
-.ah-page #features .section-intro p,
-.ah-page #features .feature p {
-    color: rgba(255, 255, 255, .88);
-}
-
-.ah-page #features .divider {
-    background: #FFFFFF;
-}
-
-.ah-page #features .feature {
-    padding: 12px 18px;
-}
-
-.ah-page #features .feature .icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 76px;
-    height: 76px;
-    border: 1px solid rgba(255, 255, 255, .45);
-    border-radius: 50%;
-    background: rgba(255, 255, 255, .1);
-    transition: transform .3s ease, background .3s ease;
-}
-
-.ah-page #features .feature:hover .icon {
-    transform: translateY(-7px);
-    background: rgba(255, 255, 255, .18);
-}
-
-.ah-page #features .feature .icon i {
-    color: #FFFFFF;
-    font-size: 38px;
-}
-
-/* ============================================================
-   COUNTERS
-   ============================================================ */
-
-.ah-page .ah-count {
-    color: #FFFFFF;
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 900;
-}
-
-.ah-page .bg-cover .container.text-white,
-.ah-page .bg-cover .container.text-white h1,
-.ah-page .bg-cover .container.text-white p,
-.ah-page .bg-cover .container.text-white i {
-    color: #FFFFFF;
-}
-
-/* ============================================================
-   PRODUCTS — EXPANDABLE IMAGE CARDS
-   ============================================================ */
-
-.ah-page .ah-products-section {
-    padding: 90px 0;
-    background: #3B7092;
-    overflow: hidden;
-}
-
-.ah-page .ah-products-section .section-intro {
-    max-width: 700px;
-    margin: 0 auto 48px;
-}
-
-.ah-page .ah-products-eyebrow {
+.ah-eyebrow {
     display: inline-block;
-    margin-bottom: 12px;
-    color: #DCEAF2;
-    font-size: 12px;
+    margin-bottom: 18px;
+    color: var(--ah-blue);
+    font-size: 11px;
     font-weight: 800;
-    letter-spacing: 3px;
-    text-transform: uppercase;
+    letter-spacing: 0.17em;
+    line-height: 1.5;
 }
 
-.ah-page .ah-products-section .section-intro h1 {
-    color: #FFFFFF;
-    font-size: clamp(30px, 4vw, 46px);
-    font-weight: 800;
-    letter-spacing: -.7px;
+.ah-eyebrow--light {
+    color: rgba(255, 255, 255, 0.82);
 }
 
-.ah-page .ah-products-section .section-intro p {
-    color: #E8F0F5;
-    font-size: 15px;
-    line-height: 1.8;
-}
-
-.ah-page .ah-products-section .divider {
-    background: #FFFFFF;
-}
-
-.ah-page .product-cards {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    width: 100%;
-}
-
-.ah-page .product-card {
-    position: relative;
-    isolation: isolate;
-    display: block;
-    flex: 0 0 230px;
-    width: 100%;
-    min-width: 0;
-    height: 230px;
-    overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, .25);
-    border-radius: 20px;
-    background: #1F2933;
-    color: #FFFFFF;
-    text-decoration: none;
-    box-shadow: 0 8px 24px rgba(15, 35, 50, .16);
-    transition: height .45s ease, flex .5s ease,
-                box-shadow .35s ease, border-color .35s ease;
-}
-
-.ah-page .product-card__img {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: center;
-    transform: scale(1);
-    transition: transform .7s ease;
-}
-
-.ah-page .product-card__shadow {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(
-        180deg,
-        rgba(15, 30, 42, .04) 0%,
-        rgba(15, 30, 42, .20) 35%,
-        rgba(12, 24, 35, .9) 100%
-    );
-}
-
-.ah-page .product-card__data {
-    position: absolute;
-    inset: auto 20px 20px;
+.ah-section-heading {
     display: flex;
     align-items: flex-end;
-    gap: 14px;
-    color: #FFFFFF;
-    opacity: 1;
-    transform: translateY(0);
-    transition: opacity .35s ease, transform .4s ease;
+    justify-content: space-between;
+    gap: 36px;
+    margin-bottom: 46px;
 }
 
-.ah-page .product-card__icon {
-    flex: 0 0 44px;
-    width: 44px;
-    height: 44px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: #FFFFFF;
-    color: #3B7092;
-    font-size: 22px;
-    transition: color .3s ease, background .3s ease,
-                transform .3s ease;
+.ah-section-heading > p {
+    max-width: 410px;
+    padding-bottom: 5px;
 }
 
-.ah-page .product-card__info {
-    min-width: 0;
-}
-
-.ah-page .product-card__title {
-    margin: 0 0 8px;
-    color: #FFFFFF;
-    font-size: 23px;
-    font-weight: 800;
-    line-height: 1.25;
-    overflow-wrap: anywhere;
-}
-
-.ah-page .product-card__description {
-    max-width: 380px;
-    margin: 0 0 12px;
-    color: rgba(255, 255, 255, .88);
-    font-size: 13px;
-    line-height: 1.7;
-}
-
-.ah-page .product-card__link {
-    display: inline-flex;
+.ah-section-heading--center {
     align-items: center;
-    gap: 8px;
-    color: #FFFFFF;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-}
-
-.ah-page .product-card__link i {
-    font-size: 16px;
-    transition: transform .3s ease;
-}
-
-.ah-page .product-card--active {
-    border-color: rgba(255, 255, 255, .7);
-    box-shadow: 0 14px 32px rgba(12, 24, 35, .24);
-}
-
-.ah-page .product-card:hover,
-.ah-page .product-card:focus-visible {
-    border-color: #FFFFFF;
-    box-shadow: 0 18px 38px rgba(12, 24, 35, .3);
-}
-
-.ah-page .product-card:hover .product-card__img,
-.ah-page .product-card:focus-visible .product-card__img {
-    transform: scale(1.08);
-}
-
-.ah-page .product-card:hover .product-card__icon,
-.ah-page .product-card:focus-visible .product-card__icon {
-    color: #FFFFFF;
-    background: #3B7092;
-    transform: translateY(-3px);
-}
-
-.ah-page .product-card:hover .product-card__link i,
-.ah-page .product-card:focus-visible .product-card__link i {
-    transform: translateX(4px);
-}
-
-/* ============================================================
-   CLIENTS — BACKGROUND IMAGE AND INFINITE LOGO SLIDER
-   ============================================================ */
-
-.ah-page #clients {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
+    justify-content: center;
     text-align: center;
 }
 
-.ah-page #clients > .overlay {
+.ah-section-heading--center > div {
+    max-width: 590px;
+}
+
+.ah-section-heading--center > p {
+    max-width: 390px;
+    text-align: left;
+}
+
+.ah-section-heading--center h2 span {
+    color: var(--ah-blue);
+}
+
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.ah-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    min-height: 52px;
+    padding: 14px 21px;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.ah-btn:hover {
+    transform: translateY(-2px);
+}
+
+.ah-btn--primary {
+    color: var(--ah-white) !important;
+    background: var(--ah-blue);
+}
+
+.ah-btn--primary:hover {
+    color: var(--ah-white) !important;
+    background: var(--ah-blue-dark);
+}
+
+.ah-btn--outline {
+    color: var(--ah-white) !important;
+    border-color: rgba(255, 255, 255, 0.6);
+    background: transparent;
+}
+
+.ah-btn--outline:hover {
+    color: var(--ah-dark) !important;
+    border-color: var(--ah-white);
+    background: var(--ah-white);
+}
+
+.ah-btn--dark {
+    color: var(--ah-white) !important;
+    background: var(--ah-blue-deep);
+}
+
+.ah-btn--dark:hover {
+    color: var(--ah-white) !important;
+    background: var(--ah-blue);
+}
+
+.ah-btn--white {
+    color: var(--ah-blue-deep) !important;
+    background: var(--ah-white);
+}
+
+.ah-btn--white:hover {
+    color: var(--ah-white) !important;
+    border-color: var(--ah-white);
+    background: transparent;
+}
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   HERO SECTION — FULL WIDTH BACKGROUND
+   Navbar is handled by master/base.html
+   ========================================================= */
+
+.ananta-home .ah-hero {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    min-height: calc(100vh - 75px);
+    min-height: calc(100svh - 1px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0;
+    padding: 70px 0;
+
+    overflow: hidden;
+    isolation: isolate;
+    box-sizing: border-box;
+}
+
+/* Full-screen background image */
+.ananta-home .ah-hero__image {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+
+    width: 100%;
+    height: 100%;
+
+    background-image: url("../images/Intro_pic.jpg");
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+/* Overlay for readable text */
+.ananta-home .ah-hero__overlay {
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: rgba(20, 40, 55, .78);
-    pointer-events: none;
+
+    background: linear-gradient(
+        90deg,
+        rgba(15, 35, 50, 0.78) 0%,
+        rgba(15, 35, 50, 0.48) 48%,
+        rgba(15, 35, 50, 0.12) 100%
+    );
 }
 
-.ah-page #clients > .container,
-.ah-page #clients > .ah-marquee {
+/* Content container */
+.ananta-home .ah-hero__content {
     position: relative;
     z-index: 1;
-}
 
-.ah-page #clients h1 {
-    color: #FFFFFF;
-}
-
-.ah-page #clients p {
-    color: rgba(255, 255, 255, .9);
-}
-
-.ah-page #clients .divider {
-    background: #FFFFFF;
-}
-
-.ah-page .ah-marquee {
     width: 100%;
-    overflow: hidden;
-    padding: 10px 0;
-    -webkit-mask-image: linear-gradient(
-        to right, transparent, #000 8%, #000 92%, transparent
-    );
-    mask-image: linear-gradient(
-        to right, transparent, #000 8%, #000 92%, transparent
-    );
-}
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 30px;
 
-.ah-page .ah-marquee-track {
-    display: flex;
-    flex-wrap: nowrap;
-    width: max-content;
-    animation: ahMarquee var(--ah-duration, 30s) linear infinite;
-    will-change: transform;
-}
-
-.ah-page .ah-marquee-group {
-    display: flex;
-    flex: 0 0 auto;
-    flex-wrap: nowrap;
-}
-
-.ah-page .ah-logo {
-    flex: 0 0 150px;
-    width: 150px;
-    height: 110px;
-    margin-right: 55px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.ah-page .ah-logo img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    opacity: .88;
-    transition: transform .35s ease, opacity .35s ease;
-}
-
-.ah-page .ah-logo:hover img {
-    opacity: 1;
-    transform: scale(1.08);
-}
-
-@keyframes ahMarquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(var(--ah-shift, -50%)); }
-}
-
-/* ============================================================
-   NEWS SLIDESHOW
-   ============================================================ */
-
-.ah-page #news {
-    background: #3B7092;
-    min-height: 700px;
-    padding: 100px 0 120px;
-}
-
-.ah-page #news .section-intro h1 {
-    color: #FFFFFF;
-}
-
-.ah-page #news .section-intro p {
-    color: rgba(255, 255, 255, .88);
-}
-
-.ah-page #news .divider {
-    background: #FFFFFF;
-}
-
-.ah-page .news-track {
-    display: flex;
-    gap: 24px;
-    padding: 12px 4px 18px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-}
-
-.ah-page .news-track::-webkit-scrollbar {
-    display: none;
-}
-
-.ah-page .news-card {
-    flex: 0 0 calc((100% - 48px) / 3);
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    overflow: hidden;
-    scroll-snap-align: start;
-    border: 1px solid rgba(255, 255, 255, .2);
-    border-radius: 10px;
-    background: #374151;
-    color: #FFFFFF;
-    font-weight: 400;
+    box-sizing: border-box;
     text-align: left;
-    transition: transform .35s ease, box-shadow .35s ease,
-                border-color .35s ease;
 }
 
-.ah-page .news-card:hover {
+/* Main heading */
+.ananta-home .ah-hero__content h1 {
+    max-width: 900px;
+    margin: 20px 0;
+
     color: #FFFFFF;
-    transform: translateY(-6px);
-    border-color: rgba(255, 255, 255, .55);
-    box-shadow: 0 16px 30px rgba(0, 0, 0, .28);
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    font-weight: 800;
+    line-height: 1.1;
 }
 
-.ah-page .news-card:focus-visible {
-    outline: 3px solid #FFFFFF;
-    outline-offset: 3px;
+/* Supporting heading */
+.ananta-home .ah-hero__content h3 {
+    margin: 0 0 20px;
+
+    color: #FFFFFF;
+    font-size: clamp(1.3rem, 2.5vw, 2rem);
+    line-height: 1.4;
 }
 
-.ah-page .news-img {
-    height: 220px;
-    overflow: hidden;
-    background: #374151;
+/* Description */
+.ananta-home .ah-hero__content p {
+    max-width: 650px;
+    margin: 0 0 30px;
+
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 1.05rem;
+    line-height: 1.8;
 }
 
-.ah-page .news-img img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform .6s ease;
+/* Eyebrow text */
+.ananta-home .ah-hero__content .ah-eyebrow {
+    display: inline-block;
+    color: #FFFFFF;
+    letter-spacing: 2px;
+    font-size: 0.8rem;
+    font-weight: 700;
 }
 
-.ah-page .news-card:hover .news-img img {
-    transform: scale(1.06);
+/* Button */
+.ananta-home .ah-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
 }
 
-.ah-page .news-img.is-empty {
+/* Bottom note */
+.ananta-home .ah-hero__note {
     display: flex;
     align-items: center;
-    justify-content: center;
+    gap: 12px;
+    margin-top: 45px;
+
     color: #FFFFFF;
-    font-weight: 800;
-    letter-spacing: 4px;
+    font-size: 0.9rem;
 }
 
-.ah-page .news-body {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    padding: 22px;
-}
-
-.ah-page .news-body h5 {
-    margin: 0 0 10px;
-    color: #FFFFFF;
-    font-size: 19px;
-    line-height: 1.4;
-    overflow-wrap: anywhere;
-}
-
-.ah-page .news-body p {
-    margin: 0 0 16px;
-    color: rgba(255, 255, 255, .88);
-    font-size: 14px;
-    line-height: 1.75;
-    overflow-wrap: anywhere;
-}
-
-.ah-page .news-more {
-    margin-top: auto;
-    color: #FFFFFF;
-    font-size: 13px;
-    font-weight: 800;
-}
-
-.ah-page .news-more span {
+.ananta-home .ah-hero__note-line {
     display: inline-block;
-    transition: transform .3s ease;
-}
-
-.ah-page .news-card:hover .news-more span {
-    transform: translateX(5px);
-}
-
-.ah-page .news-controls {
-    display: flex;
-    justify-content: center;
-    gap: 16px;
-    margin-top: 14px;
-}
-
-.ah-page .news-arrow {
-    width: 48px;
-    height: 48px;
-    border: 2px solid #FFFFFF;
-    border-radius: 50%;
-    background: transparent;
-    color: #FFFFFF;
-    font-size: 22px;
-    line-height: 1;
-    cursor: pointer;
-    transition: background .3s ease, color .3s ease,
-                transform .3s ease;
-}
-
-.ah-page .news-arrow:hover {
+    width: 45px;
+    height: 2px;
     background: #FFFFFF;
-    color: #3B7092;
-    transform: scale(1.08);
 }
 
-.ah-page .news-arrow:active {
-    transform: scale(.94);
-}
-
-.ah-page .news-arrow:focus-visible {
-    outline: 3px solid #FFFFFF;
-    outline-offset: 3px;
-}
-
-/* ---------- Contact form, if enabled ---------- */
-
-.ah-page form .form-control {
-    border-radius: 0;
-    background: transparent;
-    color: #FFFFFF;
-    border-color: rgba(255, 255, 255, .5);
-}
-
-.ah-page form .form-control::placeholder {
-    color: rgba(255, 255, 255, .85);
-}
-
-.ah-page form input.form-control {
-    height: 54px;
-}
-
-.ah-page form .form-control:focus {
-    color: #FFFFFF;
-    background: transparent;
-    border-color: #FFFFFF;
-    box-shadow: none;
-}
-
-/* ============================================================
-   RESPONSIVE LAYOUT
-   ============================================================ */
-
-/* Tablet product cards */
-
-@media (min-width: 600px) and (max-width: 1149px) {
-    .ah-page .product-cards {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 20px;
+/* Tablet */
+@media (max-width: 768px) {
+    .ananta-home .ah-hero {
+        min-height: calc(100svh - 75px);
+        padding: 55px 0;
     }
 
-    .ah-page .product-card,
-    .ah-page .product-card--active {
-        height: 300px;
-        min-height: 300px;
+    .ananta-home .ah-hero__content {
+        padding: 20px 24px;
     }
 
-    .ah-page .product-card__title {
-        font-size: 25px;
-    }
-}
-
-/* Desktop expandable product cards */
-
-@media (min-width: 1150px) {
-    .ah-page .product-cards {
-        flex-direction: row;
-        align-items: stretch;
-        gap: 14px;
-        min-height: 450px;
-    }
-
-    .ah-page .product-card {
-        flex: 0 0 180px;
-        width: auto;
-        height: 450px;
-        min-height: 450px;
-        border-radius: 22px;
-    }
-
-    .ah-page .product-card--active,
-    .ah-page .product-card:hover,
-    .ah-page .product-card:focus-visible {
-        flex: 5 1 0;
-    }
-
-    .ah-page .product-cards:has(
-        .product-card:not(.product-card--active):hover
-    ) .product-card--active {
-        flex: 0 0 180px;
-    }
-
-    .ah-page .product-card__data {
-        inset: auto 22px 24px;
-        gap: 14px;
-        opacity: 0;
-        transform: translateY(12px);
-        pointer-events: none;
-    }
-
-    .ah-page .product-card--active .product-card__data,
-    .ah-page .product-card:hover .product-card__data,
-    .ah-page .product-card:focus-visible .product-card__data {
-        opacity: 1;
-        transform: translateY(0);
-    }
-
-    .ah-page .product-cards:has(
-        .product-card:not(.product-card--active):hover
-    ) .product-card--active .product-card__data {
-        opacity: 0;
-        transform: translateY(12px);
-    }
-
-    .ah-page .product-card__icon {
-        flex-basis: 48px;
-        width: 48px;
-        height: 48px;
-        font-size: 23px;
-    }
-
-    .ah-page .product-card__title {
-        font-size: clamp(22px, 2vw, 30px);
-    }
-
-    .ah-page .product-card__description {
-        font-size: 14px;
-    }
-}
-
-/* Business cards: two columns on tablet */
-
-@media (min-width: 768px) and (max-width: 1199px) {
-    .ah-page #business .business-zigzag-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 28px;
-    }
-
-    .ah-page #business .business-item-down {
-        padding-top: 35px;
+    .ananta-home .ah-hero__overlay {
+        background: rgba(15, 35, 50, 0.62);
     }
 }
 
 /* Mobile */
-
-@media (max-width: 767px) {
-    .ah-page section {
-        padding: 65px 0;
+@media (max-width: 480px) {
+    .ananta-home .ah-hero {
+        min-height: calc(100svh - 75px);
+        padding: 40px 0;
     }
 
-    .ah-page .hero-section {
-        min-height: 82vh;
-        padding-top: 100px;
+    .ananta-home .ah-hero__content {
+        padding: 20px;
     }
 
-    .ah-page #business.business-zigzag {
-        padding: 65px 0;
+    .ananta-home .ah-hero__content h1 {
+        font-size: 2.5rem;
     }
 
-    .ah-page #business .business-zigzag-grid {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 26px;
-        max-width: 520px;
-        margin: 0 auto;
+    .ananta-home .ah-hero__note {
+        margin-top: 30px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   COMPANY STATISTICS — CORPORATE B2B STYLE
+   ========================================================= */
+
+.ananta-home .ah-facts {
+    padding: 38px 0 42px;
+    background: #F3F7FA;
+    border-top: 1px solid #DCE6EC;
+    border-bottom: 1px solid #DCE6EC;
+}
+
+.ananta-home .ah-facts .ah-container {
+    width: min(100% - 48px, 1200px);
+    margin-inline: auto;
+}
+
+/* Heading */
+
+.ananta-home .ah-facts__heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.ananta-home .ah-facts__eyebrow {
+    padding-right: 16px;
+    border-right: 1px solid #C6D5DF;
+    color: #3B7092;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+}
+
+.ananta-home .ah-facts__heading h2 {
+    margin: 0;
+    color: #1F2933;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* Statistics grid */
+
+.ananta-home .ah-facts__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid #D2DEE6;
+    border-bottom: 1px solid #D2DEE6;
+}
+
+/* Individual statistic */
+
+.ananta-home .ah-stat {
+    min-width: 0;
+    padding: 25px 28px 23px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid #D2DEE6;
+}
+
+.ananta-home .ah-stat:first-child {
+    border-left: 1px solid #D2DEE6;
+}
+
+/* Large numerical values */
+
+.ananta-home .ah-stat__number {
+    display: block;
+    margin-bottom: 10px;
+    color: #315F7B;
+    font-size: clamp(32px, 3.2vw, 46px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.ananta-home .ah-stat__suffix {
+    color: #3B7092;
+    font-size: 0.72em;
+    font-weight: 750;
+}
+
+/* Statistical labels */
+
+.ananta-home .ah-stat__label {
+    display: block;
+    color: #536575;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.6;
+    letter-spacing: 0.015em;
+}
+
+/* Subtle top accent on hover */
+
+.ananta-home .ah-stat {
+    position: relative;
+    transition: background-color 0.2s ease;
+}
+
+.ananta-home .ah-stat::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: #3B7092;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.2s ease;
+}
+
+@media (hover: hover) {
+    .ananta-home .ah-stat:hover {
+        background: #FFFFFF;
     }
 
-    .ah-page #business .business-item-down {
-        padding-top: 0;
+    .ananta-home .ah-stat:hover::before {
+        transform: scaleX(1);
+    }
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+    .ananta-home .ah-facts {
+        padding: 32px 0;
     }
 
-    .ah-page #business .business-card-image {
-        height: 230px;
+    .ananta-home .ah-facts__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .ah-page .ah-products-section {
-        padding: 65px 0;
+    .ananta-home .ah-stat {
+        padding: 25px 24px;
+        border-bottom: 1px solid #D2DEE6;
     }
 
-    .ah-page .ah-products-section .section-intro {
-        margin-bottom: 32px;
+    .ananta-home .ah-stat:nth-child(3) {
+        border-left: 1px solid #D2DEE6;
     }
 
-    .ah-page .ah-products-eyebrow {
-        font-size: 10px;
-        letter-spacing: 2px;
+    .ananta-home .ah-stat:nth-child(2),
+    .ananta-home .ah-stat:nth-child(4) {
+        border-right: 1px solid #D2DEE6;
     }
 
-    .ah-page .product-cards {
-        gap: 12px;
+    .ananta-home .ah-stat__number {
+        font-size: clamp(34px, 5vw, 43px);
+    }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 520px) {
+    .ananta-home .ah-facts .ah-container {
+        width: calc(100% - 32px);
     }
 
-    .ah-page .product-card {
-        height: 220px;
-        min-height: 220px;
-        border-radius: 16px;
+    .ananta-home .ah-facts {
+        padding: 27px 0;
     }
 
-    .ah-page .product-card__data {
-        inset: auto 16px 17px;
-        gap: 11px;
+    .ananta-home .ah-facts__heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+        margin-bottom: 20px;
     }
 
-    .ah-page .product-card__icon {
-        flex-basis: 38px;
-        width: 38px;
-        height: 38px;
-        font-size: 19px;
+    .ananta-home .ah-facts__eyebrow {
+        padding: 0;
+        border: 0;
     }
 
-    .ah-page .product-card__title {
+    .ananta-home .ah-facts__heading h2 {
         font-size: 20px;
     }
 
-    .ah-page .product-card__description {
-        margin-bottom: 8px;
-        font-size: 12px;
-        line-height: 1.55;
+    .ananta-home .ah-stat {
+        padding: 21px 13px;
     }
 
-    .ah-page .product-card__link {
-        font-size: 10px;
+    .ananta-home .ah-stat__number {
+        font-size: clamp(27px, 7.5vw, 36px);
     }
 
-    .ah-page .news-card {
-        flex-basis: 100%;
-    }
-
-    .ah-page .news-img {
-        height: 200px;
+    .ananta-home .ah-stat__label {
+        font-size: 11px;
+        line-height: 1.5;
     }
 }
 
-/* About and news tablet refinements */
+/* Respect reduced motion */
 
-@media (min-width: 768px) and (max-width: 991px) {
-    .ah-page .about-copy h3 {
-        font-size: 27px;
-    }
-
-    .ah-page .news-card {
-        flex-basis: calc((100% - 24px) / 2);
+@media (prefers-reduced-motion: reduce) {
+    .ananta-home .ah-stat,
+    .ananta-home .ah-stat::before {
+        transition: none;
     }
 }
 
-/* Small phones */
 
-@media (max-width: 576px) {
-    .ah-page .ah-logo {
-        flex-basis: 110px;
-        width: 110px;
-        height: 80px;
-        margin-right: 30px;
-    }
 
-    .ah-page .news-card {
-        flex-basis: 100%;
-    }
+
+
+/* ============================================================
+   MANUFACTURING CAPABILITIES Alternating images and text
+   Scoped to the existing .ananta-home wrapper
+   ============================================================ */
+
+.ananta-home .ah-capabilities {
+    padding: 85px 0;
+    background: #F3F7FA;
 }
 
-@media (max-width: 380px) {
-    .ah-page #business .business-card-content {
-        padding-right: 17px;
-        padding-left: 17px;
-    }
-
-    .ah-page #business .business-card-content h5 {
-        font-size: 17px;
-    }
-
-    .ah-page .product-card__data {
-        inset: auto 12px 14px;
-    }
+.ananta-home .ah-business-list {
+    display: flex;
+    flex-direction: column;
+    margin-top: 42px;
 }
 
-/* Fixed backgrounds can be uncomfortable on smaller devices */
+/* Each business row */
+.ananta-home .ah-business-row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: clamp(28px, 5vw, 70px);
+    padding: 38px 0;
+    border-bottom: 1px solid #DCE6EC;
+}
+
+.ananta-home .ah-business-row:first-child {
+    border-top: 1px solid #DCE6EC;
+}
+
+/* Reverse the image and text on alternating rows */
+.ananta-home .ah-business-row--reverse .ah-business-image {
+    order: 2;
+}
+
+.ananta-home .ah-business-row--reverse .ah-business-content {
+    order: 1;
+}
+
+/* Image container */
+.ananta-home .ah-business-image {
+    width: 100%;
+    height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 12px;
+    background: #FFFFFF;
+    border: 1px solid #DCE6EC;
+    box-sizing: border-box;
+}
+
+/* Keep the complete image visible */
+.ananta-home .ah-business-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.3s ease;
+}
+
+.ananta-home .ah-business-row:hover .ah-business-image img {
+    transform: scale(1.025);
+}
+
+/* Business content */
+.ananta-home .ah-business-content {
+    width: 100%;
+    max-width: 540px;
+}
+
+.ananta-home .ah-business-number {
+    display: inline-block;
+    margin-bottom: 13px;
+    color: #3B7092;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    line-height: 1.6;
+}
+
+.ananta-home .ah-business-content h3 {
+    margin: 0 0 15px;
+    color: #1F2933;
+    font-size: clamp(23px, 2.3vw, 32px);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.ananta-home .ah-business-content p {
+    margin: 0 0 22px;
+    color: #4B5563;
+    font-size: 15px;
+    line-height: 1.85;
+}
+
+/* Explore link */
+.ananta-home .ah-business-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #3B7092;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: gap 0.25s ease, color 0.25s ease;
+}
+
+.ananta-home .ah-business-link span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid #3B7092;
+    border-radius: 50%;
+    font-size: 18px;
+    line-height: 1;
+}
+
+.ananta-home .ah-business-link:hover {
+    gap: 17px;
+    color: #1F2933;
+}
+
+/* ============================================================
+   TABLET
+   ============================================================ */
 
 @media (max-width: 991px) {
-    .ah-page .bg-cover {
-        background-attachment: scroll;
+    .ananta-home .ah-capabilities {
+        padding: 65px 0;
+    }
+
+    .ananta-home .ah-business-row {
+        gap: 28px;
+        padding: 30px 0;
+    }
+
+    .ananta-home .ah-business-image {
+        height: 220px;
+    }
+
+    .ananta-home .ah-business-content p {
+        font-size: 14px;
+        line-height: 1.75;
     }
 }
 
 /* ============================================================
-   SCROLL REVEAL
-   Works with the IntersectionObserver script in home.html
+   MOBILE
+   Images appear above text on small screens
    ============================================================ */
 
-html.ah-reveal-on [data-aos] {
-    --ah-from: translate3d(0, 60px, 0);
-    --ah-from-top: translate3d(0, -60px, 0);
-    opacity: 0;
-    transform: var(--ah-from);
-    transition: opacity .8s ease-out,
-                transform .8s cubic-bezier(.22, 1, .36, 1);
-    transition-delay: 0ms;
-    will-change: opacity, transform;
-}
+@media (max-width: 640px) {
+    .ananta-home .ah-capabilities {
+        padding: 50px 0;
+    }
 
-html.ah-reveal-on [data-aos="fade-up"] {
-    --ah-from: translate3d(0, 60px, 0);
-    --ah-from-top: translate3d(0, -60px, 0);
-}
+    .ananta-home .ah-business-list {
+        margin-top: 28px;
+    }
 
-html.ah-reveal-on [data-aos="fade-down"] {
-    --ah-from: translate3d(0, -60px, 0);
-    --ah-from-top: translate3d(0, 60px, 0);
-}
+    .ananta-home .ah-business-row,
+    .ananta-home .ah-business-row--reverse {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+        padding: 26px 0;
+    }
 
-html.ah-reveal-on [data-aos="fade-left"] {
-    --ah-from: translate3d(60px, 0, 0);
-    --ah-from-top: translate3d(-60px, 0, 0);
-}
+    .ananta-home .ah-business-row .ah-business-image,
+    .ananta-home .ah-business-row--reverse .ah-business-image {
+        order: 1;
+        height: 210px;
+    }
 
-html.ah-reveal-on [data-aos="fade-right"] {
-    --ah-from: translate3d(-60px, 0, 0);
-    --ah-from-top: translate3d(60px, 0, 0);
-}
+    .ananta-home .ah-business-row .ah-business-content,
+    .ananta-home .ah-business-row--reverse .ah-business-content {
+        order: 2;
+        max-width: none;
+    }
 
-html.ah-reveal-on [data-aos="zoom-in"] {
-    --ah-from: scale(.7);
-    --ah-from-top: scale(1.25);
-}
+    .ananta-home .ah-business-content h3 {
+        font-size: 24px;
+    }
 
-html.ah-reveal-on [data-aos][data-from="top"] {
-    --ah-from: var(--ah-from-top);
-}
-
-html.ah-reveal-on [data-aos].is-in {
-    opacity: 1;
-    transform: none;
-    transition-delay: var(--ah-delay, 0ms);
+    .ananta-home .ah-business-content p {
+        margin-bottom: 17px;
+    }
 }
 
 /* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .ananta-home .ah-business-image img,
+    .ananta-home .ah-business-link {
+        transition: none;
+    }
+}
+
+
+
+
+/* =========================================================
+   ABOUT ANANTA
+   ========================================================= */
+
+.ah-about {
+    background: var(--ah-white);
+}
+
+.ah-about__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.03fr) minmax(0, 0.97fr);
+    align-items: center;
+    gap: clamp(40px, 7vw, 90px);
+}
+
+.ah-about__media {
+    position: relative;
+    min-width: 0;
+    padding: 0 25px 25px 0;
+}
+
+.ah-about__video-wrap {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background: var(--ah-blue-deep);
+}
+
+.ah-about__video-wrap video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.ah-about__media::after {
+    position: absolute;
+    z-index: -1;
+    right: 0;
+    bottom: 0;
+    width: 62%;
+    height: 62%;
+    background: var(--ah-light);
+    content: "";
+}
+
+.ah-about__since {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    max-width: 255px;
+    padding: 20px 23px;
+    color: var(--ah-white);
+    background: var(--ah-blue-deep);
+}
+
+.ah-about__since-number {
+    color: #D5E9F3;
+    font-size: 31px;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+}
+
+.ah-about__since > span:last-child {
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.55;
+}
+
+.ah-about__content h2 {
+    margin-bottom: 23px;
+}
+
+.ah-about__content > p + p {
+    margin-top: 14px;
+}
+
+.ah-about__highlights {
+    display: grid;
+    gap: 13px;
+    margin: 27px 0 30px;
+}
+
+.ah-about__highlights > div {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: var(--ah-dark);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.ah-check {
+    display: grid;
+    flex: 0 0 21px;
+    place-items: center;
+    width: 21px;
+    height: 21px;
+    color: var(--ah-blue);
+    background: #EAF2F7;
+    border-radius: 50%;
+    font-size: 12px;
+}
+
+
+
+/* ============================================================
+   ANANTA GROUP — HOW WE WORK
+   IMAGE-FREE ZIGZAG PROCESS TIMELINE
+
+   Primary: #3B7092
+   Light:   #F3F7FA
+   Dark:    #1F2933
+   ============================================================ */
+
+
+/* ============================================================
+   SECTION
+   ============================================================ */
+
+.ah-process {
+    padding: 80px 0 90px;
+    background: #F3F7FA;
+    overflow: hidden;
+}
+
+.ah-process,
+.ah-process * {
+    box-sizing: border-box;
+}
+
+.ah-process .ah-container {
+    width: min(1180px, calc(100% - 48px));
+    margin: 0 auto;
+}
+
+
+/* ============================================================
+   SECTION HEADING
+   ============================================================ */
+
+.ah-process-heading {
+    max-width: 700px;
+    margin: 0 auto 52px;
+    text-align: center;
+}
+
+.ah-process-heading .ah-eyebrow {
+    display: inline-block;
+    margin-bottom: 14px;
+
+    color: #3B7092;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    line-height: 1.6;
+}
+
+.ah-process-heading h2 {
+    margin: 0;
+
+    color: #1F2933;
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: -0.7px;
+}
+
+.ah-process-heading h2 span {
+    color: #3B7092;
+}
+
+.ah-process-heading p {
+    max-width: 570px;
+    margin: 17px auto 0;
+
+    color: #4B5563;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* ============================================================
+   ZIGZAG LAYOUT
+   ============================================================ */
+
+.ah-process-flow {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    width: 100%;
+}
+
+
+/* ============================================================
+   PROCESS CARDS
+   ============================================================ */
+
+.ah-process-step {
+    position: relative;
+    isolation: isolate;
+
+    display: grid;
+    grid-template-columns: 110px 52px minmax(0, 1fr);
+    align-items: center;
+    gap: 17px;
+
+    width: 62%;
+    min-height: 160px;
+    padding: 20px 24px 20px 16px;
+
+    background: #FFFFFF;
+    border: 1px solid #C8DFEC;
+    border-radius: 90px 20px 20px 90px;
+
+    box-shadow: 0 8px 22px rgba(59, 112, 146, 0.07);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* Left-side cards */
+
+.ah-process-step--left {
+    align-self: flex-start;
+}
+
+
+/* Right-side cards */
+
+.ah-process-step--right {
+    align-self: flex-end;
+
+    grid-template-columns: 52px minmax(0, 1fr) 110px;
+    padding: 20px 16px 20px 24px;
+
+    border-radius: 20px 90px 90px 20px;
+}
+
+
+/* Card hover */
+
+.ah-process-step:hover {
+    transform: translateY(-3px);
+    border-color: #3B7092;
+    box-shadow: 0 12px 28px rgba(59, 112, 146, 0.14);
+}
+
+
+/* ============================================================
+   PROCESS ICON CIRCLES
+   ============================================================ */
+
+.ah-process-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 110px;
+    height: 110px;
+
+    flex-shrink: 0;
+
+    color: #3B7092;
+    background: #F3F7FA;
+
+    border: 1px solid #C8DFEC;
+    border-radius: 50%;
+
+    transition:
+        color 0.3s ease,
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.ah-process-icon i {
+    display: block;
+
+    font-size: 46px;
+    line-height: 1;
+}
+
+.ah-process-step:hover .ah-process-icon {
+    color: #FFFFFF;
+    background: #3B7092;
+    border-color: #3B7092;
+
+    transform: scale(1.05);
+}
+
+
+/* Icon positions */
+
+.ah-process-step--left .ah-process-icon {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.ah-process-step--right .ah-process-icon {
+    grid-column: 3;
+    grid-row: 1;
+}
+
+
+/* ============================================================
+   NUMBER BADGES
+   ============================================================ */
+
+.ah-process-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 52px;
+    height: 52px;
+
+    color: #FFFFFF;
+    background: #3B7092;
+
+    border: 2px solid #3B7092;
+    border-radius: 50%;
+
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1;
+
+    box-shadow: 0 4px 12px rgba(59, 112, 146, 0.18);
+
+    transition:
+        color 0.3s ease,
+        background-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.ah-process-step:hover .ah-process-number {
+    color: #3B7092;
+    background: #F3F7FA;
+
+    transform: scale(1.06);
+}
+
+
+/* Number positions */
+
+.ah-process-step--left .ah-process-number {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.ah-process-step--right .ah-process-number {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+
+/* ============================================================
+   PROCESS TEXT
+   ============================================================ */
+
+.ah-process-content {
+    min-width: 0;
+}
+
+.ah-process-step--left .ah-process-content {
+    grid-column: 3;
+    grid-row: 1;
+}
+
+.ah-process-step--right .ah-process-content {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.ah-process-label {
+    display: block;
+    margin-bottom: 7px;
+
+    color: #3B7092;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+    line-height: 1.5;
+}
+
+.ah-process-content h3 {
+    margin: 0 0 9px;
+
+    color: #1F2933;
+
+    font-size: clamp(17px, 1.6vw, 22px);
+    font-weight: 750;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+
+    transition: color 0.3s ease;
+}
+
+.ah-process-step:hover .ah-process-content h3 {
+    color: #3B7092;
+}
+
+.ah-process-content p {
+    margin: 0;
+
+    color: #4B5563;
+
+    font-size: 13px;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+}
+
+
+/* ============================================================
+   DIAGONAL ARROWS
+   ============================================================ */
+
+.ah-process-step:not(:last-child)::after {
+    position: absolute;
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 58px;
+    height: 70px;
+
+    color: #245574;
+    font-family: Arial, sans-serif;
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 1;
+
+    -webkit-text-stroke: 1.5px #245574;
+    text-shadow: 0 2px 3px rgba(31, 41, 51, 0.18);
+
+    pointer-events: none;
+}
+
+
+/* Stage 01 to Stage 02 */
+
+.ah-process-step--left:nth-child(1)::after {
+    content: "↘";
+
+    right: -78px;
+    bottom: -22px;
+
+    animation: ah-zigzag-arrow-right 1.3s ease-in-out infinite;
+}
+
+
+/* Stage 02 to Stage 03 */
+
+.ah-process-step--right:nth-child(2)::after {
+    content: "↙";
+
+    left: -78px;
+    bottom: -22px;
+
+    animation: ah-zigzag-arrow-left 1.3s ease-in-out infinite;
+}
+
+
+/* Stage 03 to Stage 04 */
+
+.ah-process-step--left:nth-child(3)::after {
+    content: "↘";
+
+    right: -78px;
+    bottom: -22px;
+
+    animation: ah-zigzag-arrow-right 1.3s ease-in-out infinite;
+}
+
+
+/* ============================================================
+   ARROW ANIMATIONS
+   ============================================================ */
+
+@keyframes ah-zigzag-arrow-right {
+    0%,
+    100% {
+        transform: translate(0, 0);
+        opacity: 0.85;
+    }
+
+    50% {
+        transform: translate(6px, 4px);
+        opacity: 1;
+    }
+}
+
+@keyframes ah-zigzag-arrow-left {
+    0%,
+    100% {
+        transform: translate(0, 0);
+        opacity: 0.85;
+    }
+
+    50% {
+        transform: translate(-6px, 4px);
+        opacity: 1;
+    }
+}
+
+
+/* ============================================================
+   TABLET
+   ============================================================ */
+
+@media (max-width: 1050px) {
+
+    .ah-process {
+        padding: 65px 0 75px;
+    }
+
+    .ah-process-flow {
+        gap: 28px;
+    }
+
+    .ah-process-step {
+        width: 68%;
+
+        grid-template-columns: 82px 44px minmax(0, 1fr);
+        gap: 12px;
+
+        min-height: 140px;
+        padding: 16px;
+    }
+
+    .ah-process-step--right {
+        grid-template-columns: 44px minmax(0, 1fr) 82px;
+    }
+
+    .ah-process-icon {
+        width: 82px;
+        height: 82px;
+    }
+
+    .ah-process-icon i {
+        font-size: 36px;
+    }
+
+    .ah-process-number {
+        width: 44px;
+        height: 44px;
+        font-size: 18px;
+    }
+
+    .ah-process-content h3 {
+        font-size: 17px;
+    }
+
+    .ah-process-content p {
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .ah-process-step--left:nth-child(1)::after,
+    .ah-process-step--left:nth-child(3)::after {
+        right: -56px;
+    }
+
+    .ah-process-step--right:nth-child(2)::after {
+        left: -56px;
+    }
+}
+
+
+/* ============================================================
+   SMALL DESKTOP / TABLET PORTRAIT
+   ============================================================ */
+
+@media (max-width: 820px) and (min-width: 701px) {
+
+    .ah-process-step {
+        width: 76%;
+    }
+
+    .ah-process-step:not(:last-child)::after {
+        font-size: 46px;
+    }
+
+    .ah-process-step--left:nth-child(1)::after,
+    .ah-process-step--left:nth-child(3)::after {
+        right: -48px;
+    }
+
+    .ah-process-step--right:nth-child(2)::after {
+        left: -48px;
+    }
+}
+
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 700px) {
+
+    .ah-process {
+        padding: 55px 0 65px;
+    }
+
+    .ah-process .ah-container {
+        width: calc(100% - 32px);
+    }
+
+    .ah-process-heading {
+        margin-bottom: 36px;
+    }
+
+    .ah-process-heading h2 {
+        font-size: clamp(28px, 7vw, 36px);
+    }
+
+    .ah-process-heading p {
+        font-size: 14px;
+    }
+
+    .ah-process-flow {
+        gap: 38px;
+    }
+
+    .ah-process-step,
+    .ah-process-step--right {
+        align-self: center;
+
+        width: 100%;
+        max-width: 470px;
+
+        grid-template-columns: 42px minmax(0, 1fr) 64px;
+        gap: 10px;
+
+        min-height: 125px;
+        padding: 14px;
+
+        border-radius: 55px 16px 16px 55px;
+    }
+
+    .ah-process-step--right {
+        border-radius: 16px 55px 55px 16px;
+    }
+
+    .ah-process-icon,
+    .ah-process-step--left .ah-process-icon,
+    .ah-process-step--right .ah-process-icon {
+        grid-column: 3;
+        grid-row: 1;
+
+        width: 64px;
+        height: 64px;
+    }
+
+    .ah-process-icon i {
+        font-size: 31px;
+    }
+
+    .ah-process-number,
+    .ah-process-step--left .ah-process-number,
+    .ah-process-step--right .ah-process-number {
+        grid-column: 1;
+        grid-row: 1;
+
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+
+    .ah-process-content,
+    .ah-process-step--left .ah-process-content,
+    .ah-process-step--right .ah-process-content {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .ah-process-label {
+        font-size: 8px;
+        letter-spacing: 0.45px;
+    }
+
+    .ah-process-content h3 {
+        font-size: 15px;
+        line-height: 1.35;
+    }
+
+    .ah-process-content p {
+        font-size: 11px;
+        line-height: 1.65;
+    }
+
+    /* Mobile arrows */
+
+    .ah-process-step:not(:last-child)::after {
+        width: 44px;
+        height: 40px;
+
+        font-size: 34px;
+        -webkit-text-stroke: 1px #245574;
+        text-shadow: none;
+    }
+
+    .ah-process-step--left:nth-child(1)::after {
+        right: 12%;
+        bottom: -38px;
+    }
+
+    .ah-process-step--right:nth-child(2)::after {
+        left: 12%;
+        bottom: -38px;
+    }
+
+    .ah-process-step--left:nth-child(3)::after {
+        right: 12%;
+        bottom: -38px;
+    }
+}
+
+
+/* ============================================================
+   SMALL MOBILE
+   ============================================================ */
+
+@media (max-width: 390px) {
+
+    .ah-process .ah-container {
+        width: calc(100% - 24px);
+    }
+
+    .ah-process-flow {
+        gap: 36px;
+    }
+
+    .ah-process-step,
+    .ah-process-step--right {
+        grid-template-columns: 36px minmax(0, 1fr) 52px;
+        gap: 7px;
+
+        min-height: 115px;
+        padding: 10px;
+    }
+
+    .ah-process-icon,
+    .ah-process-step--left .ah-process-icon,
+    .ah-process-step--right .ah-process-icon {
+        width: 52px;
+        height: 52px;
+    }
+
+    .ah-process-icon i {
+        font-size: 26px;
+    }
+
+    .ah-process-number,
+    .ah-process-step--left .ah-process-number,
+    .ah-process-step--right .ah-process-number {
+        width: 34px;
+        height: 34px;
+        font-size: 14px;
+    }
+
+    .ah-process-label {
+        font-size: 7px;
+        letter-spacing: 0.2px;
+    }
+
+    .ah-process-content h3 {
+        font-size: 13px;
+    }
+
+    .ah-process-content p {
+        font-size: 10px;
+        line-height: 1.55;
+    }
+
+    .ah-process-step:not(:last-child)::after {
+        font-size: 30px;
+    }
+}
+
+
+/* ============================================================
+   EXTRA NARROW SCREENS
+   ============================================================ */
+
+@media (max-width: 320px) {
+
+    .ah-process .ah-container {
+        width: calc(100% - 20px);
+    }
+
+    .ah-process-step,
+    .ah-process-step--right {
+        grid-template-columns: 30px minmax(0, 1fr) 42px;
+        gap: 6px;
+        padding: 9px;
+    }
+
+    .ah-process-icon,
+    .ah-process-step--left .ah-process-icon,
+    .ah-process-step--right .ah-process-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .ah-process-icon i {
+        font-size: 22px;
+    }
+
+    .ah-process-number,
+    .ah-process-step--left .ah-process-number,
+    .ah-process-step--right .ah-process-number {
+        width: 29px;
+        height: 29px;
+        font-size: 12px;
+    }
+
+    .ah-process-content h3 {
+        font-size: 12px;
+    }
+
+    .ah-process-content p {
+        font-size: 9px;
+    }
+}
+
+
+/* ============================================================
+   ACCESSIBILITY — REDUCED MOTION
+   ============================================================ */
 
 @media (prefers-reduced-motion: reduce) {
-    html.ah-reveal-on [data-aos] {
+
+    .ah-process-step,
+    .ah-process-icon,
+    .ah-process-number,
+    .ah-process-content h3 {
+        transition: none !important;
+    }
+
+    .ah-process-step:not(:last-child)::after {
+        animation: none !important;
+    }
+}
+
+
+
+
+
+
+
+/* ============================================================
+   ANANTA GROUP — PRODUCT RANGE
+   Interactive Horizontal Showcase
+
+   Primary: #3B7092
+   Light:   #F3F7FA
+   ============================================================ */
+
+
+/* ============================================================
+   SECTION
+   ============================================================ */
+
+.ah-products {
+    padding: 80px 0;
+    background: #FFFFFF;
+    overflow: hidden;
+}
+
+.ah-products .ah-container {
+    width: min(1180px, calc(100% - 48px));
+    margin: 0 auto;
+}
+
+
+/* ============================================================
+   SECTION HEADING
+   ============================================================ */
+
+.ah-products .ah-section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 35px;
+    margin-bottom: 38px;
+}
+
+.ah-products .ah-eyebrow {
+    display: inline-block;
+    margin-bottom: 14px;
+
+    color: #3B7092;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    line-height: 1.6;
+}
+
+.ah-products .ah-section-heading h2 {
+    margin: 0;
+
+    color: #1F2933;
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: -0.8px;
+}
+
+.ah-products .ah-section-heading h2 span {
+    color: #3B7092;
+}
+
+.ah-products .ah-section-heading > p {
+    max-width: 390px;
+    margin: 0 0 4px;
+
+    color: #4B5563;
+    font-size: 15px;
+    line-height: 1.85;
+}
+
+
+/* ============================================================
+   PRODUCT LIST
+   ============================================================ */
+
+.ah-products-list {
+    display: flex;
+    flex-direction: column;
+    margin-top: 25px;
+}
+
+
+/* ============================================================
+   PRODUCT ROW
+   ============================================================ */
+
+.ah-product-row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: clamp(28px, 5vw, 65px);
+
+    padding: 34px 0;
+    border-bottom: 1px solid #DCE6EC;
+}
+
+.ah-product-row:first-child {
+    border-top: 1px solid #DCE6EC;
+}
+
+
+/* Alternate image and text */
+
+.ah-product-row--reverse .ah-product-image {
+    order: 2;
+}
+
+.ah-product-row--reverse .ah-product-content {
+    order: 1;
+}
+
+
+/* ============================================================
+   CLICKABLE PRODUCT IMAGE
+   ============================================================ */
+
+.ah-product-image {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 345px;
+    padding: 12px;
+
+    box-sizing: border-box;
+    overflow: hidden;
+
+    background: #F3F7FA;
+    border: 1px solid #DCE6EC;
+
+    text-decoration: none;
+    cursor: pointer;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        background-color 0.3s ease;
+}
+
+
+/* Keep the complete image visible */
+
+.ah-product-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    transition: transform 0.45s ease;
+}
+
+
+/* Image hover */
+
+.ah-product-image:hover {
+    border-color: #3B7092;
+    background: #F3F7FA;
+    box-shadow: 0 8px 22px rgba(59, 112, 146, 0.13);
+}
+
+.ah-product-image:hover img {
+    transform: scale(1.045);
+}
+
+
+/* ============================================================
+   IMAGE OVERLAY
+   ============================================================ */
+
+.ah-image-overlay {
+    position: absolute;
+    left: 50%;
+    bottom: 18px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 12px 19px;
+
+    color: #FFFFFF;
+    background: #3B7092;
+
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translate(-50%, 12px);
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease,
+        transform 0.3s ease;
+}
+
+.ah-overlay-arrow {
+    display: inline-block;
+    font-size: 17px;
+
+    transition: transform 0.3s ease;
+}
+
+
+/* Reveal overlay */
+
+.ah-product-image:hover .ah-image-overlay,
+.ah-product-image:focus-visible .ah-image-overlay {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+.ah-product-image:hover .ah-overlay-arrow {
+    transform: translate(3px, -3px);
+}
+
+
+/* ============================================================
+   PRODUCT CONTENT
+   ============================================================ */
+
+.ah-product-content {
+    width: 100%;
+    max-width: 540px;
+}
+
+.ah-product-category {
+    display: inline-block;
+    margin-bottom: 12px;
+
+    color: #3B7092;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    line-height: 1.6;
+}
+
+.ah-product-content h3 {
+    margin: 0 0 14px;
+
+    color: #1F2933;
+
+    font-size: clamp(25px, 2.5vw, 35px);
+    font-weight: 700;
+    line-height: 1.3;
+
+    transition: color 0.25s ease;
+}
+
+
+/* Highlight title when the product row is hovered */
+
+.ah-product-row:hover .ah-product-content h3 {
+    color: #3B7092;
+}
+
+.ah-product-content p {
+    margin: 0 0 23px;
+
+    color: #4B5563;
+
+    font-size: 15px;
+    line-height: 1.85;
+}
+
+
+/* ============================================================
+   EXPLORE COLLECTION BUTTON
+   ============================================================ */
+
+.ah-product-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 7px 0;
+
+    color: #3B7092;
+
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition:
+        gap 0.25s ease,
+        color 0.25s ease;
+}
+
+
+/* Animated underline */
+
+.ah-link-text {
+    position: relative;
+}
+
+.ah-link-text::after {
+    position: absolute;
+    right: 0;
+    bottom: -5px;
+    left: 0;
+
+    height: 2px;
+
+    background: #3B7092;
+
+    content: "";
+
+    transform: scaleX(0);
+    transform-origin: left;
+
+    transition: transform 0.3s ease;
+}
+
+
+/* Circular arrow */
+
+.ah-link-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 36px;
+    height: 36px;
+
+    color: #3B7092;
+    background: #F3F7FA;
+
+    border: 1px solid #3B7092;
+    border-radius: 50%;
+
+    font-size: 18px;
+    line-height: 1;
+
+    transition:
+        color 0.3s ease,
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+
+/* Button hover interaction */
+
+.ah-product-link:hover {
+    gap: 17px;
+    color: #3B7092;
+}
+
+.ah-product-link:hover .ah-link-text::after {
+    transform: scaleX(1);
+}
+
+.ah-product-link:hover .ah-link-icon {
+    color: #FFFFFF;
+    background: #3B7092;
+    border-color: #3B7092;
+
+    transform: translate(2px, -2px);
+}
+
+
+/* Keyboard accessibility */
+
+.ah-product-link:focus-visible,
+.ah-product-image:focus-visible {
+    outline: 3px solid #3B7092;
+    outline-offset: 4px;
+}
+
+
+/* ============================================================
+   PRODUCT ENQUIRY FOOTNOTE
+   ============================================================ */
+
+.ah-products__footnote {
+    margin-top: 28px;
+
+    color: #4B5563;
+    font-size: 13px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+.ah-products__footnote a {
+    color: #3B7092;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: color 0.25s ease;
+}
+
+.ah-products__footnote a:hover {
+    color: #1F2933;
+    text-decoration: underline;
+}
+
+
+/* ============================================================
+   TABLET
+   ============================================================ */
+
+@media (max-width: 991px) {
+
+    .ah-products {
+        padding: 65px 0;
+    }
+
+    .ah-products .ah-section-heading {
+        gap: 25px;
+    }
+
+    .ah-products .ah-section-heading > p {
+        max-width: 320px;
+        font-size: 14px;
+    }
+
+    .ah-product-row {
+        gap: 28px;
+        padding: 28px 0;
+    }
+
+    .ah-product-image {
+        height: 260px;
+    }
+
+    .ah-product-content p {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+}
+
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 640px) {
+
+    .ah-products {
+        padding: 48px 0;
+    }
+
+    .ah-products .ah-container {
+        width: calc(100% - 32px);
+    }
+
+    .ah-products .ah-section-heading {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+
+        margin-bottom: 25px;
+    }
+
+    .ah-products .ah-section-heading h2 {
+        font-size: clamp(28px, 8vw, 36px);
+    }
+
+    .ah-products .ah-section-heading > p {
+        max-width: 100%;
+        margin: 0;
+
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .ah-products-list {
+        margin-top: 15px;
+    }
+
+    .ah-product-row,
+    .ah-product-row--reverse {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+
+        padding: 25px 0;
+    }
+
+    /* Always show image before text */
+
+    .ah-product-row .ah-product-image,
+    .ah-product-row--reverse .ah-product-image {
+        order: 1;
+        height: 240px;
+    }
+
+    .ah-product-row .ah-product-content,
+    .ah-product-row--reverse .ah-product-content {
+        order: 2;
+        max-width: none;
+    }
+
+    .ah-product-content h3 {
+        font-size: 26px;
+    }
+
+    .ah-product-content p {
+        margin-bottom: 18px;
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    /* Keep overlay visible on touch screens */
+
+    .ah-image-overlay {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, 0);
+    }
+
+    .ah-products__footnote {
+        margin-top: 23px;
+        padding: 0 5px;
+    }
+
+}
+
+
+/* ============================================================
+   SMALL MOBILE
+   ============================================================ */
+
+@media (max-width: 380px) {
+
+    .ah-products .ah-container {
+        width: calc(100% - 26px);
+    }
+
+    .ah-product-image {
+        height: 210px;
+    }
+
+    .ah-product-row .ah-product-image,
+    .ah-product-row--reverse .ah-product-image {
+        height: 210px;
+    }
+
+    .ah-product-content h3 {
+        font-size: 24px;
+    }
+
+    .ah-product-link {
+        gap: 9px;
+        font-size: 13px;
+    }
+
+    .ah-link-icon {
+        width: 32px;
+        height: 32px;
+    }
+
+}
+
+
+/* ============================================================
+   REDUCED MOTION ACCESSIBILITY
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ah-product-image,
+    .ah-product-image img,
+    .ah-image-overlay,
+    .ah-overlay-arrow,
+    .ah-product-content h3,
+    .ah-product-link,
+    .ah-link-text::after,
+    .ah-link-icon,
+    .ah-products__footnote a {
+        transition: none !important;
+    }
+
+}
+
+
+
+
+
+/* ============================================================
+   CLIENTS — CLEAR, PROFESSIONAL LOGO MARQUEE
+   ============================================================ */
+
+.ananta-home .ah-clients {
+    padding: 80px 0 60px;
+    background: #F3F7FA;
+    overflow: hidden;
+}
+
+.ananta-home .ah-clients .ah-section-heading {
+    margin-bottom: 42px;
+}
+
+.ananta-home .ah-clients .ah-eyebrow {
+    color: #3B7092;
+}
+
+.ananta-home .ah-clients .ah-section-heading h2 {
+    color: #1F2933;
+}
+
+.ananta-home .ah-clients .ah-section-heading h2 span {
+    color: #3B7092;
+}
+
+.ananta-home .ah-clients .ah-section-heading p {
+    color: #4B5563;
+}
+
+/* Full-width marquee area */
+.ananta-home .ah-client-marquee {
+    width: 100%;
+    overflow: hidden;
+    padding: 15px 0 25px;
+    position: relative;
+
+    /* Soft edge fade */
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent,
+        #000 5%,
+        #000 95%,
+        transparent
+    );
+    mask-image: linear-gradient(
+        to right,
+        transparent,
+        #000 5%,
+        #000 95%,
+        transparent
+    );
+}
+
+/* Moving track */
+.ananta-home .ah-client-track {
+    display: flex;
+    width: max-content;
+    align-items: center;
+    animation: ah-client-scroll 35s linear infinite;
+    will-change: transform;
+}
+
+/* Each duplicated group */
+.ananta-home .ah-client-group {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 24px;
+    padding-right: 24px;
+}
+
+/* Individual logo card */
+.ananta-home .ah-client-logo {
+    width: 190px;
+    height: 110px;
+    flex: 0 0 190px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 18px 22px;
+    box-sizing: border-box;
+
+    background: #FFFFFF;
+    border: 1px solid #DCE6EC;
+    border-radius: 8px;
+
+    overflow: hidden;
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+
+/* Keep the complete logo visible */
+.ananta-home .ah-client-logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    opacity: 1;
+    visibility: visible;
+    filter: none;
+
+    transition: transform 0.25s ease;
+}
+
+/* Subtle hover effect */
+.ananta-home .ah-client-logo:hover {
+    border-color: #3B7092;
+    box-shadow: 0 5px 18px rgba(31, 41, 51, 0.08);
+    transform: translateY(-3px);
+}
+
+.ananta-home .ah-client-logo:hover img {
+    transform: scale(1.04);
+}
+
+/* Seamless continuous movement */
+@keyframes ah-client-scroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* Pause when the user hovers over the logos */
+.ananta-home .ah-client-marquee:hover .ah-client-track {
+    animation-play-state: paused;
+}
+
+/* Footer link below the marquee */
+.ananta-home .ah-clients__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+
+    margin-top: 18px;
+    padding-top: 24px;
+    border-top: 1px solid #DCE6EC;
+}
+
+.ananta-home .ah-clients__footer > span {
+    color: #4B5563;
+    font-size: 14px;
+}
+
+.ananta-home .ah-clients__footer .ah-text-link {
+    color: #3B7092;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.ananta-home .ah-clients__footer .ah-text-link:hover {
+    color: #244D68;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .ananta-home .ah-clients {
+        padding: 60px 0 45px;
+    }
+
+    .ananta-home .ah-client-logo {
+        width: 155px;
+        height: 95px;
+        flex-basis: 155px;
+        padding: 15px;
+    }
+
+    .ananta-home .ah-client-group {
+        gap: 16px;
+        padding-right: 16px;
+    }
+
+    .ananta-home .ah-clients__footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .ananta-home .ah-client-logo {
+        width: 135px;
+        height: 85px;
+        flex-basis: 135px;
+        padding: 12px;
+    }
+
+    .ananta-home .ah-client-track {
+        animation-duration: 28s;
+    }
+}
+
+/* Respect reduced-motion accessibility settings */
+@media (prefers-reduced-motion: reduce) {
+    .ananta-home .ah-client-track {
+        animation: none;
+        transform: none;
+    }
+
+    .ananta-home .ah-client-marquee {
+        overflow-x: auto;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+}
+
+
+
+/* =========================================================
+   NEWS
+   ========================================================= */
+
+.ah-news {
+    background: var(--ah-white);
+}
+
+.ah-news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.ah-news-card {
+    min-width: 0;
+    background: var(--ah-white);
+    border: 1px solid var(--ah-border);
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.ah-news-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(31, 54, 70, 0.07);
+}
+
+.ah-news-card__image {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    background: var(--ah-light);
+}
+
+.ah-news-card__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.ah-news-card:hover .ah-news-card__image img {
+    transform: scale(1.04);
+}
+
+.ah-news-card__placeholder {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    min-height: 170px;
+    color: var(--ah-blue);
+    background: var(--ah-light);
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+}
+
+.ah-news-card__body {
+    padding: 24px;
+}
+
+.ah-news-card__body h3 {
+    margin-bottom: 12px;
+    font-size: 19px;
+}
+
+.ah-news-card__body h3 a:hover {
+    color: var(--ah-blue);
+}
+
+.ah-news-card__body p {
+    margin-bottom: 18px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   BUYER CTA
+   ========================================================= */
+
+.ah-cta {
+    position: relative;
+    overflow: hidden;
+    padding: 76px 0;
+    color: var(--ah-white);
+    background: var(--ah-blue-deep);
+    isolation: isolate;
+}
+
+.ah-cta__background {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(18, 48, 67, 0.96),
+            rgba(31, 75, 101, 0.88)
+        ),
+        url("../images/Factory.jpg");
+    background-position: center;
+    background-size: cover;
+}
+
+.ah-cta__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 36px;
+}
+
+.ah-cta h2 {
+    color: var(--ah-white);
+    font-size: clamp(30px, 4vw, 46px);
+}
+
+.ah-cta p {
+    max-width: 620px;
+    margin-top: 17px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.ah-cta__inner > .ah-btn {
+    flex: 0 0 auto;
+}
+
+
+/* =========================================================
+   ACCESSIBILITY & MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .ananta-home *,
+    .ananta-home *::before,
+    .ananta-home *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE — TABLETS
+   ========================================================= */
+
+@media (max-width: 1050px) {
+    .ah-section {
+        padding: 80px 0;
+    }
+
+    .ah-business-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ah-business-card__body p {
+        min-height: auto;
+        margin-bottom: 18px;
+    }
+
+    .ah-process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ah-products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ah-product-card {
+        aspect-ratio: 4 / 5;
+    }
+
+    .ah-about__grid {
+        gap: 38px;
+    }
+
+    .ah-section-heading {
+        gap: 25px;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE — MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+    .ah-container {
+        width: min(100% - 36px, var(--ah-container));
+    }
+
+    .ah-section {
+        padding: 64px 0;
+    }
+
+    .ah-section-heading {
+        display: block;
+        margin-bottom: 30px;
+    }
+
+    .ah-section-heading > p {
+        margin-top: 17px;
+    }
+
+    .ah-section-heading--center {
+        text-align: left;
+    }
+
+    .ah-section-heading--center > p {
+        text-align: left;
+    }
+
+    .ah-hero {
+        min-height: 660px;
+        min-height: min(740px, calc(100svh - 75px));
+        padding: 76px 0 90px;
+    }
+
+    .ah-hero__image {
+        background-position: 58% center;
+    }
+
+    .ah-hero__overlay {
+        background: linear-gradient(
+            90deg,
+            rgba(13, 31, 44, 0.91),
+            rgba(13, 31, 44, 0.67)
+        );
+    }
+
+    .ah-hero h1 {
+        font-size: clamp(39px, 10vw, 58px);
+    }
+
+    .ah-hero__content > p {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .ah-hero__actions {
+        align-items: stretch;
+        flex-direction: column;
+        max-width: 310px;
+    }
+
+    .ah-hero__actions .ah-btn {
+        width: 100%;
+    }
+
+    .ah-hero__note {
+        margin-top: 35px;
+        font-size: 9px;
+    }
+
+    .ah-scroll {
+        right: 18px;
+        bottom: 20px;
+    }
+
+    .ah-facts__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ah-fact {
+        min-height: 100px;
+        padding: 18px;
+        border-bottom: 1px solid var(--ah-border);
+    }
+
+    .ah-fact:nth-child(odd) {
+        border-left: 1px solid var(--ah-border);
+    }
+
+    .ah-fact:nth-child(even) {
+        border-right: 1px solid var(--ah-border);
+    }
+
+    .ah-fact__number {
+        font-size: 30px;
+    }
+
+    .ah-business-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .ah-business-card {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    }
+
+    .ah-business-card__image {
+        height: 100%;
+        min-height: 235px;
+        aspect-ratio: auto;
+    }
+
+    .ah-business-card__body {
+        padding: 22px 18px;
+    }
+
+    .ah-business-card__body h3 {
+        font-size: 18px;
+    }
+
+    .ah-business-card__body p {
+        margin-bottom: 14px;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .ah-card-category {
+        font-size: 8px;
+    }
+
+    .ah-about__grid {
+        grid-template-columns: 1fr;
+        gap: 44px;
+    }
+
+    .ah-about__media {
+        padding-right: 15px;
+        padding-bottom: 20px;
+    }
+
+    .ah-about__video-wrap {
+        aspect-ratio: 4 / 3;
+    }
+
+    .ah-about__since {
+        padding: 15px 18px;
+    }
+
+    .ah-about__since-number {
+        font-size: 25px;
+    }
+
+    .ah-about__content h2 {
+        font-size: 36px;
+    }
+
+    .ah-process-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .ah-process-step {
+        padding: 23px;
+    }
+
+    .ah-process-step__line {
+        margin: 13px 0;
+    }
+
+    .ah-products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .ah-product-card {
+        aspect-ratio: 3 / 4;
+    }
+
+    .ah-product-card__content {
+        padding: 17px 14px;
+    }
+
+    .ah-product-card__content h3 {
+        font-size: 17px;
+    }
+
+    .ah-product-arrow {
+        right: 12px;
+        bottom: 19px;
+        font-size: 18px;
+    }
+
+    .ah-client-group {
+        gap: 12px;
+        padding-right: 12px;
+    }
+
+    .ah-client-logo {
+        width: 130px;
+        height: 78px;
+        padding: 15px;
+    }
+
+    .ah-clients__footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 9px;
+    }
+
+    .ah-news-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .ah-news-card__body {
+        padding: 21px;
+    }
+
+    .ah-cta {
+        padding: 60px 0;
+    }
+
+    .ah-cta__inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 26px;
+    }
+
+    .ah-cta h2 {
+        font-size: 34px;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 420px) {
+    .ah-container {
+        width: calc(100% - 28px);
+    }
+
+    .ah-business-card {
+        grid-template-columns: 1fr;
+    }
+
+    .ah-business-card__image {
+        min-height: 0;
+        aspect-ratio: 16 / 10;
+    }
+
+    .ah-business-card__body p {
+        font-size: 13px;
+    }
+
+    .ah-product-card__content > span:first-child {
+        font-size: 8px;
+    }
+
+    .ah-product-card__content h3 {
+        font-size: 15px;
+    }
+
+    .ah-products-grid {
+        gap: 10px;
+    }
+
+    .ah-hero h1 {
+        font-size: 39px;
+    }
+
+    .ah-hero__actions .ah-btn {
+        padding-inline: 14px;
+        font-size: 12px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   ANANTA HOMEPAGE — SCROLL ANIMATIONS
+   Works when scrolling both DOWN and UP
+   ========================================================= */
+
+/* Default reveal: slide upward when scrolling down */
+.ananta-home .ah-reveal {
+    opacity: 0;
+    transform: translateY(45px);
+
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+
+    transition-delay: var(--ah-reveal-delay, 0ms);
+}
+
+/* Reverse starting position when scrolling up */
+.ananta-home .ah-reveal.ah-from-top {
+    transform: translateY(-45px);
+}
+
+/* Visible state */
+.ananta-home .ah-reveal.ah-revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Optional horizontal effects */
+.ananta-home .ah-reveal--left {
+    transform: translateX(-45px);
+}
+
+.ananta-home .ah-reveal--right {
+    transform: translateX(45px);
+}
+
+.ananta-home .ah-reveal--left.ah-revealed,
+.ananta-home .ah-reveal--right.ah-revealed {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Hero entrance on page load */
+.ananta-home .ah-hero__content {
+    animation: ah-hero-enter 0.9s ease-out both;
+}
+
+@keyframes ah-hero-enter {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .ananta-home .ah-reveal,
+    .ananta-home .ah-reveal.ah-from-top,
+    .ananta-home .ah-reveal.ah-revealed,
+    .ananta-home .ah-reveal--left,
+    .ananta-home .ah-reveal--right {
         opacity: 1;
         transform: none;
         transition: none;
     }
 
-    .ah-page .product-card,
-    .ah-page .product-card *,
-    .ah-page .business-card,
-    .ah-page .business-card * {
+    .ananta-home .ah-hero__content {
+        animation: none;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   HERO — ANIMATED GRID REVEAL
+   ========================================================= */
+
+.ananta-home .ah-hero {
+    isolation: isolate;
+}
+
+/* Grid layer */
+.ananta-home .ah-hero__grid {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-rows: repeat(5, minmax(0, 1fr));
+
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* Tiles cover the image initially */
+.ananta-home .ah-hero__grid-tile {
+    display: block;
+    min-width: 0;
+    min-height: 0;
+
+    background: #18384d;
+    opacity: 1;
+    transform: scale(1);
+
+    transition:
+        opacity 0.7s ease,
+        transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+
+    transition-delay: var(--tile-delay, 0ms);
+}
+
+/* Tiles disappear to reveal the image */
+.ananta-home .ah-hero.is-grid-revealed .ah-hero__grid-tile {
+    opacity: 0;
+    transform: scale(0.85);
+}
+
+/* Content sits above grid tiles */
+.ananta-home .ah-hero__content {
+    position: relative;
+    z-index: 2;
+}
+
+/* Only hide text when JavaScript has initialized */
+.ananta-home .ah-hero.has-grid-animation .ah-hero__content > * {
+    opacity: 0;
+    transform: translateY(22px);
+
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+}
+
+/* Reveal text */
+.ananta-home .ah-hero.is-content-visible .ah-hero__content > * {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Stagger text entrance */
+.ananta-home .ah-hero.is-content-visible .ah-hero__content > *:nth-child(1) {
+    transition-delay: 0.15s;
+}
+
+.ananta-home .ah-hero.is-content-visible .ah-hero__content > *:nth-child(2) {
+    transition-delay: 0.3s;
+}
+
+.ananta-home .ah-hero.is-content-visible .ah-hero__content > *:nth-child(3) {
+    transition-delay: 0.45s;
+}
+
+.ananta-home .ah-hero.is-content-visible .ah-hero__content > *:nth-child(4) {
+    transition-delay: 0.6s;
+}
+
+.ananta-home .ah-hero.is-content-visible .ah-hero__content > *:nth-child(5) {
+    transition-delay: 0.75s;
+}
+
+.ananta-home .ah-hero.is-content-visible .ah-hero__content > *:nth-child(6) {
+    transition-delay: 0.9s;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .ananta-home .ah-hero__grid-tile,
+    .ananta-home .ah-hero__content > * {
         transition: none !important;
+        transition-delay: 0ms !important;
+        transform: none !important;
+        opacity: 1 !important;
     }
 }

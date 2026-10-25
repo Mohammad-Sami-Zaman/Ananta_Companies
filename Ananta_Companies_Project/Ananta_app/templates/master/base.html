@@ -17,6 +17,7 @@
       <link rel="stylesheet" href="{% static 'css/nav.css' %}">
       <link rel="stylesheet" href="{% static 'css/home.css' data-global-css %}">
       <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+      <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
     {% block css %}
 
     {% endblock css %}
@@ -397,7 +398,9 @@
             currentContent.innerHTML = nextContent.innerHTML;
             document.title = nextDocument.title || document.title;
 
-            // Intentionally do not change the browser address bar.
+            // Update the URL to match the displayed page.
+            window.history.pushState({ url: url }, "", url);
+
             window.scrollTo(0, 0);
 
         } catch (error) {
