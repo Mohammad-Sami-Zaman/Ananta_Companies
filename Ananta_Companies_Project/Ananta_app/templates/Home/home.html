@@ -1,4 +1,3 @@
-
 {% extends "master/base.html" %}
 {% load static %}
 
@@ -12,9 +11,7 @@
 
 <main class="ananta-home">
 
-    <!-- =====================================================
-         HERO SECTION
-         ===================================================== -->
+    <!-- ===================== HERO ===================== -->
 
     <section class="ah-hero" id="home">
 
@@ -41,8 +38,7 @@
             </p>
 
             <div class="ah-hero__actions">
-                <a href="{% url 'contact' %}"
-                   class="ah-btn ah-btn--outline">
+                <a href="{% url 'contact' %}" class="ah-btn ah-btn--outline">
                     Contact Our Team
                 </a>
             </div>
@@ -52,59 +48,47 @@
     </section>
 
 
-    <!-- =====================================================
-         COMPANY STATISTICS
-         ===================================================== -->
+    <!-- ===================== COMPANY STATISTICS ===================== -->
 
-    <section class="ah-facts" id="facts"
-             aria-label="Ananta company statistics">
+    <section class="ah-facts" id="facts" aria-label="Ananta company statistics">
 
         <div class="ah-bg-shapes" aria-hidden="true">
-            <span class="ah-garment ah-shirt ah-shape"></span>
-            <span class="ah-shape ah-measuring"></span>
+            <span class="ah-shape ah-t-wheel" style="--x:17.3%;--y:48.8%;--w:146px;--r:-14deg"></span>
+            <span class="ah-shape ah-t-ham" style="--x:13.7%;--y:17.1%;--w:129px;--r:48deg"></span>
+            <span class="ah-shape ah-t-dressform" style="--x:54.0%;--y:18.1%;--w:77px;--r:-1deg"></span>
+            <!-- <span class="ah-shape ah-t-machine" style="--x:55.4%;--y:72.1%;--w:152px;--r:-5deg"></span> -->
+            <span class="ah-shape ah-t-thimble" style="--x:82.0%;--y:76.7%;--w:78px;--r:-35deg"></span>
+            <span class="ah-shape ah-t-lsquare" style="--x:88.2%;--y:45.0%;--w:104px;--r:-53deg"></span>
+            <span class="ah-shape ah-t-chalk" style="--x:13.1%;--y:53.4%;--w:59px;--r:-54deg"></span>
+            <span class="ah-shape ah-t-pins" style="--x:11.8%;--y:69.7%;--w:63px;--r:49deg"></span>
         </div>
 
         <div class="ah-container">
 
             <div class="ah-facts__heading">
-                <span class="ah-facts__eyebrow">
-                    ANANTA COMPANIES
-                </span>
-
+                <span class="ah-facts__eyebrow">ANANTA COMPANIES</span>
                 <h2>Our Scale at a Glance</h2>
             </div>
 
             <div class="ah-facts__grid">
 
                 <div class="ah-stat">
-                    <span class="ah-stat__number"
-                          data-count="1992"
-                          data-duration="1800">1992</span>
+                    <span class="ah-stat__number" data-count="1992" data-duration="1800">1992</span>
                     <span class="ah-stat__label">Year Established</span>
                 </div>
 
                 <div class="ah-stat">
-                    <span class="ah-stat__number"
-                          data-count="8000"
-                          data-suffix="+"
-                          data-duration="2200">8,000+</span>
+                    <span class="ah-stat__number" data-count="8000" data-suffix="+" data-duration="2200">8,000+</span>
                     <span class="ah-stat__label">Production Machines</span>
                 </div>
 
                 <div class="ah-stat">
-                    <span class="ah-stat__number"
-                          data-count="2.5"
-                          data-suffix="M"
-                          data-decimals="1"
-                          data-duration="2200">2.5M</span>
+                    <span class="ah-stat__number" data-count="2.5" data-suffix="M" data-decimals="1" data-duration="2200">2.5M</span>
                     <span class="ah-stat__label">Pcs of RMG per Month</span>
                 </div>
 
                 <div class="ah-stat">
-                    <span class="ah-stat__number"
-                          data-count="15000"
-                          data-suffix="+"
-                          data-duration="2500">15,000+</span>
+                    <span class="ah-stat__number" data-count="15000" data-suffix="+" data-duration="2500">15,000+</span>
                     <span class="ah-stat__label">People</span>
                 </div>
 
@@ -115,16 +99,31 @@
     </section>
 
 
-    <!-- =====================================================
-         MANUFACTURING CAPABILITIES
-         ===================================================== -->
+    <!-- ===================== MANUFACTURING CAPABILITIES ===================== -->
 
     <section class="ah-capabilities" id="business">
 
         <div class="ah-bg-shapes" aria-hidden="true">
-            <span class="ah-garment ah-pants ah-shape"></span>
-            <span class="ah-shape ah-fabric"></span>
-            <span class="ah-shape ah-needle"></span>
+            <!-- <span class="ah-shape ah-t-tape" style="--x:54.0%;--y:13.6%;--w:121px;--r:60deg"></span> -->
+            <span class="ah-shape ah-t-mat" style="--x:52.9%;--y:12.8%;--w:129px;--r:-55deg"></span>
+            <span class="ah-shape ah-t-rotary" style="--x:56.4%;--y:73.1%;--w:130px;--r:-43deg"></span>
+            <span class="ah-shape ah-t-snips" style="--x:28.9%;--y:42.1%;--w:221px;--r:-16deg"></span>
+            <span class="ah-shape ah-t-shears" style="--x:52.0%;--y:59.5%;--w:118px;--r:-55deg"></span>
+            <span class="ah-shape ah-t-french" style="--x:47.1%;--y:50.6%;--w:138px;--r:19deg"></span>
+            <span class="ah-shape ah-t-board" style="--x:90.9%;--y:67.3%;--w:118px;--r:14deg"></span>
+            <span class="ah-shape ah-t-hipcurve" style="--x:86.5%;--y:69.3%;--w:114px;--r:43deg"></span>
+            <span class="ah-shape ah-t-marker" style="--x:43.5%;--y:30.9%;--w:134px;--r:-40deg"></span>
+            <span class="ah-shape ah-t-carbon" style="--x:37.4%;--y:84.9%;--w:135px;--r:-52deg"></span>
+            <!-- <span class="ah-shape ah-t-threader" style="--x:60.0%;--y:7.0%;--w:82px;--r:48deg"></span> -->
+            <span class="ah-shape ah-t-needle" style="--x:62.5%;--y:5.6%;--w:115px;--r:43deg"></span>
+            <span class="ah-shape ah-t-iron" style="--x:10.5%;--y:49.1%;--w:192px;--r:23deg"></span>
+            <span class="ah-shape ah-t-ripper" style="--x:92.3%;--y:53.1%;--w:83px;--r:-48deg"></span>
+            <span class="ah-shape ah-t-clip" style="--x:14.2%;--y:23.0%;--w:110px;--r:-21deg"></span>
+            <span class="ah-shape ah-t-carbon" style="--x:81.7%;--y:22.5%;--w:237px;--r:-30deg"></span>
+            <span class="ah-shape ah-t-chalk" style="--x:4.6%;--y:88.1%;--w:92px;--r:-47deg"></span>
+            <span class="ah-shape ah-t-iron" style="--x:24%;--y:92.9%;--w:135px;--r:-42deg"></span>
+            <!-- <span class="ah-shape ah-t-clip" style="--x:55.1%;--y:16.4%;--w:149px;--r:-39deg"></span> -->
+            <span class="ah-shape ah-t-ripper" style="--x:59.2%;--y:24.3%;--w:87px;--r:-54deg"></span>
         </div>
 
         <div class="ah-container">
@@ -142,123 +141,76 @@
 
             <div class="ah-business-list">
 
-                <!-- Business 01 -->
-
                 <article class="ah-business-row">
-
                     <div class="ah-business-image">
-                        <img src="{% static 'images/home/jins.jpg' %}"
-                             alt="Ananta Jeanswear manufacturing"
-                             loading="lazy">
+                        <img src="{% static 'images/home/jins.jpg' %}" alt="Ananta Jeanswear manufacturing" loading="lazy">
                     </div>
-
                     <div class="ah-business-content">
                         <span class="ah-business-number">01 / JEANSWEAR</span>
-
                         <h3>Ananta Jeanswear</h3>
-
                         <p>
                             Specialized denim manufacturing with integrated
                             production capabilities to support quality,
                             consistency, and the needs of global apparel buyers.
                         </p>
-
-                        <a href="{% url 'ananta_jeanswear' %}"
-                           class="ah-business-link">
+                        <a href="{% url 'ananta_jeanswear' %}" class="ah-business-link">
                             Explore Business <span aria-hidden="true">→</span>
                         </a>
                     </div>
-
                 </article>
 
-
-                <!-- Business 02 -->
-
                 <article class="ah-business-row ah-business-row--reverse">
-
                     <div class="ah-business-image">
-                        <img src="{% static 'images/home/garment2.jpg' %}"
-                             alt="Ananta Garments manufacturing"
-                             loading="lazy">
+                        <img src="{% static 'images/home/garment2.jpg' %}" alt="Ananta Garments manufacturing" loading="lazy">
                     </div>
-
                     <div class="ah-business-content">
                         <span class="ah-business-number">02 / APPAREL</span>
-
                         <h3>Ananta Garments</h3>
-
                         <p>
                             Apparel manufacturing facilities focused on product
                             quality, operational efficiency, and reliable delivery
                             for international clothing brands.
                         </p>
-
-                        <a href="{% url 'ananta_garments' %}"
-                           class="ah-business-link">
+                        <a href="{% url 'ananta_garments' %}" class="ah-business-link">
                             Explore Business <span aria-hidden="true">→</span>
                         </a>
                     </div>
-
                 </article>
 
-
-                <!-- Business 03 -->
-
                 <article class="ah-business-row">
-
                     <div class="ah-business-image">
-                        <img src="{% static 'images/buildings/image3.jfif' %}"
-                             alt="Paradise Washing Plant"
-                             loading="lazy">
+                        <img src="{% static 'images/buildings/image3.jfif' %}" alt="Paradise Washing Plant" loading="lazy">
                     </div>
-
                     <div class="ah-business-content">
                         <span class="ah-business-number">03 / WASHING</span>
-
                         <h3>Paradise Washing Plant</h3>
-
                         <p>
                             Denim washing and finishing capabilities supporting
                             garment appearance, finishing requirements, and
                             production quality.
                         </p>
-
-                        <a href="{% url 'paradise_washing' %}"
-                           class="ah-business-link">
+                        <a href="{% url 'paradise_washing' %}" class="ah-business-link">
                             Explore Business <span aria-hidden="true">→</span>
                         </a>
                     </div>
-
                 </article>
 
-
-                <!-- Business 04 -->
-
                 <article class="ah-business-row ah-business-row--reverse">
-
                     <div class="ah-business-image">
-                        <img src="{% static 'images/home/worker.jpg' %}"
-                             alt="Ananta Overseas apparel operations"
-                             loading="lazy">
+                        <img src="{% static 'images/home/worker.jpg' %}" alt="Ananta Overseas apparel operations" loading="lazy">
                     </div>
-
                     <div class="ah-business-content">
                         <span class="ah-business-number">04 / GLOBAL SOURCING</span>
-
                         <h3>Ananta Overseas</h3>
-
                         <p>
                             International merchandising and sourcing support
                             connecting apparel buyers with production and
                             supply-chain capabilities.
                         </p>
-
-                        <a href="{% url 'ananta_overseas' %}"
-                           class="ah-business-link">
+                        <a href="{% url 'ananta_overseas' %}" class="ah-business-link">
                             Explore Business <span aria-hidden="true">→</span>
                         </a>
                     </div>
-
                 </article>
 
             </div>
@@ -268,15 +220,22 @@
     </section>
 
 
-    <!-- =====================================================
-         ABOUT ANANTA
-         ===================================================== -->
+    <!-- ===================== ABOUT ANANTA ===================== -->
 
     <section class="ah-section ah-about" id="about">
 
         <div class="ah-bg-shapes" aria-hidden="true">
-            <span class="ah-garment ah-polo ah-shape"></span>
-            <span class="ah-shape ah-marking"></span>
+            <!-- <span class="ah-shape ah-t-threader" style="--x:39.7%;--y:53.4%;--w:133px;--r:35deg"></span> -->
+            <span class="ah-shape ah-t-rotary" style="--x:33.0%;--y:70.6%;--w:169px;--r:-53deg"></span>
+            <span class="ah-shape ah-t-french" style="--x:44.4%;--y:52.0%;--w:216px;--r:-36deg"></span>
+            <!-- <span class="ah-shape ah-t-shears" style="--x:56.8%;--y:30.9%;--w:236px;--r:-19deg"></span> -->
+            <!-- <span class="ah-shape ah-t-board" style="--x:93.0%;--y:74.1%;--w:180px;--r:55deg"></span> -->
+            <span class="ah-shape ah-t-lsquare" style="--x:95.1%;--y:82.6%;--w:231px;--r:40deg"></span>
+            <span class="ah-shape ah-t-mat" style="--x:8.5%;--y:28.1%;--w:124px;--r:39deg"></span>
+            <span class="ah-shape ah-t-pins" style="--x:44%;--y:19.9%;--w:119px;--r:-37deg"></span>
+            <span class="ah-shape ah-t-tape" style="--x:89.1%;--y:15.4%;--w:166px;--r:12deg"></span>
+            <span class="ah-shape ah-t-snips" style="--x:15.6%;--y:89.3%;--w:117px;--r:17deg"></span>
+            <span class="ah-shape ah-t-machine" style="--x:69.2%;--y:74.2%;--w:229px;--r:-23deg"></span>
         </div>
 
         <div class="ah-container ah-about__grid">
@@ -305,22 +264,18 @@
                 </p>
 
                 <div class="ah-about__highlights">
-
                     <div>
                         <span class="ah-check" aria-hidden="true">✓</span>
                         <span>Product development and CAD-CAM</span>
                     </div>
-
                     <div>
                         <span class="ah-check" aria-hidden="true">✓</span>
                         <span>Manufacturing and finishing capabilities</span>
                     </div>
-
                     <div>
                         <span class="ah-check" aria-hidden="true">✓</span>
                         <span>Production and logistics coordination</span>
                     </div>
-
                 </div>
 
                 <a href="{% url 'about' %}" class="ah-btn ah-btn--dark">
@@ -330,21 +285,14 @@
             </div>
 
             <div class="ah-about__media">
-
                 <div class="ah-about__video-wrap">
-
                     <video autoplay muted loop playsinline controls
                            preload="metadata"
                            poster="{% static 'images/Intro_pic.jpg' %}">
-
-                        <source src="{% static 'video/MD_Sir_Video.mp4' %}"
-                                type="video/mp4">
-
+                        <source src="{% static 'video/MD_Sir_Video.mp4' %}" type="video/mp4">
                         Your browser does not support the video element.
                     </video>
-
                 </div>
-
             </div>
 
         </div>
@@ -352,123 +300,94 @@
     </section>
 
 
-    <!-- =====================================================
-         HOW WE WORK
-         ===================================================== -->
+    <!-- ===================== HOW WE WORK ===================== -->
 
     <section class="ah-section ah-process" id="how-we-work">
 
         <div class="ah-bg-shapes" aria-hidden="true">
-            <span class="ah-garment ah-kidswear ah-shape"></span>
-            <span class="ah-shape ah-ironing-board"></span>
-            <span class="ah-shape ah-thread"></span>
+            <span class="ah-shape ah-t-hipcurve" style="--x:12.7%;--y:5.2%;--w:135px;--r:47deg"></span>
+            <span class="ah-shape ah-t-thimble" style="--x:5.7%;--y:4%;--w:89px;--r:-43deg"></span>
+            <span class="ah-shape ah-t-dressform" style="--x:78.9%;--y:63.0%;--w:131px;--r:37deg"></span>
+            <span class="ah-shape ah-t-needle" style="--x:41.7%;--y:60.4%;--w:233px;--r:-10deg"></span>
+            <span class="ah-shape ah-t-wheel" style="--x:79.6%;--y:34.0%;--w:158px;--r:39deg"></span>
+            <span class="ah-shape ah-t-marker" style="--x:88.4%;--y:82.2%;--w:113px;--r:36deg"></span>
+            <!-- <span class="ah-shape ah-t-ham" style="--x:13.3%;--y:78.6%;--w:127px;--r:-13deg"></span> -->
+            <span class="ah-shape ah-t-needle" style="--x:16.7%;--y:78.3%;--w:151px;--r:-50deg"></span>
+            <span class="ah-shape ah-t-carbon" style="--x:69.4%;--y:19.1%;--w:159px;--r:38deg"></span>
+            <span class="ah-shape ah-t-shears" style="--x:22.9%;--y:55.0%;--w:172px;--r:13deg"></span>
+            <span class="ah-shape ah-t-chalk" style="--x:86.3%;--y:14.9%;--w:125px;--r:13deg"></span>
+            <span class="ah-shape ah-t-hipcurve" style="--x:45.1%;--y:21.9%;--w:218px;--r:5deg"></span>
+            <span class="ah-shape ah-t-snips" style="--x:22.1%;--y:23.9%;--w:135px;--r:29deg"></span>
+            <span class="ah-shape ah-t-ham" style="--x:23.8%;--y:91.5%;--w:211px;--r:-22deg"></span>
+            <span class="ah-shape ah-t-mat" style="--x:48.9%;--y:91.5%;--w:225px;--r:7deg"></span>
         </div>
 
         <div class="ah-container">
 
             <div class="ah-process-heading">
-
                 <span class="ah-eyebrow">HOW WE WORK</span>
-
                 <h2>
                     From product idea<br>
                     <span>to finished apparel.</span>
                 </h2>
-
                 <p>
                     Connected stages help coordinate development, production
                     and delivery around buyer requirements.
                 </p>
-
             </div>
 
             <div class="ah-process-flow">
 
                 <article class="ah-process-step ah-process-step--left">
-
-                    <div class="ah-process-icon" aria-hidden="true">
-                        <i class="bx bx-ruler"></i>
-                    </div>
-
+                    <div class="ah-process-icon" aria-hidden="true"><i class="bx bx-ruler"></i></div>
                     <span class="ah-process-number">01</span>
-
                     <div class="ah-process-content">
                         <span class="ah-process-label">PRODUCT DEVELOPMENT</span>
-
                         <h3>Product Development</h3>
-
                         <p>
                             Merchandising, product planning and CAD-CAM support
                             to help turn buyer concepts into production-ready designs.
                         </p>
                     </div>
-
                 </article>
 
-
                 <article class="ah-process-step ah-process-step--right">
-
-                    <div class="ah-process-icon" aria-hidden="true">
-                        <i class="bx bx-calendar-check"></i>
-                    </div>
-
+                    <div class="ah-process-icon" aria-hidden="true"><i class="bx bx-calendar-check"></i></div>
                     <span class="ah-process-number">02</span>
-
                     <div class="ah-process-content">
                         <span class="ah-process-label">PRODUCTION PLANNING</span>
-
                         <h3>Production Planning</h3>
-
                         <p>
                             Coordinated preparation for fabric cutting,
                             resource allocation and garment production.
                         </p>
                     </div>
-
                 </article>
 
-
                 <article class="ah-process-step ah-process-step--left">
-
-                    <div class="ah-process-icon" aria-hidden="true">
-                        <i class="bx bx-cog"></i>
-                    </div>
-
+                    <div class="ah-process-icon" aria-hidden="true"><i class="bx bx-cog"></i></div>
                     <span class="ah-process-number">03</span>
-
                     <div class="ah-process-content">
                         <span class="ah-process-label">MANUFACTURING</span>
-
                         <h3>Garment Manufacturing</h3>
-
                         <p>
                             Garment production supported by experienced teams,
                             manufacturing facilities and coordinated workflows.
                         </p>
                     </div>
-
                 </article>
 
-
                 <article class="ah-process-step ah-process-step--right">
-
-                    <div class="ah-process-icon" aria-hidden="true">
-                        <i class="bx bx-package"></i>
-                    </div>
-
+                    <div class="ah-process-icon" aria-hidden="true"><i class="bx bx-package"></i></div>
                     <span class="ah-process-number">04</span>
-
                     <div class="ah-process-content">
                         <span class="ah-process-label">FINISHING &amp; DELIVERY</span>
-
                         <h3>Finishing &amp; Delivery</h3>
-
                         <p>
                             Finishing, quality checks and logistics coordinated
                             to support buyer delivery requirements.
                         </p>
                     </div>
-
                 </article>
 
             </div>
@@ -478,158 +397,117 @@
     </section>
 
 
-    <!-- =====================================================
-         PRODUCT RANGE
-         ===================================================== -->
+    <!-- ===================== PRODUCT RANGE ===================== -->
 
     <section class="ah-section ah-products" id="products">
 
         <div class="ah-bg-shapes" aria-hidden="true">
-            <span class="ah-garment ah-jeans ah-shape"></span>
-            <span class="ah-shape ah-ruler"></span>
+            <span class="ah-shape ah-t-french" style="--x:80.3%;--y:7.0%;--w:187px;--r:-42deg"></span>
+            <span class="ah-shape ah-t-machine" style="--x:22.0%;--y:53.4%;--w:203px;--r:22deg"></span>
+            <span class="ah-shape ah-t-clip" style="--x:86.2%;--y:70.8%;--w:125px;--r:51deg"></span>
+            <span class="ah-shape ah-t-tape" style="--x:88.2%;--y:87.4%;--w:114px;--r:26deg"></span>
+            <span class="ah-shape ah-t-thimble" style="--x:55.1%;--y:72.5%;--w:133px;--r:30deg"></span>
+            <span class="ah-shape ah-t-rotary" style="--x:68.5%;--y:88.9%;--w:202px;--r:-40deg"></span>
+            <!-- <span class="ah-shape ah-t-ripper" style="--x:71.9%;--y:36.0%;--w:126px;--r:-30deg"></span> -->
+            <span class="ah-shape ah-t-lsquare" style="--x:73.2%;--y:36.2%;--w:240px;--r:-15deg"></span>
+            <span class="ah-shape ah-t-threader" style="--x:41.8%;--y:11.2%;--w:98px;--r:34deg"></span>
+            <span class="ah-shape ah-t-wheel" style="--x:48.4%;--y:6.4%;--w:230px;--r:3deg"></span>
+            <span class="ah-shape ah-t-dressform" style="--x:18.7%;--y:17.1%;--w:136px;--r:43deg"></span>
+            <!-- <span class="ah-shape ah-t-board" style="--x:24.3%;--y:14.9%;--w:175px;--r:-54deg"></span> -->
+            <span class="ah-shape ah-t-iron" style="--x:40.9%;--y:60.2%;--w:185px;--r:3deg"></span>
+            <!-- <span class="ah-shape ah-t-marker" style="--x:69.0%;--y:43.8%;--w:87px;--r:-3deg"></span> -->
+            <span class="ah-shape ah-t-pins" style="--x:29.2%;--y:74.3%;--w:111px;--r:-41deg"></span>
+            <span class="ah-shape ah-t-chalk" style="--x:26.5%;--y:79.9%;--w:148px;--r:-25deg"></span>
+            <span class="ah-shape ah-t-mat" style="--x:89.4%;--y:29.8%;--w:230px;--r:2deg"></span>
+            <!-- <span class="ah-shape ah-t-threader" style="--x:87.4%;--y:26.0%;--w:87px;--r:57deg"></span> -->
+            <span class="ah-shape ah-t-tape" style="--x:36.9%;--y:94.6%;--w:177px;--r:42deg"></span>
+            <span class="ah-shape ah-t-ham" style="--x:39.3%;--y:96%;--w:170px;--r:16deg"></span>
         </div>
 
         <div class="ah-container">
 
             <div class="ah-section-heading">
-
                 <div>
                     <span class="ah-eyebrow">OUR PRODUCT RANGE</span>
-
                     <h2>
                         Apparel made<br>
                         <span>for diverse needs.</span>
                     </h2>
                 </div>
-
                 <p>
                     Explore selected apparel categories manufactured across
                     Ananta's product and production capabilities.
                 </p>
-
             </div>
 
             <div class="ah-products-list">
 
-                <!-- Product 01 -->
-
                 <article class="ah-product-row">
-
-                    <a href="{% url 'jeans' %}"
-                       class="ah-product-image"
-                       aria-label="Explore Jeans and Denim collection">
-
-                        <img src="{% static 'images/home/jins.jpg' %}"
-                             alt="Jeans and denim apparel"
-                             loading="lazy">
-
+                    <a href="{% url 'jeans' %}" class="ah-product-image" aria-label="Explore Jeans and Denim collection">
+                        <img src="{% static 'images/home/jins.jpg' %}" alt="Jeans and denim apparel" loading="lazy">
                         <span class="ah-image-overlay">
                             <span>View Collection</span>
                             <span class="ah-overlay-arrow" aria-hidden="true">↗</span>
                         </span>
-
                     </a>
-
                     <div class="ah-product-content">
-
                         <span class="ah-product-category">01 / DENIM</span>
-
                         <h3>Jeans &amp; Denim</h3>
-
                         <p>
                             Denim apparel manufactured with a focus on product
                             quality, consistent production, and the requirements
                             of international apparel buyers.
                         </p>
-
                         <a href="{% url 'jeans' %}" class="ah-product-link">
                             <span class="ah-link-text">Explore Collection</span>
                             <span class="ah-link-icon" aria-hidden="true">↗</span>
                         </a>
-
                     </div>
-
                 </article>
 
-
-                <!-- Product 02 -->
-
                 <article class="ah-product-row ah-product-row--reverse">
-
-                    <a href="{% url 'shorts' %}"
-                       class="ah-product-image"
-                       aria-label="Explore Shorts collection">
-
-                        <img src="{% static 'images/home/cargo_shorts.jpg' %}"
-                             alt="Shorts and casualwear apparel"
-                             loading="lazy">
-
+                    <a href="{% url 'shorts' %}" class="ah-product-image" aria-label="Explore Shorts collection">
+                        <img src="{% static 'images/home/cargo_shorts.jpg' %}" alt="Shorts and casualwear apparel" loading="lazy">
                         <span class="ah-image-overlay">
                             <span>View Collection</span>
                             <span class="ah-overlay-arrow" aria-hidden="true">↗</span>
                         </span>
-
                     </a>
-
                     <div class="ah-product-content">
-
                         <span class="ah-product-category">02 / CASUALWEAR</span>
-
                         <h3>Shorts</h3>
-
                         <p>
                             Casual shorts designed for different product
                             specifications, fabric choices, and buyer requirements.
                         </p>
-
                         <a href="{% url 'shorts' %}" class="ah-product-link">
                             <span class="ah-link-text">Explore Collection</span>
                             <span class="ah-link-icon" aria-hidden="true">↗</span>
                         </a>
-
                     </div>
-
                 </article>
 
-
-                <!-- Product 03 -->
-
                 <article class="ah-product-row">
-
-                    <a href="{% url 'kids' %}"
-                       class="ah-product-image"
-                       aria-label="Explore Kids Wear collection">
-
-                        <img src="{% static 'images/home/kid_shorts.jpg' %}"
-                             alt="Kids wear and children's apparel"
-                             loading="lazy">
-
+                    <a href="{% url 'kids' %}" class="ah-product-image" aria-label="Explore Kids Wear collection">
+                        <img src="{% static 'images/home/kid_shorts.jpg' %}" alt="Kids wear and children's apparel" loading="lazy">
                         <span class="ah-image-overlay">
                             <span>View Collection</span>
                             <span class="ah-overlay-arrow" aria-hidden="true">↗</span>
                         </span>
-
                     </a>
-
                     <div class="ah-product-content">
-
                         <span class="ah-product-category">03 / CHILDREN</span>
-
                         <h3>Kids Wear</h3>
-
                         <p>
                             Children's apparel developed for a range of styles
                             and product needs, with attention to quality,
                             comfort, and reliable manufacturing.
                         </p>
-
                         <a href="{% url 'kids' %}" class="ah-product-link">
                             <span class="ah-link-text">Explore Collection</span>
                             <span class="ah-link-icon" aria-hidden="true">↗</span>
                         </a>
-
                     </div>
-
                 </article>
 
             </div>
@@ -639,78 +517,65 @@
     </section>
 
 
-    <!-- =====================================================
-         CLIENTS — INFINITE MARQUEE
-         ===================================================== -->
+    <!-- ===================== CLIENTS MARQUEE ===================== -->
 
     {% if clients %}
 
     <section class="ah-section ah-clients" id="clients">
 
         <div class="ah-bg-shapes" aria-hidden="true">
-            <span class="ah-shape ah-button"></span>
+            <span class="ah-shape ah-t-thimble" style="--x:13.6%;--y:16.5%;--w:88px;--r:-50deg"></span>
+            <span class="ah-shape ah-t-pins" style="--x:25.1%;--y:33.5%;--w:104px;--r:1deg"></span>
+            <span class="ah-shape ah-t-hipcurve" style="--x:55.4%;--y:9.4%;--w:236px;--r:-28deg"></span>
+            <span class="ah-shape ah-t-french" style="--x:79.8%;--y:4.7%;--w:187px;--r:-6deg"></span>
+            <span class="ah-shape ah-t-marker" style="--x:12.4%;--y:94.3%;--w:149px;--r:25deg"></span>
+            <span class="ah-shape ah-t-machine" style="--x:87.9%;--y:92.1%;--w:120px;--r:44deg"></span>
+            <span class="ah-shape ah-t-ripper" style="--x:54.1%;--y:70.2%;--w:123px;--r:-17deg"></span>
+            <span class="ah-shape ah-t-rotary" style="--x:89.7%;--y:58.2%;--w:184px;--r:-54deg"></span>
         </div>
 
         <div class="ah-container">
 
             <div class="ah-section-heading ah-section-heading--center">
-
                 <div>
                     <span class="ah-eyebrow">OUR CLIENTS</span>
-
                     <h2>
                         Relationships built<br>
                         <span>on trust.</span>
                     </h2>
                 </div>
-
                 <p>
                     We value the relationships and collaboration that support
                     long-term apparel manufacturing partnerships.
                 </p>
-
             </div>
 
         </div>
 
         <div class="ah-client-marquee" aria-label="Ananta client logos">
-
             <div class="ah-client-track">
 
                 <div class="ah-client-group">
-
                     {% for client in clients %}
                         {% if client.image %}
-
                         <div class="ah-client-logo">
-                            <img src="{{ client.image.url }}"
-                                 alt="{{ client.name }}"
-                                 loading="lazy">
+                            <img src="{{ client.image.url }}" alt="{{ client.name }}" loading="lazy">
                         </div>
-
                         {% endif %}
                     {% endfor %}
-
                 </div>
 
                 <div class="ah-client-group" aria-hidden="true">
-
                     {% for client in clients %}
                         {% if client.image %}
-
                         <div class="ah-client-logo">
-                            <img src="{{ client.image.url }}"
-                                 alt=""
-                                 loading="lazy">
+                            <img src="{{ client.image.url }}" alt="" loading="lazy">
                         </div>
-
                         {% endif %}
                     {% endfor %}
-
                 </div>
 
             </div>
-
         </div>
 
     </section>
@@ -718,36 +583,38 @@
     {% endif %}
 
 
-    <!-- =====================================================
-         LATEST NEWS
-         ===================================================== -->
+    <!-- ===================== LATEST NEWS ===================== -->
 
     {% if news %}
 
     <section class="ah-section ah-news" id="news">
 
         <div class="ah-bg-shapes" aria-hidden="true">
-            <span class="ah-garment ah-pants ah-shape"></span>
-            <span class="ah-shape ah-seam-ripper"></span>
+            <span class="ah-shape ah-t-wheel" style="--x:64.5%;--y:11.5%;--w:193px;--r:56deg"></span>
+            <span class="ah-shape ah-t-carbon" style="--x:92.4%;--y:16.6%;--w:228px;--r:5deg"></span>
+            <span class="ah-shape ah-t-dressform" style="--x:30.3%;--y:6.8%;--w:177px;--r:-45deg"></span>
+            <span class="ah-shape ah-t-needle" style="--x:4%;--y:15.1%;--w:202px;--r:-22deg"></span>
+            <span class="ah-shape ah-t-clip" style="--x:44.9%;--y:95.5%;--w:136px;--r:53deg"></span>
+            <span class="ah-shape ah-t-snips" style="--x:92.6%;--y:91.3%;--w:150px;--r:-21deg"></span>
+            <span class="ah-shape ah-t-board" style="--x:20.9%;--y:90.7%;--w:112px;--r:19deg"></span>
+            <span class="ah-shape ah-t-lsquare" style="--x:78.8%;--y:96%;--w:204px;--r:52deg"></span>
+            <span class="ah-shape ah-t-shears" style="--x:9.6%;--y:69.4%;--w:207px;--r:-30deg"></span>
+            <span class="ah-shape ah-t-iron" style="--x:9.6%;--y:31.5%;--w:216px;--r:-51deg"></span>
         </div>
 
         <div class="ah-container">
 
             <div class="ah-section-heading">
-
                 <div>
                     <span class="ah-eyebrow">NEWS &amp; UPDATES</span>
-
                     <h2>
                         What's happening<br>
                         <span>at Ananta.</span>
                     </h2>
                 </div>
-
                 <a href="{% url 'news' %}" class="ah-text-link">
                     View all news <span aria-hidden="true">→</span>
                 </a>
-
             </div>
 
             <div class="ah-news-grid">
@@ -757,35 +624,19 @@
                 <article class="ah-news-card">
 
                     <a href="{% url 'news' %}" class="ah-news-card__image">
-
                         {% if item.image %}
-
-                        <img src="{{ item.image.url }}"
-                             alt="{{ item.title }}"
-                             loading="lazy">
-
+                        <img src="{{ item.image.url }}" alt="{{ item.title }}" loading="lazy">
                         {% else %}
-
                         <div class="ah-news-card__placeholder">ANANTA</div>
-
                         {% endif %}
-
                     </a>
 
                     <div class="ah-news-card__body">
-
-                        <h3>
-                            <a href="{% url 'news' %}">{{ item.title }}</a>
-                        </h3>
-
-                        <p>
-                            {{ item.describtion|striptags|truncatewords:22 }}
-                        </p>
-
+                        <h3><a href="{% url 'news' %}">{{ item.title }}</a></h3>
+                        <p>{{ item.describtion|striptags|truncatewords:22 }}</p>
                         <a href="{% url 'news' %}" class="ah-text-link">
                             Read more <span aria-hidden="true">→</span>
                         </a>
-
                     </div>
 
                 </article>
@@ -803,16 +654,12 @@
 </main>
 
 
-<!-- =====================================================
-     FOOTER
-     ===================================================== -->
+<!-- ===================== FOOTER ===================== -->
 
 {% include "master/footer.html" %}
 
 
-<!-- =====================================================
-     SCROLL REVEAL ANIMATION
-     ===================================================== -->
+<!-- ===================== SCROLL REVEAL ANIMATION ===================== -->
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
@@ -820,10 +667,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const home = document.querySelector(".ananta-home");
     if (!home) return;
 
-    const reduceMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
-
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion) return;
 
     const selectors = [
@@ -842,16 +686,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const elements = Array.from(home.querySelectorAll(selectors));
 
-    home.querySelectorAll("section .ah-container > *").forEach(
-        function (element) {
-            if (
-                !element.matches(".ah-hero__content") &&
-                !element.closest(".ah-reveal")
-            ) {
-                elements.push(element);
-            }
+    home.querySelectorAll("section .ah-container > *").forEach(function (element) {
+        if (!element.matches(".ah-hero__content") && !element.closest(".ah-reveal")) {
+            elements.push(element);
         }
-    );
+    });
 
     const uniqueElements = [...new Set(elements)];
 
@@ -859,55 +698,36 @@ document.addEventListener("DOMContentLoaded", function () {
     let scrollDirection = "down";
 
     window.addEventListener("scroll", function () {
-
         const currentScrollY = window.scrollY;
-
         if (currentScrollY > lastScrollY) {
             scrollDirection = "down";
         } else if (currentScrollY < lastScrollY) {
             scrollDirection = "up";
         }
-
         lastScrollY = currentScrollY;
-
     }, { passive: true });
 
     uniqueElements.forEach(function (element, index) {
-
         element.classList.add("ah-reveal");
-
         if (element.matches(".ah-stat, .ah-process-step, .ah-news-card")) {
-            element.style.setProperty(
-                "--ah-reveal-delay",
-                `${(index % 4) * 90}ms`
-            );
+            element.style.setProperty("--ah-reveal-delay", `${(index % 4) * 90}ms`);
         }
-
     });
 
     const observer = new IntersectionObserver(function (entries) {
-
         entries.forEach(function (entry) {
-
             const element = entry.target;
-
             if (entry.isIntersecting) {
-
                 element.classList.remove("ah-revealed", "ah-from-top");
-
                 if (scrollDirection === "up") {
                     element.classList.add("ah-from-top");
                 }
-
                 void element.offsetWidth;
                 element.classList.add("ah-revealed");
-
             } else {
                 element.classList.remove("ah-revealed");
             }
-
         });
-
     }, {
         threshold: 0.12,
         rootMargin: "0px 0px -25px 0px"
@@ -921,9 +741,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 
 
-<!-- =====================================================
-     HERO GRID REVEAL ANIMATION
-     ===================================================== -->
+<!-- ===================== HERO GRID REVEAL ===================== -->
 
 <script>
 (function () {
@@ -931,7 +749,6 @@ document.addEventListener("DOMContentLoaded", function () {
     function initializeHeroGrid() {
 
         const hero = document.querySelector(".ananta-home .ah-hero");
-
         if (!hero || hero.dataset.gridInitialized === "true") return;
 
         const grid = hero.querySelector(".ah-hero__grid");
@@ -944,38 +761,26 @@ document.addEventListener("DOMContentLoaded", function () {
         const fragment = document.createDocumentFragment();
 
         for (let row = 0; row < rows; row++) {
-
             for (let col = 0; col < columns; col++) {
-
                 const tile = document.createElement("span");
                 tile.className = "ah-hero__grid-tile";
-
                 const delay = (row + col) * 55 + Math.random() * 90;
-
                 tile.style.setProperty("--tile-delay", `${delay}ms`);
                 fragment.appendChild(tile);
-
             }
-
         }
 
         grid.replaceChildren(fragment);
         hero.classList.add("has-grid-animation");
 
         requestAnimationFrame(() => {
-
             requestAnimationFrame(() => {
-
                 hero.classList.add("is-grid-revealed");
-
                 window.setTimeout(() => {
                     hero.classList.add("is-content-visible");
                 }, 350);
-
             });
-
         });
-
     }
 
     if (document.readyState === "loading") {
@@ -988,9 +793,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 
 
-<!-- =====================================================
-     COMPANY STATISTICS COUNTER ANIMATION
-     ===================================================== -->
+<!-- ===================== STATISTICS COUNTER ===================== -->
 
 <script>
 (function () {
@@ -998,25 +801,19 @@ document.addEventListener("DOMContentLoaded", function () {
     const section = document.querySelector(".ananta-home .ah-facts");
     if (!section) return;
 
-    const counters = section.querySelectorAll(
-        ".ah-stat__number[data-count]"
-    );
-
+    const counters = section.querySelectorAll(".ah-stat__number[data-count]");
     if (!counters.length) return;
 
     function formatNumber(value, decimals) {
-
         return value.toLocaleString("en-US", {
             minimumFractionDigits: decimals,
             maximumFractionDigits: decimals
         });
-
     }
 
     function animateCounter(element) {
 
         if (element.dataset.animated === "true") return;
-
         element.dataset.animated = "true";
 
         const target = Number(element.dataset.count);
@@ -1026,75 +823,46 @@ document.addEventListener("DOMContentLoaded", function () {
         const startTime = performance.now();
 
         function updateCounter(currentTime) {
-
-            const progress = Math.min(
-                (currentTime - startTime) / duration,
-                1
-            );
-
+            const progress = Math.min((currentTime - startTime) / duration, 1);
             const easedProgress = 1 - Math.pow(1 - progress, 3);
             const currentValue = target * easedProgress;
 
             element.textContent =
-                formatNumber(
-                    progress === 1 ? target : currentValue,
-                    decimals
-                ) + suffix;
+                formatNumber(progress === 1 ? target : currentValue, decimals) + suffix;
 
             if (progress < 1) {
                 requestAnimationFrame(updateCounter);
             }
-
         }
 
         requestAnimationFrame(updateCounter);
-
     }
 
-    const reduceMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (reduceMotion) {
-
         counters.forEach(function (counter) {
-
             const target = Number(counter.dataset.count);
             const decimals = Number(counter.dataset.decimals) || 0;
             const suffix = counter.dataset.suffix || "";
-
             counter.textContent = formatNumber(target, decimals) + suffix;
             counter.dataset.animated = "true";
-
         });
-
         return;
-
     }
 
     if ("IntersectionObserver" in window) {
-
         const observer = new IntersectionObserver(function (entries) {
-
             entries.forEach(function (entry) {
-
                 if (entry.isIntersecting) {
-
                     counters.forEach(animateCounter);
                     observer.unobserve(section);
-
                 }
-
             });
-
         }, { threshold: 0.3 });
-
         observer.observe(section);
-
     } else {
-
         counters.forEach(animateCounter);
-
     }
 
 })();
