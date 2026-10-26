@@ -1,422 +1,510 @@
+
 {% extends "master/base.html" %}
 {% load static %}
 
-{% block title %}
-    About Us
-{% endblock title %}
-
+{% block title %}About Ananta | Ananta Companies{% endblock title %}
 
 {% block css %}
 <link rel="stylesheet" href="{% static 'css/about.css' %}">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 {% endblock css %}
-
 
 {% block body %}
 
-<!-- ========================================================= -->
-<!-- ABOUT HERO -->
-<!-- ========================================================= -->
+<main class="about-page">
 
-<section class="about-hero">
+    <!-- HERO -->
+    <section class="about-hero" aria-labelledby="about-hero-title">
+        <div class="about-hero-bg"
+             style="background-image: url('{% static 'images/overview.jpg' %}');">
+        </div>
+        <div class="about-hero-shade"></div>
 
-    <!--
-        MANUALLY SELECT YOUR ABOUT PAGE IMAGE
+        <div class="about-container about-hero-content">
+            <span class="about-eyebrow">
+                ANANTA COMPANIES <span aria-hidden="true">/</span> ESTABLISHED 1992
+            </span>
 
-        Put your image inside:
-        static/images/about/
-
-        Example:
-        static/images/about/about-banner.jpg
-    -->
-
-    <div class="about-hero-image"
-         style="background-image: url('{% static 'images/overview.jpg' %}');">
-
-        <div class="about-hero-overlay"></div>
-
-        <div class="about-hero-content">
-
-            <span>WHO WE ARE</span>
-
-            <h1>
-                About Us
+            <h1 id="about-hero-title">
+                Built on Experience.
+                <span>Driven by Excellence.</span>
             </h1>
 
-            <div class="about-hero-line"></div>
+            <p class="about-hero-description">
+                Apparel manufacturing, product development, sourcing and
+                production coordination for brands, retailers and apparel buyers.
+            </p>
 
-            <p>
-                Discover our company, our values, and our commitment
-                to delivering quality and innovative solutions.
+            <div class="about-hero-actions">
+                <a href="#about-capabilities" class="about-button">
+                    Explore Our Capabilities
+                    <span aria-hidden="true">↘</span>
+                </a>
+
+                <a href="#about-buyer-support" class="about-text-link">
+                    Why Work With Ananta?
+                </a>
+            </div>
+
+            <div class="about-hero-meta">
+                <span>Established in Bangladesh</span>
+                <span>Apparel Manufacturing &amp; Development</span>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- COMPANY QUICK FACTS -->
+    <section class="about-quick-facts" aria-label="Company overview">
+        <div class="about-container about-quick-facts-grid">
+
+            <div class="about-quick-fact">
+                <span class="about-quick-label">OUR EXPERIENCE</span>
+                <strong>Since 1992</strong>
+                <span>More than three decades of company history</span>
+            </div>
+
+            <div class="about-quick-fact">
+                <span class="about-quick-label">CORE BUSINESS</span>
+                <strong>Apparel</strong>
+                <span>Product development and garment manufacturing</span>
+            </div>
+
+            <div class="about-quick-fact">
+                <span class="about-quick-label">SUPPLY CHAIN</span>
+                <strong>Integrated Support</strong>
+                <span>Sourcing, production coordination and logistics</span>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- WHO WE ARE -->
+    <section class="about-section about-overview" id="about-overview">
+        <div class="about-container about-two-col">
+
+            <div class="about-overview-content">
+                <span class="about-label">WHO WE ARE</span>
+
+                <h2 class="about-heading">
+                    A manufacturing partner for
+                    <span>global apparel buyers.</span>
+                </h2>
+
+                <p class="about-lead">
+                    Established in 1992, Ananta began its journey on
+                    Elephant Road, Dhaka. “Ananta” means infinite or
+                    unlimited in Bengali—a name that reflects a commitment
+                    to continuous growth and improvement.
+                </p>
+
+                <p>
+                    The company expanded its manufacturing operations over
+                    time, including its move into Ashulia in 2005. Its
+                    business activities span merchandising, product
+                    development, material sourcing, garment production,
+                    washing and logistics.
+                </p>
+
+                <p>
+                    Ananta's manufacturing and buyer-support activities
+                    aim to help customers translate product requirements
+                    into production programs, with attention to quality,
+                    price points, production coordination and delivery needs.
+                </p>
+
+                <div class="about-note">
+                    <span class="about-note-mark" aria-hidden="true">A</span>
+                    <div>
+                        <strong>ANANTA COMPANIES</strong>
+                        <span>Manufacturing with purpose</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-overview-visual">
+                <img
+                    src="{% static 'images/home/garment.jpg' %}"
+                    alt="Garment manufacturing and apparel production"
+                    class="about-photo"
+                    loading="lazy"
+                >
+
+                <div class="about-image-caption">
+                    <span>OUR FOUNDATION</span>
+                    <strong>Building Excellence Since 1992</strong>
+                    <p>Experience, capability and customer collaboration.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- COMPANY AT A GLANCE -->
+    <section class="about-section about-stats-section" id="about-stats">
+        <div class="about-container">
+
+            <div class="about-section-intro about-section-intro-center">
+                <span class="about-label">ANANTA AT A GLANCE</span>
+
+                <h2 class="about-heading">
+                    Experience backed by manufacturing scale
+                </h2>
+
+                <p>
+                    Historical company-profile figures are presented below
+                    for reference. Confirm the latest approved figures
+                    before publishing them as current operating metrics.
+                </p>
+            </div>
+
+            <div class="about-stats">
+
+                <article class="about-stat">
+                    <span class="about-stat-index">01</span>
+                    <strong>1992</strong>
+                    <span>Year Established</span>
+                </article>
+
+                <article class="about-stat">
+                    <span class="about-stat-index">02</span>
+                    <strong>8,000+</strong>
+                    <span>Machines*</span>
+                </article>
+
+                <article class="about-stat">
+                    <span class="about-stat-index">03</span>
+                    <strong>15,000+</strong>
+                    <span>People in Historical Profile*</span>
+                </article>
+
+                <article class="about-stat">
+                    <span class="about-stat-index">04</span>
+                    <strong>150,000</strong>
+                    <span>Dozen Garments per Month*</span>
+                </article>
+
+            </div>
+
+            <p class="about-footnote">
+                *Historical company-profile figures, not independently
+                verified current figures. Confirm machinery, workforce and
+                monthly capacity before publication. Actual production
+                depends on garment style, construction and order mix.
             </p>
 
         </div>
-
-    </div>
-
-</section>
+    </section>
 
 
-<!-- ========================================================= -->
-<!-- COMPANY INTRODUCTION -->
-<!-- ========================================================= -->
-
-<section class="about-intro">
-
-    <div class="about-container">
-
-        <!-- Section Label -->
-        <div class="about-intro-label">
-            ABOUT ANANTA Companies
-        </div>
+    
 
 
-        <!-- Main Introduction -->
-        <div class="about-intro-main">
+<!-- =========================================================
+     MANUFACTURING CAPABILITIES — CIRCULAR LIFECYCLE
+     ========================================================= -->
 
-            <!-- Heading -->
-            <div class="about-intro-heading">
-
-                <h2>
-                    Built on Experience.
-                    <span>Driven by Excellence.</span>
-                </h2>
-
-            </div>
-
-
-            <!-- Description -->
-
-            <div class="about-intro-text">
-
-                <p class="about-intro-lead">
-                    Since 1992, Ananta has grown from a modest beginning
-                    at Elephant Road, Dhaka, into an established name in
-                    Bangladesh's apparel industry, driven by quality,
-                    innovation, and a commitment to excellence.
-                </p>
-
-                <p>
-                    In 2005, Ananta expanded its operations to Ashulia,
-                    developing modern manufacturing facilities supported by
-                    dedicated infrastructure, advanced technology, and a
-                    skilled workforce. Our capabilities span product
-                    development, sourcing, production, and logistics,
-                    enabling us to serve the requirements of international
-                    customers with consistency and efficiency.
-                </p>
-
-                <p>
-                    With thousands of modern machines, extensive production
-                    capacity, and a workforce of over 15,000 people, Ananta
-                    remains focused on delivering quality woven apparel and
-                    leather products while building long-term partnerships
-                    with customers around the world.
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <!-- Image -->
-        <div class="about-intro-image">
-
-            <img
-                src="{% static 'images/home/garment.jpg' %}"
-                alt="Ananta Companies Garment Manufacturing"
-            >
-
-            <div class="about-image-caption">
-                <span>ANANTA Companies</span>
-                <strong>Manufacturing with Purpose</strong>
-            </div>
-
-        </div>
-
-
-        <!-- Company Highlights -->
-        <div class="about-highlights">
-
-            <div class="about-highlight">
-
-                <span class="highlight-number">
-                    1992
-                </span>
-
-                <div>
-                    <h4>
-                        Our Beginning
-                    </h4>
-
-                    <p>
-                        Founded in Bangladesh with a vision
-                        for quality manufacturing.
-                    </p>
-                </div>
-
-            </div>
-
-
-            <div class="about-highlight">
-
-                <span class="highlight-number">
-                    30+
-                </span>
-
-                <div>
-                    <h4>
-                        Years of Experience
-                    </h4>
-
-                    <p>
-                        Decades of experience in apparel
-                        manufacturing and global business.
-                    </p>
-                </div>
-
-            </div>
-
-
-            <div class="about-highlight">
-
-                <span class="highlight-number">
-                    GLOBAL
-                </span>
-
-                <div>
-                    <h4>
-                        International Reach
-                    </h4>
-
-                    <p>
-                        Building trusted partnerships with
-                        customers across international markets.
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-
-
-
-
-
-
-
-
-
-<!-- ========================================================= -->
-<!-- MISSION / VISION / VALUES -->
-<!-- ========================================================= -->
-
-<section class="about-values">
+<section class="about-section about-capabilities-section"
+         id="about-capabilities">
 
     <div class="about-container">
 
-        <div class="section-heading">
+        <!-- Section heading -->
+        <div class="about-section-intro about-cycle-intro">
 
-            <span>
-                WHAT DRIVES US
+            <span class="about-label">
+                MANUFACTURING CAPABILITIES
             </span>
 
-            <h2>
-                Our Mission, Vision & Values
+            <h2 class="about-heading">
+                From product development to finished garments
             </h2>
 
-            <div class="section-line center-line"></div>
-
             <p>
-                The principles that guide our organization.
+                Explore the connected stages that support apparel
+                development, production, quality and delivery.
             </p>
 
         </div>
 
+        <!-- Lifecycle diagram -->
+        <div class="about-cycle">
 
-        <div class="values-grid">
+            <!-- Circular track with moving clockwise arrows -->
+            <div class="about-cycle-orbit" aria-hidden="true">
 
-            <!-- Mission -->
+                <svg viewBox="0 0 600 600"
+                     xmlns="http://www.w3.org/2000/svg"
+                     role="presentation">
 
-            <div class="value-card">
+                    <defs>
+                        <!-- Full circular motion path -->
+                        <path
+                            id="about-cycle-motion-path"
+                            d="M 300,80
+                               A 220,220 0 1,1 299.99,80" />
 
-                <div class="value-icon">
-                    01
-                </div>
+                        <!-- Arrowhead shape -->
+                        <path
+                            id="about-cycle-arrowhead"
+                            d="M -11,-7 L 0,0 L -11,7"
+                            fill="none"
+                            stroke="#3B7092"
+                            stroke-width="4"
+                            stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </defs>
 
-                <h3>
-                    Our Mission
-                </h3>
+                    <!-- Static circular track -->
+                    <circle
+                        class="about-cycle-track"
+                        cx="300"
+                        cy="300"
+                        r="220" />
 
-                <p>
-                    To provide dependable and innovative
-                    solutions that meet the needs of our
-                    customers while maintaining high standards
-                    of quality.
-                </p>
+                    <!-- Moving arrow 1 -->
+                    <g class="about-cycle-moving-arrow">
+                        <animateMotion
+                            dur="8s"
+                            begin="0s"
+                            repeatCount="indefinite"
+                            rotate="auto">
+                            <mpath href="#about-cycle-motion-path" />
+                        </animateMotion>
+
+                        <use href="#about-cycle-arrowhead" />
+                    </g>
+
+                    <!-- Moving arrow 2 -->
+                    <g class="about-cycle-moving-arrow">
+                        <animateMotion
+                            dur="8s"
+                            begin="-2s"
+                            repeatCount="indefinite"
+                            rotate="auto">
+                            <mpath href="#about-cycle-motion-path" />
+                        </animateMotion>
+
+                        <use href="#about-cycle-arrowhead" />
+                    </g>
+
+                    <!-- Moving arrow 3 -->
+                    <g class="about-cycle-moving-arrow">
+                        <animateMotion
+                            dur="8s"
+                            begin="-4s"
+                            repeatCount="indefinite"
+                            rotate="auto">
+                            <mpath href="#about-cycle-motion-path" />
+                        </animateMotion>
+
+                        <use href="#about-cycle-arrowhead" />
+                    </g>
+
+                    <!-- Moving arrow 4 -->
+                    <g class="about-cycle-moving-arrow">
+                        <animateMotion
+                            dur="8s"
+                            begin="-6s"
+                            repeatCount="indefinite"
+                            rotate="auto">
+                            <mpath href="#about-cycle-motion-path" />
+                        </animateMotion>
+
+                        <use href="#about-cycle-arrowhead" />
+                    </g>
+
+                </svg>
 
             </div>
 
+            <!-- Center hub -->
+            <div class="about-cycle-center">
 
-            <!-- Vision -->
+                <span class="about-cycle-center-icon"
+                      aria-hidden="true">
 
-            <div class="value-card">
+                    <svg viewBox="0 0 48 48" fill="none">
 
-                <div class="value-icon">
-                    02
-                </div>
+                        <path
+                            d="M7 18 24 9l17 9-17 9L7 18Z"
+                            stroke="currentColor"
+                            stroke-width="2" />
 
-                <h3>
-                    Our Vision
-                </h3>
+                        <path
+                            d="M12 22v11l12 7 12-7V22"
+                            stroke="currentColor"
+                            stroke-width="2" />
 
-                <p>
-                    To build a trusted and forward-thinking
-                    organization that creates sustainable value
-                    through innovation and excellence.
-                </p>
+                        <path
+                            d="M17 25v7m7-3v7m7-11v7"
+                            stroke="currentColor"
+                            stroke-width="2" />
 
-            </div>
+                    </svg>
 
-
-            <!-- Values -->
-
-            <div class="value-card">
-
-                <div class="value-icon">
-                    03
-                </div>
-
-                <h3>
-                    Our Values
-                </h3>
-
-                <p>
-                    Integrity, quality, innovation, teamwork,
-                    customer satisfaction, and continuous
-                    improvement are at the heart of our work.
-                </p>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!-- ========================================================= -->
-<!-- WHY CHOOSE US -->
-<!-- ========================================================= -->
-
-<section class="about-why">
-
-    <div class="about-container">
-
-        <div class="why-grid">
-
-            <div class="why-content">
-
-                <span class="section-label">
-                    WHY CHOOSE US
                 </span>
 
-                <h2>
-                    What Makes Us Different
-                </h2>
+                <span class="about-cycle-center-kicker">
+                    ANANTA Companies
+                </span>
 
-                <div class="section-line"></div>
+                <strong>Apparel Production</strong>
 
-                <p>
-                    We focus on combining quality, experience,
-                    innovation, and customer-focused service to
-                    deliver dependable results.
-                </p>
+                <span class="about-cycle-center-caption">
+                    From concept to delivery
+                </span>
 
             </div>
 
+            <!-- 01: Product Development -->
+            <article class="about-cycle-step about-cycle-step-1">
 
-            <div class="why-list">
+                <span class="about-cycle-number">01</span>
 
-                <div class="why-item">
+                <div class="about-cycle-step-content">
 
-                    <div class="why-number">
-                        01
-                    </div>
+                    <span class="about-cycle-step-label">
+                        DEVELOPMENT
+                    </span>
 
-                    <div>
-                        <h3>
-                            Quality
-                        </h3>
+                    <h3>Product Development &amp; CAD-CAM</h3>
 
-                        <p>
-                            We maintain a strong focus on quality
-                            throughout our products and services.
-                        </p>
-                    </div>
+                    <p>
+                        Pattern and marker-making resources, sampling
+                        and pattern-room coordination.
+                    </p>
 
                 </div>
 
+            </article>
 
-                <div class="why-item">
+            <!-- 02: Sourcing -->
+            <article class="about-cycle-step about-cycle-step-2">
 
-                    <div class="why-number">
-                        02
-                    </div>
+                <span class="about-cycle-number">02</span>
 
-                    <div>
-                        <h3>
-                            Innovation
-                        </h3>
+                <div class="about-cycle-step-content">
 
-                        <p>
-                            We continuously explore better ways
-                            to improve our solutions.
-                        </p>
-                    </div>
+                    <span class="about-cycle-step-label">
+                        PREPARATION
+                    </span>
 
-                </div>
+                    <h3>Sourcing &amp; Coordination</h3>
 
-
-                <div class="why-item">
-
-                    <div class="why-number">
-                        03
-                    </div>
-
-                    <div>
-                        <h3>
-                            Reliability
-                        </h3>
-
-                        <p>
-                            We aim to build dependable and lasting
-                            relationships with our customers.
-                        </p>
-                    </div>
+                    <p>
+                        Coordinate buyer requirements, materials and
+                        production planning for relevant programs.
+                    </p>
 
                 </div>
 
-            </div>
+            </article>
+
+            <!-- 03: Manufacturing -->
+            <article class="about-cycle-step about-cycle-step-3">
+
+                <span class="about-cycle-number">03</span>
+
+                <div class="about-cycle-step-content">
+
+                    <span class="about-cycle-step-label">
+                        PRODUCTION
+                    </span>
+
+                    <h3>Garment Manufacturing</h3>
+
+                    <p>
+                        Apparel production for denim, twill, canvas
+                        and other suitable fabrics.
+                    </p>
+
+                </div>
+
+            </article>
+
+            <!-- 04: Washing and Finishing -->
+            <article class="about-cycle-step about-cycle-step-4">
+
+                <span class="about-cycle-number">04</span>
+
+                <div class="about-cycle-step-content">
+
+                    <span class="about-cycle-step-label">
+                        FINISHING
+                    </span>
+
+                    <h3>Washing &amp; Finishing</h3>
+
+                    <p>
+                        Applicable garment washing and finishing
+                        processes for selected buyer programs.
+                    </p>
+
+                </div>
+
+            </article>
+
+            <!-- 05: Quality Assurance -->
+            <article class="about-cycle-step about-cycle-step-5">
+
+                <span class="about-cycle-number">05</span>
+
+                <div class="about-cycle-step-content">
+
+                    <span class="about-cycle-step-label">
+                        QUALITY
+                    </span>
+
+                    <h3>Quality Assurance</h3>
+
+                    <p>
+                        Quality checkpoints and garment inspections
+                        throughout relevant production stages.
+                    </p>
+
+                </div>
+
+            </article>
+
+            <!-- 06: Logistics -->
+            <article class="about-cycle-step about-cycle-step-6">
+
+                <span class="about-cycle-number">06</span>
+
+                <div class="about-cycle-step-content">
+
+                    <span class="about-cycle-step-label">
+                        DELIVERY
+                    </span>
+
+                    <h3>Logistics &amp; Delivery</h3>
+
+                    <p>
+                        Coordinate order progress, buyer communication
+                        and delivery arrangements.
+                    </p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+        <!-- Supporting note -->
+        <div class="about-capability-note">
+
+            <span class="about-capability-note-icon"
+                  aria-hidden="true">i</span>
+
+            <p>
+                This lifecycle illustrates the general apparel production
+                process. Actual capabilities, equipment, processes and
+                compliance status should be confirmed for the relevant
+                factory and buyer program.
+            </p>
 
         </div>
 
@@ -427,220 +515,277 @@
 
 
 
+    
+<!-- MANUFACTURING IN PICTURES -->
+<section class="about-section about-gallery-section" id="about-facilities">
+    <div class="about-container">
 
+        <div class="about-section-intro about-gallery-intro">
+            <div>
+                <span class="about-label">OUR MANUFACTURING ENVIRONMENT</span>
+                <h2 class="about-heading">
+                    A closer look at our operations
+                </h2>
+            </div>
+
+            <p>
+                Explore the facilities, infrastructure, production
+                environment and people behind Ananta's apparel manufacturing.
+            </p>
+        </div>
+
+        <div class="about-gallery">
+
+            <!-- IMAGE 1: LARGE -->
+            <figure class="about-gallery-item about-gallery-item-large">
+                <img
+                    src="{% static 'images/Factory.jpg' %}"
+                    alt="Ananta factory facility"
+                    loading="lazy"
+                >
+                <figcaption>
+                    <span>01 / FACILITIES</span>
+                    <strong>Manufacturing Environment</strong>
+                </figcaption>
+            </figure>
+
+            <!-- IMAGE 2 -->
+            <figure class="about-gallery-item">
+                <img
+                    src="{% static 'images/buildings/image3.jfif' %}"
+                    alt="Ananta company building and infrastructure"
+                    loading="lazy"
+                >
+                <figcaption>
+                    <span>02 / INFRASTRUCTURE</span>
+                    <strong>Factory Infrastructure</strong>
+                </figcaption>
+            </figure>
+
+            <!-- IMAGE 3 -->
+            <figure class="about-gallery-item">
+                <img
+                    src="{% static 'images/intro_pic.jpg' %}"
+                    alt="Employee working in the apparel industry"
+                    loading="lazy"
+                >
+                <figcaption>
+                    <span>03 / OUR PEOPLE</span>
+                    <strong>People Behind Production</strong>
+                </figcaption>
+            </figure>
+
+            <!-- IMAGE 4 -->
+            <figure class="about-gallery-item">
+                <img
+                    src="{% static 'images/home/garment2.jpg' %}"
+                    alt="Garment production and apparel manufacturing"
+                    loading="lazy"
+                >
+                <figcaption>
+                    <span>04 / PRODUCTION</span>
+                    <strong>Apparel Manufacturing</strong>
+                </figcaption>
+            </figure>
+
+        </div>
+
+        <p class="about-gallery-note">
+            Use current, approved company photographs wherever possible,
+            including production lines, cutting operations, CAD-CAM,
+            washing, quality inspection and finished-goods handling.
+        </p>
+
+    </div>
+</section>
 
 
 
 <!-- =========================================================
-     DESIGN STUDIO / TRENDIT SECTION
-========================================================= -->
+     ANANTA — BUSINESS UNITS
+     Full-row clickable manufacturing timeline
+     ========================================================= -->
 
-<section class="design-studio-section">
+<section class="about-section about-products-section" id="about-products">
 
-    <!-- UPPER PART -->
-    <div class="design-studio-upper">
+    <div class="about-container about-two-col about-products-layout">
 
-        <!-- LEFT -->
-        <div class="design-studio-upper-content">
+        <!-- LEFT: INTRODUCTION -->
+        <div class="about-products-content">
 
-            <span class="design-studio-label">
-               Activity
-            </span>
+            <span class="about-label">OUR BUSINESS UNITS</span>
 
-            <h3>
-                A steering committee on PWD meeting
-                
-            </h3>
+            <h2 class="about-heading">
+                Integrated apparel manufacturing and supporting operations
+            </h2>
 
-            <p>
-               A steering committee on PWD meeting was held at Ananta Garments Ltd. 
-               to work out the development plan for the persons with disability. 
-               There were discussions on building awareness on disabilities and making 
-               barrier free access with equal rights in the company for them. The meeting 
-               decided to make an advanced guideline & work plan for the betterment of 
-               PWD in the company. 
+            <p class="about-lead">
+                Ananta Companies bring together specialized business units
+                supporting garment manufacturing, denim apparel,
+                sportswear, garment washing and international operations.
             </p>
 
-            <a href="{% url 'activities' %}"
-               class="design-studio-trendit-link"
-               rel="noopener noreferrer">
+            <p>
+                Explore our individual companies to learn more about their
+                operations, locations and business capabilities.
+            </p>
 
-                Activity
+        </div>
 
-                <span>↗</span>
+
+        <!-- RIGHT: CLICKABLE BUSINESS TIMELINE -->
+        <div class="about-product-list">
+
+
+            <!-- 01: ANANTA GARMENTS -->
+            <a href="{% url 'ananta_garments' %}"
+               class="about-product-item"
+               aria-label="Explore Ananta Garments Ltd.">
+
+                <span class="about-product-number">01</span>
+
+                <div class="about-product-details">
+
+                    <h3>Ananta Garments Ltd.</h3>
+
+                    <p>
+                        Garment manufacturing · Ashulia, Bangladesh
+                    </p>
+
+                    <span class="about-product-link">
+                        Explore Garments
+                        <span aria-hidden="true">↗</span>
+                    </span>
+
+                </div>
 
             </a>
 
-        </div>
 
+            <!-- 02: ANANTA SPORTSWEAR -->
+            <a href="{% url 'ananta_sportswear' %}"
+               class="about-product-item"
+               aria-label="Explore Ananta Sportswear Ltd.">
 
-        <!-- RIGHT IMAGE -->
-        <div class="design-studio-upper-image">
+                <span class="about-product-number">02</span>
 
-            <img
-                src="{% static 'images/home/design2.jpg' %}"
-                alt="Ananta Design Studio"
-            >
+                <div class="about-product-details">
 
-        </div>
+                    <h3>Ananta Sportswear Ltd.</h3>
 
-    </div>
+                    <p>
+                        Sportswear manufacturing · Ashulia, Bangladesh
+                    </p>
 
+                    <span class="about-product-link">
+                        Explore Sportswear
+                        <span aria-hidden="true">↗</span>
+                    </span>
 
-    <!-- LOWER PART -->
-    <div class="design-studio-lower">
-
-        <!-- LEFT IMAGE -->
-        <div class="design-studio-lower-image">
-
-            <img
-                src="{% static 'images/home/design1.jpg' %}"
-                alt="Ananta Design Studio Team"
-            >
-
-        </div>
-
-
-        <!-- RIGHT CONTENT -->
-        <div class="design-studio-lower-content">
-
-            <h3 style="color: white;">
-                Amraoi Pari-Pre School for under preveliaged children.
-            </h3>
-
-            <div class="design-studio-line"></div>
-
-            <p>
-                **Amrao Pari** is a charity pre-school in RK Bagan Bari, Nishchintopur, Ashulia, 
-                managed by the **Lions Club of Dhaka**. Established in **2008**, the school provides 
-                basic pre-primary education to children from underprivileged families. <br>
-
-                Starting with 25 students, it has educated more than **250 children** and 
-                currently supports around **40 students**. Books, school dresses, and breakfast are 
-                provided **free of cost**, helping disadvantaged children access education and build a better future.
-            </p>
-
-            <a href="{% url 'activities' %}"
-               class="design-studio-learn-btn"
-               rel="noopener noreferrer">
-
-                Learn More
-
-                <span>↗</span>
+                </div>
 
             </a>
 
-        </div>
 
-    </div>
+            <!-- 03: ANANTA JEANSWEAR -->
+            <a href="{% url 'ananta_jeanswear' %}"
+               class="about-product-item"
+               aria-label="Explore Ananta Jeanswear Ltd.">
 
-</section>
+                <span class="about-product-number">03</span>
 
+                <div class="about-product-details">
 
+                    <h3>Ananta Jeanswear Ltd.</h3>
 
+                    <p>
+                        Denim apparel · Tongi, Bangladesh
+                    </p>
 
+                    <span class="about-product-link">
+                        Explore Jeanswear
+                        <span aria-hidden="true">↗</span>
+                    </span>
 
-<!-- =========================================================
-     PLANNED EXPANSION SECTION
-========================================================= -->
+                </div>
 
-<section class="planned-expansion-section">
-
-    <div class="planned-expansion-container">
-
-        <!-- LEFT SIDE -->
-        <div class="planned-expansion-content">
-
-            <span class="planned-expansion-label">
-                PLANNED EXPANSION
-            </span>
-
-            <h2>
-                Ananta Economic Zone
-            </h2>
-
-            <div class="planned-expansion-line"></div>
-
-            <p>
-                In 2021, Ananta will set up its own integrated textile
-                and apparel industrial park. It will be located on
-                150 acres in Mirsarai, Chittagong.
-            </p>
-
-        </div>
-
-        <!-- RIGHT SIDE -->
-        <div class="planned-expansion-number">
-
-            <span class="expansion-number">150</span>
-
-            <span class="expansion-unit">
-                ACRES
-            </span>
-
-            <span class="expansion-location">
-                Mirsarai, Chittagong
-            </span>
-
-        </div>
-
-    </div>
-
-</section>
+            </a>
 
 
+            <!-- 04: ABM FASHIONS -->
+            <a href="{% url 'abm_fashions' %}"
+               class="about-product-item"
+               aria-label="Explore ABM Fashions Ltd.">
+
+                <span class="about-product-number">04</span>
+
+                <div class="about-product-details">
+
+                    <h3>ABM Fashions Ltd.</h3>
+
+                    <p>
+                        Apparel manufacturing · Konabari, Gazipur, Bangladesh
+                    </p>
+
+                    <span class="about-product-link">
+                        Explore ABM Fashions
+                        <span aria-hidden="true">↗</span>
+                    </span>
+
+                </div>
+
+            </a>
 
 
+            <!-- 05: PARADISE WASHING -->
+            <a href="{% url 'paradise_washing' %}"
+               class="about-product-item"
+               aria-label="Explore Paradise Washing Plant Ltd.">
+
+                <span class="about-product-number">05</span>
+
+                <div class="about-product-details">
+
+                    <h3>Paradise Washing Plant Ltd.</h3>
+
+                    <p>
+                        Garment washing · Tongi, Bangladesh
+                    </p>
+
+                    <span class="about-product-link">
+                        Explore Washing Plant
+                        <span aria-hidden="true">↗</span>
+                    </span>
+
+                </div>
+
+            </a>
 
 
-<!-- =========================================================
-     OUR EMPLOYEES SECTION
-========================================================= -->
+            <!-- 06: ANANTA OVERSEAS -->
+            <a href="{% url 'ananta_overseas' %}"
+               class="about-product-item"
+               aria-label="Explore Ananta Overseas">
 
-<section class="our-employees-section">
+                <span class="about-product-number">06</span>
 
-    <div class="our-employees-container">
+                <div class="about-product-details">
 
-        <!-- LEFT: IMAGE -->
-        <div class="our-employees-image-wrapper">
+                    <h3>Ananta Overseas (Bimpex Limited Inc.)</h3>
 
-            <img
-                src="{% static 'images/home/worker.jpg' %}"
-                alt="Ananta Companies Employees"
-                class="our-employees-image"
-            >
+                    <p>
+                        International operations · Texas, USA
+                    </p>
 
-        </div>
+                    <span class="about-product-link">
+                        Explore Overseas Operations
+                        <span aria-hidden="true">↗</span>
+                    </span>
 
+                </div>
 
-        <!-- RIGHT: CONTENT -->
-        <div class="our-employees-content">
+            </a>
 
-            <span class="our-employees-label">
-                OUR PEOPLE
-            </span>
-
-            <h2>
-                Our Employees
-            </h2>
-
-            <div class="our-employees-line"></div>
-
-            <p>
-                Our employees are our most significant and essential
-                resources. We believe it to be our most basic duty to
-                treat every employee fairly, equally, impartially, and
-                respectfully.
-            </p>
-
-            <p>
-                Using tools such as audits and inspections, we strive
-                to ensure our employees’ rights are upheld without
-                exception. And established mechanisms are used to
-                enable and encourage all employees in every one of our
-                locations to address and communicate with management
-                regarding any issue.
-            </p>
 
         </div>
 
@@ -651,19 +796,686 @@
 
 
 
+    
+
+
+<!-- MANUFACTURING FOOTPRINT -->
+<section class="about-section about-footprint" id="about-locations">
+    <div class="about-container">
+
+        <div class="about-section-intro footprint-heading">
+            <span class="about-label">OUR MANUFACTURING NETWORK</span>
+            <h2 class="about-heading">Explore our manufacturing footprint</h2>
+            <p>
+                Select a location to explore the associated manufacturing
+                or support operation and view its approximate area on the map.
+            </p>
+        </div>
+
+        <div class="footprint-layout">
+
+            <!-- GOOGLE MAP -->
+            <div class="footprint-map-panel">
+
+                <div class="footprint-map-heading">
+                    <div>
+                        <span class="footprint-eyebrow">BANGLADESH</span>
+                        <h3 id="footprint-map-heading">Dhaka industrial region</h3>
+                    </div>
+
+                    <span class="footprint-map-symbol" aria-hidden="true">⌖</span>
+                </div>
+
+                <div class="footprint-google-map">
+                    <iframe
+                        id="ananta-footprint-map"
+                        title="Ananta manufacturing locations map"
+                        src="https://www.google.com/maps?q=Ashulia%2C%20Dhaka%2C%20Bangladesh&output=embed"
+                        loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+                <div class="footprint-map-footer">
+                    <span>
+                        <i class="footprint-dot dot-garment"></i>
+                        Garment production
+                    </span>
+
+                    <span>
+                        <i class="footprint-dot dot-denim"></i>
+                        Denim and washing
+                    </span>
+                </div>
+
+                <div class="footprint-map-action">
+                    <a id="footprint-open-map"
+                       href="https://www.google.com/maps/search/?api=1&query=Ashulia%2C%20Dhaka%2C%20Bangladesh"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Open selected location in Google Maps →
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- LOCATION DIRECTORY AND LIVE DETAILS -->
+            <div class="footprint-information">
+
+                <div class="footprint-directory">
+                    <span class="footprint-eyebrow">LOCATION DIRECTORY</span>
+                    <h3>Select a facility</h3>
+
+                    <div class="footprint-location-list">
+
+                        <button type="button"
+                                class="footprint-location is-active"
+                                data-location="ashulia"
+                                aria-pressed="true">
+                            <span class="footprint-location-number">01</span>
+                            <span class="footprint-location-text">
+                                <strong>Ashulia, Dhaka</strong>
+                                <small>Garments &amp; sportswear</small>
+                            </span>
+                            <span class="footprint-chevron" aria-hidden="true">↗</span>
+                        </button>
+
+                        <button type="button"
+                                class="footprint-location"
+                                data-location="tongidenim"
+                                aria-pressed="false">
+                            <span class="footprint-location-number">02</span>
+                            <span class="footprint-location-text">
+                                <strong>Tongi, Gazipur</strong>
+                                <small>Denim production</small>
+                            </span>
+                            <span class="footprint-chevron" aria-hidden="true">↗</span>
+                        </button>
+
+                        <button type="button"
+                                class="footprint-location"
+                                data-location="mirpur"
+                                aria-pressed="false">
+                            <span class="footprint-location-number">03</span>
+                            <span class="footprint-location-text">
+                                <strong>Mirpur, Dhaka</strong>
+                                <small>Historical garment operations</small>
+                            </span>
+                            <span class="footprint-chevron" aria-hidden="true">↗</span>
+                        </button>
+
+                        <button type="button"
+                                class="footprint-location"
+                                data-location="konabari"
+                                aria-pressed="false">
+                            <span class="footprint-location-number">04</span>
+                            <span class="footprint-location-text">
+                                <strong>Konabari, Gazipur</strong>
+                                <small>Garment production</small>
+                            </span>
+                            <span class="footprint-chevron" aria-hidden="true">↗</span>
+                        </button>
+
+                        <button type="button"
+                                class="footprint-location"
+                                data-location="washing"
+                                aria-pressed="false">
+                            <span class="footprint-location-number">05</span>
+                            <span class="footprint-location-text">
+                                <strong>Tongi, Gazipur</strong>
+                                <small>Washing &amp; finishing</small>
+                            </span>
+                            <span class="footprint-chevron" aria-hidden="true">↗</span>
+                        </button>
+
+
+                        
+                        <button type="button"
+                                class="footprint-location"
+                                data-location="adamjee"
+                                aria-pressed="false">
+                            <span class="footprint-location-number">06</span>
+                            <span class="footprint-location-text">
+                                <strong>Adamjee EPZ, Narayanganj</strong>
+                                <small>Ananta Apparels Ltd.</small>
+                            </span>
+                            <span class="footprint-chevron" aria-hidden="true">↗</span>
+                        </button>
+
+
+                    </div>
+                </div>
+
+                <!-- LIVE LOCATION DETAILS -->
+                <article class="footprint-detail"
+                         aria-live="polite"
+                         aria-atomic="true">
+
+                    <span class="footprint-detail-label"
+                          id="footprint-detail-category">
+                        GARMENT PRODUCTION
+                    </span>
+
+                    <h3 id="footprint-detail-title">Ashulia, Dhaka</h3>
+
+                    <p id="footprint-detail-description">
+                        Company materials describe Ananta Garments Ltd.
+                        and Ananta Sportswear Ltd. as operating at a
+                        multi-floor production site in Ashulia.
+                    </p>
+
+                    <div class="footprint-detail-location">
+                        <span aria-hidden="true">⌖</span>
+                        <span id="footprint-detail-area">
+                            Approximate Ashulia area, Dhaka
+                        </span>
+                    </div>
+
+                </article>
+
+                <div class="footprint-support">
+                    <span class="footprint-support-symbol" aria-hidden="true">↗</span>
+                    <div>
+                        <strong>International buyer support</strong>
+                        <p>
+                            Company materials also describe Dhaka-based
+                            coordination and a Dallas-area marketing operation.
+                            These are not shown on the Bangladesh map.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <p class="about-footnote footprint-note">
+            Locations are indicative and based on historical company materials.
+            Map searches may show an approximate area rather than the exact
+            factory entrance. Verify current addresses before publication.
+        </p>
+
+    </div>
+</section>
 
 
 
 
 
+    <!-- BUYER VALUE -->
+    <section class="about-section about-buyer-section" id="about-buyer-support">
+        <div class="about-container about-two-col">
+
+            <div class="about-buyer-intro">
+                <span class="about-label">BUILT AROUND BUYER REQUIREMENTS</span>
+
+                <h2 class="about-heading">
+                    Quality, coordination and dependable execution
+                </h2>
+
+                <p class="about-lead">
+                    Apparel programs require coordinated decisions across
+                    product development, materials, production, quality
+                    and shipment planning.
+                </p>
+
+                <p>
+                    Ananta's company materials describe capabilities intended
+                    to support these stages. Actual services, process
+                    requirements and service levels should be confirmed for
+                    each facility and customer program.
+                </p>
+
+                <a href="{% url 'ananta_jeanswear' %}" class="about-inline-link">
+                    Discover our denim capabilities
+                    <span aria-hidden="true">→</span>
+                </a>
+            </div>
+
+            <div class="about-buyer-list">
+
+                <article class="about-buyer-item">
+                    <span class="about-buyer-number">01</span>
+                    <div>
+                        <h3>Development &amp; Sourcing</h3>
+                        <p>
+                            Product-development coordination, material
+                            sourcing and communication with relevant teams.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="about-buyer-item">
+                    <span class="about-buyer-number">02</span>
+                    <div>
+                        <h3>Production Oversight</h3>
+                        <p>
+                            Coordination between buyer requirements,
+                            production teams and factory representatives.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="about-buyer-item">
+                    <span class="about-buyer-number">03</span>
+                    <div>
+                        <h3>Quality Coordination</h3>
+                        <p>
+                            Quality checkpoints and inspection resources
+                            described in company materials.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="about-buyer-item">
+                    <span class="about-buyer-number">04</span>
+                    <div>
+                        <h3>Delivery &amp; Communication</h3>
+                        <p>
+                            Coordination of production updates, shipment
+                            planning and customer communication as agreed
+                            for each program.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
 
 
+    <!-- PEOPLE & COMMUNITY -->
+    <section class="about-section" id="about-people">
+        <div class="about-container about-two-col">
+
+            <div class="about-people-content">
+                <span class="about-label">OUR PEOPLE &amp; COMMUNITY</span>
+
+                <h2 class="about-heading">
+                    People are part of our foundation
+                </h2>
+
+                <p class="about-lead">
+                    The knowledge, experience and commitment of employees
+                    are important to sustainable manufacturing operations.
+                </p>
+
+                <p>
+                    Company materials discuss employee welfare, health,
+                    safety, education and communication with management.
+                    These areas contribute to a responsible workplace and
+                    long-term operational development.
+                </p>
+
+                <p>
+                    Existing company materials also reference Amrao Pari
+                    pre-school in Nishchintopur, Ashulia, associated with
+                    the Lions Club of Dhaka and established in 2008.
+                    Confirm current program details before publication.
+                </p>
+
+                <a href="{% url 'activities' %}" class="about-button">
+                    Explore Our Activities
+                    <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+
+            <div class="about-people-visual">
+                <img
+                    src="{% static 'images/activities/act1.jpg' %}"
+                    alt="Employee working in the apparel industry"
+                    class="about-worker-photo"
+                    loading="lazy"
+                >
+
+                <div class="about-people-caption">
+                    <strong>People. Skills. Progress.</strong>
+                    <span>Supporting a culture of continuous improvement.</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
 
 
+    <!-- FUTURE DEVELOPMENT -->
+    <section class="about-section about-future" id="about-future">
+        <div class="about-container about-future-layout">
+
+            <div class="about-future-content">
+                <span class="about-label">FUTURE DEVELOPMENT</span>
+
+                <h2 class="about-heading">
+                    Ananta Economic Zone
+                </h2>
+
+                <p>
+                    Historical company materials reference a proposed
+                    150-acre integrated textile and apparel industrial
+                    park in Mirsarai, Chattogram, announced in 2021.
+                </p>
+
+                <p>
+                    The current project status has not been verified here.
+                    Confirm the latest approved information before describing
+                    the project as planned, under development or completed.
+                </p>
+            </div>
+
+            <div class="about-future-stat">
+                <span class="about-future-stat-label">HISTORICAL PROJECT REFERENCE</span>
+                <div class="about-future-number">
+                    <strong>150</strong>
+                    <span>ACRES</span>
+                </div>
+                <p>Mirsarai, Chattogram, Bangladesh</p>
+                <small>Project status to be confirmed.</small>
+            </div>
+
+        </div>
+    </section>
 
 
+    
+
+</main>
 
 {% include "master/footer.html" %}
+
+
+
+
+
+
+
+<script>
+    
+/* =========================================================
+   ANANTA ABOUT PAGE — SCROLL REVEAL
+   Homepage-style reveal using IntersectionObserver
+   ========================================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+    const aboutPage = document.querySelector(".about-page");
+
+    if (!aboutPage) {
+        return;
+    }
+
+    /* Elements revealed as visitors scroll */
+    const revealSelectors = [
+        ".about-quick-fact",
+        ".about-overview-content",
+        ".about-overview-visual",
+        ".about-section-intro",
+        ".about-stat",
+        ".about-capability-note",
+        ".about-gallery-item",
+        ".about-products-content",
+        ".about-product-item",
+        ".about-location-card",
+        ".about-buyer-intro",
+        ".about-buyer-item",
+        ".about-people-content",
+        ".about-people-visual",
+        ".about-future-content",
+        ".about-future-stat"
+    ];
+
+    const revealElements = new Set();
+
+    revealSelectors.forEach(function (selector) {
+        aboutPage.querySelectorAll(selector).forEach(function (element) {
+            revealElements.add(element);
+        });
+    });
+
+    /* Reveal the lifecycle as one unit.
+       Its six absolutely positioned cards keep their own layout. */
+    const lifecycle = aboutPage.querySelector(".about-cycle");
+
+    if (lifecycle) {
+        revealElements.add(lifecycle);
+    }
+
+    /* Avoid hiding content when reduced motion is requested */
+    const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+        revealElements.forEach(function (element) {
+            element.classList.add("ah-revealed");
+        });
+        return;
+    }
+
+    /* Add reveal classes and stagger repeated cards */
+    const groupCounters = new Map();
+
+    revealElements.forEach(function (element) {
+        const groupSelector = revealSelectors.find(function (selector) {
+            return element.matches(selector);
+        }) || "default";
+
+        const index = groupCounters.get(groupSelector) || 0;
+        groupCounters.set(groupSelector, index + 1);
+
+        element.style.setProperty(
+            "--ah-reveal-delay",
+            Math.min(index, 5) * 100 + "ms"
+        );
+
+        element.classList.add("ah-reveal");
+    });
+
+    /* Detect scroll direction for the starting animation */
+    let lastScrollY = window.scrollY;
+    let scrollDirection = "down";
+
+    window.addEventListener("scroll", function () {
+        const currentScrollY = window.scrollY;
+
+        if (currentScrollY < lastScrollY) {
+            scrollDirection = "up";
+        } else if (currentScrollY > lastScrollY) {
+            scrollDirection = "down";
+        }
+
+        lastScrollY = currentScrollY;
+    }, { passive: true });
+
+    /* Reveal when elements enter the viewport.
+       Remove the state after they leave so the effect can replay. */
+    const observer = new IntersectionObserver(
+        function (entries) {
+            entries.forEach(function (entry) {
+                const element = entry.target;
+
+                if (entry.isIntersecting) {
+                    if (scrollDirection === "up") {
+                        element.classList.add("ah-from-top");
+                    } else {
+                        element.classList.remove("ah-from-top");
+                    }
+
+                    element.classList.add("ah-revealed");
+                } else {
+                    element.classList.remove("ah-revealed");
+
+                    if (scrollDirection === "up") {
+                        element.classList.add("ah-from-top");
+                    } else {
+                        element.classList.remove("ah-from-top");
+                    }
+                }
+            });
+        },
+        {
+            threshold: 0.12,
+            rootMargin: "0px 0px -35px 0px"
+        }
+    );
+
+    revealElements.forEach(function (element) {
+        observer.observe(element);
+    });
+});
+
+</script>
+
+
+
+
+
+
+
+
+<script>
+    
+document.addEventListener("DOMContentLoaded", function () {
+    const mapFrame = document.getElementById("ananta-footprint-map");
+    const mapHeading = document.getElementById("footprint-map-heading");
+    const openMapLink = document.getElementById("footprint-open-map");
+
+    const detailCategory = document.getElementById("footprint-detail-category");
+    const detailTitle = document.getElementById("footprint-detail-title");
+    const detailDescription = document.getElementById("footprint-detail-description");
+    const detailArea = document.getElementById("footprint-detail-area");
+
+    const locationButtons = document.querySelectorAll(
+        "#about-locations .footprint-location"
+    );
+
+    if (
+        !mapFrame ||
+        !mapHeading ||
+        !openMapLink ||
+        !detailCategory ||
+        !detailTitle ||
+        !detailDescription ||
+        !detailArea
+    ) {
+        return;
+    }
+
+    const locations = {
+        ashulia: {
+            name: "Ashulia, Dhaka",
+            mapHeading: "Ashulia manufacturing region",
+            address: "Ashulia, Dhaka, Bangladesh",
+            category: "GARMENT PRODUCTION",
+            description:
+                "Company materials describe Ananta Garments Ltd. and Ananta Sportswear Ltd. as operating at a multi-floor production site in Ashulia.",
+            area: "Approximate Ashulia area, Dhaka"
+        },
+
+        tongidenim: {
+            name: "Tongi, Gazipur",
+            mapHeading: "Tongi denim region",
+            address: "Tongi, Gazipur, Bangladesh",
+            category: "DENIM PRODUCTION",
+            description:
+                "Explore the Tongi area associated with denim production. Confirm the current factory address before relying on this map result.",
+            area: "Approximate Tongi area, Gazipur"
+        },
+
+        mirpur: {
+            name: "Mirpur, Dhaka",
+            mapHeading: "Mirpur area",
+            address: "Mirpur, Dhaka, Bangladesh",
+            category: "HISTORICAL OPERATIONS",
+            description:
+                "This entry represents the historical garment operations referenced in the location directory. It does not confirm a currently operating facility.",
+            area: "Approximate Mirpur area, Dhaka"
+        },
+
+        konabari: {
+            name: "Konabari, Gazipur",
+            mapHeading: "Konabari manufacturing region",
+            address: "Konabari, Gazipur, Bangladesh",
+            category: "GARMENT PRODUCTION",
+            description:
+                "Explore the Konabari industrial area associated with garment production. Verify the exact company facility address before publication.",
+            area: "Approximate Konabari area, Gazipur"
+        },
+
+        washing: {
+            name: "Tongi, Gazipur",
+            mapHeading: "Tongi washing region",
+            address: "Tongi, Gazipur, Bangladesh",
+            category: "WASHING & FINISHING",
+            description:
+                "This entry represents the washing and finishing operation associated with the Tongi area. Confirm the exact operating address.",
+            area: "Approximate Tongi area, Gazipur"
+        },
+
+        
+        adamjee: {
+            name: "Adamjee EPZ, Narayanganj",
+            mapHeading: "Adamjee EPZ industrial region",
+            address: "Adamjee Export Processing Zone, Siddhirganj, Narayanganj, Bangladesh",
+            category: "GARMENT MANUFACTURING",
+            description: "Company information associates Ananta Apparels Ltd. with Adamjee EPZ. The map identifies the industrial area, not a verified factory plot or entrance.",
+            area: "Approximate Adamjee EPZ area, Narayanganj"
+        }
+
+    };
+
+    function selectLocation(button) {
+        const location = locations[button.dataset.location];
+
+        if (!location) {
+            return;
+        }
+
+        const encodedAddress = encodeURIComponent(location.address);
+
+        // Update Google Maps iframe
+        mapFrame.src =
+            "https://www.google.com/maps?q=" +
+            encodedAddress +
+            "&output=embed";
+
+        // Update external directions/search link
+        openMapLink.href =
+            "https://www.google.com/maps/search/?api=1&query=" +
+            encodedAddress;
+
+        // Update map heading and details
+        mapHeading.textContent = location.mapHeading;
+        detailCategory.textContent = location.category;
+        detailTitle.textContent = location.name;
+        detailDescription.textContent = location.description;
+        detailArea.textContent = location.area;
+
+        // Update selected directory item
+        locationButtons.forEach(function (item) {
+            const isSelected = item === button;
+
+            item.classList.toggle("is-active", isSelected);
+            item.setAttribute("aria-pressed", String(isSelected));
+        });
+    }
+
+    locationButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+            selectLocation(button);
+        });
+    });
+
+    // Initialize using the default selected location
+    const initialButton =
+        document.querySelector(
+            '#about-locations .footprint-location[data-location="ashulia"]'
+        ) || locationButtons[0];
+
+    if (initialButton) {
+        selectLocation(initialButton);
+    }
+});
+
+</script>
 
 
 {% endblock body %}
