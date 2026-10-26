@@ -14,10 +14,10 @@
 
     {% load static %}
 
-      <link rel="stylesheet" href="{% static 'css/nav.css' %}">
-      <link rel="stylesheet" href="{% static 'css/home.css' data-global-css %}">
-      <link rel="stylesheet" href="{% static 'css/footer.css' %}">
-      <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+      <link rel="stylesheet" href="{% static 'css/nav.css' %}" data-global-css>
+      <link rel="stylesheet" href="{% static 'css/home.css' %}" data-global-css>
+      <link rel="stylesheet" href="{% static 'css/footer.css' %}" data-global-css>
+      <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" data-global-css>
     {% block css %}
 
     {% endblock css %}
@@ -261,12 +261,58 @@
     window.anantaAjaxNavigationInstalled = true;
 
     const CONTENT_ID = "page-content";
+    const HOME_URL = "/";                 // address bar always shows this
+    const STORE_KEY = "anantaCurrentPage";
+    const CSS_TIMEOUT = 4000;
+
     let navigationNumber = 0;
+
+    // The REAL path of the page being shown (the address bar always says "/")
+    let currentPath = window.location.pathname + window.location.search;
+
+    /* ---------- remember the real page (survives refresh) ---------- */
+
+    function remember(path) {
+        currentPath = path;
+        try { sessionStorage.setItem(STORE_KEY, path); } catch (e) {}
+    }
+
+    function recalled() {
+        try { return sessionStorage.getItem(STORE_KEY); } catch (e) { return null; }
+    }
+
+    /* ---------- initial page load ---------- */
+
+    (function initialLoad() {
+        const nav = performance.getEntriesByType("navigation")[0];
+        const isReload = nav && nav.type === "reload";
+        const saved = recalled();
+
+        // Refreshing while the address bar shows "/": reopen the page the
+        // visitor was really on.
+        if (
+            isReload &&
+            window.location.pathname === HOME_URL &&
+            saved && saved !== HOME_URL
+        ) {
+            window.location.replace(saved);
+            return;
+        }
+
+        remember(window.location.pathname + window.location.search);
+        window.history.replaceState({ url: currentPath }, "", HOME_URL);
+    })();
+
+    /* ---------- helpers ---------- */
 
     function isPublicInternalLink(link) {
         if (!link || !link.href) return false;
 
-        // Only ordinary left-click navigation.
+        const rawHref = link.getAttribute("href") || "";
+
+        // Dropdown toggles / same-page anchors (href="#", "#section")
+        if (rawHref === "" || rawHref.charAt(0) === "#") return false;
+
         if (link.target && link.target !== "_self") return false;
         if (link.hasAttribute("download")) return false;
 
@@ -275,67 +321,66 @@
         if (!["http:", "https:"].includes(url.protocol)) return false;
         if (url.origin !== window.location.origin) return false;
 
-        // Leave hash links and same-page anchors alone.
-        if (
-            url.pathname === window.location.pathname &&
-            url.search === window.location.search &&
-            url.hash
-        ) return false;
+        // Files (PDFs, media, uploads) use normal browser handling.
+        if (/^\/(static|media)\//.test(url.pathname)) return false;
 
-        // Keep staff/admin pages on normal Django navigation.
+        // Staff/admin pages use normal Django navigation.
         if (url.pathname.includes("/control-ajan/")) return false;
 
-        // Only navigate to pages in this site's root URL space.
         return true;
     }
 
     function waitForStylesheet(link) {
         return new Promise(function (resolve) {
-            link.addEventListener("load", resolve, { once: true });
-            link.addEventListener("error", resolve, { once: true });
-
-            // Avoid waiting forever if a browser doesn't emit an event.
-            // CSS failures should not prevent page navigation.
-            if (link.sheet) resolve();
+            const timer = setTimeout(resolve, CSS_TIMEOUT);
+            function done() { clearTimeout(timer); resolve(); }
+            link.addEventListener("load", done, { once: true });
+            link.addEventListener("error", done, { once: true });
         });
     }
 
     async function updatePageStyles(newDocument) {
         const head = document.head;
 
-        // Preserve Bootstrap, home.css, and other global CSS.
+        // Stylesheets already in the page (Bootstrap, nav, home, footer...)
+        const existing = new Set(
+            Array.from(head.querySelectorAll('link[rel~="stylesheet"]'))
+                .map(function (l) { return l.href; })
+        );
+
         const incomingLinks = Array.from(
-            newDocument.head.querySelectorAll(
-                'link[rel~="stylesheet"]:not([data-global-css])'
-            )
+            newDocument.head.querySelectorAll('link[rel~="stylesheet"]')
         );
 
         const incomingStyles = Array.from(
             newDocument.head.querySelectorAll("style")
         );
 
-        // Remove only page-specific styles from the previous page.
-        head.querySelectorAll("[data-ajax-page-style]")
-            .forEach(function (node) {
-                node.remove();
-            });
+        // Remove only page-specific styles added by the previous page.
+        head.querySelectorAll("[data-ajax-page-style]").forEach(function (node) {
+            node.remove();
+        });
 
         const pendingLoads = [];
 
-        // Add the next page's own stylesheets.
         incomingLinks.forEach(function (sourceLink) {
-            const link = document.createElement("link");
+            const absolute = new URL(
+                sourceLink.getAttribute("href"), window.location.href
+            ).href;
 
+            // Never load the same stylesheet twice.
+            if (existing.has(absolute)) return;
+            existing.add(absolute);
+
+            const link = document.createElement("link");
             Array.from(sourceLink.attributes).forEach(function (attr) {
                 link.setAttribute(attr.name, attr.value);
             });
-
             link.setAttribute("data-ajax-page-style", "");
             pendingLoads.push(waitForStylesheet(link));
             head.appendChild(link);
         });
 
-        // Support page-specific inline <style> blocks too.
         incomingStyles.forEach(function (sourceStyle) {
             const style = document.createElement("style");
             style.textContent = sourceStyle.textContent;
@@ -346,51 +391,59 @@
         await Promise.all(pendingLoads);
     }
 
-    async function navigate(url) {
+    // Normal full-page load of the real URL (the page then resets the
+    // address bar to "/" by itself).
+    function hardLoad(url, replace) {
+        if (replace) window.location.replace(url);
+        else window.location.href = url;
+    }
+
+    /* ---------- navigation ---------- */
+
+    // push = true  : link click  -> new history entry (URL text stays "/")
+    // push = false : Back/Forward -> just show the page
+    async function navigate(url, push) {
+        const target = new URL(url, window.location.origin);
+        const path = target.pathname + target.search;
+
         const requestNumber = ++navigationNumber;
         const currentContent = document.getElementById(CONTENT_ID);
 
         if (!currentContent) {
-            window.location.href = url;
+            hardLoad(path, !push);
             return;
         }
 
         try {
-            const response = await fetch(url, {
+            const response = await fetch(path, {
                 method: "GET",
-                headers: {
-                    "X-Requested-With": "XMLHttpRequest"
-                },
+                headers: { "X-Requested-With": "XMLHttpRequest" },
                 credentials: "same-origin"
             });
 
-            if (!response.ok) {
-                window.location.href = url;
+            // Redirects (e.g. login) or errors: let the browser handle it.
+            if (!response.ok || response.redirected) {
+                hardLoad(path, !push);
                 return;
             }
 
             const html = await response.text();
-            const parser = new DOMParser();
-            const nextDocument = parser.parseFromString(html, "text/html");
+            const nextDocument = new DOMParser().parseFromString(html, "text/html");
             const nextContent = nextDocument.getElementById(CONTENT_ID);
 
-            // If Django returns an unexpected page or login redirect,
-            // use normal navigation rather than breaking the page.
             if (!nextContent) {
-                window.location.href = url;
+                hardLoad(path, !push);
                 return;
             }
 
-            // Pages containing their own scripts should use normal
-            // navigation so their JavaScript runs as originally intended.
+            // Pages with their own scripts (Home) need a full load.
             if (nextContent.querySelector("script")) {
-                window.location.href = url;
+                hardLoad(path, !push);
                 return;
             }
 
             if (requestNumber !== navigationNumber) return;
 
-            // Load the destination page's CSS before replacing its content.
             await updatePageStyles(nextDocument);
 
             if (requestNumber !== navigationNumber) return;
@@ -398,34 +451,55 @@
             currentContent.innerHTML = nextContent.innerHTML;
             document.title = nextDocument.title || document.title;
 
-            // Update the URL to match the displayed page.
-            window.history.pushState({ url: url }, "", url);
+            remember(path);
+
+            if (push) {
+                // The visible address stays "/", but Back still works.
+                window.history.pushState({ url: path }, "", HOME_URL);
+            } else {
+                window.history.replaceState({ url: path }, "", HOME_URL);
+            }
 
             window.scrollTo(0, 0);
 
         } catch (error) {
             console.error("Ananta page navigation failed:", error);
-            window.location.href = url;
+            hardLoad(path, !push);
         }
     }
+
+    /* ---------- events ---------- */
 
     document.addEventListener("click", function (event) {
         if (
             event.defaultPrevented ||
             event.button !== 0 ||
-            event.metaKey ||
-            event.ctrlKey ||
-            event.shiftKey ||
-            event.altKey
+            event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
         ) return;
 
         const link = event.target.closest("a");
-
         if (!isPublicInternalLink(link)) return;
 
         event.preventDefault();
-        navigate(link.href);
+        navigate(link.href, true);
     });
+
+    // Back / Forward buttons
+    window.addEventListener("popstate", function (event) {
+        const url = event.state && event.state.url;
+        if (url) navigate(url, false);
+    });
+
+    // Forms without an action would POST to "/" (the home page).
+    // Point them at the real page instead.
+    document.addEventListener("submit", function (event) {
+        const form = event.target;
+        if (!form || form.tagName !== "FORM") return;
+        if (!form.getAttribute("action")) {
+            form.setAttribute("action", currentPath);
+        }
+    }, true);
+
 })();
 </script>
 
