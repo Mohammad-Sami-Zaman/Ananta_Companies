@@ -19,7 +19,7 @@
 
     color: var(--ah-dark);
     background: var(--ah-white);
-    font-family: "Roboto", "Arial", sans-serif;
+    font-family: var(--font-body, "Inter"), sans-serif;
     overflow: clip;
 }
 
@@ -942,7 +942,7 @@
 
 
 /* ============================================================
-   ANANTA GROUP — HOW WE WORK
+   ANANTA Companies — HOW WE WORK
    IMAGE-FREE ZIGZAG PROCESS TIMELINE
 
    Primary: #3B7092
@@ -1696,7 +1696,7 @@
 
 
 /* ============================================================
-   ANANTA GROUP — PRODUCT RANGE
+   ANANTA Companies — PRODUCT RANGE
    Interactive Horizontal Showcase
 
    Primary: #3B7092
@@ -3224,7 +3224,7 @@
    Per-shape variables: --x --y (centre, %), --w (px), --r (deg)
    ============================================================ */
 
-.ananta-home .ah-facts,
+/* .ananta-home .ah-facts,
 .ananta-home .ah-capabilities,
 .ananta-home .ah-about,
 .ananta-home .ah-process,
@@ -3267,10 +3267,10 @@
     background-size: contain;
     opacity: .17;
     pointer-events: none;
-}
+} */
 
 /* ---- Tool artwork ---- */
-.ananta-home .ah-t-tape { --ar: 150 / 64; background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 150 64%22%3E%3Crect x=%224%22 y=%228%22 width=%22130%22 height=%2248%22 rx=%2224%22 fill=%22%23DCE6EC%22 stroke=%22%233B7092%22 stroke-width=%226%22/%3E%3Cline x1=%2226%22 y1=%2210%22 x2=%2226%22 y2=%2228%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%2233%22 y1=%2210%22 x2=%2233%22 y2=%2219.0%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%2240%22 y1=%2210%22 x2=%2240%22 y2=%2219.0%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%2247%22 y1=%2210%22 x2=%2247%22 y2=%2219.0%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%2254%22 y1=%2210%22 x2=%2254%22 y2=%2219.0%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%2261%22 y1=%2210%22 x2=%2261%22 y2=%2228%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%2268%22 y1=%2210%22 x2=%2268%22 y2=%2219.0%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%2275%22 y1=%2210%22 x2=%2275%22 y2=%2219.0%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%2282%22 y1=%2210%22 x2=%2282%22 y2=%2219.0%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%2289%22 y1=%2210%22 x2=%2289%22 y2=%2219.0%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%2296%22 y1=%2210%22 x2=%2296%22 y2=%2228%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%22103%22 y1=%2210%22 x2=%22103%22 y2=%2219.0%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%22110%22 y1=%2210%22 x2=%22110%22 y2=%2219.0%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Ccircle cx=%22112%22 cy=%2232%22 r=%2211%22 fill=%22%23fff%22 stroke=%22%23697783%22 stroke-width=%225%22/%3E%3Crect x=%22132%22 y=%2224%22 width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%23697783%22/%3E%3C/svg%3E"); }
+/* .ananta-home .ah-t-tape { --ar: 150 / 64; background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 150 64%22%3E%3Crect x=%224%22 y=%228%22 width=%22130%22 height=%2248%22 rx=%2224%22 fill=%22%23DCE6EC%22 stroke=%22%233B7092%22 stroke-width=%226%22/%3E%3Cline x1=%2226%22 y1=%2210%22 x2=%2226%22 y2=%2228%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%2233%22 y1=%2210%22 x2=%2233%22 y2=%2219.0%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%2240%22 y1=%2210%22 x2=%2240%22 y2=%2219.0%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%2247%22 y1=%2210%22 x2=%2247%22 y2=%2219.0%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%2254%22 y1=%2210%22 x2=%2254%22 y2=%2219.0%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%2261%22 y1=%2210%22 x2=%2261%22 y2=%2228%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%2268%22 y1=%2210%22 x2=%2268%22 y2=%2219.0%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%2275%22 y1=%2210%22 x2=%2275%22 y2=%2219.0%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%2282%22 y1=%2210%22 x2=%2282%22 y2=%2219.0%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%2289%22 y1=%2210%22 x2=%2289%22 y2=%2219.0%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%2296%22 y1=%2210%22 x2=%2296%22 y2=%2228%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%22103%22 y1=%2210%22 x2=%22103%22 y2=%2219.0%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%22110%22 y1=%2210%22 x2=%22110%22 y2=%2219.0%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Ccircle cx=%22112%22 cy=%2232%22 r=%2211%22 fill=%22%23fff%22 stroke=%22%23697783%22 stroke-width=%225%22/%3E%3Crect x=%22132%22 y=%2224%22 width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%23697783%22/%3E%3C/svg%3E"); }
 .ananta-home .ah-t-lsquare { --ar: 100 / 100; background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Cpath d=%22M6 4H30V74H96V96H6Z%22 fill=%22%23DCE6EC%22 stroke=%22%233B7092%22 stroke-width=%225%22 stroke-linejoin=%22round%22/%3E%3Cline x1=%226%22 y1=%2214%22 x2=%2214%22 y2=%2214%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%226%22 y1=%2220%22 x2=%2220%22 y2=%2220%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%226%22 y1=%2226%22 x2=%2214%22 y2=%2226%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%226%22 y1=%2232%22 x2=%2214%22 y2=%2232%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%226%22 y1=%2238%22 x2=%2214%22 y2=%2238%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%226%22 y1=%2244%22 x2=%2214%22 y2=%2244%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%226%22 y1=%2250%22 x2=%2214%22 y2=%2250%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%226%22 y1=%2256%22 x2=%2214%22 y2=%2256%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%226%22 y1=%2262%22 x2=%2214%22 y2=%2262%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%226%22 y1=%2268%22 x2=%2214%22 y2=%2268%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%226%22 y1=%2274%22 x2=%2214%22 y2=%2274%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%226%22 y1=%2280%22 x2=%2220%22 y2=%2280%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%226%22 y1=%2286%22 x2=%2214%22 y2=%2286%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%2236%22 y1=%2296%22 x2=%2236%22 y2=%2288%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%2242%22 y1=%2296%22 x2=%2242%22 y2=%2288%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%2248%22 y1=%2296%22 x2=%2248%22 y2=%2288%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%2254%22 y1=%2296%22 x2=%2254%22 y2=%2288%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%2260%22 y1=%2296%22 x2=%2260%22 y2=%2282%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%2266%22 y1=%2296%22 x2=%2266%22 y2=%2288%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%2272%22 y1=%2296%22 x2=%2272%22 y2=%2288%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%2278%22 y1=%2296%22 x2=%2278%22 y2=%2288%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%2284%22 y1=%2296%22 x2=%2284%22 y2=%2288%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%2290%22 y1=%2296%22 x2=%2290%22 y2=%2288%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Ccircle cx=%2218%22 cy=%2216%22 r=%224%22 fill=%22%23fff%22 stroke=%22%23697783%22 stroke-width=%222%22/%3E%3C/svg%3E"); }
 .ananta-home .ah-t-french { --ar: 120 / 90; background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 90%22%3E%3Cpath d=%22M6 80C10 30 50 6 100 8C114 8 116 22 104 30C70 44 62 62 66 80C67 86 62 88 56 88H14C8 88 6 86 6 80Z%22 fill=%22%23DCE6EC%22 stroke=%22%233B7092%22 stroke-width=%225%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M30 70C32 48 48 34 72 28%22 fill=%22none%22 stroke=%22%23697783%22 stroke-width=%224%22 stroke-dasharray=%226 5%22/%3E%3Cellipse cx=%2230%22 cy=%2276%22 rx=%228%22 ry=%225%22 fill=%22%23fff%22 stroke=%22%23697783%22 stroke-width=%223%22/%3E%3C/svg%3E"); }
 .ananta-home .ah-t-hipcurve { --ar: 170 / 60; background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 170 60%22%3E%3Cpath d=%22M6 50C30 8 110 -2 164 22C168 28 164 34 158 33C108 20 54 28 26 54C20 58 8 56 6 50Z%22 fill=%22%23DCE6EC%22 stroke=%22%233B7092%22 stroke-width=%225%22 stroke-linejoin=%22round%22/%3E%3Cline x1=%2240%22 y1=%2232%22 x2=%2243%22 y2=%2240%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%2258%22 y1=%2224%22 x2=%2261%22 y2=%2232%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%2276%22 y1=%2219%22 x2=%2279%22 y2=%2227%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%2294%22 y1=%2217%22 x2=%2297%22 y2=%2225%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%22112%22 y1=%2217%22 x2=%22115%22 y2=%2225%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%22130%22 y1=%2220%22 x2=%22133%22 y2=%2228%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3Cline x1=%22148%22 y1=%2225%22 x2=%22151%22 y2=%2233%22 stroke=%22%231F2933%22 stroke-width=%222%22/%3E%3C/svg%3E"); }
@@ -3292,18 +3292,18 @@
 .ananta-home .ah-t-iron { --ar: 160 / 110; background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 160 110%22%3E%3Cpath d=%22M10 90H150C152 60 130 40 100 40H50C28 40 10 56 10 90Z%22 fill=%22%23DCE6EC%22 stroke=%22%233B7092%22 stroke-width=%226%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M44 40C44 14 112 14 112 40%22 fill=%22none%22 stroke=%22%23697783%22 stroke-width=%2210%22 stroke-linecap=%22round%22/%3E%3Crect x=%226%22 y=%2290%22 width=%22148%22 height=%2212%22 rx=%226%22 fill=%22%23AABAC5%22 stroke=%22%233B7092%22 stroke-width=%224%22/%3E%3Ccircle cx=%22130%22 cy=%2264%22 r=%226%22 fill=%22%231F2933%22/%3E%3Ccircle cx=%2224%22 cy=%2296%22 r=%222%22 fill=%22%23697783%22/%3E%3Ccircle cx=%2240%22 cy=%2296%22 r=%222%22 fill=%22%23697783%22/%3E%3Ccircle cx=%2256%22 cy=%2296%22 r=%222%22 fill=%22%23697783%22/%3E%3Ccircle cx=%2272%22 cy=%2296%22 r=%222%22 fill=%22%23697783%22/%3E%3Ccircle cx=%2288%22 cy=%2296%22 r=%222%22 fill=%22%23697783%22/%3E%3Ccircle cx=%22104%22 cy=%2296%22 r=%222%22 fill=%22%23697783%22/%3E%3Ccircle cx=%22120%22 cy=%2296%22 r=%222%22 fill=%22%23697783%22/%3E%3Ccircle cx=%22136%22 cy=%2296%22 r=%222%22 fill=%22%23697783%22/%3E%3C/svg%3E"); }
 .ananta-home .ah-t-board { --ar: 200 / 120; background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 120%22%3E%3Cpath d=%22M6 34C6 14 30 8 60 8H150C186 8 196 22 196 34C196 46 186 54 150 54H60C30 54 6 52 6 34Z%22 fill=%22%23DCE6EC%22 stroke=%22%233B7092%22 stroke-width=%226%22/%3E%3Cpath d=%22M26 34H170%22 stroke=%22%23697783%22 stroke-width=%223%22 stroke-dasharray=%228 6%22/%3E%3Cpath d=%22M80 54L52 114M120 54L152 114M96 54L116 112%22 fill=%22none%22 stroke=%22%23697783%22 stroke-width=%227%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M48 114H84M144 114H160%22 stroke=%22%231F2933%22 stroke-width=%225%22 stroke-linecap=%22round%22/%3E%3C/svg%3E"); }
 .ananta-home .ah-t-ham { --ar: 120 / 90; background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 90%22%3E%3Cpath d=%22M12 56C6 22 40 6 74 10C110 14 118 50 98 72C80 90 22 88 12 56Z%22 fill=%22%233B7092%22 stroke=%22%231F2933%22 stroke-width=%225%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M26 56C40 40 70 36 96 50M30 68C54 62 80 64 96 62%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%223%22 stroke-dasharray=%226 5%22/%3E%3Cpath d=%22M74 10C80 22 94 22 98 12%22 fill=%22none%22 stroke=%22%23697783%22 stroke-width=%224%22/%3E%3C/svg%3E"); }
-.ananta-home .ah-t-dressform { --ar: 90 / 190; background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 90 190%22%3E%3Cpath d=%22M45 4V22%22 stroke=%22%23697783%22 stroke-width=%227%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M24 30C34 24 56 24 66 30C84 36 84 58 76 70C72 90 78 100 74 112C64 122 26 122 16 112C12 100 18 90 14 70C6 58 6 36 24 30Z%22 fill=%22%23DCE6EC%22 stroke=%22%233B7092%22 stroke-width=%225%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M45 34V118M18 68H72M20 92H70%22 stroke=%22%23697783%22 stroke-width=%222.5%22 stroke-dasharray=%225 4%22 fill=%22none%22/%3E%3Cpath d=%22M45 122V172M22 184L45 172L68 184%22 stroke=%22%233B7092%22 stroke-width=%227%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 fill=%22none%22/%3E%3C/svg%3E"); }
+.ananta-home .ah-t-dressform { --ar: 90 / 190; background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 90 190%22%3E%3Cpath d=%22M45 4V22%22 stroke=%22%23697783%22 stroke-width=%227%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M24 30C34 24 56 24 66 30C84 36 84 58 76 70C72 90 78 100 74 112C64 122 26 122 16 112C12 100 18 90 14 70C6 58 6 36 24 30Z%22 fill=%22%23DCE6EC%22 stroke=%22%233B7092%22 stroke-width=%225%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M45 34V118M18 68H72M20 92H70%22 stroke=%22%23697783%22 stroke-width=%222.5%22 stroke-dasharray=%225 4%22 fill=%22none%22/%3E%3Cpath d=%22M45 122V172M22 184L45 172L68 184%22 stroke=%22%233B7092%22 stroke-width=%227%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 fill=%22none%22/%3E%3C/svg%3E"); } */
 
 /* ---- Tablet ---- */
-@media (max-width: 1100px) {
+/* @media (max-width: 1100px) {
     .ananta-home .ah-bg-shapes .ah-shape {
         width: calc(var(--w, 160px) * .75);
         opacity: .14;
     }
-}
+} */
 
 /* ---- Mobile: smaller, fewer ---- */
-@media (max-width: 768px) {
+/* @media (max-width: 768px) {
     .ananta-home .ah-bg-shapes .ah-shape {
         width: calc(var(--w, 160px) * .5);
         opacity: .11;
@@ -3317,4 +3317,151 @@
 
 @media (prefers-reduced-motion: reduce) {
     .ananta-home .ah-bg-shapes .ah-shape { transition: none !important; animation: none !important; }
+} */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ============================================================
+   ANANTA HOME — STATIC IMAGE DECORATION SYSTEM
+   Individual position: --x, --y, --w, --r, --o
+   Brand blue: #3B7092
+   Brand text: #4B5563
+   ============================================================ */
+
+/* Brand colors for image treatment */
+.ananta-home {
+    --ah-blue: #3B7092;
+    --ah-text: #4B5563;
 }
+
+/* Sections that can contain background images */
+.ananta-home .ah-facts,
+.ananta-home .ah-capabilities,
+.ananta-home .ah-about,
+.ananta-home .ah-process,
+.ananta-home .ah-products,
+.ananta-home .ah-clients,
+.ananta-home .ah-news {
+    position: relative;
+    isolation: isolate;
+}
+
+/* Image container */
+.ananta-home .ah-bg-shapes {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Individual image */
+.ananta-home .ah-bg-shapes .ah-shape {
+    position: absolute;
+
+    left: var(--x, 50%);
+    top: var(--y, 50%);
+
+    width: var(--w, 60px);
+    height: auto;
+    max-width: none;
+
+    transform:
+        translate(-50%, -50%)
+        rotate(var(--r, 0deg));
+
+    /* Monochrome treatment */
+    filter:
+        grayscale(100%)
+        sepia(12%)
+        hue-rotate(160deg)
+        saturate(45%)
+        contrast(1.25);
+
+    opacity: var(--o, 0.13);
+
+    object-fit: contain;
+    object-position: center;
+
+    mix-blend-mode: multiply;
+
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* Keep section content above the images */
+.ananta-home .ah-facts > :not(.ah-bg-shapes),
+.ananta-home .ah-capabilities > :not(.ah-bg-shapes),
+.ananta-home .ah-about > :not(.ah-bg-shapes),
+.ananta-home .ah-process > :not(.ah-bg-shapes),
+.ananta-home .ah-products > :not(.ah-bg-shapes),
+.ananta-home .ah-clients > :not(.ah-bg-shapes),
+.ananta-home .ah-news > :not(.ah-bg-shapes) {
+    position: relative;
+    z-index: 1;
+}
+
+/* Optional: very subtle appearance on blue backgrounds */
+.ananta-home .ah-bg-shapes.ah-sketch-on-blue .ah-shape {
+    filter: grayscale(100%) brightness(0) invert(1);
+    opacity: var(--o, 0.10);
+    mix-blend-mode: normal;
+}
+
+/* Tablet */
+@media (max-width: 1100px) {
+    .ananta-home .ah-bg-shapes .ah-shape {
+        width: calc(var(--w, 60px) * 0.8);
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .ananta-home .ah-bg-shapes .ah-shape {
+        width: calc(var(--w, 60px) * 0.7);
+        opacity: 0.07;
+    }
+
+    .ananta-home .ah-bg-shapes .ah-shape:nth-child(n+5) {
+        display: none;
+    }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+    .ananta-home .ah-bg-shapes .ah-shape {
+        width: calc(var(--w, 60px) * 0.55);
+        opacity: 0.05;
+    }
+
+    .ananta-home .ah-bg-shapes .ah-shape:nth-child(n+4) {
+        display: none;
+    }
+}
+
+

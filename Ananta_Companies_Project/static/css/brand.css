@@ -1,0 +1,51 @@
+
+/* =========================================================
+   ANANTA GROUP — GLOBAL TYPOGRAPHY
+   Headings: Manrope
+   Body text: Inter
+   ========================================================= */
+
+:root {
+    --font-heading: "Manrope", sans-serif;
+    --font-body: "Inter", sans-serif;
+}
+
+/* Body and general text */
+body,
+p,
+li,
+label,
+input,
+textarea,
+select,
+button,
+small {
+    font-family: var(--font-body);
+}
+
+/* All headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+/* Links and navigation */
+a,
+nav,
+.nav-link {
+    font-family: var(--font-body);
+}
+
+/* Form controls */
+input,
+textarea,
+select,
+button {
+    font-size: inherit;
+}
