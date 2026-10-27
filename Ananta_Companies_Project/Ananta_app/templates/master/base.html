@@ -14,6 +14,7 @@
 
     {% load static %}
 
+      <link rel="stylesheet" href="{% static 'css/variables.css' %}" data-global-css>
       <link rel="stylesheet" href="{% static 'css/nav.css' %}" data-global-css>
       <link rel="stylesheet" href="{% static 'css/home.css' %}" data-global-css>
       <link rel="stylesheet" href="{% static 'css/footer.css' %}" data-global-css>
@@ -41,6 +42,8 @@
 
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+
+    <script src="{% static 'js/machines-pagination.js' %}?v=6"></script>
 
 
 
@@ -342,12 +345,6 @@
     async function updatePageStyles(newDocument) {
         const head = document.head;
 
-        // Stylesheets already in the page (Bootstrap, nav, home, footer...)
-        const existing = new Set(
-            Array.from(head.querySelectorAll('link[rel~="stylesheet"]'))
-                .map(function (l) { return l.href; })
-        );
-
         const incomingLinks = Array.from(
             newDocument.head.querySelectorAll('link[rel~="stylesheet"]')
         );
@@ -356,10 +353,26 @@
             newDocument.head.querySelectorAll("style")
         );
 
-        // Remove only page-specific styles added by the previous page.
+        const incomingHrefs = new Set(
+            incomingLinks.map(function (l) {
+                return new URL(l.getAttribute("href"), window.location.href).href;
+            })
+        );
+
+        // Remove page-specific styles from the previous page, EXCEPT
+        // stylesheets the next page also needs (e.g. about.css is shared
+        // by many pages). Removing those and then skipping them as
+        // "already loaded" is what used to strip the CSS from the page.
         head.querySelectorAll("[data-ajax-page-style]").forEach(function (node) {
+            if (node.tagName === "LINK" && incomingHrefs.has(node.href)) return;
             node.remove();
         });
+
+        // Whatever is in <head> now is genuinely still loaded.
+        const existing = new Set(
+            Array.from(head.querySelectorAll('link[rel~="stylesheet"]'))
+                .map(function (l) { return l.href; })
+        );
 
         const pendingLoads = [];
 

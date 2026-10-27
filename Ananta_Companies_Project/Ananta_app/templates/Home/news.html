@@ -1,4 +1,3 @@
-
 {% extends "master/base.html" %}
 
 {% load static %}
@@ -11,7 +10,7 @@
 
 {% block css %}
 
-<link rel="stylesheet" href="{% static 'css/news.css' %}">
+<link rel="stylesheet" href="{% static 'css/news.css' %}?v=2">
 
 {% endblock css %}
 
@@ -91,7 +90,11 @@
 
         {% if news %}
 
-        <div class="news-grid">
+        <div class="news-grid"
+             data-paginate
+             data-page-size="4"
+             data-item-selector=".news-card"
+             data-item-label="news items">
 
 
             {% for item in news %}
@@ -187,6 +190,11 @@
         </div>
 
 
+        <!-- PAGINATION (built by static/js/machines-pagination.js) -->
+
+        <nav class="machines-pagination" aria-label="News pages" hidden></nav>
+
+
         {% else %}
 
 
@@ -224,5 +232,240 @@
 
 
 {% include "master/footer.html" %}
+
+
+
+<script>
+    /* ============================================================
+   ANANTA — MACHINES PAGINATION (6 per page, animated)
+   Loaded from master/base.html so it also works with the site's
+   AJAX page navigation (it initialises whenever a grid appears).
+   ============================================================ */
+(function () {
+    "use strict";
+
+    var LEAVE_MS = 220;     // keep in sync with machineSlideOut in machines.css
+    var ENTER_MS = 450;     // keep in sync with machineSlideIn in machines.css
+    var STAGGER = 40;       // delay between cards (ms)
+    var reduceMotion = window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function init(grid) {
+        if (!grid || grid.dataset.paginationReady === "true") return;
+
+        var itemSelector = grid.dataset.itemSelector || ".machine-card";
+        var itemLabel = grid.dataset.itemLabel || "machines";
+        var cards = Array.prototype.slice.call(grid.querySelectorAll(itemSelector));
+        cards.forEach(function (c) { c.classList.add("paginated-item"); });
+        var pageSize = parseInt(grid.dataset.pageSize, 10) || 6;
+        var pager = grid.parentElement.querySelector(".machines-pagination");
+        var totalPages = Math.ceil(cards.length / pageSize);
+
+        if (!pager || totalPages <= 1) return;   // everything fits on one page
+
+        grid.dataset.paginationReady = "true";
+
+        var current = 1;
+        var busy = false;
+
+        /* ---------- helpers ---------- */
+
+        function pageCards(page) {
+            return cards.slice((page - 1) * pageSize, page * pageSize);
+        }
+
+        function restartAnimation(card, className, index) {
+            card.classList.remove("is-entering", "is-leaving");
+            void card.offsetWidth;                       // force reflow
+            card.style.setProperty("--card-delay", (index * STAGGER) + "ms");
+            card.classList.add(className);
+        }
+
+        function visiblePages() {
+            // 1 … 4 5 6 … 12  (max 7 slots)
+            if (totalPages <= 7) {
+                return Array.apply(null, { length: totalPages }).map(function (_, i) { return i + 1; });
+            }
+            var pages = [1];
+            var start = Math.max(2, current - 1);
+            var end = Math.min(totalPages - 1, current + 1);
+            if (current <= 3) { start = 2; end = 4; }
+            if (current >= totalPages - 2) { start = totalPages - 3; end = totalPages - 1; }
+            if (start > 2) pages.push("…");
+            for (var p = start; p <= end; p++) pages.push(p);
+            if (end < totalPages - 1) pages.push("…");
+            pages.push(totalPages);
+            return pages;
+        }
+
+        function button(label, page, opts) {
+            opts = opts || {};
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "machines-page-btn" + (opts.className ? " " + opts.className : "");
+            b.textContent = label;
+            if (opts.aria) b.setAttribute("aria-label", opts.aria);
+            if (opts.disabled) b.disabled = true;
+            if (opts.active) b.setAttribute("aria-current", "page");
+            if (!opts.disabled && !opts.active) {
+                b.addEventListener("click", function () { goTo(page); });
+            }
+            return b;
+        }
+
+        function renderPager() {
+            var hadFocus = pager.contains(document.activeElement);
+            var focusedLabel = hadFocus ? document.activeElement.getAttribute("aria-label") : null;
+
+            pager.innerHTML = "";
+
+            var controls = document.createElement("div");
+            controls.className = "machines-page-controls";
+            // Layout set inline too, so it can never be lost to caching/overrides.
+            controls.style.cssText =
+                "display:flex;flex-wrap:wrap;align-items:center;" +
+                "justify-content:center;gap:14px;margin:0 auto;";
+
+            controls.appendChild(button("‹", current - 1, {
+                className: "is-arrow is-prev", aria: "Previous page", disabled: current === 1
+            }));
+
+            visiblePages().forEach(function (p) {
+                if (p === "…") {
+                    var gap = document.createElement("span");
+                    gap.className = "machines-page-gap";
+                    gap.textContent = "…";
+                    controls.appendChild(gap);
+                } else {
+                    controls.appendChild(button(String(p), p, {
+                        aria: "Page " + p, active: p === current
+                    }));
+                }
+            });
+
+            controls.appendChild(button("›", current + 1, {
+                className: "is-arrow is-next", aria: "Next page", disabled: current === totalPages
+            }));
+
+            var from = (current - 1) * pageSize + 1;
+            var to = Math.min(current * pageSize, cards.length);
+            var info = document.createElement("p");
+            info.className = "machines-page-info";
+            info.setAttribute("aria-live", "polite");
+            info.textContent = "Showing " + from + "–" + to + " of " + cards.length + " " + itemLabel;
+
+            var progress = document.createElement("div");
+            progress.className = "machines-page-progress";
+            progress.setAttribute("aria-hidden", "true");
+            var bar = document.createElement("span");
+            bar.style.width = (current / totalPages * 100) + "%";
+            progress.appendChild(bar);
+
+            pager.appendChild(controls);
+            pager.appendChild(info);
+            pager.appendChild(progress);
+
+            // Keep keyboard focus after the buttons are rebuilt.
+            if (hadFocus) {
+                var again = focusedLabel && pager.querySelector('[aria-label="' + focusedLabel + '"]:not(:disabled)');
+                (again || pager.querySelector('[aria-current="page"]')).focus({ preventScroll: true });
+            }
+        }
+
+        function showPage(page, animate) {
+            var show = pageCards(page);
+            cards.forEach(function (card) {
+                card.classList.remove("is-entering", "is-leaving", "is-page-last");
+                card.hidden = show.indexOf(card) === -1;
+            });
+            // Last visible item drops its bottom margin so the pager spacing stays even.
+            if (show.length) show[show.length - 1].classList.add("is-page-last");
+            if (animate) {
+                show.forEach(function (card, i) { restartAnimation(card, "is-entering", i); });
+            }
+        }
+
+        function goTo(page) {
+            if (busy || page === current || page < 1 || page > totalPages) return;
+            busy = true;
+
+            var outgoing = pageCards(current);
+            var direction = page > current ? "next" : "prev";
+            current = page;
+            grid.dataset.direction = direction;
+
+            // Next: old cards exit left, new ones arrive from the right (Prev = reversed).
+            var distance = window.innerWidth <= 650 ? 50 : 90;
+            grid.style.setProperty("--slide-in",  (direction === "next" ?  distance : -distance) + "px");
+            grid.style.setProperty("--slide-out", (direction === "next" ? -distance :  distance) + "px");
+
+            // Keep the grid's height steady so the layout doesn't jump.
+            grid.style.minHeight = grid.offsetHeight + "px";
+
+            // Bring the top of the grid back into view if the user scrolled down.
+            var top = grid.getBoundingClientRect().top;
+            if (top < 80 && grid.scrollIntoView) {
+                grid.scrollIntoView({
+                    behavior: reduceMotion ? "auto" : "smooth",
+                    block: "start"
+                });
+            }
+
+            renderPager();
+
+            var show;
+            function swap() {
+                show = pageCards(current);
+                showPage(current, !reduceMotion);
+                var enterTime = reduceMotion ? 0 : ENTER_MS + show.length * STAGGER;
+                setTimeout(function () {
+                    grid.style.minHeight = "";
+                    busy = false;
+                }, enterTime);
+            }
+
+            if (reduceMotion) {
+                swap();
+            } else {
+                outgoing.forEach(function (card, i) { restartAnimation(card, "is-leaving", i); });
+                setTimeout(swap, LEAVE_MS + (outgoing.length - 1) * STAGGER);
+            }
+        }
+
+        /* ---------- keyboard: ← / → when the pager has focus ---------- */
+        pager.addEventListener("keydown", function (e) {
+            if (e.key === "ArrowLeft") { goTo(current - 1); }
+            if (e.key === "ArrowRight") { goTo(current + 1); }
+        });
+
+        /* ---------- start ---------- */
+        showPage(1, !reduceMotion);
+        renderPager();
+        pager.style.cssText =
+            "display:flex;flex-direction:column;align-items:center;" +
+            "justify-content:center;width:100%;text-align:center;";
+        pager.hidden = false;
+    }
+
+    function scan(root) {
+        if (!root || !root.querySelectorAll) return;
+        if (root.matches && root.matches("[data-paginate]")) init(root);
+        root.querySelectorAll("[data-paginate]").forEach(init);
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", function () { scan(document); });
+    } else {
+        scan(document);
+    }
+
+    // The site swaps #page-content via AJAX — pick up the grid when it arrives.
+    new MutationObserver(function (mutations) {
+        mutations.forEach(function (m) {
+            m.addedNodes.forEach(function (n) { if (n.nodeType === 1) scan(n); });
+        });
+    }).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
 
 {% endblock body %}

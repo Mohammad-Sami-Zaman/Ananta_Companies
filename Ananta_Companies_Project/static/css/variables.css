@@ -1,0 +1,20 @@
+/* ============================================================
+   ANANTA — GLOBAL DESIGN VARIABLES
+   Loaded by master/base.html on EVERY page, so pages such as
+   News, Recognition, Jeans, Shorts and Kids Wear no longer depend
+   on another page's stylesheet to define these values.
+   ============================================================ */
+
+:root {
+    --primary-color: #3B7092;
+    --light-color:   #F3F7FA;
+
+    --white:         #FFFFFF;
+    --dark:          #1F2933;
+    --text-color:    #4B5563;
+    --border-color:  #DCE6EC;
+
+    --section-padding: 80px 0;
+
+    --transition:    0.3s ease;
+}

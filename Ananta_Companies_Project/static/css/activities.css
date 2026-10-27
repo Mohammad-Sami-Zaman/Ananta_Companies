@@ -1,611 +1,833 @@
 /* ============================================================
-   ACTIVITIES PAGE
+   ANANTA GROUP — ACTIVITIES PAGE
+   Brand Colors:
+   Primary:    #3B7092
+   Dark Blue:  #244D68
+   Deep Blue:  #17374D
+   Light:      #F3F7FA
+   Dark Text:  #1F2933
+   Body Text:  #4B5563
+   Border:     #DCE6EC
    ============================================================ */
 
 
 /* ============================================================
-   GLOBAL
+   1. PAGE BASE
    ============================================================ */
 
 .activities-page {
     width: 100%;
-    background: var(--primary-color);
-    color: var(--white);
+    color: #1F2933;
+    background-color: #FFFFFF;
+    font-family: "Roboto", "Arial", sans-serif;
+    box-sizing: border-box;
+}
+
+.activities-page *,
+.activities-page *::before,
+.activities-page *::after {
+    box-sizing: border-box;
 }
 
 
 /* ============================================================
-   HERO SECTION
+   2. HERO SECTION
    ============================================================ */
 
-.activities-hero {
+.activities-page .activities-hero {
     width: 100%;
-
     padding: 120px 20px 90px;
-
-    background: var(--primary-color);
-
-    border-bottom: 1px solid var(--border-color);
+    background-color: #3B7092;
+    border-bottom: 1px solid #244D68;
 }
 
-
-.activities-hero-container {
+.activities-page .activities-hero-container {
     width: 90%;
     max-width: 1200px;
-
-    margin: auto;
-
+    margin: 0 auto;
     text-align: center;
 }
 
 
-/* ============================================================
-   HERO LABEL
-   ============================================================ */
+/* Hero title */
 
-.activities-label {
-    display: inline-block;
-
-    margin-bottom: 15px;
-
-    color: var(--white);
-
-    font-size: 13px;
-    font-weight: 700;
-
-    letter-spacing: 2px;
-
-    text-transform: uppercase;
-}
-
-
-/* ============================================================
-   HERO TITLE
-   ============================================================ */
-
-.activities-hero h1 {
+.activities-page .activities-hero h1 {
     margin: 0;
-
-    color: var(--white) !important;
-
+    color: #FFFFFF !important;
     font-size: 48px;
     font-weight: 700;
-
     line-height: 1.2;
 }
 
 
-/* ============================================================
-   HERO LINE
-   ============================================================ */
+/* Hero decorative line */
 
-.activities-hero-line {
+.activities-page .activities-hero-line {
     width: 55px;
     height: 3px;
-
     margin: 22px auto;
-
-    background: var(--white);
+    background-color: #FFFFFF;
 }
 
 
-/* ============================================================
-   HERO DESCRIPTION
-   ============================================================ */
+/* Hero description */
 
-.activities-hero p {
+.activities-page .activities-hero p {
     max-width: 720px;
-
     margin: 0 auto;
-
-    color: #E6E9EB;
-
+    color: #F3F7FA;
     font-size: 16px;
-
     line-height: 1.8;
 }
 
 
 /* ============================================================
-   SHOWCASE SECTION
+   3. ACTIVITIES SHOWCASE
    ============================================================ */
 
-.activities-showcase {
+.activities-page .activities-showcase {
     width: 100%;
-
     padding: 90px 0;
-
-    background: var(--white);
+    background-color: #FFFFFF;
 }
 
-
-.activities-container {
+.activities-page .activities-container {
     width: 90%;
     max-width: 1700px;
-
-    margin: auto;
+    margin: 0 auto;
 }
 
 
 /* ============================================================
-   ACTIVITY ROW
+   4. ACTIVITY ROW
    ============================================================ */
 
-.activities-row {
+.activities-page .activities-row {
     display: grid;
-
-    grid-template-columns: 1fr 1fr;
-
-    align-items: center;
-
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
     min-height: 430px;
-
     margin-bottom: 90px;
+    background-color: #FFFFFF;
+}
 
-    background: var(--white);
+.activities-page .activities-row:last-child {
+    margin-bottom: 0;
 }
 
 
 /* ============================================================
-   IMAGE
+   5. ACTIVITY IMAGE
    ============================================================ */
 
-.activities-image-wrapper {
+.activities-page .activities-image-wrapper {
     width: 100%;
     height: 430px;
-
     overflow: hidden;
-
-    background: var(--light-color);
-
-    border: 1px solid var(--border-color);
+    background-color: #F3F7FA;
+    border: 1px solid #DCE6EC;
 }
 
-
-.activities-image {
+.activities-page .activities-image {
+    display: block;
     width: 100%;
     height: 100%;
-
-    display: block;
-
     object-fit: cover;
-
-    filter: none;
+    object-position: center;
     opacity: 1;
-
+    filter: none;
     transition: transform 0.6s ease;
 }
 
-
-/* ============================================================
-   IMAGE HOVER
-   ============================================================ */
-
-.activities-row:hover .activities-image {
+.activities-page .activities-row:hover .activities-image {
     transform: scale(1.04);
 }
 
 
 /* ============================================================
-   CONTENT
+   6. ACTIVITY CONTENT
    ============================================================ */
 
-.activities-content {
+.activities-page .activities-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 0;
     min-height: 430px;
 
     padding: 55px 65px;
 
-    display: flex;
-
-    flex-direction: column;
-
-    justify-content: center;
-
-    background: var(--light-color);
-
-    border: 1px solid var(--border-color);
+    background-color: #F3F7FA;
+    border: 1px solid #DCE6EC;
 }
 
 
-/* ============================================================
-   NUMBER
-   ============================================================ */
+/* Activity number */
 
-.activities-number {
+.activities-page .activities-number {
     display: block;
-
     margin-bottom: 15px;
 
-    color: var(--primary-color);
+    color: #3B7092;
 
     font-size: 14px;
     font-weight: 700;
-
     letter-spacing: 2px;
 }
 
 
-/* ============================================================
-   HEADING
-   ============================================================ */
+/* Activity heading */
 
-.activities-content h2 {
+.activities-page .activities-content h2 {
     margin: 0;
 
-    color: var(--dark);
+    color: #244D68;
 
     font-size: 32px;
     font-weight: 700;
-
     line-height: 1.3;
 }
 
 
-/* ============================================================
-   CONTENT LINE
-   ============================================================ */
+/* Heading underline */
 
-.activities-line {
+.activities-page .activities-line {
     width: 55px;
     height: 3px;
+    flex-shrink: 0;
 
     margin: 22px 0;
 
-    background: var(--primary-color);
+    background-color: #3B7092;
 }
 
 
-/* ============================================================
-   DESCRIPTION
-   ============================================================ */
+/* Activity description */
 
-.activities-content p {
+.activities-page .activities-content p {
     margin: 0;
 
-    color: var(--text-color);
+    color: #4B5563;
 
     font-size: 15px;
-
     line-height: 1.9;
+    overflow-wrap: anywhere;
 }
 
 
 /* ============================================================
-   REVERSE / SNAKE ROW
+   7. ALTERNATING / REVERSE ROWS
+   Desktop:
+   IMAGE | CONTENT
+   CONTENT | IMAGE
    ============================================================ */
 
-/*
-    Normal:
-
-    IMAGE | CONTENT
-
-
-    Reverse:
-
-    CONTENT | IMAGE
-*/
-
-.activities-row.reverse .activities-image-wrapper {
+.activities-page .activities-row.reverse .activities-image-wrapper {
     order: 2;
 }
 
-
-.activities-row.reverse .activities-content {
+.activities-page .activities-row.reverse .activities-content {
     order: 1;
 }
 
 
 /* ============================================================
-   NO IMAGE
+   8. MISSING IMAGE PLACEHOLDER
    ============================================================ */
 
-.activities-no-image {
-    width: 100%;
-    height: 100%;
-
+.activities-page .activities-no-image {
     display: flex;
-
     align-items: center;
     justify-content: center;
 
-    background: var(--light-color);
+    width: 100%;
+    height: 100%;
 
-    color: var(--primary-color);
+    background-color: #F3F7FA;
+    color: #3B7092;
 
     font-size: 15px;
     font-weight: 700;
-
     letter-spacing: 2px;
-
     text-transform: uppercase;
 }
 
 
 /* ============================================================
-   EMPTY STATE
+   9. EMPTY STATE
    ============================================================ */
 
-.activities-empty {
+.activities-page .activities-empty {
     width: 100%;
-
     padding: 80px 30px;
 
     text-align: center;
 
-    box-sizing: border-box;
-
-    background: var(--light-color);
-
-    border: 1px solid var(--border-color);
+    background-color: #F3F7FA;
+    border: 1px solid #DCE6EC;
 }
 
 
-.activities-empty-icon {
+/* Empty state icon */
+
+.activities-page .activities-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
     width: 60px;
     height: 60px;
 
     margin: 0 auto 20px;
 
-    display: flex;
+    border: 1px solid #3B7092;
 
-    align-items: center;
-    justify-content: center;
-
-    border: 1px solid var(--primary-color);
-
-    color: var(--primary-color);
+    color: #3B7092;
 
     font-size: 30px;
     font-weight: 300;
 }
 
 
-.activities-empty h2 {
+/* Empty state heading */
+
+.activities-page .activities-empty h2 {
     margin: 0 0 12px;
 
-    color: var(--dark);
+    color: #244D68;
 
     font-size: 26px;
+    font-weight: 700;
 }
 
 
-.activities-empty p {
-    margin: 0;
+/* Empty state description */
 
-    color: var(--text-color);
+.activities-page .activities-empty p {
+    max-width: 600px;
+    margin: 0 auto;
+
+    color: #4B5563;
 
     font-size: 15px;
+    line-height: 1.8;
 }
 
 
 /* ============================================================
-   LAST ROW
-   ============================================================ */
-
-.activities-row:last-child {
-    margin-bottom: 0;
-}
-
-
-/* ============================================================
-   TABLET
+   10. TABLET
    ============================================================ */
 
 @media (max-width: 992px) {
 
-    .activities-hero {
+    .activities-page .activities-hero {
         padding: 110px 20px 75px;
     }
 
-
-    .activities-hero h1 {
+    .activities-page .activities-hero h1 {
         font-size: 42px;
     }
 
-
-    .activities-showcase {
+    .activities-page .activities-showcase {
         padding: 70px 0;
     }
 
-
-    .activities-row {
+    .activities-page .activities-row {
         min-height: 380px;
-
         margin-bottom: 65px;
     }
 
-
-    .activities-image-wrapper {
+    .activities-page .activities-image-wrapper {
         height: 380px;
     }
 
-
-    .activities-content {
+    .activities-page .activities-content {
         min-height: 380px;
-
         padding: 40px;
     }
 
-
-    .activities-content h2 {
+    .activities-page .activities-content h2 {
         font-size: 28px;
     }
 
-
-    .activities-content p {
+    .activities-page .activities-content p {
         font-size: 14px;
-
         line-height: 1.8;
     }
-
 }
 
 
 /* ============================================================
-   MOBILE
+   11. MOBILE
+   Image first, content second
    ============================================================ */
 
 @media (max-width: 768px) {
 
-    .activities-hero {
+    .activities-page .activities-hero {
         padding: 100px 20px 65px;
     }
 
-
-    .activities-hero h1 {
+    .activities-page .activities-hero h1 {
         font-size: 36px;
     }
 
-
-    .activities-hero p {
+    .activities-page .activities-hero p {
         font-size: 15px;
-
         line-height: 1.7;
     }
 
-
-    .activities-showcase {
+    .activities-page .activities-showcase {
         padding: 55px 0;
     }
 
-
-    .activities-container {
+    .activities-page .activities-container {
         width: 92%;
     }
 
-
-    /*
-        On mobile:
-
-        IMAGE
-        CONTENT
-
-        Every activity follows
-        the same readable structure.
-    */
-
-    .activities-row {
+    .activities-page .activities-row,
+    .activities-page .activities-row.reverse {
         display: flex;
-
         flex-direction: column;
 
+        width: 100%;
         min-height: auto;
 
         margin-bottom: 50px;
     }
 
+    /* Keep every image above its content on mobile */
 
-    .activities-row.reverse {
-        display: flex;
-
-        flex-direction: column;
-    }
-
-
-    .activities-row.reverse .activities-image-wrapper {
+    .activities-page .activities-row .activities-image-wrapper,
+    .activities-page .activities-row.reverse .activities-image-wrapper {
         order: 1;
-    }
 
-
-    .activities-row.reverse .activities-content {
-        order: 2;
-    }
-
-
-    .activities-image-wrapper {
         width: 100%;
-
         height: 330px;
-
-        order: 1;
+        flex-shrink: 0;
     }
 
+    .activities-page .activities-row .activities-content,
+    .activities-page .activities-row.reverse .activities-content {
+        order: 2;
 
-    .activities-content {
         width: 100%;
-
         min-height: auto;
 
         padding: 35px 30px;
-
-        box-sizing: border-box;
-
-        order: 2;
     }
 
-
-    .activities-content h2 {
+    .activities-page .activities-content h2 {
         font-size: 26px;
     }
 
-
-    .activities-content p {
+    .activities-page .activities-content p {
         font-size: 14px;
+        line-height: 1.8;
     }
 
+    .activities-page .activities-empty {
+        padding: 60px 25px;
+    }
 }
 
 
 /* ============================================================
-   SMALL MOBILE
+   12. SMALL MOBILE
    ============================================================ */
 
 @media (max-width: 480px) {
 
-    .activities-hero {
+    .activities-page .activities-hero {
         padding: 90px 15px 55px;
     }
 
-
-    .activities-hero h1 {
+    .activities-page .activities-hero h1 {
         font-size: 30px;
     }
 
-
-    .activities-hero p {
+    .activities-page .activities-hero p {
         font-size: 14px;
-    }
-
-
-    .activities-showcase {
-        padding: 45px 0;
-    }
-
-
-    .activities-container {
-        width: 94%;
-    }
-
-
-    .activities-image-wrapper {
-        height: 260px;
-    }
-
-
-    .activities-content {
-        padding: 30px 22px;
-    }
-
-
-    .activities-number {
-        font-size: 12px;
-    }
-
-
-    .activities-content h2 {
-        font-size: 23px;
-    }
-
-
-    .activities-content p {
-        font-size: 14px;
-
         line-height: 1.75;
     }
 
+    .activities-page .activities-showcase {
+        padding: 45px 0;
+    }
 
-    .activities-line {
+    .activities-page .activities-container {
+        width: 94%;
+    }
+
+    .activities-page .activities-row,
+    .activities-page .activities-row.reverse {
+        margin-bottom: 40px;
+    }
+
+    .activities-page .activities-image-wrapper,
+    .activities-page .activities-row.reverse .activities-image-wrapper {
+        height: 260px;
+    }
+
+    .activities-page .activities-content,
+    .activities-page .activities-row.reverse .activities-content {
+        padding: 30px 22px;
+    }
+
+    .activities-page .activities-number {
+        margin-bottom: 12px;
+        font-size: 12px;
+    }
+
+    .activities-page .activities-content h2 {
+        font-size: 23px;
+        line-height: 1.35;
+    }
+
+    .activities-page .activities-content p {
+        font-size: 14px;
+        line-height: 1.75;
+    }
+
+    .activities-page .activities-line {
         margin: 18px 0;
     }
 
+    .activities-page .activities-empty {
+        padding: 45px 20px;
+    }
+
+    .activities-page .activities-empty h2 {
+        font-size: 22px;
+    }
+
+    .activities-page .activities-empty p {
+        font-size: 14px;
+    }
+}
+
+
+/* ============================================================
+   13. ACCESSIBILITY
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .activities-page .activities-image {
+        transition: none;
+    }
+
+    .activities-page .activities-row:hover .activities-image {
+        transform: none;
+    }
+}
+
+
+/* =========================================================
+   PAGINATION + SLIDE ANIMATION  (4 activities per page)
+   ========================================================= */
+
+/* Sideways slide must never create a horizontal page scrollbar */
+.activities-showcase {
+    overflow-x: clip;
+}
+
+.activities-page .activities-row[hidden] {
+    display: none !important;   /* beats display:grid on the rows */
+}
+
+/* ---------- Slide animation ----------
+   JS sets --slide-in / --slide-out on the grid depending on direction:
+   Next  -> old cards leave to the LEFT,  new cards arrive from the RIGHT
+   Prev  -> old cards leave to the RIGHT, new cards arrive from the LEFT   */
+
+.activities-page .activities-container {
+    --slide-in: 90px;
+    --slide-out: -90px;
+}
+
+.activities-page .activities-row.is-entering {
+    animation: machineSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--card-delay, 0ms);
+}
+
+.activities-page .activities-row.is-leaving {
+    animation: machineSlideOut 0.22s cubic-bezier(0.4, 0, 0.9, 0.5) both;
+    animation-delay: var(--card-delay, 0ms);
+}
+
+@keyframes machineSlideIn {
+    0% {
+        opacity: 0;
+        transform: translate3d(var(--slide-in), 0, 0) scale(0.94);
+    }
+    60% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes machineSlideOut {
+    0% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(var(--slide-out), 0, 0) scale(0.94);
+    }
+}
+
+.activities-page .activities-row {
+    will-change: transform, opacity;
+}
+
+/* ---------- Pagination bar (centred) ---------- */
+
+.machines-pagination {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    margin: 60px auto 0;
+
+    text-align: center;
+}
+
+.machines-pagination[hidden] {
+    display: none;
+}
+
+.machines-page-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    margin: 0 auto;
+    padding: 12px 18px;
+
+    background: var(--light-color);
+    border: 1px solid var(--border-color);
+    border-radius: 60px;
+}
+
+/* ---------- Buttons ---------- */
+
+.machines-page-btn {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 46px;
+    height: 46px;
+    padding: 0 16px;
+
+    background: var(--white);
+    color: var(--dark);
+
+    border: 1px solid var(--border-color);
+    border-radius: 50px;
+
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+
+    transition:
+        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.25s ease;
+}
+
+.machines-page-btn:hover:not(:disabled):not([aria-current="page"]) {
+    background: var(--light-color);
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 10px 22px rgba(59, 112, 146, 0.22);
+}
+
+.machines-page-btn:active:not(:disabled) {
+    transform: translateY(0) scale(0.92);
+    box-shadow: 0 2px 6px rgba(59, 112, 146, 0.20);
+    transition-duration: 0.1s;
+}
+
+/* Current page */
+.machines-page-btn[aria-current="page"] {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--white);
+
+    cursor: default;
+
+    box-shadow: 0 8px 20px rgba(59, 112, 146, 0.35);
+
+    animation: pagePop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes pagePop {
+    0%   { transform: scale(0.7); }
+    100% { transform: scale(1.08); }
+}
+
+.machines-page-btn[aria-current="page"] {
+    transform: scale(1.08);
+}
+
+/* Prev / next arrows */
+.machines-page-btn.is-arrow {
+    width: 46px;
+    padding: 0;
+    font-size: 24px;
+    padding-bottom: 3px;
+}
+
+.machines-page-btn.is-arrow.is-prev:hover:not(:disabled) {
+    transform: translate(-4px, -4px);
+}
+
+.machines-page-btn.is-arrow.is-next:hover:not(:disabled) {
+    transform: translate(4px, -4px);
+}
+
+.machines-page-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.machines-page-btn:focus-visible {
+    outline: 3px solid rgba(59, 112, 146, 0.45);
+    outline-offset: 3px;
+}
+
+.machines-page-gap {
+    min-width: 22px;
+
+    color: var(--text-color);
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+/* ---------- Info + progress ---------- */
+
+.machines-page-info {
+    margin: 22px 0 0;
+
+    color: var(--text-color);
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+.machines-page-progress {
+    width: 180px;
+    height: 4px;
+    margin: 14px auto 0;
+
+    background: var(--border-color);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.machines-page-progress span {
+    display: block;
+    height: 100%;
+
+    background: var(--primary-color);
+    border-radius: 4px;
+
+    transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 650px) {
+
+    .machines-pagination {
+        margin-top: 44px;
+    }
+
+    .machines-page-controls {
+        gap: 9px;
+        padding: 10px 12px;
+    }
+
+    .machines-page-btn {
+        min-width: 40px;
+        height: 40px;
+        padding: 0 12px;
+        font-size: 14px;
+    }
+
+    .machines-page-btn.is-arrow {
+        width: 40px;
+    }
+
+    .activities-page .activities-container {
+        --slide-in: 50px;
+        --slide-out: -50px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .activities-page .activities-row.is-entering,
+    .activities-page .activities-row.is-leaving,
+    .machines-page-btn[aria-current="page"] {
+        animation: none;
+    }
+
+    .machines-page-btn,
+    .machines-page-progress span {
+        transition: none;
+    }
+}
+
+
+/* ---------- Guaranteed centring + spacing (higher specificity) ---------- */
+
+.activities-showcase .machines-pagination {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    text-align: center;
+}
+
+.activities-showcase .machines-pagination[hidden] {
+    display: none;
+}
+
+.activities-showcase .machines-pagination .machines-page-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Last visible row of the page: no extra bottom margin before the pager */
+.activities-page .activities-row.is-page-last {
+    margin-bottom: 0;
 }

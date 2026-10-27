@@ -751,3 +751,306 @@
     }
 
 }
+
+
+/* =========================================================
+   PAGINATION + SLIDE ANIMATION  (6 machines per page)
+   ========================================================= */
+
+/* Sideways slide must never create a horizontal page scrollbar */
+.machines-section {
+    overflow-x: clip;
+}
+
+.machine-card[hidden] {
+    display: none;
+}
+
+/* ---------- Slide animation ----------
+   JS sets --slide-in / --slide-out on the grid depending on direction:
+   Next  -> old cards leave to the LEFT,  new cards arrive from the RIGHT
+   Prev  -> old cards leave to the RIGHT, new cards arrive from the LEFT   */
+
+.machines-grid {
+    --slide-in: 90px;
+    --slide-out: -90px;
+}
+
+.machine-card.is-entering {
+    animation: machineSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--card-delay, 0ms);
+}
+
+.machine-card.is-leaving {
+    animation: machineSlideOut 0.22s cubic-bezier(0.4, 0, 0.9, 0.5) both;
+    animation-delay: var(--card-delay, 0ms);
+}
+
+@keyframes machineSlideIn {
+    0% {
+        opacity: 0;
+        transform: translate3d(var(--slide-in), 0, 0) scale(0.94);
+    }
+    60% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes machineSlideOut {
+    0% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(var(--slide-out), 0, 0) scale(0.94);
+    }
+}
+
+.machine-card {
+    will-change: transform, opacity;
+}
+
+/* ---------- Pagination bar (centred) ---------- */
+
+.machines-pagination {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    margin: 60px auto 0;
+
+    text-align: center;
+}
+
+.machines-pagination[hidden] {
+    display: none;
+}
+
+.machines-page-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    margin: 0 auto;
+    padding: 12px 18px;
+
+    background: var(--light-color);
+    border: 1px solid var(--border-color);
+    border-radius: 60px;
+}
+
+/* ---------- Buttons ---------- */
+
+.machines-page-btn {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 46px;
+    height: 46px;
+    padding: 0 16px;
+
+    background: var(--white);
+    color: var(--dark);
+
+    border: 1px solid var(--border-color);
+    border-radius: 50px;
+
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+
+    transition:
+        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.25s ease;
+}
+
+.machines-page-btn:hover:not(:disabled):not([aria-current="page"]) {
+    background: var(--light-color);
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 10px 22px rgba(59, 112, 146, 0.22);
+}
+
+.machines-page-btn:active:not(:disabled) {
+    transform: translateY(0) scale(0.92);
+    box-shadow: 0 2px 6px rgba(59, 112, 146, 0.20);
+    transition-duration: 0.1s;
+}
+
+/* Current page */
+.machines-page-btn[aria-current="page"] {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--white);
+
+    cursor: default;
+
+    box-shadow: 0 8px 20px rgba(59, 112, 146, 0.35);
+
+    animation: pagePop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes pagePop {
+    0%   { transform: scale(0.7); }
+    100% { transform: scale(1.08); }
+}
+
+.machines-page-btn[aria-current="page"] {
+    transform: scale(1.08);
+}
+
+/* Prev / next arrows */
+.machines-page-btn.is-arrow {
+    width: 46px;
+    padding: 0;
+    font-size: 24px;
+    padding-bottom: 3px;
+}
+
+.machines-page-btn.is-arrow.is-prev:hover:not(:disabled) {
+    transform: translate(-4px, -4px);
+}
+
+.machines-page-btn.is-arrow.is-next:hover:not(:disabled) {
+    transform: translate(4px, -4px);
+}
+
+.machines-page-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.machines-page-btn:focus-visible {
+    outline: 3px solid rgba(59, 112, 146, 0.45);
+    outline-offset: 3px;
+}
+
+.machines-page-gap {
+    min-width: 22px;
+
+    color: var(--text-color);
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+/* ---------- Info + progress ---------- */
+
+.machines-page-info {
+    margin: 22px 0 0;
+
+    color: var(--text-color);
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+.machines-page-progress {
+    width: 180px;
+    height: 4px;
+    margin: 14px auto 0;
+
+    background: var(--border-color);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.machines-page-progress span {
+    display: block;
+    height: 100%;
+
+    background: var(--primary-color);
+    border-radius: 4px;
+
+    transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 650px) {
+
+    .machines-pagination {
+        margin-top: 44px;
+    }
+
+    .machines-page-controls {
+        gap: 9px;
+        padding: 10px 12px;
+    }
+
+    .machines-page-btn {
+        min-width: 40px;
+        height: 40px;
+        padding: 0 12px;
+        font-size: 14px;
+    }
+
+    .machines-page-btn.is-arrow {
+        width: 40px;
+    }
+
+    .machines-grid {
+        --slide-in: 50px;
+        --slide-out: -50px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .machine-card.is-entering,
+    .machine-card.is-leaving,
+    .machines-page-btn[aria-current="page"] {
+        animation: none;
+    }
+
+    .machines-page-btn,
+    .machines-page-progress span {
+        transition: none;
+    }
+}
+
+
+/* ---------- Guaranteed centring + spacing (higher specificity) ---------- */
+
+.machines-section .machines-pagination {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    text-align: center;
+}
+
+.machines-section .machines-pagination[hidden] {
+    display: none;
+}
+
+.machines-section .machines-pagination .machines-page-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-left: auto;
+    margin-right: auto;
+}
