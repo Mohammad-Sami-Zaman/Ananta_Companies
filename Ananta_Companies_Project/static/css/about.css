@@ -32,9 +32,19 @@
 
     color: var(--about-text);
     background: var(--about-white);
-    font-family: inherit;
+    font-family: var(--font-body, "Inter"), sans-serif;
     line-height: 1.75;
     overflow: hidden;
+}
+
+/* Manrope for all About page headings */
+.about-page h1,
+.about-page h2,
+.about-page h3,
+.about-page h4,
+.about-page h5,
+.about-page h6 {
+    font-family: var(--font-heading, "Manrope"), sans-serif;
 }
 
 .about-page *,

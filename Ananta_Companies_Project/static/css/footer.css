@@ -18,8 +18,19 @@
     margin: 0;
     background: #3B7092;
     color: #F3F7FA;
-    font-family: inherit;
+    font-family: var(--font-body, "Inter"), sans-serif;
+    
     overflow: visible;
+}
+
+/* Footer headings use Manrope */
+.ananta-footer h1,
+.ananta-footer h2,
+.ananta-footer h3,
+.ananta-footer h4,
+.ananta-footer h5,
+.ananta-footer h6 {
+    font-family: var(--font-heading, "Manrope"), sans-serif;
 }
 
 .ananta-footer *,
