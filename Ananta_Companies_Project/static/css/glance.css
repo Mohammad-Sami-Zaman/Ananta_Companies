@@ -1170,12 +1170,9 @@
     padding: 90px 0;
 
     background:
-        linear-gradient(
-            rgba(59, 112, 146, 0.92),
-            rgba(31, 41, 51, 0.94)
-        );
+        var(--glance-primary-light);
 
-    color: var(--glance-white);
+    color: #1F2933;
 
     text-align: center;
 }
@@ -1216,7 +1213,7 @@
 
     margin: 0 auto;
 
-    color: rgba(255, 255, 255, 0.88);
+    color: rgba(7, 0, 0, 0.88);
 
     font-size: 16px;
 

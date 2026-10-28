@@ -1,1542 +1,1410 @@
-/* =========================================================
-   ANANTA GROUP
-   CORPORATE SOCIAL RESPONSIBILITY
-   ========================================================= */
+
+/* ============================================================
+   ANANTA COMPANIES — CSR PAGE
+   File: static/css/csr.css
+
+   Brand:
+   Primary: #3B7092
+   Light:   #F3F7FA
+   Dark:    #1F2933
+   Text:    #4B5563
+   Border:  #DCE6EC
+
+   Navbar and footer remain controlled by master/base.html.
+   All page styling is scoped to .csr-page.
+   ============================================================ */
 
 
-/* =========================================================
-   BRAND VARIABLES
+   /* =========================================================
+   ANANTA Companies — CSR TYPOGRAPHY
+   Uses global fonts from brand.css
    ========================================================= */
 
 .csr-page {
+    font-family: var(--font-body, "Inter"), sans-serif;
+}
 
-    --primary-color: #3B7092;
-    --light-color: #F3F7FA;
-    --white: #FFFFFF;
-    --dark: #1F2933;
-    --text-color: #4B5563;
-    --border-color: #DCE6EC;
+.csr-page h1,
+.csr-page h2,
+.csr-page h3,
+.csr-page h4,
+.csr-page h5,
+.csr-page h6 {
+    font-family: var(--font-heading, "Manrope"), sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
 
-    --transition: 0.3s ease;
+.csr-page p,
+.csr-page li,
+.csr-page a,
+.csr-page button,
+.csr-page label,
+.csr-page input,
+.csr-page textarea,
+.csr-page select,
+.csr-page small {
+    font-family: var(--font-body, "Inter"), sans-serif;
 }
 
 
-/* =========================================================
-   BASIC RESET
-   ========================================================= */
+/* ============================================================
+   01. FOUNDATION
+   ============================================================ */
+
+.csr-page {
+    --csr-blue: #3B7092;
+    --csr-blue-dark: #244D68;
+    --csr-blue-deep: #17374D;
+    --csr-blue-soft: #719BB4;
+    --csr-light: #F3F7FA;
+    --csr-white: #FFFFFF;
+    --csr-dark: #1F2933;
+    --csr-text: #4B5563;
+    --csr-border: #DCE6EC;
+    --csr-transition: 0.3s ease;
+
+    width: 100%;
+    overflow: hidden;
+    color: var(--csr-text);
+    background: var(--csr-white);
+    font-family: inherit;
+}
 
 .csr-page,
 .csr-page * {
     box-sizing: border-box;
 }
 
-
-.csr-page {
-    width: 100%;
-    overflow: hidden;
-    background: var(--white);
-    color: var(--text-color);
+.csr-page img,
+.csr-page svg {
+    max-width: 100%;
 }
 
+.csr-page img {
+    display: block;
+}
 
-.csr-page p,
 .csr-page h1,
 .csr-page h2,
-.csr-page h3 {
+.csr-page h3,
+.csr-page h4,
+.csr-page p {
     margin-top: 0;
 }
 
-
 .csr-page p {
-    margin-bottom: 20px;
+    margin-bottom: 18px;
 }
 
+.csr-page h1,
+.csr-page h2,
+.csr-page h3,
+.csr-page h4 {
+    color: var(--csr-dark);
+}
 
-/* =========================================================
-   COMMON CONTAINER
-   ========================================================= */
+.csr-page a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.csr-page a:focus-visible {
+    outline: 3px solid var(--csr-blue);
+    outline-offset: 4px;
+}
 
 .csr-container {
-    width: 90%;
-    max-width: 1250px;
-    margin: 0 auto;
+    width: min(90%, 1240px);
+    margin-inline: auto;
 }
 
-
-/* =========================================================
-   COMMON SECTION HEADING
-   ========================================================= */
-
-.csr-section-heading {
-    text-align: center;
-    margin-bottom: 60px;
-}
-
-
-.csr-section-heading span {
-    display: block;
-
-    margin-bottom: 14px;
-
-    color: var(--primary-color);
-
-    font-size: 13px;
-    font-weight: 700;
-
-    letter-spacing: 3px;
-}
-
-
-.csr-section-heading h2 {
-    margin: 0;
-
-    color: var(--dark);
-
-    font-size: clamp(32px, 4vw, 48px);
-
-    line-height: 1.2;
-
-    font-weight: 700;
-}
-
-
-.csr-heading-line {
-    width: 65px;
-    height: 3px;
-
-    margin: 22px auto 0;
-
-    background: var(--primary-color);
-}
-
-
-.csr-heading-line.left {
-    margin-left: 0;
-    margin-right: 0;
-}
-
-
-/* =========================================================
-   HERO SECTIONS
-   ========================================================= */
-
-.csr-hero {
-    position: relative;
-
-    
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-
-    overflow: hidden;
-}
-
-
-/* =========================================================
-   HERO IMAGE 1
-   ========================================================= */
-
-.csr-hero-business {
-    min-height: 750px;
-    background-image:
-        url("../images/csr/csr1.jpg");
-}
-
-
-/* =========================================================
-   HERO IMAGE 2
-   ========================================================= */
-
-.csr-hero-brief {
-    min-height: 620px;
-    background-image:
-        url("../images/csr/csr2.jpg");
-}
-
-
-/* =========================================================
-   HERO IMAGE 3
-   ========================================================= */
-
-.csr-hero-details {
-    min-height: 920px;
-    background-image:
-        url("../images/csr/csr3.jpg");
-}
-
-
-/* =========================================================
-   HERO OVERLAY
-   ========================================================= */
-
-.csr-hero::before {
-
-    content: "";
-
-    position: absolute;
-
-    inset: 0;
-
-    background: rgba(31, 41, 51, 0.78);
-
-    z-index: 1;
-}
-
-
-.csr-hero-overlay {
-
-    position: relative;
-
-    z-index: 2;
-
-    width: 90%;
-    max-width: 950px;
-
-    padding: 80px 20px;
-
-    text-align: center;
-
-    color: var(--white);
-}
-
-
-.csr-hero-overlay span {
-
-    display: block;
-
-    margin-bottom: 18px;
-
-    color: var(--white);
-
-    font-size: 13px;
-
-    font-weight: 700;
-
-    letter-spacing: 4px;
-}
-
-
-.csr-hero-overlay h1,
-.csr-hero-overlay h2 {
-
-    margin: 0;
-
-    color: var(--white);
-
-    font-size: clamp(36px, 5vw, 62px);
-
-    line-height: 1.15;
-
-    font-weight: 700;
-}
-
-
-.csr-hero-line {
-
-    width: 70px;
-    height: 3px;
-
-    margin: 26px auto;
-
-    background: var(--white);
-}
-
-
-.csr-hero-overlay p {
-
-    max-width: 800px;
-
-    margin: 0 auto;
-
-    color: #F3F7FA;
-
-    font-size: 17px;
-
-    line-height: 1.8;
-}
-
-
-/* =========================================================
-   INTRODUCTION
-   ========================================================= */
-
-.csr-introduction {
-
+.csr-section {
     padding: 100px 0;
-
-    background: var(--white);
 }
 
-
-.csr-intro-grid {
-
-    display: grid;
-
-    grid-template-columns: 1.2fr 0.8fr;
-
-    gap: 70px;
-
-    align-items: center;
-}
-
-
-.csr-intro-content p {
-
-    color: var(--text-color);
-
-    font-size: 16px;
-
-    line-height: 1.9;
-}
-
-
-.csr-highlight-box {
-
-    padding: 35px;
-
-    background: var(--light-color);
-
-    border-left: 4px solid var(--primary-color);
-}
-
-
-.csr-highlight-title {
-
-    margin-bottom: 30px;
-
-    color: var(--dark);
-
-    font-size: 14px;
-
-    font-weight: 700;
-
-    letter-spacing: 2px;
-}
-
-
-.csr-stat-grid {
-
-    display: grid;
-
-    grid-template-columns: repeat(2, 1fr);
-
-    gap: 20px;
-}
-
-
-.csr-stat {
-
-    padding: 20px;
-
-    background: var(--white);
-
-    border: 1px solid var(--border-color);
-
-    text-align: center;
-}
-
-
-.csr-stat strong {
-
-    display: block;
-
-    margin-bottom: 7px;
-
-    color: var(--primary-color);
-
-    font-size: 28px;
-
-    font-weight: 700;
-}
-
-
-.csr-stat span {
-
-    display: block;
-
-    color: var(--text-color);
-
+.csr-eyebrow {
+    display: inline-block;
+    margin-bottom: 17px;
+    color: var(--csr-blue);
     font-size: 12px;
-
-    line-height: 1.4;
-}
-
-
-/* =========================================================
-   CSR PILLARS
-   ========================================================= */
-
-.csr-pillars {
-
-    padding: 100px 0;
-
-    background: var(--light-color);
-}
-
-
-.csr-pillar-grid {
-
-    display: grid;
-
-    grid-template-columns: repeat(4, 1fr);
-
-    gap: 25px;
-}
-
-
-.csr-pillar-card {
-
-    padding: 35px 28px;
-
-    background: var(--white);
-
-    border: 1px solid var(--border-color);
-
-    transition:
-        transform var(--transition),
-        border-color var(--transition);
-}
-
-
-.csr-pillar-card:hover {
-
-    transform: translateY(-7px);
-
-    border-color: var(--primary-color);
-}
-
-
-.csr-pillar-number {
-
-    margin-bottom: 30px;
-
-    color: var(--primary-color);
-
-    font-size: 14px;
-
-    font-weight: 700;
-
-    letter-spacing: 2px;
-}
-
-
-.csr-pillar-card h3 {
-
-    margin-bottom: 15px;
-
-    color: var(--dark);
-
-    font-size: 22px;
-}
-
-
-.csr-pillar-card p {
-
-    margin: 0;
-
-    color: var(--text-color);
-
-    font-size: 14px;
-
-    line-height: 1.8;
-}
-
-
-/* =========================================================
-   CSR POLICY
-   ========================================================= */
-
-.csr-policy {
-
-    padding: 100px 0;
-
-    background: var(--white);
-}
-
-
-.csr-policy-intro {
-
-    max-width: 900px;
-
-    margin: 0 auto 60px;
-
-    text-align: center;
-}
-
-
-.csr-policy-intro p {
-
-    color: var(--text-color);
-
-    font-size: 16px;
-
-    line-height: 1.9;
-}
-
-
-.csr-standard-grid {
-
-    display: grid;
-
-    grid-template-columns: repeat(2, 1fr);
-
-    gap: 20px;
-}
-
-
-.csr-standard-card {
-
-    padding: 30px;
-
-    background: var(--light-color);
-
-    border: 1px solid var(--border-color);
-
-    border-left: 3px solid var(--primary-color);
-}
-
-
-.csr-standard-card h3 {
-
-    margin-bottom: 12px;
-
-    color: var(--dark);
-
-    font-size: 19px;
-}
-
-
-.csr-standard-card p {
-
-    margin: 0;
-
-    color: var(--text-color);
-
-    font-size: 14px;
-
-    line-height: 1.8;
-}
-
-
-/* =========================================================
-   ENVIRONMENT
-   ========================================================= */
-
-.csr-environment {
-
-    padding: 100px 0;
-
-    background: var(--light-color);
-}
-
-
-.csr-environment-grid {
-
-    display: grid;
-
-    grid-template-columns: 0.9fr 1.1fr;
-
-    gap: 70px;
-
-    align-items: center;
-}
-
-
-.csr-environment-content > span {
-
-    display: block;
-
-    margin-bottom: 15px;
-
-    color: var(--primary-color);
-
-    font-size: 13px;
-
-    font-weight: 700;
-
-    letter-spacing: 3px;
-}
-
-
-.csr-environment-content h2 {
-
-    margin-bottom: 0;
-
-    color: var(--dark);
-
-    font-size: clamp(32px, 4vw, 46px);
-
-    line-height: 1.2;
-}
-
-
-.csr-environment-content p {
-
-    margin-top: 25px;
-
-    color: var(--text-color);
-
-    font-size: 15px;
-
-    line-height: 1.9;
-}
-
-
-.csr-environment-actions {
-
-    display: grid;
-
-    grid-template-columns: repeat(2, 1fr);
-
-    gap: 20px;
-}
-
-
-.csr-environment-card {
-
-    padding: 30px;
-
-    background: var(--white);
-
-    border: 1px solid var(--border-color);
-
-    transition: transform var(--transition);
-}
-
-
-.csr-environment-card:hover {
-
-    transform: translateY(-5px);
-}
-
-
-.csr-environment-card span {
-
-    display: block;
-
-    margin-bottom: 20px;
-
-    color: var(--primary-color);
-
-    font-size: 13px;
-
-    font-weight: 700;
-
-    letter-spacing: 2px;
-}
-
-
-.csr-environment-card h3 {
-
-    margin-bottom: 12px;
-
-    color: var(--dark);
-
-    font-size: 18px;
-}
-
-
-.csr-environment-card p {
-
-    margin: 0;
-
-    color: var(--text-color);
-
-    font-size: 13px;
-
-    line-height: 1.7;
-}
-
-
-/* =========================================================
-   PROGRAM OVERVIEW
-   ========================================================= */
-
-.csr-program-overview {
-
-    padding: 100px 0;
-
-    background: var(--white);
-}
-
-
-.csr-overview-grid {
-
-    display: grid;
-
-    grid-template-columns: repeat(4, 1fr);
-
-    gap: 20px;
-}
-
-
-.csr-overview-card {
-
-    min-height: 150px;
-
-    padding: 28px;
-
-    display: flex;
-
-    flex-direction: column;
-
-    justify-content: space-between;
-
-    background: var(--light-color);
-
-    border: 1px solid var(--border-color);
-
-    transition:
-        transform var(--transition),
-        background var(--transition);
-}
-
-
-.csr-overview-card:hover {
-
-    transform: translateY(-5px);
-
-    background: var(--primary-color);
-}
-
-
-.csr-overview-card span {
-
-    color: var(--primary-color);
-
-    font-size: 13px;
-
-    font-weight: 700;
-}
-
-
-.csr-overview-card h3 {
-
-    margin: 30px 0 0;
-
-    color: var(--dark);
-
-    font-size: 17px;
-
-    line-height: 1.4;
-}
-
-
-.csr-overview-card:hover span,
-.csr-overview-card:hover h3 {
-
-    color: var(--white);
-}
-
-
-/* =========================================================
-   PROGRAM DETAILS
-   ========================================================= */
-
-.csr-program-details {
-
-    padding: 100px 0;
-
-    background: var(--light-color);
-}
-
-
-.csr-program-group {
-
-    margin-bottom: 100px;
-}
-
-
-.csr-program-group:last-child {
-
-    margin-bottom: 0;
-}
-
-
-/* =========================================================
-   GROUP HEADING
-   ========================================================= */
-
-.csr-group-heading {
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 25px;
-
-    margin-bottom: 40px;
-
-    padding-bottom: 20px;
-
-    border-bottom: 1px solid var(--border-color);
-}
-
-
-.csr-group-heading > span {
-
-    min-width: 60px;
-
-    color: var(--primary-color);
-
-    font-size: 30px;
-
-    font-weight: 700;
-}
-
-
-.csr-group-heading small {
-
-    display: block;
-
-    margin-bottom: 8px;
-
-    color: var(--primary-color);
-
-    font-size: 11px;
-
-    font-weight: 700;
-
-    letter-spacing: 2px;
-}
-
-
-.csr-group-heading h2 {
-
-    margin: 0;
-
-    color: var(--dark);
-
-    font-size: 30px;
-}
-
-
-/* =========================================================
-   PROGRAM CARD GRID
-   ========================================================= */
-
-.csr-program-grid {
-
-    display: grid;
-
-    grid-template-columns: repeat(2, 1fr);
-
-    gap: 20px;
-}
-
-
-/* =========================================================
-   PROGRAM CARD
-   ========================================================= */
-
-.csr-program-card {
-
-    display: grid;
-
-    grid-template-columns: 70px 1fr;
-
-    background: var(--white);
-
-    border: 1px solid var(--border-color);
-
-    transition:
-        transform var(--transition),
-        border-color var(--transition);
-}
-
-
-.csr-program-card:hover {
-
-    transform: translateY(-5px);
-
-    border-color: var(--primary-color);
-}
-
-
-.csr-program-number {
-
-    padding: 30px 10px;
-
-    display: flex;
-
-    align-items: flex-start;
-
-    justify-content: center;
-
-    color: var(--primary-color);
-
-    background: var(--light-color);
-
-    font-size: 14px;
-
-    font-weight: 700;
-}
-
-
-.csr-program-content {
-
-    padding: 30px;
-}
-
-
-.csr-program-content h3 {
-
-    margin-bottom: 14px;
-
-    color: var(--dark);
-
-    font-size: 20px;
-
-    line-height: 1.35;
-}
-
-
-.csr-program-content p {
-
-    color: var(--text-color);
-
-    font-size: 14px;
-
-    line-height: 1.8;
-}
-
-
-.csr-program-content p:last-child {
-
-    margin-bottom: 0;
-}
-
-
-/* FEATURED PROGRAM */
-
-.csr-program-featured {
-
-    grid-column: span 2;
-
-    border-top: 4px solid var(--primary-color);
-}
-
-
-/* =========================================================
-   WOMEN EMPOWERMENT
-   ========================================================= */
-
-.csr-women {
-
-    padding: 110px 0;
-
-    background: var(--white);
-}
-
-
-.csr-women-grid {
-
-    display: grid;
-
-    grid-template-columns: 1fr 1fr;
-
-    gap: 80px;
-
-    align-items: center;
-}
-
-
-.csr-women-intro > span {
-
-    display: block;
-
-    margin-bottom: 15px;
-
-    color: var(--primary-color);
-
-    font-size: 13px;
-
-    font-weight: 700;
-
-    letter-spacing: 3px;
-}
-
-
-.csr-women-intro h2 {
-
-    margin-bottom: 0;
-
-    color: var(--dark);
-
-    font-size: clamp(32px, 4vw, 48px);
-
-    line-height: 1.2;
-}
-
-
-.csr-women-intro p {
-
-    margin-top: 25px;
-
-    color: var(--text-color);
-
-    font-size: 15px;
-
-    line-height: 1.9;
-}
-
-
-.csr-women-features {
-
-    display: grid;
-
-    grid-template-columns: repeat(2, 1fr);
-
-    gap: 20px;
-}
-
-
-.csr-women-feature {
-
-    padding: 30px;
-
-    background: var(--light-color);
-
-    border: 1px solid var(--border-color);
-}
-
-
-.csr-women-feature strong {
-
-    display: block;
-
-    margin-bottom: 10px;
-
-    color: var(--primary-color);
-
-    font-size: 34px;
-
-    line-height: 1;
-}
-
-
-.csr-women-feature span {
-
-    display: block;
-
-    color: var(--text-color);
-
-    font-size: 13px;
-
+    font-weight: 800;
+    letter-spacing: 2.5px;
     line-height: 1.6;
 }
 
-
-.csr-women-details {
-
-    display: grid;
-
-    grid-template-columns: repeat(4, 1fr);
-
-    gap: 20px;
-
-    margin-top: 70px;
+.csr-eyebrow-light {
+    color: #FFFFFF;
 }
 
-
-.csr-women-detail {
-
-    padding: 30px;
-
-    border-top: 3px solid var(--primary-color);
-
-    background: var(--light-color);
+.csr-accent-line {
+    width: 62px;
+    height: 3px;
+    margin: 24px 0;
+    background: var(--csr-blue);
 }
 
-
-.csr-women-detail h3 {
-
-    margin-bottom: 15px;
-
-    color: var(--dark);
-
-    font-size: 18px;
-}
-
-
-.csr-women-detail p {
-
-    margin: 0;
-
-    color: var(--text-color);
-
-    font-size: 13px;
-
-    line-height: 1.8;
-}
-
-
-/* =========================================================
-   FUTURE COMMITMENT
-   ========================================================= */
-
-.csr-future {
-
-    padding: 100px 0;
-
-    background: var(--light-color);
-}
-
-
-.csr-future-box {
-
-    max-width: 900px;
-
-    margin: 0 auto;
-
-    padding: 65px;
-
-    text-align: center;
-
-    background: var(--white);
-
-    border: 1px solid var(--border-color);
-}
-
-
-.csr-future-box > span {
-
-    display: block;
-
-    margin-bottom: 15px;
-
-    color: var(--primary-color);
-
-    font-size: 13px;
-
-    font-weight: 700;
-
-    letter-spacing: 3px;
-}
-
-
-.csr-future-box h2 {
-
-    margin: 0;
-
-    color: var(--dark);
-
-    font-size: clamp(30px, 4vw, 44px);
-
-    line-height: 1.2;
-}
-
-
-.csr-future-box p {
-
-    max-width: 750px;
-
-    margin: 25px auto 0;
-
-    color: var(--text-color);
-
-    font-size: 15px;
-
-    line-height: 1.9;
-}
-
-
-.csr-final-statement {
-
-    margin-top: 35px;
-
-    padding-top: 25px;
-
-    border-top: 1px solid var(--border-color);
-
-    color: var(--primary-color);
-
-    font-size: 20px;
-
-    font-weight: 700;
-}
-
-
-/* =========================================================
-   CTA
-   ========================================================= */
-
-.csr-cta {
-
-    padding: 50px 0;
-
-    background: var(--primary-color);
-
+.csr-section-heading {
+    max-width: 780px;
+    margin: 0 auto 58px;
     text-align: center;
 }
 
+.csr-section-heading h2 {
+    margin-bottom: 20px;
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.17;
+    font-weight: 750;
+    letter-spacing: -1.1px;
+}
 
-.csr-cta-content {
-
-    max-width: 800px;
-
+.csr-section-heading > p {
+    max-width: 690px;
     margin: 0 auto;
-}
-
-
-.csr-cta-content > span {
-
-    display: block;
-
-    margin-bottom: 15px;
-
-    color: var(--white);
-
-    font-size: 13px;
-
-    font-weight: 700;
-
-    letter-spacing: 3px;
-}
-
-
-.csr-cta-content h2 {
-
-    margin: 0;
-
-    color: var(--white);
-
-    font-size: clamp(30px, 4vw, 48px);
-
-    line-height: 1.2;
-}
-
-
-.csr-cta-content p {
-
-    margin: 25px auto 35px;
-
-    color: #F3F7FA;
-
+    color: var(--csr-text);
     font-size: 16px;
-
-    line-height: 1.8;
+    line-height: 1.85;
 }
-
-
-/* =========================================================
-   BUTTON
-   ========================================================= */
 
 .csr-button {
-
-    display: inline-block;
-
-    padding: 15px 32px;
-
-    color: var(--primary-color);
-
-    background: var(--white);
-
-    border: 2px solid var(--white);
-
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    min-height: 52px;
+    padding: 14px 23px;
+    border: 1px solid transparent;
+    border-radius: 3px;
     text-decoration: none;
-
     font-size: 14px;
-
     font-weight: 700;
-
+    line-height: 1.4;
     transition:
-        background var(--transition),
-        color var(--transition);
+        background var(--csr-transition),
+        color var(--csr-transition),
+        border-color var(--csr-transition);
 }
 
+.csr-button span {
+    font-size: 19px;
+    line-height: 1;
+    transition: transform var(--csr-transition);
+}
 
-.csr-button:hover {
+.csr-button:hover span {
+    transform: translateX(4px);
+}
 
-    color: var(--white);
+.csr-button-light {
+    color: var(--csr-dark);
+    background: var(--csr-white);
+    border-color: var(--csr-white);
+}
 
+.csr-button-light:hover {
+    color: var(--csr-white);
+    background: transparent;
+}
+
+.csr-button-blue {
+    color: var(--csr-white);
+    background: var(--csr-blue);
+    border-color: var(--csr-blue);
+}
+
+.csr-button-blue:hover {
+    color: var(--csr-blue);
     background: transparent;
 }
 
 
-/* =========================================================
-   TABLET
-   ========================================================= */
+/* ============================================================
+   02. HERO — csr1.jpg
+   ============================================================ */
 
-@media (max-width: 1000px) {
+.csr-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 750px;
+    isolation: isolate;
+    color: var(--csr-white);
+    background-color: var(--csr-dark);
+    background-image: url("../images/csr/csr1.jpg");
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
 
+.csr-hero-overlay {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(20, 35, 46, 0.91) 0%,
+            rgba(20, 35, 46, 0.78) 45%,
+            rgba(20, 35, 46, 0.36) 100%
+        );
+}
 
-    .csr-pillar-grid {
+.csr-hero-content {
+    position: relative;
+    z-index: 1;
+    padding-top: 100px;
+    padding-bottom: 110px;
+}
 
-        grid-template-columns: repeat(2, 1fr);
-    }
+.csr-hero-content .csr-eyebrow {
+    margin-bottom: 23px;
+}
 
+.csr-hero h1 {
+    max-width: 850px;
+    margin-bottom: 25px;
+    color: var(--csr-white);
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 750;
+    line-height: 1.08;
+    letter-spacing: -1.7px;
+}
 
-    .csr-overview-grid {
+.csr-hero h1 span {
+    color: #D9E8F0;
+}
 
-        grid-template-columns: repeat(2, 1fr);
-    }
+.csr-hero-content > p {
+    max-width: 660px;
+    margin-bottom: 32px;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 17px;
+    line-height: 1.9;
+}
 
+.csr-scroll-link {
+    position: absolute;
+    right: 5%;
+    bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
 
-    .csr-women-details {
-
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-
-    .csr-intro-grid,
-    .csr-environment-grid,
-    .csr-women-grid {
-
-        grid-template-columns: 1fr;
-
-        gap: 50px;
-    }
-
+.csr-scroll-line {
+    display: inline-block;
+    width: 35px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.8);
 }
 
 
-/* =========================================================
-   MOBILE
-   ========================================================= */
+/* ============================================================
+   03. COMMITMENT
+   ============================================================ */
+
+.csr-commitment {
+    background: var(--csr-white);
+}
+
+.csr-commitment-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: clamp(40px, 7vw, 100px);
+}
+
+.csr-commitment-copy h2,
+.csr-community-copy h2,
+.csr-environment-panel h2 {
+    margin-bottom: 0;
+    font-size: clamp(31px, 4vw, 46px);
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: -1px;
+}
+
+.csr-commitment-copy > p,
+.csr-community-copy > p,
+.csr-environment-panel > p {
+    color: var(--csr-text);
+    font-size: 15.5px;
+    line-height: 1.95;
+}
+
+.csr-commitment-note {
+    position: relative;
+    padding: 48px 40px 40px;
+    border-left: 4px solid var(--csr-blue);
+    background: var(--csr-light);
+}
+
+.csr-note-mark {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--csr-blue);
+    font-family: Georgia, serif;
+    font-size: 64px;
+    line-height: 0.8;
+}
+
+.csr-note-closing {
+    display: inline;
+    margin-left: 3px;
+    color: var(--csr-blue);
+    font-family: Georgia, serif;
+    font-size: 64px;
+    line-height: 0.8;
+}
+
+.csr-commitment-note p {
+    margin-bottom: 25px;
+    color: var(--csr-dark);
+    font-size: clamp(20px, 2.2vw, 27px);
+    font-weight: 650;
+    line-height: 1.55;
+}
+
+.csr-note-caption {
+    color: var(--csr-blue);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    line-height: 1.8;
+}
+
+
+
+
+
+
+/* =====================================================
+   ANANTA COMPANIES — CSR PILLARS SECTION
+   File: static/css/csr.css
+   ===================================================== */
+
+/* =========================
+   BRAND COLORS
+   ========================= */
+
+.csr-page {
+    --csr-blue: #3B7092;
+    --csr-blue-dark: #244D68;
+    --csr-light: #F3F7FA;
+    --csr-white: #FFFFFF;
+    --csr-dark: #1F2933;
+    --csr-text: #4B5563;
+    --csr-border: #DCE6EC;
+}
+
+/* =========================
+   SECTION BACKGROUND
+   Change this color as needed
+   ========================= */
+
+.csr-page .csr-pillars {
+    width: 100%;
+    padding: 80px 0;
+    background-color: #F3F7FA;
+    overflow: hidden;
+}
+
+.csr-page .csr-container {
+    width: min(1140px, calc(100% - 40px));
+    margin: 0 auto;
+}
+
+/* =========================
+   SECTION HEADING
+   ========================= */
+
+.csr-page .csr-section-heading {
+    max-width: 760px;
+    margin: 0 auto 32px;
+    padding: 0 15px;
+    text-align: center;
+}
+
+.csr-page .csr-eyebrow {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: var(--csr-blue);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+.csr-page .csr-section-heading h2 {
+    margin: 0 0 16px;
+    color: var(--csr-dark);
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.csr-page .csr-section-heading p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: var(--csr-text);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* =========================
+   LARGER CSR WHEEL
+   ========================= */
+
+.csr-page .csr-pillar-wheel {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 8px;
+}
+
+.csr-page .csr-pillar-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+/* =========================
+   SEGMENT SHAPES
+   ========================= */
+
+.csr-page .csr-segment {
+    stroke: var(--csr-light);
+    stroke-width: 8;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    transition: filter 0.25s ease, opacity 0.25s ease;
+}
+
+/* People */
+
+.csr-page .csr-segment-people {
+    fill: var(--csr-blue);
+}
+
+/* Community */
+
+.csr-page .csr-segment-community {
+    fill: var(--csr-blue-dark);
+}
+
+/* Environment */
+
+.csr-page .csr-segment-environment {
+    fill: #719BB4;
+}
+
+/* Responsible workplace */
+
+.csr-page .csr-segment-workplace {
+    fill: #527F9C;
+}
+
+/* Subtle hover effect */
+
+.csr-page .csr-wheel-segments .csr-segment:hover {
+    filter: brightness(1.08);
+}
+
+/* =========================
+   SEGMENT CONTENT
+   ========================= */
+
+.csr-page .csr-segment-content {
+    pointer-events: none;
+}
+
+/* =========================
+   ICONS
+   ========================= */
+
+.csr-page .csr-icon-outline {
+    fill: none;
+    stroke: #FFFFFF;
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* =========================
+   SEGMENT HEADINGS
+   ========================= */
+
+.csr-page .csr-pillar-title {
+    fill: #FFFFFF;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+/* =========================
+   SEGMENT DESCRIPTIONS
+   ========================= */
+
+.csr-page .csr-pillar-description {
+    fill: #FFFFFF;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+}
+
+/* =========================
+   CENTER CIRCLE
+   ========================= */
+
+.csr-page .csr-wheel-center {
+    fill: #FFFFFF;
+    stroke: var(--csr-light);
+    stroke-width: 5;
+}
+
+.csr-page .csr-wheel-center-name {
+    fill: var(--csr-dark);
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.csr-page .csr-wheel-center-subtitle {
+    fill: var(--csr-blue);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* =========================
+   CAPTION BELOW THE WHEEL
+   ========================= */
+
+.csr-page .csr-wheel-caption {
+    max-width: 650px;
+    margin: 20px auto 0;
+    padding: 0 15px;
+    color: var(--csr-text);
+    font-size: 14px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+/* =========================
+   TABLET
+   ========================= */
 
 @media (max-width: 768px) {
-
-
-    .csr-container {
-
-        width: 92%;
+    .csr-page .csr-pillars {
+        padding: 60px 0;
     }
 
-
-    .csr-hero {
-
-        min-height: 440px;
+    .csr-page .csr-container {
+        width: calc(100% - 30px);
     }
 
-
-    .csr-hero-overlay {
-
-        padding: 60px 15px;
+    .csr-page .csr-pillar-wheel {
+        max-width: 650px;
+        padding: 6px;
     }
 
-
-    .csr-hero-overlay h1,
-    .csr-hero-overlay h2 {
-
-        font-size: 36px;
+    .csr-page .csr-section-heading {
+        margin-bottom: 26px;
     }
 
+    .csr-page .csr-pillar-title {
+        font-size: 16px;
+    }
 
-    .csr-hero-overlay p {
+    .csr-page .csr-pillar-description {
+        font-size: 12.5px;
+    }
+}
 
-        font-size: 15px;
+/* =========================
+   MOBILE
+   ========================= */
 
+@media (max-width: 480px) {
+    .csr-page .csr-pillars {
+        padding: 45px 0;
+    }
+
+    .csr-page .csr-container {
+        width: calc(100% - 20px);
+    }
+
+    .csr-page .csr-section-heading {
+        padding: 0 8px;
+        margin-bottom: 22px;
+    }
+
+    .csr-page .csr-eyebrow {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+    }
+
+    .csr-page .csr-section-heading h2 {
+        font-size: 28px;
+        line-height: 1.25;
+    }
+
+    .csr-page .csr-section-heading p {
+        font-size: 14px;
         line-height: 1.7;
     }
 
-
-    .csr-introduction,
-    .csr-pillars,
-    .csr-policy,
-    .csr-environment,
-    .csr-program-overview,
-    .csr-program-details,
-    .csr-women,
-    .csr-future,
-    .csr-cta {
-
-        padding: 75px 0;
+    .csr-page .csr-pillar-wheel {
+        max-width: 100%;
+        padding: 0;
     }
 
-
-    .csr-section-heading {
-
-        margin-bottom: 45px;
+    .csr-page .csr-pillar-title {
+        font-size: 16px;
+        letter-spacing: 0.2px;
     }
 
-
-    .csr-section-heading h2 {
-
-        font-size: 34px;
+    .csr-page .csr-pillar-description {
+        font-size: 12px;
     }
 
-
-    .csr-stat-grid {
-
-        grid-template-columns: repeat(2, 1fr);
+    .csr-page .csr-wheel-center-name {
+        font-size: 16px;
     }
 
-
-    .csr-pillar-grid {
-
-        grid-template-columns: 1fr;
+    .csr-page .csr-wheel-center-subtitle {
+        font-size: 10px;
     }
 
-
-    .csr-standard-grid {
-
-        grid-template-columns: 1fr;
+    .csr-page .csr-wheel-caption {
+        margin-top: 15px;
+        font-size: 13px;
     }
-
-
-    .csr-environment-actions {
-
-        grid-template-columns: 1fr;
-    }
-
-
-    .csr-overview-grid {
-
-        grid-template-columns: 1fr;
-    }
-
-
-    .csr-program-grid {
-
-        grid-template-columns: 1fr;
-    }
-
-
-    .csr-program-featured {
-
-        grid-column: span 1;
-    }
-
-
-    .csr-group-heading {
-
-        gap: 15px;
-    }
-
-
-    .csr-group-heading > span {
-
-        min-width: 45px;
-
-        font-size: 24px;
-    }
-
-
-    .csr-group-heading h2 {
-
-        font-size: 25px;
-    }
-
-
-    .csr-women-features {
-
-        grid-template-columns: 1fr;
-    }
-
-
-    .csr-women-details {
-
-        grid-template-columns: 1fr;
-    }
-
-
-    .csr-future-box {
-
-        padding: 45px 25px;
-    }
-
 }
 
 
-/* =========================================================
-   SMALL MOBILE
-   ========================================================= */
 
-@media (max-width: 480px) {
 
+/* ============================================================
+   05. COMMUNITY IMPACT — csr2.jpg
+   ============================================================ */
+
+.csr-community {
+    background: var(--csr-white);
+}
+
+.csr-community-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+    align-items: center;
+    gap: clamp(40px, 7vw, 90px);
+}
+
+.csr-community-image {
+    position: relative;
+    min-width: 0;
+}
+
+.csr-community-image img {
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    object-fit: contain;
+    object-position: center;
+}
+
+.csr-image-caption {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 24px 25px;
+    color: var(--csr-white);
+    background: #719BB4;
+}
+
+.csr-image-caption span {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.csr-image-caption p {
+    margin-bottom: 0;
+    color: var(--csr-white);
+    font-size: 18px;
+    font-weight: 650;
+    line-height: 1.5;
+}
+
+.csr-community-copy h3 {
+    margin: 30px 0 12px;
+    color: var(--csr-blue);
+    font-size: 23px;
+    font-weight: 750;
+}
+
+.csr-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+    color: var(--csr-blue);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.csr-text-link span {
+    font-size: 20px;
+    transition: transform var(--csr-transition);
+}
+
+.csr-text-link:hover span {
+    transform: translateX(5px);
+}
+
+
+/* ============================================================
+   06. RESPONSIBLE WORKPLACE
+   ============================================================ */
+
+.csr-workplace {
+    background: var(--csr-light);
+}
+
+.csr-workplace-list {
+    max-width: 1000px;
+    margin: 0 auto;
+    border-top: 1px solid var(--csr-border);
+}
+
+.csr-workplace-row {
+    display: grid;
+    grid-template-columns: 65px minmax(0, 1fr) 30px;
+    align-items: start;
+    gap: 20px;
+    padding: 30px 0;
+    border-bottom: 1px solid var(--csr-border);
+}
+
+.csr-row-number {
+    padding-top: 3px;
+    color: var(--csr-blue);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.csr-workplace-row h3 {
+    margin-bottom: 8px;
+    font-size: 21px;
+    font-weight: 750;
+}
+
+.csr-workplace-row p {
+    max-width: 760px;
+    margin-bottom: 0;
+    color: var(--csr-text);
+    font-size: 14.5px;
+    line-height: 1.85;
+}
+
+.csr-row-symbol {
+    color: var(--csr-blue);
+    font-size: 25px;
+    font-weight: 400;
+}
+
+
+/* ============================================================
+   07. ENVIRONMENT — csr3.jpg
+   ============================================================ */
+
+.csr-environment {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+    background: var(--csr-white);
+}
+.csr-environment-image {
+    min-height: 580px;
+    margin: 20px;
+    overflow: hidden;
+    background: var(--csr-light);
+    border-radius: 8px;
+}
+
+.csr-environment-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 580px;
+    object-fit: cover;
+    object-position: center;
+}
+
+.csr-environment-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(45px, 7vw, 100px);
+}
+
+.csr-environment-panel .csr-button {
+    margin-top: 12px;
+}
+
+
+/* ============================================================
+   08. CSR PROGRAMS DIRECTORY
+   ============================================================ */
+
+.csr-programs {
+    background: var(--csr-white);
+}
+
+.csr-program-groups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 55px 60px;
+}
+
+.csr-program-group {
+    min-width: 0;
+}
+
+.csr-program-group-heading {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--csr-blue);
+}
+
+.csr-program-index {
+    display: flex;
+    flex: 0 0 48px;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    color: var(--csr-white);
+    background: var(--csr-blue);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.csr-program-group-heading .csr-eyebrow {
+    margin-bottom: 4px;
+    font-size: 10px;
+}
+
+.csr-program-group-heading h3 {
+    margin-bottom: 0;
+    font-size: clamp(19px, 2vw, 24px);
+    line-height: 1.35;
+}
+
+.csr-program-list article {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--csr-border);
+}
+
+.csr-program-list article:last-child {
+    border-bottom: 0;
+}
+
+.csr-program-list h4 {
+    margin-bottom: 7px;
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.csr-program-list p {
+    margin-bottom: 0;
+    color: var(--csr-text);
+    font-size: 13.5px;
+    line-height: 1.8;
+}
+
+
+/* ============================================================
+   09. WOMEN'S EMPOWERMENT
+   ============================================================ */
+
+.csr-women {
+    background: var(--csr-light);
+}
+
+.csr-women-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(40px, 8vw, 110px);
+    align-items: start;
+}
+
+.csr-women-heading h2 {
+    margin-bottom: 0;
+    font-size: clamp(31px, 4vw, 45px);
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: -1px;
+}
+
+.csr-women-copy p {
+    color: var(--csr-text);
+    font-size: 15px;
+    line-height: 1.95;
+}
+
+.csr-women-copy p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ============================================================
+   10. CLOSING COMMITMENT
+   ============================================================ */
+
+.csr-closing {
+    position: relative;
+    padding: 95px 0;
+    color: var(--csr-white);
+    background: var(--csr-blue-dark);
+}
+
+.csr-closing-content {
+    max-width: 900px;
+    text-align: center;
+}
+
+.csr-closing h2 {
+    margin-bottom: 22px;
+    color: var(--csr-white);
+    font-size: clamp(35px, 5vw, 56px);
+    font-weight: 750;
+    line-height: 1.15;
+    letter-spacing: -1px;
+}
+
+.csr-closing-content > p {
+    max-width: 680px;
+    margin: 0 auto 30px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+
+/* ============================================================
+   11. RESPONSIVE — TABLETS
+   ============================================================ */
+
+@media (max-width: 1000px) {
+    .csr-section {
+        padding: 78px 0;
+    }
 
     .csr-hero {
-
-        min-height: 400px;
+        min-height: 590px;
     }
 
-
-    .csr-hero-overlay h1,
-    .csr-hero-overlay h2 {
-
-        font-size: 30px;
+    .csr-commitment-grid {
+        grid-template-columns: 1fr 0.85fr;
+        gap: 38px;
     }
 
+    .csr-pillar-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 45px;
+    }
 
-    .csr-hero-overlay span {
+    .csr-pillar-wheel {
+        max-width: 440px;
+    }
 
-        font-size: 11px;
+    .csr-pillar-explanations {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 30px;
+    }
 
+    .csr-pillar-item:nth-child(2) {
+        border-bottom: 1px solid var(--csr-border);
+    }
+
+    .csr-community-grid {
+        gap: 40px;
+    }
+
+    .csr-environment-panel {
+        padding: 45px;
+    }
+
+    .csr-program-groups {
+        gap: 42px 35px;
+    }
+
+    .csr-women-layout {
+        gap: 45px;
+    }
+}
+
+
+/* ============================================================
+   12. RESPONSIVE — MOBILE
+   ============================================================ */
+
+@media (max-width: 680px) {
+    .csr-container {
+        width: min(90%, 540px);
+    }
+
+    .csr-section {
+        padding: 62px 0;
+    }
+
+    .csr-eyebrow {
+        margin-bottom: 13px;
+        font-size: 10px;
         letter-spacing: 2px;
     }
 
+    .csr-section-heading {
+        margin-bottom: 38px;
+    }
 
-    .csr-hero-overlay p {
+    .csr-section-heading h2 {
+        font-size: 31px;
+        letter-spacing: -0.5px;
+    }
 
+    .csr-section-heading > p {
         font-size: 14px;
+        line-height: 1.8;
     }
 
-
-    .csr-stat-grid {
-
-        grid-template-columns: 1fr;
+    .csr-hero {
+        min-height: 570px;
+        background-position: 58% center;
     }
 
-
-    .csr-highlight-box {
-
-        padding: 25px;
+    .csr-hero-overlay {
+        background: rgba(20, 35, 46, 0.75);
     }
 
-
-    .csr-program-card {
-
-        grid-template-columns: 55px 1fr;
+    .csr-hero-content {
+        padding-top: 75px;
+        padding-bottom: 95px;
     }
 
-
-    .csr-program-number {
-
-        padding: 25px 5px;
+    .csr-hero h1 {
+        font-size: clamp(38px, 10vw, 53px);
+        letter-spacing: -0.8px;
     }
 
-
-    .csr-program-content {
-
-        padding: 25px 20px;
+    .csr-hero-content > p {
+        font-size: 15px;
+        line-height: 1.8;
     }
 
+    .csr-scroll-link {
+        right: 5%;
+        bottom: 22px;
+        left: 5%;
+        font-size: 9px;
+        letter-spacing: 0.7px;
+    }
 
-    .csr-program-content h3 {
+    .csr-commitment-grid,
+    .csr-community-grid,
+    .csr-women-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 35px;
+    }
 
+    .csr-commitment-copy h2,
+    .csr-community-copy h2,
+    .csr-environment-panel h2,
+    .csr-women-heading h2 {
+        font-size: 32px;
+    }
+
+    .csr-commitment-note {
+        padding: 32px 27px;
+    }
+
+    .csr-commitment-note p {
+        font-size: 21px;
+    }
+
+    .csr-pillar-wheel {
+        width: 100%;
+        max-width: 410px;
+    }
+
+    .csr-pillar-layout {
+        gap: 30px;
+    }
+
+    .csr-pillar-explanations {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .csr-pillar-item,
+    .csr-pillar-item:first-child {
+        padding: 20px 0;
+        border-bottom: 1px solid var(--csr-border);
+    }
+
+    .csr-pillar-item:last-child {
+        border-bottom: 0;
+    }
+
+    .csr-pillar-item h3 {
+        font-size: 19px;
+    }
+
+    .csr-community-image img {
+        aspect-ratio: 4 / 3;
+    }
+
+    .csr-workplace-row {
+        grid-template-columns: 38px minmax(0, 1fr);
+        gap: 13px;
+        padding: 24px 0;
+    }
+
+    .csr-workplace-row h3 {
         font-size: 18px;
     }
 
-
-    .csr-program-content p {
-
-        font-size: 13px;
+    .csr-workplace-row p {
+        font-size: 13.5px;
     }
 
-
-    .csr-women-feature {
-
-        padding: 25px;
+    .csr-row-symbol {
+        display: none;
     }
 
-
-    .csr-future-box {
-
-        padding: 35px 20px;
+    .csr-environment {
+        grid-template-columns: minmax(0, 1fr);
     }
 
-
-    .csr-final-statement {
-
-        font-size: 17px;
+    .csr-environment-image,
+    .csr-environment-image img {
+        min-height: 0;
+        height: auto;
     }
 
+    .csr-environment-image img {
+        aspect-ratio: 16 / 10;
+    }
+
+    .csr-environment-panel {
+        padding: 55px 5%;
+    }
+
+    .csr-program-groups {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 38px;
+    }
+
+    .csr-program-group-heading {
+        gap: 14px;
+    }
+
+    .csr-program-group-heading h3 {
+        font-size: 20px;
+    }
+
+    .csr-program-list article {
+        padding: 16px 0;
+    }
+
+    .csr-closing {
+        padding: 70px 0;
+    }
+
+    .csr-closing h2 {
+        font-size: 36px;
+    }
+
+    .csr-closing-content > p {
+        font-size: 14px;
+    }
+}
+
+
+/* ============================================================
+   13. REDUCED MOTION ACCESSIBILITY
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .csr-page *,
+    .csr-page *::before,
+    .csr-page *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* ============================================================
+   14. COMPLETE CSR POLICY AND HISTORICAL PROGRAMME ARCHIVE
+   ============================================================ */
+.csr-page .csr-policy,
+.csr-page .csr-archive { background: var(--csr-light); }
+.csr-page .csr-policy-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; }
+.csr-page .csr-policy-card { min-width:0; padding:28px; background:#fff; border:1px solid var(--csr-border); border-top:3px solid var(--csr-blue); }
+.csr-page .csr-policy-card h3 { margin:0 0 13px; color:var(--csr-dark); font-size:20px; line-height:1.4; }
+.csr-page .csr-policy-card p,
+.csr-page .csr-policy-card li { color:var(--csr-text); font-size:14px; line-height:1.85; }
+.csr-page .csr-policy-card p:last-child { margin-bottom:0; }
+.csr-page .csr-policy-card ul { margin:0; padding-left:20px; }
+.csr-page .csr-policy-card li { margin-bottom:7px; }
+.csr-page .csr-policy-wide { grid-column:1/-1; }
+.csr-page .csr-history-note { margin:26px 0 0; padding:18px 22px; color:var(--csr-dark); background:#e6eef3; border-left:4px solid var(--csr-blue); font-size:13px; line-height:1.8; }
+.csr-page .csr-archive { background:#fff; }
+.csr-page .csr-archive-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 44px; border-top:1px solid var(--csr-border); }
+.csr-page .csr-archive-item { display:grid; grid-template-columns:42px minmax(0,1fr); gap:16px; padding:25px 0; border-bottom:1px solid var(--csr-border); align-items:start; }
+.csr-page .csr-archive-item > span { display:flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:50%; color:#fff; background:var(--csr-blue); font-size:12px; font-weight:800; }
+.csr-page .csr-archive-item h3 { margin:0 0 9px; font-size:18px; line-height:1.4; color:var(--csr-dark); }
+.csr-page .csr-archive-item p { margin:0; color:var(--csr-text); font-size:13.5px; line-height:1.85; }
+.csr-page .csr-archive-conclusion { margin-top:32px; }
+@media(max-width:760px) {
+ .csr-page .csr-policy-grid,.csr-page .csr-archive-grid { grid-template-columns:minmax(0,1fr); }
+ .csr-page .csr-policy-wide { grid-column:auto; }
+ .csr-page .csr-policy-card { padding:23px; }
+ .csr-page .csr-archive-item { gap:12px; padding:22px 0; }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ==========================================
+   CSR SCROLL ANIMATIONS
+   ========================================== */
+
+/* Initial hidden state */
+.csr-page .csr-reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* Reveal when visible */
+.csr-page .csr-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Optional left and right entrance */
+.csr-page .csr-reveal-left {
+    transform: translateX(-35px);
+}
+
+.csr-page .csr-reveal-right {
+    transform: translateX(35px);
+}
+
+.csr-page .csr-reveal-left.is-visible,
+.csr-page .csr-reveal-right.is-visible {
+    transform: translateX(0);
+}
+
+/* Respect accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+    .csr-page .csr-reveal,
+    .csr-page .csr-reveal-left,
+    .csr-page .csr-reveal-right {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+
+
+
+
+
+/* ==========================================
+   CSR STEP-BY-STEP SCROLL REVEAL
+   Works when scrolling DOWN and UP
+   ========================================== */
+
+.csr-page.csr-animated .csr-step {
+    opacity: 0;
+    transform: translateY(28px);
+
+    transition:
+        opacity 0.65s ease,
+        transform 0.65s ease;
+
+    transition-delay: var(--step-delay, 0ms);
+
+    will-change: opacity, transform;
+}
+
+/* Content appears when it enters the viewport */
+.csr-page.csr-animated .csr-step.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Optional directional animation */
+.csr-page.csr-animated .csr-step.from-left {
+    transform: translateX(-28px);
+}
+
+.csr-page.csr-animated .csr-step.from-right {
+    transform: translateX(28px);
+}
+
+.csr-page.csr-animated .csr-step.from-left.is-visible,
+.csr-page.csr-animated .csr-step.from-right.is-visible {
+    transform: translateX(0);
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .csr-page.csr-animated .csr-step,
+    .csr-page.csr-animated .csr-step.from-left,
+    .csr-page.csr-animated .csr-step.from-right {
+        opacity: 1;
+        transform: none;
+        transition: none;
+        will-change: auto;
+    }
 }
