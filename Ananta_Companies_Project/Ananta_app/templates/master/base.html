@@ -278,6 +278,7 @@
     const CONTENT_ID = "page-content";
     const HOME_URL = "/";                 // address bar always shows this
     const STORE_KEY = "anantaCurrentPage";
+    const UNIT_KEY = "anantaBusinessUnit";   // which business card is open
     const CSS_TIMEOUT = 4000;
 
     let navigationNumber = 0;
@@ -294,6 +295,41 @@
 
     function recalled() {
         try { return sessionStorage.getItem(STORE_KEY); } catch (e) { return null; }
+    }
+
+    /* ---------- which business card is open ----------
+       Several cards can point to the same page (e.g. Garments and
+       Sportswear), so the server cannot tell them apart. The browser
+       remembers the card that was actually clicked. */
+
+    function saveUnit(path, unit) {
+        try {
+            sessionStorage.setItem(UNIT_KEY, JSON.stringify({ path: path, unit: unit }));
+        } catch (e) {}
+    }
+
+    function loadUnit() {
+        try { return JSON.parse(sessionStorage.getItem(UNIT_KEY)); }
+        catch (e) { return null; }
+    }
+
+    function cardIndex(link) {
+        const card = link.closest(".business-unit-card");
+        if (!card) return undefined;
+        return Array.from(
+            document.querySelectorAll(".business-unit-card")
+        ).indexOf(card);
+    }
+
+    // index -1 = no card open
+    function setSelectedCard(index) {
+        document.querySelectorAll(".business-unit-card").forEach(function (card, i) {
+            const on = i === index;
+            card.classList.toggle("is-selected", on);
+
+            const btn = card.querySelector(".business-show-more");
+            if (btn) btn.setAttribute("aria-expanded", on ? "true" : "false");
+        });
     }
 
     /* ---------- initial page load ---------- */
@@ -315,7 +351,17 @@
         }
 
         remember(window.location.pathname + window.location.search);
-        window.history.replaceState({ url: currentPath }, "", HOME_URL);
+        const savedUnit = loadUnit();
+        if (savedUnit && savedUnit.path === currentPath &&
+            typeof savedUnit.unit === "number") {
+            setSelectedCard(savedUnit.unit);
+        }
+
+        window.history.replaceState(
+            { url: currentPath, unit: savedUnit && savedUnit.path === currentPath
+                ? savedUnit.unit : undefined },
+            "", HOME_URL
+        );
     })();
 
     /* ---------- helpers ---------- */
@@ -425,14 +471,91 @@
 
     /* ---------- navigation ---------- */
 
+    /* ---------- Sub Business: in-page expand (no full swap) ---------- */
+
+    const SCROLL_OFFSET = 90; // space left for the fixed navbar
+
+    // Replace only the #business-details section; hero, intro, cards
+    // and footer stay exactly as they are.
+    function updateBusinessDetails(currentRoot, nextRoot) {
+        const oldDetails = currentRoot.querySelector("#business-details");
+        const newDetails = nextRoot.querySelector("#business-details");
+
+        // Keep the cards' "selected" state and button state in sync.
+        const curCards = currentRoot.querySelectorAll(".business-unit-card");
+        const nextCards = nextRoot.querySelectorAll(".business-unit-card");
+
+        curCards.forEach(function (card, i) {
+            const other = nextCards[i];
+            if (!other) return;
+
+            card.classList.toggle(
+                "is-selected",
+                other.classList.contains("is-selected")
+            );
+
+            const btn = card.querySelector(".business-show-more");
+            const otherBtn = other.querySelector(".business-show-more");
+            if (btn && otherBtn) {
+                btn.setAttribute(
+                    "aria-expanded",
+                    otherBtn.getAttribute("aria-expanded") || "false"
+                );
+            }
+        });
+
+        if (newDetails) {
+            const imported = document.importNode(newDetails, true);
+
+            if (oldDetails) {
+                oldDetails.replaceWith(imported);
+            } else {
+                const anchor =
+                    currentRoot.querySelector(".business-units") ||
+                    currentRoot.querySelector(".sub-business-page");
+                anchor.insertAdjacentElement("afterend", imported);
+            }
+        } else if (oldDetails) {
+            oldDetails.remove();   // "Back to All Business Units"
+        }
+    }
+
+    function smoothScrollTo(element) {
+        if (!element) return;
+        const top =
+            element.getBoundingClientRect().top +
+            window.pageYOffset - SCROLL_OFFSET;
+        window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    }
+
     // push = true  : link click  -> new history entry (URL text stays "/")
     // push = false : Back/Forward -> just show the page
-    async function navigate(url, push) {
+    // sourceLink   : the clicked <a> (undefined for Back/Forward)
+    async function navigate(url, push, sourceLink, unitOverride) {
         const target = new URL(url, window.location.origin);
         const path = target.pathname + target.search;
 
         const requestNumber = ++navigationNumber;
         const currentContent = document.getElementById(CONTENT_ID);
+
+        // Spinner on the clicked button while the details load.
+        const loadingButton =
+            sourceLink && (
+                sourceLink.classList.contains("business-show-more") ||
+                sourceLink.classList.contains("business-back-button")
+            ) ? sourceLink : null;
+        if (loadingButton) loadingButton.classList.add("is-loading");
+
+        // Which card should be marked open after this navigation?
+        //   number >= 0 : that card      -1 : none      undefined : server decides
+        let unit = unitOverride;
+        if (sourceLink) {
+            if (sourceLink.classList.contains("business-show-more")) {
+                unit = cardIndex(sourceLink);
+            } else if (sourceLink.classList.contains("business-back-button")) {
+                unit = -1;
+            }
+        }
 
         if (!currentContent) {
             hardLoad(path, !push);
@@ -473,23 +596,55 @@
 
             if (requestNumber !== navigationNumber) return;
 
-            currentContent.innerHTML = nextContent.innerHTML;
+            // Sub Business page -> Sub Business page, triggered from inside
+            // that page (Show More / Back): update only the details area.
+            const partial = !!(
+                currentContent.querySelector(".sub-business-page") &&
+                nextContent.querySelector(".sub-business-page") &&
+                (!sourceLink || sourceLink.closest(".sub-business-page"))
+            );
+
+            if (partial) {
+                updateBusinessDetails(currentContent, nextContent);
+            } else {
+                currentContent.innerHTML = nextContent.innerHTML;
+            }
+
             document.title = nextDocument.title || document.title;
 
             remember(path);
 
-            if (push) {
-                // The visible address stays "/", but Back still works.
-                window.history.pushState({ url: path }, "", HOME_URL);
-            } else {
-                window.history.replaceState({ url: path }, "", HOME_URL);
+            if (typeof unit === "number") {
+                setSelectedCard(unit);
+                saveUnit(path, unit);
             }
 
-            window.scrollTo(0, 0);
+            if (push) {
+                // The visible address stays "/", but Back still works.
+                window.history.pushState({ url: path, unit: unit }, "", HOME_URL);
+            } else {
+                window.history.replaceState({ url: path, unit: unit }, "", HOME_URL);
+            }
+
+            if (partial) {
+                // Browser Back/Forward keeps the current scroll position.
+                if (push) {
+                    requestAnimationFrame(function () {
+                        smoothScrollTo(
+                            document.getElementById("business-details") ||
+                            document.querySelector(".business-units")
+                        );
+                    });
+                }
+            } else {
+                window.scrollTo(0, 0);
+            }
 
         } catch (error) {
             console.error("Ananta page navigation failed:", error);
             hardLoad(path, !push);
+        } finally {
+            if (loadingButton) loadingButton.classList.remove("is-loading");
         }
     }
 
@@ -506,13 +661,13 @@
         if (!isPublicInternalLink(link)) return;
 
         event.preventDefault();
-        navigate(link.href, true);
+        navigate(link.href, true, link);
     });
 
     // Back / Forward buttons
     window.addEventListener("popstate", function (event) {
         const url = event.state && event.state.url;
-        if (url) navigate(url, false);
+        if (url) navigate(url, false, undefined, event.state.unit);
     });
 
     // Forms without an action would POST to "/" (the home page).

@@ -8,7 +8,7 @@
 
 {% block css %}
 
-<link rel="stylesheet" href="{% static 'css/sub_bus.css' %}">
+<link rel="stylesheet" href="{% static 'css/sub_bus.css' %}?v=2">
 <link rel="stylesheet" href="{% static 'css/about.css' %}">
 
 {% endblock css %}
@@ -265,7 +265,7 @@
                 <!-- ANANTA GARMENTS -->
                 <!-- ================================================= -->
 
-                <article class="business-unit-card">
+                <article class="business-unit-card{% if show_business == "garments" %} is-selected{% endif %}">
 
                     <div class="business-unit-number">
                         01
@@ -292,8 +292,12 @@
                         <a
                             href="{% url 'ananta_garments' %}#business-details"
                             class="business-show-more"
+                            aria-controls="business-details"
+                            aria-expanded="{% if show_business == 'garments' %}true{% else %}false{% endif %}"
                         >
-                            Show More
+                            <span class="business-show-more-label">Show More</span>
+                            <span class="business-show-more-label business-show-more-label--open">Viewing Details</span>
+                            <span class="business-show-more-arrow" aria-hidden="true">&rarr;</span>
                         </a>
 
                     </div>
@@ -306,7 +310,7 @@
                 <!-- ANANTA SPORTSWEAR -->
                 <!-- ================================================= -->
 
-                <article class="business-unit-card">
+                <article class="business-unit-card{% if show_business == "sportswear" %} is-selected{% endif %}">
 
                     <div class="business-unit-number">
                         02
@@ -333,8 +337,12 @@
                         <a
                             href="{% url 'ananta_garments' %}#business-details"
                             class="business-show-more"
+                            aria-controls="business-details"
+                            aria-expanded="{% if show_business == 'sportswear' %}true{% else %}false{% endif %}"
                         >
-                            Show More
+                            <span class="business-show-more-label">Show More</span>
+                            <span class="business-show-more-label business-show-more-label--open">Viewing Details</span>
+                            <span class="business-show-more-arrow" aria-hidden="true">&rarr;</span>
                         </a>
 
                     </div>
@@ -347,7 +355,7 @@
                 <!-- ANANTA JEANSWEAR -->
                 <!-- ================================================= -->
 
-                <article class="business-unit-card">
+                <article class="business-unit-card{% if show_business == "jeanswear" %} is-selected{% endif %}">
 
                     <div class="business-unit-number">
                         03
@@ -374,8 +382,12 @@
                         <a
                             href="{% url 'ananta_jeanswear' %}#business-details"
                             class="business-show-more"
+                            aria-controls="business-details"
+                            aria-expanded="{% if show_business == 'jeanswear' %}true{% else %}false{% endif %}"
                         >
-                            Show More
+                            <span class="business-show-more-label">Show More</span>
+                            <span class="business-show-more-label business-show-more-label--open">Viewing Details</span>
+                            <span class="business-show-more-arrow" aria-hidden="true">&rarr;</span>
                         </a>
 
                     </div>
@@ -388,7 +400,7 @@
                 <!-- ABM FASHIONS -->
                 <!-- ================================================= -->
 
-                <article class="business-unit-card">
+                <article class="business-unit-card{% if show_business == "abm" %} is-selected{% endif %}">
 
                     <div class="business-unit-number">
                         04
@@ -415,8 +427,12 @@
                         <a
                             href="{% url 'abm_fashions' %}#business-details"
                             class="business-show-more"
+                            aria-controls="business-details"
+                            aria-expanded="{% if show_business == 'abm' %}true{% else %}false{% endif %}"
                         >
-                            Show More
+                            <span class="business-show-more-label">Show More</span>
+                            <span class="business-show-more-label business-show-more-label--open">Viewing Details</span>
+                            <span class="business-show-more-arrow" aria-hidden="true">&rarr;</span>
                         </a>
 
                     </div>
@@ -429,7 +445,7 @@
                 <!-- PARADISE WASHING -->
                 <!-- ================================================= -->
 
-                <article class="business-unit-card">
+                <article class="business-unit-card{% if show_business == "pwpl" %} is-selected{% endif %}">
 
                     <div class="business-unit-number">
                         05
@@ -456,8 +472,12 @@
                         <a
                             href="{% url 'paradise_washing' %}#business-details"
                             class="business-show-more"
+                            aria-controls="business-details"
+                            aria-expanded="{% if show_business == 'pwpl' %}true{% else %}false{% endif %}"
                         >
-                            Show More
+                            <span class="business-show-more-label">Show More</span>
+                            <span class="business-show-more-label business-show-more-label--open">Viewing Details</span>
+                            <span class="business-show-more-arrow" aria-hidden="true">&rarr;</span>
                         </a>
 
                     </div>
@@ -470,7 +490,7 @@
                 <!-- ANANTA OVERSEAS -->
                 <!-- ================================================= -->
 
-                <article class="business-unit-card">
+                <article class="business-unit-card{% if show_business == "overseas" %} is-selected{% endif %}">
 
                     <div class="business-unit-number">
                         06
@@ -499,8 +519,12 @@
                         <a
                             href="{% url 'ananta_overseas' %}#business-details"
                             class="business-show-more"
+                            aria-controls="business-details"
+                            aria-expanded="{% if show_business == 'overseas' %}true{% else %}false{% endif %}"
                         >
-                            Show More
+                            <span class="business-show-more-label">Show More</span>
+                            <span class="business-show-more-label business-show-more-label--open">Viewing Details</span>
+                            <span class="business-show-more-arrow" aria-hidden="true">&rarr;</span>
                         </a>
 
                     </div>
@@ -2535,9 +2559,10 @@
 
     {% endif %}
 
+</div>
+{# /.sub-business-page #}
 
 
-    
 {% include "master/footer.html" %}
 
 
