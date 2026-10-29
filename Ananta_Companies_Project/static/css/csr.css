@@ -1,4 +1,3 @@
-
 /* ============================================================
    ANANTA COMPANIES — CSR PAGE
    File: static/css/csr.css
@@ -943,6 +942,17 @@
 }
 
 
+
+
+
+
+
+
+
+
+
+
+
 /* ============================================================
    09. WOMEN'S EMPOWERMENT
    ============================================================ */
@@ -1407,4 +1417,196 @@
         transition: none;
         will-change: auto;
     }
+}
+
+/* =========================================================
+   ANANTA CSR — ARCHIVE PAGINATION + SLIDE ANIMATION
+   (same style & effect as the Recognition page, 12 per page)
+   ========================================================= */
+
+/* Sideways slide must never create a horizontal scrollbar */
+.csr-page .csr-archive { overflow-x: clip; }
+
+.csr-page .csr-archive-item[hidden] { display: none !important; }
+
+/* Slide direction is set by JS: Next -> leave left / arrive from right */
+.csr-page .csr-archive-grid {
+    --slide-in: 90px;
+    --slide-out: -90px;
+}
+
+.csr-page .csr-archive-item { will-change: transform, opacity; }
+
+.csr-page .csr-archive-item.is-entering {
+    animation: csrSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--card-delay, 0ms);
+}
+
+.csr-page .csr-archive-item.is-leaving {
+    animation: csrSlideOut 0.22s cubic-bezier(0.4, 0, 0.9, 0.5) both;
+    animation-delay: var(--card-delay, 0ms);
+}
+
+@keyframes csrSlideIn {
+    0%   { opacity: 0; transform: translate3d(var(--slide-in), 0, 0) scale(0.94); }
+    60%  { opacity: 1; }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes csrSlideOut {
+    0%   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    100% { opacity: 0; transform: translate3d(var(--slide-out), 0, 0) scale(0.94); }
+}
+
+/* ---------- Pagination bar ---------- */
+
+.csr-page .csr-archive-pagination {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin: 60px auto 0;
+    text-align: center;
+}
+
+.csr-page .csr-archive-pagination[hidden] { display: none; }
+
+.csr-page .csr-page-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 0 auto;
+    padding: 12px 18px;
+    background: var(--csr-light);
+    border: 1px solid var(--csr-border);
+    border-radius: 60px;
+}
+
+.csr-page .csr-page-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 46px;
+    height: 46px;
+    padding: 0 16px;
+    background: var(--csr-white);
+    color: var(--csr-dark);
+    border: 1px solid var(--csr-border);
+    border-radius: 50px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.25s ease;
+}
+
+.csr-page .csr-page-btn:hover:not(:disabled):not([aria-current="page"]) {
+    background: var(--csr-light);
+    color: var(--csr-blue);
+    border-color: var(--csr-blue);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(59, 112, 146, 0.22);
+}
+
+.csr-page .csr-page-btn:active:not(:disabled) {
+    transform: translateY(0) scale(0.92);
+    box-shadow: 0 2px 6px rgba(59, 112, 146, 0.20);
+    transition-duration: 0.1s;
+}
+
+.csr-page .csr-page-btn[aria-current="page"] {
+    background: var(--csr-blue);
+    border-color: var(--csr-blue);
+    color: var(--csr-white);
+    cursor: default;
+    box-shadow: 0 8px 20px rgba(59, 112, 146, 0.35);
+    transform: scale(1.08);
+    animation: csrPagePop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes csrPagePop {
+    0%   { transform: scale(0.7); }
+    100% { transform: scale(1.08); }
+}
+
+.csr-page .csr-page-btn.is-arrow {
+    width: 46px;
+    padding: 0 0 3px;
+    font-size: 24px;
+}
+
+.csr-page .csr-page-btn.is-arrow.is-prev:hover:not(:disabled) { transform: translate(-4px, -4px); }
+.csr-page .csr-page-btn.is-arrow.is-next:hover:not(:disabled) { transform: translate(4px, -4px); }
+
+.csr-page .csr-page-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.csr-page .csr-page-btn:focus-visible {
+    outline: 3px solid rgba(59, 112, 146, 0.45);
+    outline-offset: 3px;
+}
+
+.csr-page .csr-page-gap {
+    min-width: 22px;
+    color: var(--csr-text);
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+/* ---------- Info + progress ---------- */
+
+.csr-page .csr-page-info {
+    margin: 22px 0 0;
+    color: var(--csr-text);
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+.csr-page .csr-page-progress {
+    width: 180px;
+    height: 4px;
+    margin: 14px auto 0;
+    background: var(--csr-border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.csr-page .csr-page-progress span {
+    display: block;
+    height: 100%;
+    background: var(--csr-blue);
+    border-radius: 4px;
+    transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 650px) {
+    .csr-page .csr-archive-pagination { margin-top: 44px; }
+    .csr-page .csr-page-controls { gap: 9px; padding: 10px 12px; }
+    .csr-page .csr-page-btn { min-width: 40px; height: 40px; padding: 0 12px; font-size: 14px; }
+    .csr-page .csr-page-btn.is-arrow { width: 40px; }
+    .csr-page .csr-archive-grid { --slide-in: 50px; --slide-out: -50px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .csr-page .csr-archive-item.is-entering,
+    .csr-page .csr-archive-item.is-leaving,
+    .csr-page .csr-page-btn[aria-current="page"] { animation: none; }
+    .csr-page .csr-page-btn,
+    .csr-page .csr-page-progress span { transition: none; }
 }
