@@ -49,46 +49,543 @@
     </section>
 
 
-    <!-- ===================== COMPANY STATISTICS ===================== -->
 
-    <section class="ah-facts" id="facts" aria-label="Ananta company statistics">
 
-        
 
-        <div class="ah-container">
+    
+<!-- =========================================================
+     ANANTA COMPANIES — GROWTH TIMELINE
+     Milestone figures synchronize with the animated line
+     ========================================================= -->
 
-            <div class="ah-facts__heading">
-                <span class="ah-facts__eyebrow">ANANTA COMPANIES</span>
-                <h2>Our Scale at a Glance</h2>
+<section class="ah-facts ah-growth" id="facts"
+         aria-label="Ananta Companies growth timeline">
+
+    <div class="ah-container">
+
+        <!-- SECTION INTRODUCTION -->
+        <header class="ah-growth__heading">
+            <span class="ah-growth__eyebrow">
+                ANANTA COMPANIES · EST. 1992
+            </span>
+
+            <h2>
+                Three Decades of Progress.
+                <br>
+                A Future of Possibilities.
+            </h2>
+
+            <p>
+                From our beginnings in 1992 to our manufacturing
+                capabilities today, our journey reflects a commitment
+                to scale, quality, and dependable delivery.
+            </p>
+        </header>
+
+        <!-- GROWTH TIMELINE -->
+        <div class="ah-growth__timeline" data-growth-timeline>
+
+            <div class="ah-growth__chart">
+
+                <!-- SVG GROWTH GRAPH -->
+                <svg class="ah-growth__svg"
+                     viewBox="0 0 1000 440"
+                     preserveAspectRatio="xMidYMid meet"
+                     aria-hidden="true"
+                     focusable="false">
+
+                    <defs>
+                        <linearGradient id="ahGrowthStroke"
+                                        x1="0" y1="0"
+                                        x2="1" y2="0">
+                            <stop offset="0%"
+                                  stop-color="#7FA9C6"/>
+                            <stop offset="100%"
+                                  stop-color="#2F5C78"/>
+                        </linearGradient>
+
+                        <linearGradient id="ahGrowthFill"
+                                        x1="0" y1="0"
+                                        x2="0" y2="1">
+                            <stop offset="0%"
+                                  stop-color="#3B7092"
+                                  stop-opacity=".22"/>
+                            <stop offset="100%"
+                                  stop-color="#3B7092"
+                                  stop-opacity="0"/>
+                        </linearGradient>
+
+                        <clipPath id="ahGrowthClip">
+                            <rect class="ah-growth__clip-rect"
+                                  x="0" y="0"
+                                  width="0" height="440"/>
+                        </clipPath>
+                    </defs>
+
+                    <!-- GRAPH GRID -->
+                    <line class="ah-growth__grid-line"
+                          x1="40" y1="100"
+                          x2="960" y2="100"/>
+
+                    <line class="ah-growth__grid-line"
+                          x1="40" y1="200"
+                          x2="960" y2="200"/>
+
+                    <line class="ah-growth__grid-line"
+                          x1="40" y1="300"
+                          x2="960" y2="300"/>
+
+                    <line class="ah-growth__baseline"
+                          x1="40" y1="400"
+                          x2="960" y2="400"/>
+
+                    <!-- AREA UNDER THE GROWTH LINE -->
+                    <path class="ah-growth__area"
+                          clip-path="url(#ahGrowthClip)"
+                          fill="url(#ahGrowthFill)"
+                          d="
+                            M80 330
+                            C165 326 245 313 330 300
+                            S420 275 480 262
+                            S625 220 700 185
+                            S845 105 920 60
+                            L920 400
+                            L80 400
+                            Z"/>
+
+                    <!-- MILESTONE CONNECTORS -->
+                    <line class="ah-growth__drop"
+                          x1="80" y1="330" x2="80" y2="400"/>
+
+                    <line class="ah-growth__drop"
+                          x1="330" y1="300" x2="330" y2="400"/>
+
+                    <line class="ah-growth__drop"
+                          x1="480" y1="262" x2="480" y2="400"/>
+
+                    <line class="ah-growth__drop"
+                          x1="700" y1="185" x2="700" y2="400"/>
+
+                    <line class="ah-growth__drop"
+                          x1="920" y1="60" x2="920" y2="400"/>
+
+                    <!-- ANIMATED GROWTH LINE -->
+                    <path class="ah-growth__line"
+                          fill="none"
+                          stroke="url(#ahGrowthStroke)"
+                          stroke-width="5"
+                          stroke-linecap="round"
+                          d="
+                            M80 330
+                            C165 326 245 313 330 300
+                            S420 275 480 262
+                            S625 220 700 185
+                            S845 105 920 60"/>
+
+                    <!-- MILESTONE 1: 1992 -->
+                    <g class="ah-growth__dot">
+                        <circle class="ah-growth__dot-ring"
+                                cx="80" cy="330" r="17"/>
+                        <circle class="ah-growth__dot-core"
+                                cx="80" cy="330" r="9"/>
+                    </g>
+
+                    <!-- MILESTONE 2: 2005 -->
+                    <g class="ah-growth__dot">
+                        <circle class="ah-growth__dot-ring"
+                                cx="330" cy="300" r="17"/>
+                        <circle class="ah-growth__dot-core"
+                                cx="330" cy="300" r="9"/>
+                    </g>
+
+                    <!-- MILESTONE 3: 2012 -->
+                    <g class="ah-growth__dot">
+                        <circle class="ah-growth__dot-ring"
+                                cx="480" cy="262" r="17"/>
+                        <circle class="ah-growth__dot-core"
+                                cx="480" cy="262" r="9"/>
+                    </g>
+
+                    <!-- MILESTONE 4: 2020 -->
+                    <g class="ah-growth__dot">
+                        <circle class="ah-growth__dot-ring"
+                                cx="700" cy="185" r="17"/>
+                        <circle class="ah-growth__dot-core"
+                                cx="700" cy="185" r="9"/>
+                    </g>
+
+                    <!-- MILESTONE 5: TODAY -->
+                    <g class="ah-growth__dot ah-growth__dot--end">
+                        <circle class="ah-growth__dot-ring"
+                                cx="920" cy="60" r="20"/>
+                        <circle class="ah-growth__dot-core"
+                                cx="920" cy="60" r="10"/>
+                    </g>
+
+                    <!-- MOVING LINE INDICATOR -->
+                    <g class="ah-growth__tip">
+                        <circle class="ah-growth__tip-glow"
+                                cx="80" cy="330" r="16"/>
+                        <circle class="ah-growth__tip-core"
+                                cx="80" cy="330" r="6.5"/>
+                    </g>
+
+                </svg>
+
+                <!-- =================================================
+                     MILESTONE CARDS
+                     Figures reveal when the line reaches each point
+                     ================================================= -->
+
+                <div class="ah-growth__milestones">
+
+                    <!-- 1992 -->
+                    <article class="ah-growth__milestone ah-growth__milestone--start"
+                            data-growth-x="80"
+                            style="--x:8%;--y:75%;">
+
+                        <div class="ah-growth__milestone-content">
+
+                            <span class="ah-growth__year">1992</span>
+
+                            <h3>Where Our Journey Began</h3>
+
+                            <p class="ah-growth__milestone-detail">
+                                Founded in Dhaka, Bangladesh.
+                            </p>
+
+                            <div class="ah-growth__stats">
+
+                                <!-- PRODUCTION MACHINES -->
+                                <div class="ah-growth__stat">
+                                    <span class="ah-growth__stat-label">
+                                        Production machines
+                                    </span>
+
+                                    <strong>
+                                        <span data-growth-count="300"
+                                            data-growth-from="0"
+                                            data-growth-suffix="+"
+                                            data-growth-duration="800">300+</span>
+                                    </strong>
+                                </div>
+
+                                <!-- MONTHLY PRODUCTION -->
+                                <div class="ah-growth__stat">
+                                    <span class="ah-growth__stat-label">
+                                        Garments / month
+                                    </span>
+
+                                    <strong>
+                                        <span data-growth-count="90"
+                                            data-growth-from="0"
+                                            data-growth-decimals="1"
+                                            data-growth-suffix="K"
+                                            data-growth-duration="800">90K</span>
+                                    </strong>
+                                </div>
+
+                                <!-- WORKFORCE -->
+                                <div class="ah-growth__stat">
+                                    <span class="ah-growth__stat-label">
+                                        Workforce
+                                    </span>
+
+                                    <strong>
+                                        <span data-growth-count="700"
+                                            data-growth-from="0"
+                                            data-growth-suffix="+"
+                                            data-growth-duration="800">700+</span>
+                                    </strong>
+                                </div>
+
+                            </div>
+
+                            <span class="ah-growth__source-note">
+                                Illustrative starting estimates
+                            </span>
+
+                        </div>
+                    </article>
+
+                    <!-- 2005 -->
+                    <article class="ah-growth__milestone
+                                    ah-growth__milestone--second"
+                             data-growth-x="330"
+                             style="--x:33%;--y:68.2%;">
+
+                        <div class="ah-growth__milestone-content">
+
+                            <span class="ah-growth__year">2005</span>
+
+                            <h3>A New Chapter</h3>
+
+                            <p class="ah-growth__milestone-detail">
+                                Operations moved to Ashulia.
+                            </p>
+
+                            <div class="ah-growth__stats">
+
+                                <div class="ah-growth__stat">
+                                    <span class="ah-growth__stat-label">
+                                        Production machines
+                                    </span>
+                                    <strong>
+                                        <span data-growth-count="2000"
+                                              data-growth-from="0"
+                                              data-growth-suffix="+"
+                                              data-growth-duration="800">2,000+</span>
+                                    </strong>
+                                </div>
+
+                                <div class="ah-growth__stat">
+                                    <span class="ah-growth__stat-label">
+                                        Garments / month
+                                    </span>
+                                    <strong>
+                                        <span data-growth-count="0.6"
+                                              data-growth-from="0"
+                                              data-growth-decimals="1"
+                                              data-growth-suffix="M"
+                                              data-growth-duration="800">0.6M</span>
+                                    </strong>
+                                </div>
+
+                                <div class="ah-growth__stat">
+                                    <span class="ah-growth__stat-label">
+                                        Workforce
+                                    </span>
+                                    <strong>
+                                        <span data-growth-count="4000"
+                                              data-growth-from="0"
+                                              data-growth-suffix="+"
+                                              data-growth-duration="800">4,000+</span>
+                                    </strong>
+                                </div>
+
+                            </div>
+
+                            <span class="ah-growth__estimate">
+                                Illustrative estimates
+                            </span>
+
+                        </div>
+                    </article>
+
+                    <!-- 2012 -->
+                    <article class="ah-growth__milestone
+                                    ah-growth__milestone--middle"
+                             data-growth-x="480"
+                             style="--x:48%;--y:59.5%;">
+
+                        <div class="ah-growth__milestone-content">
+
+                            <span class="ah-growth__year">2012</span>
+
+                            <h3>Continued Expansion</h3>
+
+                            <p class="ah-growth__milestone-detail">
+                                Building manufacturing capacity.
+                            </p>
+
+                            <div class="ah-growth__stats">
+
+                                <div class="ah-growth__stat">
+                                    <span class="ah-growth__stat-label">
+                                        Production machines
+                                    </span>
+                                    <strong>
+                                        <span data-growth-count="3600"
+                                              data-growth-from="2000"
+                                              data-growth-suffix="+"
+                                              data-growth-duration="800">3,600+</span>
+                                    </strong>
+                                </div>
+
+                                <div class="ah-growth__stat">
+                                    <span class="ah-growth__stat-label">
+                                        Garments / month
+                                    </span>
+                                    <strong>
+                                        <span data-growth-count="1.1"
+                                              data-growth-from="0.6"
+                                              data-growth-decimals="1"
+                                              data-growth-suffix="M"
+                                              data-growth-duration="800">1.1M</span>
+                                    </strong>
+                                </div>
+
+                                <div class="ah-growth__stat">
+                                    <span class="ah-growth__stat-label">
+                                        Workforce
+                                    </span>
+                                    <strong>
+                                        <span data-growth-count="7200"
+                                              data-growth-from="4000"
+                                              data-growth-suffix="+"
+                                              data-growth-duration="800">7,200+</span>
+                                    </strong>
+                                </div>
+
+                            </div>
+
+                            <span class="ah-growth__estimate">
+                                Illustrative estimates
+                            </span>
+
+                        </div>
+                    </article>
+
+                    <!-- 2020 -->
+                    <article class="ah-growth__milestone
+                                    ah-growth__milestone--fourth"
+                             data-growth-x="700"
+                             style="--x:70%;--y:42%;">
+
+                        <div class="ah-growth__milestone-content">
+
+                            <span class="ah-growth__year">2020</span>
+
+                            <h3>Growing Our Capabilities</h3>
+
+                            <p class="ah-growth__milestone-detail">
+                                A broader manufacturing operation.
+                            </p>
+
+                            <div class="ah-growth__stats">
+
+                                <div class="ah-growth__stat">
+                                    <span class="ah-growth__stat-label">
+                                        Production machines
+                                    </span>
+                                    <strong>
+                                        <span data-growth-count="5600"
+                                              data-growth-from="3600"
+                                              data-growth-suffix="+"
+                                              data-growth-duration="800">5,600+</span>
+                                    </strong>
+                                </div>
+
+                                <div class="ah-growth__stat">
+                                    <span class="ah-growth__stat-label">
+                                        Garments / month
+                                    </span>
+                                    <strong>
+                                        <span data-growth-count="1.8"
+                                              data-growth-from="1.1"
+                                              data-growth-decimals="1"
+                                              data-growth-suffix="M"
+                                              data-growth-duration="800">1.8M</span>
+                                    </strong>
+                                </div>
+
+                                <div class="ah-growth__stat">
+                                    <span class="ah-growth__stat-label">
+                                        Workforce
+                                    </span>
+                                    <strong>
+                                        <span data-growth-count="11200"
+                                              data-growth-from="7200"
+                                              data-growth-suffix="+"
+                                              data-growth-duration="800">11,200+</span>
+                                    </strong>
+                                </div>
+
+                            </div>
+
+                            <span class="ah-growth__estimate">
+                                Illustrative estimates
+                            </span>
+
+                        </div>
+                    </article>
+
+                    <!-- TODAY -->
+                    <article class="ah-growth__milestone
+                                    ah-growth__milestone--end"
+                             data-growth-x="920"
+                             style="--x:92%;--y:13.6%;">
+
+                        <div class="ah-growth__milestone-content">
+
+                            <span class="ah-growth__year">TODAY</span>
+
+                            <h3>Our Scale at a Glance</h3>
+
+                            <p class="ah-growth__milestone-detail">
+                                Experience, people, and production.
+                            </p>
+
+                            <div class="ah-growth__stats">
+
+                                <div class="ah-growth__stat">
+                                    <span class="ah-growth__stat-label">
+                                        Production machines
+                                    </span>
+                                    <strong>
+                                        <span data-growth-count="8000"
+                                              data-growth-from="5600"
+                                              data-growth-suffix="+"
+                                              data-growth-duration="900">8,000+</span>
+                                    </strong>
+                                </div>
+
+                                <div class="ah-growth__stat">
+                                    <span class="ah-growth__stat-label">
+                                        Garments / month
+                                    </span>
+                                    <strong>
+                                        <span data-growth-count="2.5"
+                                              data-growth-from="1.8"
+                                              data-growth-decimals="1"
+                                              data-growth-suffix="M"
+                                              data-growth-duration="900">2.5M</span>
+                                    </strong>
+                                </div>
+
+                                <div class="ah-growth__stat">
+                                    <span class="ah-growth__stat-label">
+                                        Workforce
+                                    </span>
+                                    <strong>
+                                        <span data-growth-count="16000"
+                                              data-growth-from="11200"
+                                              data-growth-suffix="+"
+                                              data-growth-duration="900">16,000+</span>
+                                    </strong>
+                                </div>
+
+                            </div>
+
+                            <span class="ah-growth__current">
+                                Current company figures
+                            </span>
+
+                        </div>
+                    </article>
+
+                </div>
             </div>
-
-            <div class="ah-facts__grid">
-
-                <div class="ah-stat">
-                    <span class="ah-stat__number" data-count="1992" data-duration="1800">1992</span>
-                    <span class="ah-stat__label">Year Established</span>
-                </div>
-
-                <div class="ah-stat">
-                    <span class="ah-stat__number" data-count="8000" data-suffix="+" data-duration="2200">8,000+</span>
-                    <span class="ah-stat__label">Production Machines</span>
-                </div>
-
-                <div class="ah-stat">
-                    <span class="ah-stat__number" data-count="2.5" data-suffix="M" data-decimals="1" data-duration="2200">2.5M</span>
-                    <span class="ah-stat__label">Pcs of RMG per Month</span>
-                </div>
-
-                <div class="ah-stat">
-                    <span class="ah-stat__number" data-count="16000" data-suffix="+" data-duration="2000">16,000+</span>
-                    <span class="ah-stat__label">People</span>
-                </div>
-
-            </div>
-
         </div>
 
-    </section>
+        <!-- FIGURE DISCLAIMER -->
+        <p class="ah-growth__disclaimer">
+            Intermediate figures for 2005, 2012, and 2020 are illustrative
+            estimates used to visualize a possible growth trajectory.
+            They are not verified historical company records.
+            Historical figures for 1992 have not been established here.
+        </p>
+
+        <!-- FOOTER -->
+        <div class="ah-growth__footer">
+            <span class="ah-growth__footer-line"></span>
+            <span>Experience since 1992. Moving forward together.</span>
+            <span class="ah-growth__footer-line"></span>
+        </div>
+
+    </div>
+</section>
+
 
 
     <!-- ===================== MANUFACTURING CAPABILITIES ===================== -->
@@ -701,76 +1198,397 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <!-- ===================== STATISTICS COUNTER ===================== -->
 
-<script>
+<script>/* =========================================================
+   ANANTA COMPANIES — SYNCHRONIZED GROWTH TIMELINE
+   Figures animate as the line reaches each milestone.
+   Supports AJAX-inserted homepage content.
+   ========================================================= */
+
 (function () {
+    "use strict";
 
-    const section = document.querySelector(".ananta-home .ah-facts");
-    if (!section) return;
+    const SECTION_SELECTOR = ".ananta-home .ah-growth";
+    const initializedSections = new WeakSet();
 
-    const counters = section.querySelectorAll(".ah-stat__number[data-count]");
-    if (!counters.length) return;
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+    const LINE_DURATION = 5000;
+
+    function easeInOut(t) {
+        return t < 0.5
+            ? 4 * t * t * t
+            : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
 
     function formatNumber(value, decimals) {
-        return value.toLocaleString("en-US", {
+        return Number(value).toLocaleString("en-US", {
             minimumFractionDigits: decimals,
             maximumFractionDigits: decimals
         });
     }
 
-    function animateCounter(element) {
+    function formatValue(value, decimals, suffix) {
+        return formatNumber(value, decimals) + suffix;
+    }
 
-        if (element.dataset.animated === "true") return;
-        element.dataset.animated = "true";
+    function animateCounter(element, immediate) {
+        if (element.dataset.growthStarted === "true") {
+            return;
+        }
 
-        const target = Number(element.dataset.count);
-        const duration = Number(element.dataset.duration) || 2000;
-        const decimals = Number(element.dataset.decimals) || 0;
-        const suffix = element.dataset.suffix || "";
+        element.dataset.growthStarted = "true";
+
+        const target = Number(element.dataset.growthCount || 0);
+        const start = Number(element.dataset.growthFrom || 0);
+        const decimals = Number(element.dataset.growthDecimals || 0);
+        const suffix = element.dataset.growthSuffix || "";
+        const duration = Number(
+            element.dataset.growthDuration || 800
+        );
+
+        if (immediate || reducedMotion.matches) {
+            element.textContent = formatValue(
+                target,
+                decimals,
+                suffix
+            );
+            return;
+        }
+
         const startTime = performance.now();
 
-        function updateCounter(currentTime) {
-            const progress = Math.min((currentTime - startTime) / duration, 1);
-            const easedProgress = 1 - Math.pow(1 - progress, 3);
-            const currentValue = target * easedProgress;
+        function frame(now) {
+            const progress = Math.min(
+                (now - startTime) / duration,
+                1
+            );
 
-            element.textContent =
-                formatNumber(progress === 1 ? target : currentValue, decimals) + suffix;
+            const eased = easeInOut(progress);
+            const value = start + (target - start) * eased;
+
+            element.textContent = formatValue(
+                progress === 1 ? target : value,
+                decimals,
+                suffix
+            );
 
             if (progress < 1) {
-                requestAnimationFrame(updateCounter);
+                requestAnimationFrame(frame);
             }
         }
 
-        requestAnimationFrame(updateCounter);
+        element.textContent = formatValue(
+            start,
+            decimals,
+            suffix
+        );
+
+        requestAnimationFrame(frame);
     }
 
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function resetCounters(section) {
+        section.querySelectorAll("[data-growth-count]").forEach(
+            function (element) {
+                const start = Number(
+                    element.dataset.growthFrom || 0
+                );
 
-    if (reduceMotion) {
-        counters.forEach(function (counter) {
-            const target = Number(counter.dataset.count);
-            const decimals = Number(counter.dataset.decimals) || 0;
-            const suffix = counter.dataset.suffix || "";
-            counter.textContent = formatNumber(target, decimals) + suffix;
-            counter.dataset.animated = "true";
-        });
-        return;
+                const decimals = Number(
+                    element.dataset.growthDecimals || 0
+                );
+
+                const suffix = element.dataset.growthSuffix || "";
+
+                element.dataset.growthStarted = "false";
+
+                element.textContent = formatValue(
+                    start,
+                    decimals,
+                    suffix
+                );
+            }
+        );
     }
 
-    if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                    counters.forEach(animateCounter);
-                    observer.unobserve(section);
-                }
+    function initializeSection(section) {
+        if (initializedSections.has(section)) {
+            return;
+        }
+
+        initializedSections.add(section);
+
+        const timeline = section.querySelector(
+            "[data-growth-timeline]"
+        );
+
+        const path = section.querySelector(".ah-growth__line");
+        const clipRect = section.querySelector(
+            ".ah-growth__clip-rect"
+        );
+
+        const tip = section.querySelector(".ah-growth__tip");
+        const tipGlow = section.querySelector(
+            ".ah-growth__tip-glow"
+        );
+        const tipCore = section.querySelector(
+            ".ah-growth__tip-core"
+        );
+
+        const milestones = Array.from(
+            section.querySelectorAll(".ah-growth__milestone")
+        );
+
+        const dots = Array.from(
+            section.querySelectorAll(".ah-growth__dot")
+        );
+
+        const drops = Array.from(
+            section.querySelectorAll(".ah-growth__drop")
+        );
+
+        if (!timeline || !path || !milestones.length) {
+            return;
+        }
+
+        resetCounters(section);
+
+        let hasStarted = false;
+
+        function revealMilestone(index, immediate) {
+            const milestone = milestones[index];
+
+            if (!milestone) {
+                return;
+            }
+
+            milestone.classList.add("is-reached");
+
+            if (dots[index]) {
+                dots[index].classList.add("is-reached");
+            }
+
+            if (drops[index]) {
+                drops[index].classList.add("is-reached");
+            }
+
+            milestone.querySelectorAll(
+                "[data-growth-count]"
+            ).forEach(function (counter) {
+                animateCounter(counter, immediate);
             });
-        }, { threshold: 0.3 });
-        observer.observe(section);
-    } else {
-        counters.forEach(animateCounter);
+        }
+
+        function finish() {
+            path.style.strokeDashoffset = "0";
+
+            if (clipRect) {
+                clipRect.setAttribute("width", "1000");
+            }
+
+            if (tip) {
+                tip.classList.remove("is-active");
+            }
+
+            milestones.forEach(function (milestone, index) {
+                revealMilestone(index, true);
+            });
+
+            section.classList.add("is-complete");
+        }
+
+        function drawLine(immediate) {
+            if (
+                immediate ||
+                typeof path.getTotalLength !== "function"
+            ) {
+                finish();
+                return;
+            }
+
+            const totalLength = path.getTotalLength();
+
+            path.style.strokeDasharray = totalLength;
+            path.style.strokeDashoffset = totalLength;
+
+            function lengthAtX(targetX) {
+                let low = 0;
+                let high = totalLength;
+
+                for (let i = 0; i < 25; i++) {
+                    const mid = (low + high) / 2;
+                    const point = path.getPointAtLength(mid);
+
+                    if (point.x < targetX) {
+                        low = mid;
+                    } else {
+                        high = mid;
+                    }
+                }
+
+                return high;
+            }
+
+            const milestoneLengths = milestones.map(
+                function (milestone) {
+                    return lengthAtX(
+                        Number(milestone.dataset.growthX || 0)
+                    );
+                }
+            );
+
+            const revealed = milestones.map(function () {
+                return false;
+            });
+
+            if (tip) {
+                tip.classList.add("is-active");
+            }
+
+            const startTime = performance.now();
+
+            function frame(now) {
+                const progress = Math.min(
+                    (now - startTime) / LINE_DURATION,
+                    1
+                );
+
+                const drawnLength =
+                    totalLength * easeInOut(progress);
+
+                const point = path.getPointAtLength(drawnLength);
+
+                path.style.strokeDashoffset =
+                    totalLength - drawnLength;
+
+                if (tipGlow && tipCore) {
+                    tipGlow.setAttribute("cx", point.x);
+                    tipGlow.setAttribute("cy", point.y);
+
+                    tipCore.setAttribute("cx", point.x);
+                    tipCore.setAttribute("cy", point.y);
+                }
+
+                if (clipRect) {
+                    clipRect.setAttribute(
+                        "width",
+                        Math.max(0, point.x)
+                    );
+                }
+
+                milestoneLengths.forEach(
+                    function (checkpointLength, index) {
+                        if (
+                            !revealed[index] &&
+                            drawnLength >= checkpointLength
+                        ) {
+                            revealed[index] = true;
+                            revealMilestone(index, false);
+                        }
+                    }
+                );
+
+                if (progress < 1) {
+                    requestAnimationFrame(frame);
+                } else {
+                    finish();
+                }
+            }
+
+            requestAnimationFrame(frame);
+        }
+
+        function startAnimation() {
+            if (hasStarted) {
+                return;
+            }
+
+            hasStarted = true;
+
+            section.classList.add("is-visible");
+            timeline.classList.add("is-visible");
+
+            drawLine(reducedMotion.matches);
+        }
+
+        if (
+            reducedMotion.matches ||
+            !("IntersectionObserver" in window)
+        ) {
+            startAnimation();
+            return;
+        }
+
+        const observer = new IntersectionObserver(
+            function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        startAnimation();
+                        observer.disconnect();
+                    }
+                });
+            },
+            {
+                threshold: 0.15
+            }
+        );
+
+        observer.observe(timeline);
     }
 
+    function scanForTimelines(root) {
+        if (!root) {
+            return;
+        }
+
+        if (
+            root.nodeType === 1 &&
+            root.matches &&
+            root.matches(SECTION_SELECTOR)
+        ) {
+            initializeSection(root);
+        }
+
+        if (root.querySelectorAll) {
+            root.querySelectorAll(SECTION_SELECTOR).forEach(
+                initializeSection
+            );
+        }
+    }
+
+    function boot() {
+        scanForTimelines(document);
+
+        /*
+         * Supports AJAX navigation that inserts new page content
+         * without a full browser reload.
+         */
+        if ("MutationObserver" in window) {
+            const observer = new MutationObserver(function (records) {
+                records.forEach(function (record) {
+                    record.addedNodes.forEach(function (node) {
+                        if (node.nodeType === 1) {
+                            scanForTimelines(node);
+                        }
+                    });
+                });
+            });
+
+            observer.observe(document.body, {
+                childList: true,
+                subtree: true
+            });
+        }
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", boot, {
+            once: true
+        });
+    } else {
+        boot();
+    }
 })();
 </script>
 

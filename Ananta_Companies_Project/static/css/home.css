@@ -279,7 +279,7 @@
     width: 100%;
     max-width: 1200px;
     margin: 0 auto;
-    padding: 20px 30px;
+    padding: 30px 30px;
 
     box-sizing: border-box;
     text-align: left;
@@ -413,217 +413,587 @@
 
 
 /* =========================================================
-   COMPANY STATISTICS — CORPORATE B2B STYLE
+   ANANTA COMPANIES — GROWTH TIMELINE
+   Scoped to .ananta-home
    ========================================================= */
 
-.ananta-home .ah-facts {
-    padding: 38px 0 42px;
+.ananta-home .ah-facts.ah-growth {
+    position: relative;
+    overflow: hidden;
+    padding: 140px 0 160px;
     background: #F3F7FA;
-    border-top: 1px solid #DCE6EC;
-    border-bottom: 1px solid #DCE6EC;
+    color: #1F2933;
 }
 
-.ananta-home .ah-facts .ah-container {
-    width: min(100% - 48px, 1200px);
-    margin-inline: auto;
+.ananta-home .ah-growth .ah-container {
+    width: min(1280px, calc(100% - 48px));
+   
+    margin: 0 auto;
 }
 
-/* Heading */
+/* -------------------------
+   SECTION INTRODUCTION
+   ------------------------- */
 
-.ananta-home .ah-facts__heading {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 28px;
+.ananta-home .ah-growth__heading {
+    max-width: 780px;
+    margin: 0 auto 56px;
+    text-align: center;
 }
 
-.ananta-home .ah-facts__eyebrow {
-    padding-right: 16px;
-    border-right: 1px solid #C6D5DF;
+.ananta-home .ah-growth__eyebrow {
+    display: inline-block;
+    margin-bottom: 18px;
     color: #3B7092;
-    font-size: 10px;
+    font-size: 0.76rem;
     font-weight: 800;
-    letter-spacing: 0.14em;
-    white-space: nowrap;
+    letter-spacing: 0.16em;
+    line-height: 1.5;
 }
 
-.ananta-home .ah-facts__heading h2 {
+.ananta-home .ah-growth__heading h2 {
     margin: 0;
     color: #1F2933;
-    font-size: 18px;
-    font-weight: 700;
-    line-height: 1.4;
-}
-
-/* Statistics grid */
-
-.ananta-home .ah-facts__grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    border-top: 1px solid #D2DEE6;
-    border-bottom: 1px solid #D2DEE6;
-}
-
-/* Individual statistic */
-
-.ananta-home .ah-stat {
-    min-width: 0;
-    padding: 25px 28px 23px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    border-right: 1px solid #D2DEE6;
-}
-
-.ananta-home .ah-stat:first-child {
-    border-left: 1px solid #D2DEE6;
-}
-
-/* Large numerical values */
-
-.ananta-home .ah-stat__number {
-    display: block;
-    margin-bottom: 10px;
-    color: #315F7B;
-    font-size: clamp(32px, 3.2vw, 46px);
-    font-weight: 800;
-    line-height: 1;
-    letter-spacing: -0.045em;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-}
-
-.ananta-home .ah-stat__suffix {
-    color: #3B7092;
-    font-size: 0.72em;
+    font-size: clamp(2rem, 4vw, 3.35rem);
     font-weight: 750;
+    letter-spacing: -0.045em;
+    line-height: 1.14;
 }
 
-/* Statistical labels */
-
-.ananta-home .ah-stat__label {
-    display: block;
-    color: #536575;
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.6;
-    letter-spacing: 0.015em;
+.ananta-home .ah-growth__heading p {
+    max-width: 650px;
+    margin: 22px auto 0;
+    color: #4B5563;
+    font-size: 1rem;
+    line-height: 1.85;
 }
 
-/* Subtle top accent on hover */
+/* -------------------------
+   TIMELINE FRAME
+   ------------------------- */
 
-.ananta-home .ah-stat {
+.ananta-home .ah-growth__timeline {
     position: relative;
-    transition: background-color 0.2s ease;
+    padding: 26px;
+    overflow: hidden;
+    border: 1px solid #DCE6EC;
+    border-radius: 22px;
+    background: #FFFFFF;
+    box-shadow: 0 18px 55px rgba(31, 41, 51, 0.06);
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
 }
 
-.ananta-home .ah-stat::before {
-    content: "";
+.ananta-home .ah-growth__timeline.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.ananta-home .ah-growth__chart {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1000 / 440;
+    min-height: 400px;
+}
+
+.ananta-home .ah-growth__svg {
     position: absolute;
-    top: -1px;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: #3B7092;
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.2s ease;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
 }
 
-@media (hover: hover) {
-    .ananta-home .ah-stat:hover {
-        background: #FFFFFF;
-    }
+/* -------------------------
+   GRAPH GRID
+   ------------------------- */
 
-    .ananta-home .ah-stat:hover::before {
-        transform: scaleX(1);
-    }
+.ananta-home .ah-growth__grid-line {
+    stroke: #E8EEF2;
+    stroke-width: 1.5;
+    stroke-dasharray: 4 8;
+}
+
+.ananta-home .ah-growth__baseline {
+    stroke: #DCE6EC;
+    stroke-width: 2;
+}
+
+.ananta-home .ah-growth__drop {
+    stroke: #9BB6C7;
+    stroke-width: 1.5;
+    stroke-dasharray: 4 6;
+    opacity: 0;
+    transition: opacity 0.45s ease;
+}
+
+.ananta-home .ah-growth__drop.is-reached {
+    opacity: 0.85;
+}
+
+.ananta-home .ah-growth__area {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.ananta-home .ah-growth.is-complete .ah-growth__area {
+    opacity: 1;
+}
+
+/* -------------------------
+   DRAWING GROWTH LINE
+   ------------------------- */
+
+.ananta-home .ah-growth__line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: none;
+}
+
+.ananta-home .ah-growth__dot {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(0.65);
+    transition:
+        opacity 0.4s ease,
+        transform 0.4s ease;
+}
+
+.ananta-home .ah-growth__dot.is-reached {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.ananta-home .ah-growth__dot-ring {
+    fill: #FFFFFF;
+    stroke: #6E9BB7;
+    stroke-width: 3;
+}
+
+.ananta-home .ah-growth__dot-core {
+    fill: #3B7092;
+}
+
+.ananta-home .ah-growth__dot--end .ah-growth__dot-ring {
+    stroke: #3B7092;
+    stroke-width: 4;
+}
+
+.ananta-home .ah-growth__dot--end .ah-growth__dot-core {
+    fill: #244D68;
+}
+
+/* Moving point at the end of the line */
+
+.ananta-home .ah-growth__tip {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.ananta-home .ah-growth__tip.is-active {
+    opacity: 1;
+}
+
+.ananta-home .ah-growth__tip-glow {
+    fill: #3B7092;
+    fill-opacity: 0.14;
+}
+
+.ananta-home .ah-growth__tip-core {
+    fill: #244D68;
+    stroke: #FFFFFF;
+    stroke-width: 3;
+}
+
+/* -------------------------
+   MILESTONE LAYER
+   ------------------------- */
+
+.ananta-home .ah-growth__milestones {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.ananta-home .ah-growth__milestone {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    width: 0;
+    height: 0;
+}
+
+.ananta-home .ah-growth__milestone-content {
+    position: absolute;
+    width: 188px;
+    padding: 15px;
+    border: 1px solid #DCE6EC;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 8px 24px rgba(31, 41, 51, 0.07);
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+        opacity 0.5s ease,
+        transform 0.5s ease;
+}
+
+/* Reveal only after the graph reaches the matching point */
+
+.ananta-home .ah-growth__milestone.is-reached
+.ah-growth__milestone-content {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Card positions alternate around the line */
+
+.ananta-home .ah-growth__milestone--start
+.ah-growth__milestone-content {
+    left: -5px;
+    bottom: 24px;
+}
+
+.ananta-home .ah-growth__milestone--second
+.ah-growth__milestone-content {
+    left: -12px;
+    bottom: 24px;
+}
+
+.ananta-home .ah-growth__milestone--middle
+.ah-growth__milestone-content {
+    left: -90px;
+    top: 23px;
+}
+
+.ananta-home .ah-growth__milestone--fourth
+.ah-growth__milestone-content {
+    left: -100px;
+    bottom: 23px;
+}
+
+.ananta-home .ah-growth__milestone--end
+.ah-growth__milestone-content {
+    right: -5px;
+    top: 23px;
+}
+
+/* -------------------------
+   MILESTONE HEADINGS
+   ------------------------- */
+
+.ananta-home .ah-growth__year {
+    display: inline-block;
+    margin-bottom: 7px;
+    color: #3B7092;
+    font-size: 1.05rem;
+    font-weight: 850;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+}
+
+.ananta-home .ah-growth__milestone-content h3 {
+    margin: 0;
+    color: #1F2933;
+    font-size: 0.88rem;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.ananta-home .ah-growth__milestone-detail {
+    margin: 7px 0 12px;
+    color: #647482;
+    font-size: 0.72rem;
+    line-height: 1.5;
+}
+
+/* -------------------------
+   MILESTONE FIGURES
+   ------------------------- */
+
+.ananta-home .ah-growth__stats {
+    display: grid;
+    gap: 0;
+    border-top: 1px solid #E8EEF2;
+}
+
+.ananta-home .ah-growth__stat {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 0;
+    border-bottom: 1px solid #EDF2F5;
+}
+
+.ananta-home .ah-growth__stat:last-child {
+    border-bottom: 0;
+}
+
+.ananta-home .ah-growth__stat-label {
+    color: #647482;
+    font-size: 0.64rem;
+    line-height: 1.35;
+}
+
+.ananta-home .ah-growth__stat strong {
+    flex-shrink: 0;
+    color: #244D68;
+    font-size: 0.78rem;
+    font-weight: 850;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.ananta-home .ah-growth__source-note,
+.ananta-home .ah-growth__estimate,
+.ananta-home .ah-growth__current {
+    display: block;
+    margin-top: 8px;
+    color: #647482;
+    font-size: 0.59rem;
+    font-weight: 650;
+    line-height: 1.45;
+}
+
+.ananta-home .ah-growth__estimate {
+    color: #8A6B36;
+}
+
+.ananta-home .ah-growth__current {
+    color: #3B7092;
+}
+
+/* -------------------------
+   FIGURE DISCLAIMER
+   ------------------------- */
+
+.ananta-home .ah-growth__disclaimer {
+    max-width: 900px;
+    margin: 22px auto 0;
+    color: #647482;
+    font-size: 0.78rem;
+    line-height: 1.75;
+    text-align: center;
+}
+
+/* -------------------------
+   SECTION FOOTER
+   ------------------------- */
+
+.ananta-home .ah-growth__footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 40px;
+    color: #3B7092;
+    font-size: 0.77rem;
+    font-weight: 750;
+    letter-spacing: 0.04em;
+    text-align: center;
+}
+
+.ananta-home .ah-growth__footer-line {
+    width: 54px;
+    height: 1px;
+    flex: 0 0 54px;
+    background: #AFC6D4;
 }
 
 /* =========================================================
-   TABLET
+   RESPONSIVE LAYOUT
+   On smaller screens, milestones become a readable vertical
+   list beneath the chart instead of overlapping each other.
    ========================================================= */
 
-@media (max-width: 900px) {
-    .ananta-home .ah-facts {
-        padding: 32px 0;
+@media (max-width: 1100px) {
+    .ananta-home .ah-growth__timeline {
+        padding: 18px;
     }
 
-    .ananta-home .ah-facts__grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .ananta-home .ah-growth__chart {
+        min-height: 360px;
     }
 
-    .ananta-home .ah-stat {
-        padding: 25px 24px;
-        border-bottom: 1px solid #D2DEE6;
+    .ananta-home .ah-growth__milestone-content {
+        width: 170px;
+        padding: 12px;
     }
 
-    .ananta-home .ah-stat:nth-child(3) {
-        border-left: 1px solid #D2DEE6;
+    .ananta-home .ah-growth__stat-label {
+        font-size: 0.61rem;
     }
 
-    .ananta-home .ah-stat:nth-child(2),
-    .ananta-home .ah-stat:nth-child(4) {
-        border-right: 1px solid #D2DEE6;
-    }
-
-    .ananta-home .ah-stat__number {
-        font-size: clamp(34px, 5vw, 43px);
+    .ananta-home .ah-growth__stat strong {
+        font-size: 0.72rem;
     }
 }
 
-/* =========================================================
-   MOBILE
-   ========================================================= */
-
-@media (max-width: 520px) {
-    .ananta-home .ah-facts .ah-container {
-        width: calc(100% - 32px);
+@media (max-width: 760px) {
+    .ananta-home .ah-facts.ah-growth {
+        padding: 70px 0 55px;
     }
 
-    .ananta-home .ah-facts {
-        padding: 27px 0;
+    .ananta-home .ah-growth .ah-container {
+        width: min(100% - 28px, 600px);
     }
 
-    .ananta-home .ah-facts__heading {
-        align-items: flex-start;
+    .ananta-home .ah-growth__heading {
+        margin-bottom: 32px;
+        text-align: left;
+    }
+
+    .ananta-home .ah-growth__heading h2 {
+        font-size: clamp(1.9rem, 8vw, 2.65rem);
+    }
+
+    .ananta-home .ah-growth__heading p {
+        margin-top: 16px;
+        font-size: 0.92rem;
+    }
+
+    .ananta-home .ah-growth__timeline {
+        padding: 14px;
+        border-radius: 16px;
+    }
+
+    .ananta-home .ah-growth__chart {
+        display: flex;
         flex-direction: column;
-        gap: 7px;
-        margin-bottom: 20px;
+        gap: 0;
+        aspect-ratio: auto;
+        min-height: 0;
     }
 
-    .ananta-home .ah-facts__eyebrow {
-        padding: 0;
-        border: 0;
+    .ananta-home .ah-growth__svg {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1000 / 440;
+        overflow: hidden;
     }
 
-    .ananta-home .ah-facts__heading h2 {
-        font-size: 20px;
+    .ananta-home .ah-growth__milestones {
+        position: relative;
+        inset: auto;
+        display: grid;
+        gap: 12px;
+        padding: 12px 0 0;
     }
 
-    .ananta-home .ah-stat {
-        padding: 21px 13px;
+    .ananta-home .ah-growth__milestone {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: auto;
+        height: auto;
+        padding-left: 15px;
+        border-left: 3px solid #AFC6D4;
     }
 
-    .ananta-home .ah-stat__number {
-        font-size: clamp(27px, 7.5vw, 36px);
+    .ananta-home .ah-growth__milestone.is-reached {
+        border-left-color: #3B7092;
     }
 
-    .ananta-home .ah-stat__label {
-        font-size: 11px;
-        line-height: 1.5;
+    .ananta-home .ah-growth__milestone-content,
+    .ananta-home .ah-growth__milestone--start
+    .ah-growth__milestone-content,
+    .ananta-home .ah-growth__milestone--second
+    .ah-growth__milestone-content,
+    .ananta-home .ah-growth__milestone--middle
+    .ah-growth__milestone-content,
+    .ananta-home .ah-growth__milestone--fourth
+    .ah-growth__milestone-content,
+    .ananta-home .ah-growth__milestone--end
+    .ah-growth__milestone-content {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        padding: 16px;
+        transform: none;
+        box-shadow: none;
+    }
+
+    .ananta-home .ah-growth__milestone-content h3 {
+        font-size: 0.98rem;
+    }
+
+    .ananta-home .ah-growth__milestone-detail {
+        font-size: 0.8rem;
+    }
+
+    .ananta-home .ah-growth__stat-label {
+        font-size: 0.75rem;
+    }
+
+    .ananta-home .ah-growth__stat strong {
+        font-size: 0.85rem;
+    }
+
+    .ananta-home .ah-growth__source-note,
+    .ananta-home .ah-growth__estimate,
+    .ananta-home .ah-growth__current {
+        font-size: 0.68rem;
+    }
+
+    .ananta-home .ah-growth__disclaimer {
+        text-align: left;
+        font-size: 0.76rem;
+    }
+
+    .ananta-home .ah-growth__footer {
+        gap: 10px;
+        font-size: 0.68rem;
+        line-height: 1.6;
+    }
+
+    .ananta-home .ah-growth__footer-line {
+        width: 20px;
+        flex-basis: 20px;
     }
 }
 
-/* Respect reduced motion */
+@media (max-width: 380px) {
+    .ananta-home .ah-growth__timeline {
+        padding: 10px;
+    }
+
+    .ananta-home .ah-growth__milestone-content,
+    .ananta-home .ah-growth__milestone--start
+    .ah-growth__milestone-content,
+    .ananta-home .ah-growth__milestone--second
+    .ah-growth__milestone-content,
+    .ananta-home .ah-growth__milestone--middle
+    .ah-growth__milestone-content,
+    .ananta-home .ah-growth__milestone--fourth
+    .ah-growth__milestone-content,
+    .ananta-home .ah-growth__milestone--end
+    .ah-growth__milestone-content {
+        padding: 12px;
+    }
+}
+
+/* -------------------------
+   ACCESSIBILITY
+   ------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
-    .ananta-home .ah-stat,
-    .ananta-home .ah-stat::before {
-        transition: none;
+    .ananta-home .ah-growth__timeline,
+    .ananta-home .ah-growth__milestone-content,
+    .ananta-home .ah-growth__dot,
+    .ananta-home .ah-growth__drop {
+        transition: none !important;
     }
 }
-
 
 
 
