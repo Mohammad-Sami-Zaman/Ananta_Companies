@@ -1,4 +1,3 @@
-
 /* =========================================================
    BANGLADESH AT A GLANCE
    Ananta Companies
@@ -387,103 +386,6 @@
 
 .glance-info-card li strong {
     color: var(--glance-dark);
-}
-
-
-/* =========================================================
-   CLIMATE
-   ========================================================= */
-
-.glance-climate-card {
-    padding: 40px;
-
-    margin-top: 25px;
-
-    background: var(--glance-primary);
-
-    border-radius: 8px;
-
-    color: var(--glance-white);
-}
-
-
-.climate-header {
-    text-align: center;
-
-    margin-bottom: 35px;
-}
-
-
-.climate-header span {
-    display: block;
-
-    margin-bottom: 10px;
-
-    font-size: 12px;
-    font-weight: 700;
-
-    letter-spacing: 3px;
-
-    opacity: 0.85;
-}
-
-
-.climate-header h3 {
-    margin: 0;
-
-    font-size: 28px;
-}
-
-
-.climate-grid {
-    display: grid;
-
-    grid-template-columns:
-        repeat(4, 1fr);
-
-    gap: 1px;
-
-    background: rgba(255, 255, 255, 0.22);
-}
-
-
-.climate-grid > div {
-    padding: 25px 18px;
-
-    text-align: center;
-
-    background: var(--glance-primary);
-}
-
-
-.climate-grid span {
-    display: block;
-
-    margin-bottom: 9px;
-
-    font-size: 13px;
-
-    opacity: 0.85;
-}
-
-
-.climate-grid strong {
-    display: block;
-
-    margin-bottom: 7px;
-
-    font-size: 17px;
-}
-
-
-.climate-grid small {
-    display: block;
-
-    font-size: 12px;
-
-    line-height: 1.5;
-
-    opacity: 0.8;
 }
 
 
@@ -1222,6 +1124,1421 @@
 
 
 /* =========================================================
+   CLIMATE — SEMICIRCLE NAVIGATION
+   ========================================================= */
+
+.sr-only {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    margin: -1px;
+    padding: 0;
+
+    overflow: hidden;
+
+    clip: rect(0, 0, 0, 0);
+
+    white-space: nowrap;
+
+    border: 0;
+}
+
+
+.climate-infographic {
+    margin-top: 55px;
+
+    text-align: center;
+}
+
+
+.climate-header {
+    margin-bottom: 25px;
+}
+
+
+.climate-header span {
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: var(--glance-primary);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 3px;
+}
+
+
+.climate-header h3 {
+    margin: 0;
+
+    color: var(--glance-dark);
+
+    font-size: 28px;
+}
+
+
+.climate-semi {
+    max-width: 780px;
+
+    margin: 0 auto;
+}
+
+
+.climate-semi svg {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    overflow: visible;
+}
+
+
+.semi-deco {
+    fill: none;
+
+    stroke: var(--glance-border);
+    stroke-width: 2;
+    stroke-dasharray: 2 8;
+    stroke-linecap: round;
+}
+
+
+.stage-ring {
+    fill: none;
+
+    stroke: var(--glance-white);
+    stroke-width: 5;
+}
+
+
+/* ---- navigation segments ---- */
+
+.climate-seg {
+    cursor: pointer;
+    outline: none;
+
+    opacity: 0.74;
+
+    transition:
+        transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1),
+        opacity 0.3s ease;
+}
+
+
+.climate-seg path {
+    fill: var(--seg);
+
+    stroke: transparent;
+    stroke-width: 3;
+    stroke-linejoin: round;
+
+    transition: filter 0.3s ease;
+}
+
+
+.climate-seg:hover {
+    opacity: 0.93;
+}
+
+
+.climate-seg.is-active {
+    opacity: 1;
+
+    transform: translate(var(--tx), var(--ty));
+}
+
+
+.climate-seg.is-active path {
+    filter: drop-shadow(0 6px 10px rgba(31, 41, 51, 0.28));
+}
+
+
+.climate-seg:focus-visible path {
+    stroke: var(--glance-dark);
+}
+
+
+.climate-seg text {
+    fill: var(--glance-white);
+
+    text-anchor: middle;
+
+    pointer-events: none;
+
+    font-family: inherit;
+}
+
+
+.seg-name {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+
+.seg-sub {
+    font-size: 13px;
+
+    opacity: 0.92;
+}
+
+
+.climate-hint {
+    margin: 22px 0 0;
+
+    color: var(--glance-muted);
+
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+
+/* ---- centre scenes ---- */
+
+.climate-scene {
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 0.6s ease,
+        visibility 0.6s ease;
+}
+
+
+.climate-scene.is-active {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+.climate-scene:not(.is-active) * {
+    animation-play-state: paused !important;
+}
+
+
+.sc-label,
+.sc-main,
+.sc-small {
+    fill: var(--glance-white);
+
+    text-anchor: middle;
+
+    font-family: inherit;
+}
+
+
+.sc-label {
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+    opacity: 0.85;
+}
+
+
+.sc-main {
+    font-size: 23px;
+    font-weight: 700;
+}
+
+
+.sc-small {
+    font-size: 14px;
+
+    opacity: 0.92;
+}
+
+
+.sun-glow,
+.sun-core {
+    transform-box: fill-box;
+    transform-origin: center;
+
+    animation: sun-pulse 3.6s ease-in-out infinite;
+}
+
+
+.sun-rays {
+    transform-origin: 320px 215px;
+
+    animation: spin 26s linear infinite;
+}
+
+
+/* winter */
+
+.fog-a {
+    animation: drift 9s ease-in-out infinite alternate;
+}
+
+.fog-b {
+    animation: drift 11s ease-in-out infinite alternate-reverse;
+}
+
+.wind {
+    fill: none;
+
+    stroke: rgba(255, 255, 255, 0.85);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 22 120;
+
+    animation: wind-run 4.5s linear infinite;
+}
+
+.wind-2 {
+    animation-duration: 6s;
+    animation-delay: -2s;
+}
+
+.frost {
+    fill: #fff;
+
+    opacity: 0;
+
+    animation: frost-fall var(--t) linear var(--d) infinite;
+}
+
+
+/* summer */
+
+.heat {
+    fill: none;
+
+    stroke: rgba(255, 255, 255, 0.75);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+
+    opacity: 0;
+
+    animation: heat-rise 3.2s ease-in-out infinite;
+}
+
+.heat-2 {
+    animation-delay: 1s;
+}
+
+.heat-3 {
+    animation-delay: 2s;
+}
+
+
+/* monsoon */
+
+.cloud-a {
+    animation: drift 8s ease-in-out infinite alternate;
+}
+
+.cloud-b {
+    animation: drift 10s ease-in-out infinite alternate-reverse;
+}
+
+.drop {
+    opacity: 0;
+
+    animation: rain-fall var(--t) linear var(--d) infinite;
+}
+
+.bolt {
+    opacity: 0;
+
+    animation: bolt-flash 5s linear infinite;
+}
+
+.ripple {
+    transform-box: fill-box;
+    transform-origin: center;
+
+    opacity: 0;
+
+    animation: ripple 1.9s ease-out infinite;
+}
+
+.ripple.r2 {
+    animation-delay: 0.6s;
+}
+
+.ripple.r3 {
+    animation-delay: 1.2s;
+}
+
+
+/* humidity */
+
+.water-level {
+    animation: water-rise 6s ease-in-out infinite alternate;
+}
+
+.water-wave {
+    animation: wave-shift 2.4s linear infinite;
+}
+
+.bubble {
+    fill: rgba(255, 255, 255, 0.85);
+
+    opacity: 0;
+
+    animation: bubble-up var(--t) ease-in var(--d) infinite;
+}
+
+.vapor {
+    fill: none;
+
+    stroke: rgba(255, 255, 255, 0.8);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+
+    opacity: 0;
+
+    animation: heat-rise 4s ease-in-out infinite;
+}
+
+.vapor.v2 {
+    animation-delay: 1.8s;
+}
+
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes sun-pulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.12); }
+}
+
+@keyframes drift {
+    from { transform: translateX(-40px); }
+    to   { transform: translateX(40px); }
+}
+
+@keyframes wind-run {
+    from { stroke-dashoffset: 142; }
+    to   { stroke-dashoffset: 0; }
+}
+
+@keyframes frost-fall {
+    0%   { transform: translateY(0); opacity: 0; }
+    15%  { opacity: 0.95; }
+    100% { transform: translateY(90px); opacity: 0; }
+}
+
+@keyframes heat-rise {
+    0%   { transform: translateY(14px); opacity: 0; }
+    40%  { opacity: 0.8; }
+    100% { transform: translateY(-34px); opacity: 0; }
+}
+
+@keyframes rain-fall {
+    0%   { transform: translateY(0); opacity: 0; }
+    10%  { opacity: 0.85; }
+    100% { transform: translateY(80px); opacity: 0.2; }
+}
+
+@keyframes bolt-flash {
+    0%, 84%, 100% { opacity: 0; }
+    86%           { opacity: 1; }
+    88%           { opacity: 0.15; }
+    90%           { opacity: 1; }
+    94%           { opacity: 0; }
+}
+
+@keyframes ripple {
+    0%   { transform: scale(0.2); opacity: 0.9; }
+    100% { transform: scale(2.2); opacity: 0; }
+}
+
+@keyframes water-rise {
+    from { transform: translateY(54px); }
+    to   { transform: translateY(1px); }
+}
+
+@keyframes wave-shift {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-60px); }
+}
+
+@keyframes bubble-up {
+    0%   { transform: translateY(0); opacity: 0; }
+    20%  { opacity: 0.9; }
+    100% { transform: translateY(-80px); opacity: 0; }
+}
+
+
+/* =========================================================
+   CHARTS
+   ========================================================= */
+
+.chart-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 25px;
+
+    margin-top: 30px;
+}
+
+
+.chart-grid--demo {
+    grid-template-columns:
+        1.5fr 1fr 1fr;
+
+    margin-top: 0;
+    margin-bottom: 30px;
+}
+
+
+.chart-card {
+    padding: 30px;
+
+    background: var(--glance-white);
+
+    border: 1px solid var(--glance-border);
+
+    border-radius: 8px;
+}
+
+
+.chart-card--wide {
+    margin-top: 30px;
+}
+
+
+.chart-head span {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: var(--glance-primary);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+}
+
+
+.chart-head h3 {
+    margin: 0 0 22px;
+
+    color: var(--glance-dark);
+
+    font-size: 20px;
+}
+
+
+.chart-body svg {
+    display: block;
+
+    width: 100%;
+    height: auto;
+}
+
+
+.chart-note {
+    margin: 18px 0 0;
+
+    color: var(--glance-muted);
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* ---- line chart ---- */
+
+.ch-grid {
+    stroke: var(--glance-border);
+    stroke-dasharray: 4 4;
+}
+
+.ch-axisline {
+    stroke: #B8C4CC;
+}
+
+.ch-axis {
+    fill: var(--glance-muted);
+
+    font-size: 11px;
+}
+
+.ch-cat {
+    font-size: 13px;
+    font-weight: 600;
+
+    fill: var(--glance-text);
+}
+
+.lc-line {
+    fill: none;
+
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    transition: stroke-dashoffset 1.6s ease;
+}
+
+.lc-dot {
+    fill: var(--glance-white);
+
+    stroke-width: 3.5;
+}
+
+.lc-val {
+    fill: var(--glance-dark);
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.lc-band {
+    fill: rgba(59, 112, 146, 0.1);
+}
+
+.lc-fade {
+    opacity: 0;
+
+    transition: opacity 0.6s ease 1.1s;
+}
+
+.chart-card.in-view .lc-fade {
+    opacity: 1;
+}
+
+.chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 22px;
+
+    margin-top: 14px;
+
+    color: var(--glance-text);
+
+    font-size: 13px;
+}
+
+.chart-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.chart-legend i {
+    width: 12px;
+    height: 12px;
+
+    border-radius: 3px;
+}
+
+
+/* ---- range bars ---- */
+
+.range-row {
+    margin-bottom: 24px;
+}
+
+.range-row:last-child {
+    margin-bottom: 0;
+}
+
+.range-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    margin-bottom: 8px;
+
+    color: var(--glance-text);
+
+    font-size: 13px;
+}
+
+.range-meta strong {
+    color: var(--glance-dark);
+}
+
+.range-track {
+    position: relative;
+
+    height: 12px;
+
+    background: var(--glance-primary-light);
+
+    border-radius: 6px;
+
+    overflow: hidden;
+}
+
+.range-fill {
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+    left: var(--from);
+
+    width: 0;
+
+    background: var(--glance-primary);
+
+    border-radius: 6px;
+
+    transition: width 1.3s ease 0.2s;
+}
+
+.range-fill--warm { background: #D9822B; }
+.range-fill--dark { background: #264A61; }
+.range-fill--teal { background: #2E9A8B; }
+
+.chart-card.in-view .range-fill {
+    width: calc(var(--to) - var(--from));
+}
+
+.range-scale {
+    display: flex;
+    justify-content: space-between;
+
+    margin-top: 5px;
+
+    color: var(--glance-muted);
+
+    font-size: 11px;
+}
+
+
+/* ---- pie and ring ---- */
+
+.pie-layout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+}
+
+.pie-svg {
+    width: 190px !important;
+
+    flex: 0 0 auto;
+}
+
+.pie-legend {
+    flex: 1 1 150px;
+
+    padding: 0;
+    margin: 0;
+
+    list-style: none;
+}
+
+.pie-legend li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 6px 0;
+
+    color: var(--glance-text);
+
+    font-size: 14px;
+}
+
+.pie-legend i {
+    width: 12px;
+    height: 12px;
+
+    border-radius: 3px;
+}
+
+.pie-legend b {
+    margin-left: auto;
+    padding-left: 14px;
+
+    color: var(--glance-dark);
+}
+
+.ring-wrap {
+    display: flex;
+    justify-content: center;
+}
+
+.ring-svg {
+    max-width: 170px;
+}
+
+.ring-track {
+    fill: none;
+
+    stroke: var(--glance-primary-light);
+    stroke-width: 14;
+}
+
+.ring-val {
+    fill: none;
+
+    stroke-width: 14;
+    stroke-linecap: round;
+
+    transition: stroke-dasharray 1.5s ease;
+}
+
+.ring-text {
+    fill: var(--glance-dark);
+
+    font-size: 28px;
+    font-weight: 700;
+}
+
+
+/* ---- horizontal bars ---- */
+
+.hbar-row {
+    display: grid;
+
+    grid-template-columns:
+        150px 1fr 30px;
+
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 13px;
+
+    font-size: 13px;
+}
+
+.hbar-label {
+    color: var(--glance-text);
+}
+
+.hbar-track {
+    height: 14px;
+
+    background: var(--glance-primary-light);
+
+    border-radius: 7px;
+
+    overflow: hidden;
+}
+
+.hbar-fill {
+    width: 0;
+    height: 100%;
+
+    background: var(--glance-primary);
+
+    border-radius: 7px;
+
+    transition: width 1s ease var(--delay);
+}
+
+.chart-card.in-view .hbar-fill {
+    width: var(--w);
+}
+
+.hbar-val {
+    color: var(--glance-dark);
+
+    text-align: right;
+}
+
+
+/* ---- vertical bars + histogram ---- */
+
+.vbar-wrap {
+    display: flex;
+    align-items: flex-end;
+    gap: 18px;
+
+    height: 230px;
+
+    padding: 0 10px;
+
+    border-bottom: 2px solid #B8C4CC;
+}
+
+.vbar-wrap--hist {
+    gap: 0;
+}
+
+.vbar-col {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+
+    height: 100%;
+}
+
+.vbar {
+    position: relative;
+
+    width: 100%;
+    max-width: 90px;
+    height: 0;
+
+    background: var(--glance-primary);
+
+    border-radius: 6px 6px 0 0;
+
+    transition: height 1s ease;
+}
+
+.vbar--hist {
+    max-width: none;
+
+    background: #2E9A8B;
+
+    border-radius: 0;
+
+    border-right: 2px solid var(--glance-white);
+}
+
+.chart-card.in-view .vbar {
+    height: var(--h);
+}
+
+.vbar-val {
+    position: absolute;
+
+    top: -24px;
+    left: 0;
+    right: 0;
+
+    color: var(--glance-dark);
+
+    font-size: 14px;
+    font-weight: 700;
+
+    text-align: center;
+}
+
+.vbar-labels {
+    display: flex;
+    gap: 18px;
+
+    padding: 9px 10px 0;
+}
+
+.vbar-labels--hist {
+    gap: 0;
+}
+
+.vbar-labels span {
+    flex: 1;
+
+    color: var(--glance-text);
+
+    font-size: 12px;
+    line-height: 1.4;
+
+    text-align: center;
+}
+
+.hist-axis {
+    margin: 10px 0 0;
+
+    color: var(--glance-muted);
+
+    font-size: 11px;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   IMAGES — placeholders + layouts
+   ========================================================= */
+
+.g-photo {
+    position: relative;
+
+    min-height: 250px;
+
+    margin: 0;
+
+    background:
+        linear-gradient(135deg, #DCE8F0, #C2D6E3);
+
+    border-radius: 8px;
+
+    overflow: hidden;
+}
+
+
+.g-photo img {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.7s ease;
+}
+
+
+.g-photo:hover img {
+    transform: scale(1.05);
+}
+
+
+.g-photo-hint {
+    position: absolute;
+    inset: 8px;
+    z-index: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    padding: 14px;
+
+    color: var(--glance-primary-dark);
+
+    font-size: 12px;
+    line-height: 1.5;
+
+    text-align: center;
+
+    border: 2px dashed rgba(59, 112, 146, 0.45);
+    border-radius: 6px;
+}
+
+
+.g-photo-hint b {
+    font-size: 12px;
+
+    word-break: break-all;
+}
+
+
+.g-photo figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+
+    padding: 34px 18px 14px;
+
+    color: var(--glance-white);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    background:
+        linear-gradient(transparent, rgba(31, 41, 51, 0.8));
+}
+
+
+/* intro: image left, text right */
+
+.glance-intro-split {
+    display: grid;
+
+    grid-template-columns:
+        5fr 7fr;
+
+    gap: 45px;
+
+    align-items: stretch;
+}
+
+.glance-intro-split .glance-intro-content {
+    max-width: none;
+
+    margin: 0;
+}
+
+.g-photo--intro {
+    min-height: 620px;
+}
+
+
+/* panorama */
+
+.g-photo--pano {
+    min-height:620px;
+
+    margin-bottom: 15px;
+}
+
+.g-photo--pano figcaption {
+    padding: 60px 30px 24px;
+
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+
+/* river gallery (mosaic) */
+
+.river-gallery {
+    display: grid;
+
+    grid-template-columns:
+        1.4fr 1fr 1fr;
+    grid-template-rows:
+        210px 210px;
+
+    gap: 14px;
+
+    margin-top: 25px;
+}
+
+.river-gallery .g-photo {
+    min-height: 0;
+}
+
+.river-gallery .rg-big {
+    grid-row: 1 / span 2;
+}
+
+.river-gallery .rg-wide {
+    grid-column: 2 / span 2;
+}
+
+
+/* demography banner */
+
+.g-photo--banner {
+    min-height: 400px;
+
+    margin-bottom: 35px;
+}
+
+.banner-stat {
+    position: absolute;
+    right: 28px;
+    bottom: 24px;
+    z-index: 2;
+
+    padding: 18px 26px;
+
+    text-align: right;
+
+    background: rgba(59, 112, 146, 0.92);
+
+    color: var(--glance-white);
+
+    border-radius: 8px;
+}
+
+.banner-stat span {
+    display: block;
+
+    margin-bottom: 4px;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    opacity: 0.85;
+}
+
+.banner-stat strong {
+    font-size: 28px;
+}
+
+
+/* resources, ports, culture: image on top of cards */
+
+.g-photo--resource {
+    min-height: 210px;
+
+    margin: -40px -40px 28px;
+
+    border-radius: 0;
+}
+
+.g-photo--port {
+    min-height: 170px;
+
+    margin: -35px -35px 25px;
+
+    border-radius: 0;
+}
+
+.g-photo--culture {
+    min-height: 390px;
+
+    margin: -35px -35px 22px;
+
+    border-radius: 0;
+}
+
+.culture-card {
+    overflow: hidden;
+}
+
+.port-card {
+    overflow: hidden;
+}
+
+
+/* economy strip */
+
+.econ-strip {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 14px;
+
+    margin-bottom: 30px;
+}
+
+.econ-strip .g-photo {
+    min-height: 230px;
+}
+
+
+/* festival poster rail */
+
+.rail-title {
+    margin-top: 55px;
+
+    text-align: center;
+}
+
+.rail-title span {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--glance-primary);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 3px;
+}
+
+.rail-title h3 {
+    margin: 0 0 25px;
+
+    color: var(--glance-dark);
+
+    font-size: 26px;
+}
+
+.poster-rail {
+    display: flex;
+    gap: 18px;
+
+    padding: 6px 2px 18px;
+
+    overflow-x: auto;
+
+    scroll-snap-type: x mandatory;
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--glance-primary) var(--glance-border);
+}
+
+.g-photo--poster {
+    flex: 0 0 240px;
+
+    min-height: 0;
+    aspect-ratio: 3 / 4;
+
+    scroll-snap-align: start;
+
+    transition:
+        transform var(--glance-transition),
+        box-shadow var(--glance-transition);
+}
+
+.g-photo--poster:hover {
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 16px 34px rgba(31, 41, 51, 0.18);
+}
+
+.g-photo--poster figcaption {
+    padding: 60px 18px 20px;
+
+    font-size: 20px;
+    line-height: 1.25;
+}
+
+.g-photo--poster figcaption small {
+    display: block;
+
+    margin-top: 6px;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    letter-spacing: 1px;
+
+    opacity: 0.85;
+}
+
+
+/* tourism: expanding image panels */
+
+.tour-panels {
+    display: flex;
+    gap: 12px;
+
+    height: 440px;
+}
+
+.tour-panel {
+    position: relative;
+
+    flex: 1;
+
+    min-width: 0;
+
+    border-radius: 8px;
+
+    overflow: hidden;
+
+    cursor: pointer;
+
+    outline: none;
+
+    transition:
+        flex 0.65s cubic-bezier(0.4, 0, 0.2, 1),
+        height 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tour-panel.is-active {
+    flex: 4;
+}
+
+.tour-panel:focus-visible {
+    box-shadow: 0 0 0 3px var(--glance-primary);
+}
+
+.tour-panel .g-photo {
+    position: absolute;
+    inset: 0;
+
+    min-height: 0;
+
+    border-radius: 0;
+}
+
+.tour-panel::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+
+    pointer-events: none;
+
+    background:
+        linear-gradient(transparent 30%, rgba(20, 35, 48, 0.9));
+}
+
+.tour-info {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 4;
+
+    padding: 24px;
+
+    color: var(--glance-white);
+}
+
+.tour-info span {
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    opacity: 0.85;
+}
+
+.tour-info h3 {
+    margin: 0;
+
+    color: var(--glance-white);
+
+    font-size: 17px;
+    line-height: 1.3;
+
+    transition: font-size 0.4s ease;
+}
+
+.tour-panel.is-active .tour-info h3 {
+    font-size: 26px;
+}
+
+.tour-info p {
+    max-width: 440px;
+    max-height: 0;
+
+    margin: 0;
+
+    overflow: hidden;
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    opacity: 0;
+
+    transition:
+        opacity 0.4s ease 0.15s,
+        max-height 0.5s ease,
+        margin 0.5s ease;
+}
+
+.tour-panel.is-active .tour-info p {
+    max-height: 120px;
+
+    margin-top: 12px;
+
+    opacity: 0.95;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .climate-scene *,
+    .climate-seg,
+    .lc-line,
+    .ring-val,
+    .range-fill,
+    .hbar-fill,
+    .vbar,
+    .tour-panel {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
+
+
+
+/* =========================================================
    RESPONSIVE
    ========================================================= */
 
@@ -1237,10 +2554,6 @@
             repeat(3, 1fr);
     }
 
-    .climate-grid {
-        grid-template-columns:
-            repeat(2, 1fr);
-    }
 
     .economy-stat-grid {
         grid-template-columns:
@@ -1389,25 +2702,10 @@
         padding: 25px;
     }
 
-    .glance-climate-card {
-        padding: 25px 18px;
-    }
 
-    .climate-grid {
-        grid-template-columns: 1fr;
-    }
 
-    .climate-grid {
-        background: transparent;
-    }
 
-    .climate-grid > div {
-        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-    }
 
-    .climate-grid > div:last-child {
-        border-bottom: none;
-    }
 
     .rivers-box {
         padding: 25px;
@@ -1465,6 +2763,179 @@
 
     .closing-content p {
         font-size: 14px;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE — ADDITIONS (climate, charts, images)
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    .chart-grid--demo {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .chart-grid--demo > .chart-card:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .glance-intro-split {
+        grid-template-columns: 1fr;
+    }
+
+    .g-photo--intro {
+        min-height: 340px;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .climate-infographic {
+        margin-top: 40px;
+    }
+
+    .chart-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-grid--demo {
+        grid-template-columns: 1fr;
+    }
+
+    .river-gallery {
+        grid-template-columns:
+            repeat(2, 1fr);
+        grid-template-rows:
+            200px 160px 160px;
+    }
+
+    .river-gallery .rg-big {
+        grid-column: 1 / -1;
+        grid-row: auto;
+    }
+
+    .river-gallery .rg-wide {
+        grid-column: auto;
+    }
+
+    .econ-strip {
+        grid-template-columns: 1fr;
+    }
+
+    .econ-strip .g-photo {
+        min-height: 190px;
+    }
+
+    .g-photo--pano figcaption {
+        font-size: 15px;
+    }
+
+    .tour-panels {
+        flex-direction: column;
+
+        height: auto;
+    }
+
+    .tour-panel {
+        flex: none;
+
+        height: 92px;
+    }
+
+    .tour-panel.is-active {
+        flex: none;
+
+        height: 320px;
+    }
+
+}
+
+
+@media (max-width: 550px) {
+
+    .climate-header h3 {
+        font-size: 23px;
+    }
+
+    .seg-sub {
+        display: none;
+    }
+
+    .seg-name {
+        font-size: 27px;
+    }
+
+    .sc-label {
+        font-size: 14px;
+    }
+
+    .sc-main {
+        font-size: 26px;
+    }
+
+    .sc-small {
+        font-size: 17px;
+    }
+
+    .chart-card {
+        padding: 22px 18px;
+    }
+
+    .hbar-row {
+        grid-template-columns:
+            110px 1fr 26px;
+
+        gap: 8px;
+    }
+
+    .vbar-wrap,
+    .vbar-labels {
+        gap: 8px;
+    }
+
+    .vbar-labels span {
+        font-size: 10px;
+    }
+
+    .g-photo--resource {
+        margin: -30px -30px 24px;
+    }
+
+    .g-photo--port,
+    .g-photo--culture {
+        margin: -25px -25px 22px;
+    }
+
+    .banner-stat {
+        right: 14px;
+        bottom: 14px;
+
+        padding: 12px 18px;
+    }
+
+    .banner-stat strong {
+        font-size: 22px;
+    }
+
+    .g-photo--poster {
+        flex-basis: 210px;
+    }
+
+    .river-gallery {
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+        grid-auto-rows: 190px;
+    }
+
+    .river-gallery .rg-big,
+    .river-gallery .rg-wide {
+        grid-column: auto;
     }
 
 }

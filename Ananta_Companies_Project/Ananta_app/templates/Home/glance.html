@@ -1,4 +1,3 @@
-
 {% extends "master/base.html" %}
 {% load static %}
 
@@ -66,7 +65,15 @@
         </div>
 
 
-        <div class="glance-intro-content">
+        <div class="glance-intro-split">
+
+            <figure class="g-photo g-photo--intro">
+    <img src="{% static 'images/glance/map_bd.jpg' %}" alt="Bangladesh" loading="lazy" onerror="this.remove()">
+    <span class="g-photo-hint"><b>images/glance/intro-map.jpg</b>Map or satellite view of Bangladesh showing the delta and the Bay of Bengal</span>
+    <figcaption>Bangladesh</figcaption>
+</figure>
+
+            <div class="glance-intro-content">
 
             <p>
                 Bangladesh is a low-lying country with a total area of
@@ -98,6 +105,8 @@
                 cyclones, storms and tidal bores may occur during the
                 summer and monsoon periods.
             </p>
+
+        </div>
 
         </div>
 
@@ -191,6 +200,18 @@
                 <strong>Shapla</strong>
             </div>
 
+        </div>
+
+        <div class="chart-card chart-card--wide">
+            <div class="chart-head">
+                <span>LINE DIAGRAM</span>
+                <h3>Administrative Hierarchy</h3>
+            </div>
+            <div class="chart-body" id="chartAdmin"></div>
+            <p class="chart-note">
+                Divisions, districts, upazilas and unions from the facts above.
+                The vertical axis uses a logarithmic scale so all four levels fit in one chart.
+            </p>
         </div>
 
     </div>
@@ -292,50 +313,200 @@
         </div>
 
 
-        <div class="glance-climate-card">
+        <figure class="g-photo g-photo--pano">
+    <img src="{% static 'images/glance/delta-landscape.jpg' %}" alt="Most of Bangladesh consists of the deltaic plains of the Ganges-Brahmaputra-Meghna river system" loading="lazy" onerror="this.remove()">
+    <span class="g-photo-hint"><b>images/glance/delta-landscape.jpg</b>Wide landscape of the flat deltaic plains: a river, paddy fields and open sky</span>
+    <figcaption>Most of Bangladesh consists of the deltaic plains of the Ganges-Brahmaputra-Meghna river system</figcaption>
+</figure>
+
+
+
+        <div class="climate-infographic">
 
             <div class="climate-header">
+                <span>CLIMATE</span>
+                <h3>Sub-tropical Monsoon Climate</h3>
+            </div>
 
-                <span>
-                    CLIMATE
-                </span>
+            <div class="climate-semi" id="climateSemi">
 
-                <h3>
-                    Sub-tropical Monsoon Climate
-                </h3>
+                <svg viewBox="0 0 640 350" role="group" aria-label="Climate seasons selector">
+
+                    <defs>
+                        <clipPath id="climateClip"><path d="M152 330 A168 168 0 0 1 488 330 Z"/></clipPath>
+                        <linearGradient id="gWinter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6e8f4"/><stop offset="1" stop-color="#7fa9c6"/></linearGradient>
+                        <linearGradient id="gSummer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7b0"/><stop offset="1" stop-color="#f08a2c"/></linearGradient>
+                        <linearGradient id="gMonsoon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d8294"/><stop offset="1" stop-color="#27384a"/></linearGradient>
+                        <linearGradient id="gHumid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcf3ef"/><stop offset="1" stop-color="#5fbfb1"/></linearGradient>
+                        <linearGradient id="gBand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14283a" stop-opacity="0"/><stop offset="0.45" stop-color="#14283a" stop-opacity="0.55"/><stop offset="1" stop-color="#14283a" stop-opacity="0.85"/></linearGradient>
+                        <clipPath id="dropClip"><path d="M320 168 C320 168 290 202 290 222 a30 30 0 0 0 60 0 C350 202 320 168 320 168Z"/></clipPath>
+                    </defs>
+
+                    <path class="semi-deco" d="M2 330 A318 318 0 0 1 638 330"/>
+
+                    <!-- CENTRE: animated scenes -->
+                    <g id="climateStage" role="tabpanel" clip-path="url(#climateClip)">
+
+                        <!-- WINTER -->
+                        <g class="climate-scene is-active" data-scene="winter" data-summary="Winter, December to February. Average 11 to 29 degrees Celsius.">
+                            <rect x="152" y="162" width="336" height="168" fill="url(#gWinter)"/>
+                            <circle class="sun-glow" cx="320" cy="226" r="42" fill="#fff" opacity="0.28"/>
+                            <circle cx="320" cy="226" r="23" fill="#fff" opacity="0.9"/>
+                            <rect class="fog fog-a" x="170" y="196" width="230" height="22" rx="11" fill="#fff" opacity="0.5"/>
+                            <rect class="fog fog-b" x="240" y="224" width="250" height="24" rx="12" fill="#fff" opacity="0.55"/>
+                            <rect class="fog fog-a" x="150" y="250" width="260" height="26" rx="13" fill="#fff" opacity="0.5"/>
+                            <path class="wind" d="M165 190 q40 -14 80 0 t80 0" />
+                            <path class="wind wind-2" d="M300 176 q40 -14 80 0 t70 0" />
+                            <circle class="frost" cx="277" cy="172" r="1.6" style="--d:2.4s;--t:5.1s"/><circle class="frost" cx="405" cy="172" r="2.8" style="--d:0.6s;--t:6.7s"/><circle class="frost" cx="427" cy="172" r="2.8" style="--d:1.3s;--t:5.3s"/><circle class="frost" cx="302" cy="172" r="1.6" style="--d:1.4s;--t:6.7s"/><circle class="frost" cx="210" cy="172" r="2.8" style="--d:0.7s;--t:5.7s"/><circle class="frost" cx="355" cy="172" r="2.8" style="--d:5.7s;--t:6.7s"/><circle class="frost" cx="296" cy="172" r="1.6" style="--d:5.9s;--t:5.1s"/><circle class="frost" cx="414" cy="172" r="1.6" style="--d:1.7s;--t:5.4s"/><circle class="frost" cx="225" cy="172" r="2.8" style="--d:1.9s;--t:7.4s"/><circle class="frost" cx="241" cy="172" r="1.6" style="--d:3.5s;--t:6.9s"/><circle class="frost" cx="290" cy="172" r="1.6" style="--d:3.3s;--t:5.2s"/><circle class="frost" cx="210" cy="172" r="2.8" style="--d:1.2s;--t:7.0s"/><circle class="frost" cx="304" cy="172" r="2.2" style="--d:2.8s;--t:7.8s"/><circle class="frost" cx="287" cy="172" r="2.2" style="--d:1.5s;--t:5.5s"/>
+                            <rect x="152" y="226" width="336" height="104" fill="url(#gBand)"/>
+                    <text x="320" y="268" class="sc-label">WINTER</text>
+                    <text x="320" y="296" class="sc-main">December – February</text>
+                    <text x="320" y="318" class="sc-small">Average: 11°C – 29°C</text>
+                        </g>
+
+                        <!-- SUMMER -->
+                        <g class="climate-scene" data-scene="summer" data-summary="Summer, March to June. Average 21 to 32 degrees Celsius.">
+                            <rect x="152" y="162" width="336" height="168" fill="url(#gSummer)"/>
+                            <circle class="sun-glow" cx="320" cy="215" r="58" fill="#fff6c8" opacity="0.4"/>
+                            <g class="sun-rays" stroke="#fff3b0" stroke-width="4" stroke-linecap="round"><line x1="356.0" y1="215.0" x2="370.0" y2="215.0"/><line x1="352.4" y1="230.6" x2="365.0" y2="236.7"/><line x1="342.4" y1="243.1" x2="351.2" y2="254.1"/><line x1="328.0" y1="250.1" x2="331.1" y2="263.7"/><line x1="312.0" y1="250.1" x2="308.9" y2="263.7"/><line x1="297.6" y1="243.1" x2="288.8" y2="254.1"/><line x1="287.6" y1="230.6" x2="275.0" y2="236.7"/><line x1="284.0" y1="215.0" x2="270.0" y2="215.0"/><line x1="287.6" y1="199.4" x2="275.0" y2="193.3"/><line x1="297.6" y1="186.9" x2="288.8" y2="175.9"/><line x1="312.0" y1="179.9" x2="308.9" y2="166.3"/><line x1="328.0" y1="179.9" x2="331.1" y2="166.3"/><line x1="342.4" y1="186.9" x2="351.2" y2="175.9"/><line x1="352.4" y1="199.4" x2="365.0" y2="193.3"/></g>
+                            <circle class="sun-core" cx="320" cy="215" r="28" fill="#fff3b0"/>
+                            <path class="heat" d="M190 262 q10 -10 20 0 t20 0 t20 0 t20 0"/>
+                            <path class="heat heat-2" d="M310 270 q10 -10 20 0 t20 0 t20 0 t20 0 t20 0"/>
+                            <path class="heat heat-3" d="M230 246 q10 -10 20 0 t20 0 t20 0"/>
+                            <rect x="152" y="226" width="336" height="104" fill="url(#gBand)"/>
+                    <text x="320" y="268" class="sc-label">SUMMER</text>
+                    <text x="320" y="296" class="sc-main">March – June</text>
+                    <text x="320" y="318" class="sc-small">Average: 21°C – 32°C</text>
+                        </g>
+
+                        <!-- MONSOON -->
+                        <g class="climate-scene" data-scene="monsoon" data-summary="Monsoon, June to September. Rainfall 1,194 to 3,454 millimetres.">
+                            <rect x="152" y="162" width="336" height="168" fill="url(#gMonsoon)"/>
+                            <g class="cloud cloud-a" fill="#9aaab8">
+                                <circle cx="255" cy="188" r="20"/><circle cx="283" cy="176" r="26"/><circle cx="318" cy="182" r="24"/><circle cx="346" cy="192" r="19"/>
+                                <rect x="236" y="188" width="128" height="22" rx="11"/>
+                            </g>
+                            <g class="cloud cloud-b" fill="#7e90a1">
+                                <circle cx="380" cy="184" r="17"/><circle cx="404" cy="176" r="21"/><circle cx="430" cy="188" r="16"/>
+                                <rect x="364" y="186" width="82" height="18" rx="9"/>
+                            </g>
+                            <polygon class="bolt" points="332,198 318,226 328,226 315,252 342,218 331,218 340,198" fill="#fff6a8"/>
+                            <g stroke="#cfe3f4" stroke-width="1.6" stroke-linecap="round"><line class="drop" x1="309" y1="190" x2="306" y2="203" style="--d:0.13s;--t:0.85s"/><line class="drop" x1="438" y1="190" x2="435" y2="203" style="--d:1.40s;--t:1.06s"/><line class="drop" x1="332" y1="190" x2="329" y2="203" style="--d:0.97s;--t:0.74s"/><line class="drop" x1="447" y1="190" x2="444" y2="203" style="--d:0.67s;--t:1.08s"/><line class="drop" x1="262" y1="190" x2="259" y2="203" style="--d:1.49s;--t:0.91s"/><line class="drop" x1="224" y1="190" x2="221" y2="203" style="--d:1.22s;--t:0.99s"/><line class="drop" x1="345" y1="190" x2="342" y2="203" style="--d:0.54s;--t:0.88s"/><line class="drop" x1="439" y1="190" x2="436" y2="203" style="--d:0.93s;--t:0.93s"/><line class="drop" x1="232" y1="190" x2="229" y2="203" style="--d:1.51s;--t:0.94s"/><line class="drop" x1="218" y1="190" x2="215" y2="203" style="--d:0.10s;--t:1.05s"/><line class="drop" x1="413" y1="190" x2="410" y2="203" style="--d:0.46s;--t:0.89s"/><line class="drop" x1="362" y1="190" x2="359" y2="203" style="--d:0.04s;--t:0.93s"/><line class="drop" x1="271" y1="190" x2="268" y2="203" style="--d:0.98s;--t:0.95s"/><line class="drop" x1="296" y1="190" x2="293" y2="203" style="--d:1.23s;--t:0.76s"/><line class="drop" x1="311" y1="190" x2="308" y2="203" style="--d:0.64s;--t:1.16s"/><line class="drop" x1="439" y1="190" x2="436" y2="203" style="--d:0.13s;--t:0.92s"/><line class="drop" x1="327" y1="190" x2="324" y2="203" style="--d:1.41s;--t:1.11s"/><line class="drop" x1="327" y1="190" x2="324" y2="203" style="--d:1.13s;--t:1.19s"/><line class="drop" x1="379" y1="190" x2="376" y2="203" style="--d:1.53s;--t:0.78s"/><line class="drop" x1="275" y1="190" x2="272" y2="203" style="--d:0.24s;--t:1.03s"/><line class="drop" x1="191" y1="190" x2="188" y2="203" style="--d:0.78s;--t:0.99s"/><line class="drop" x1="319" y1="190" x2="316" y2="203" style="--d:0.45s;--t:0.77s"/><line class="drop" x1="374" y1="190" x2="371" y2="203" style="--d:0.98s;--t:0.86s"/><line class="drop" x1="249" y1="190" x2="246" y2="203" style="--d:1.10s;--t:0.96s"/><line class="drop" x1="212" y1="190" x2="209" y2="203" style="--d:0.73s;--t:1.14s"/><line class="drop" x1="385" y1="190" x2="382" y2="203" style="--d:0.64s;--t:0.90s"/><line class="drop" x1="431" y1="190" x2="428" y2="203" style="--d:1.01s;--t:0.73s"/><line class="drop" x1="219" y1="190" x2="216" y2="203" style="--d:1.58s;--t:0.92s"/><line class="drop" x1="241" y1="190" x2="238" y2="203" style="--d:0.54s;--t:0.73s"/><line class="drop" x1="185" y1="190" x2="182" y2="203" style="--d:0.91s;--t:0.97s"/><line class="drop" x1="371" y1="190" x2="368" y2="203" style="--d:0.98s;--t:0.74s"/><line class="drop" x1="291" y1="190" x2="288" y2="203" style="--d:0.98s;--t:0.77s"/><line class="drop" x1="314" y1="190" x2="311" y2="203" style="--d:1.53s;--t:1.00s"/><line class="drop" x1="427" y1="190" x2="424" y2="203" style="--d:0.20s;--t:1.12s"/></g>
+                            <ellipse class="ripple" cx="250" cy="262" rx="16" ry="4" fill="none" stroke="#cfe3f4" stroke-width="1.5"/>
+                            <ellipse class="ripple r2" cx="330" cy="268" rx="16" ry="4" fill="none" stroke="#cfe3f4" stroke-width="1.5"/>
+                            <ellipse class="ripple r3" cx="410" cy="260" rx="16" ry="4" fill="none" stroke="#cfe3f4" stroke-width="1.5"/>
+                            <rect x="152" y="226" width="336" height="104" fill="url(#gBand)"/>
+                    <text x="320" y="268" class="sc-label">MONSOON</text>
+                    <text x="320" y="296" class="sc-main">June – September</text>
+                    <text x="320" y="318" class="sc-small">Rainfall: 1,194 – 3,454 mm</text>
+                        </g>
+
+                        <!-- HUMIDITY -->
+                        <g class="climate-scene" data-scene="humidity" data-summary="Humidity 36 percent to 99 percent. Highest in July.">
+                            <rect x="152" y="162" width="336" height="168" fill="url(#gHumid)"/>
+                            <path d="M320 168 C320 168 290 202 290 222 a30 30 0 0 0 60 0 C350 202 320 168 320 168Z" fill="#fff" opacity="0.45"/>
+                            <g clip-path="url(#dropClip)">
+                                <g class="water-level"><g class="water-wave"><path d="M230 0 q15 -7 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 L470 120 L230 120 Z" fill="#1f7a6d"/></g></g>
+                            </g>
+                            <path d="M320 168 C320 168 290 202 290 222 a30 30 0 0 0 60 0 C350 202 320 168 320 168Z" fill="none" stroke="#fff" stroke-width="3"/>
+                            <circle class="bubble" cx="334" cy="258" r="3.0" style="--d:2.4s;--t:3.7s"/><circle class="bubble" cx="241" cy="258" r="4.0" style="--d:1.7s;--t:4.2s"/><circle class="bubble" cx="392" cy="258" r="2.0" style="--d:2.6s;--t:4.0s"/><circle class="bubble" cx="350" cy="258" r="3.0" style="--d:0.7s;--t:4.9s"/><circle class="bubble" cx="221" cy="258" r="4.0" style="--d:1.5s;--t:5.1s"/><circle class="bubble" cx="238" cy="258" r="4.0" style="--d:4.2s;--t:4.8s"/><circle class="bubble" cx="257" cy="258" r="3.0" style="--d:3.9s;--t:4.8s"/><circle class="bubble" cx="414" cy="258" r="4.0" style="--d:1.6s;--t:4.1s"/><circle class="bubble" cx="422" cy="258" r="2.0" style="--d:4.0s;--t:5.5s"/>
+                            <path class="vapor" d="M215 250 q8 -10 0 -20 t0 -20"/>
+                            <path class="vapor v2" d="M425 252 q8 -10 0 -20 t0 -20"/>
+                            <rect x="152" y="226" width="336" height="104" fill="url(#gBand)"/>
+                    <text x="320" y="268" class="sc-label">HUMIDITY</text>
+                    <text x="320" y="296" class="sc-main">36% – 99%</text>
+                    <text x="320" y="318" class="sc-small">Highest in July</text>
+                        </g>
+
+                    </g>
+
+                    <circle cx="320" cy="330" r="0" fill="none"/>
+                    <path class="stage-ring" d="M152 330 A168 168 0 0 1 488 330"/>
+
+                    <!-- RING: navigation segments -->
+                    <g role="tablist" aria-label="Select a season">
+                    <g class="climate-seg is-active" role="tab" tabindex="0" data-scene="winter" aria-selected="true" aria-controls="climateStage"
+                       style="--seg:#3B7092;--tx:-10.2px;--ty:-4.2px">
+                        <path d="M10.1 323.5 A310 310 0 0 1 96.3 115.4 L193.0 208.2 A176 176 0 0 0 144.0 326.3 Z"/>
+                        <text x="95.5" y="235.0" class="seg-name">Winter</text>
+                        <text x="95.5" y="255.0" class="seg-sub">Dec – Feb</text>
+                    </g>
+                    <g class="climate-seg" role="tab" tabindex="0" data-scene="summer" aria-selected="false" aria-controls="climateStage"
+                       style="--seg:#D9822B;--tx:-4.2px;--ty:-10.2px">
+                        <path d="M105.4 106.3 A310 310 0 0 1 313.5 20.1 L316.3 154.0 A176 176 0 0 0 198.2 203.0 Z"/>
+                        <text x="227.0" y="103.5" class="seg-name">Summer</text>
+                        <text x="227.0" y="123.5" class="seg-sub">Mar – Jun</text>
+                    </g>
+                    <g class="climate-seg" role="tab" tabindex="0" data-scene="monsoon" aria-selected="false" aria-controls="climateStage"
+                       style="--seg:#264A61;--tx:4.2px;--ty:-10.2px">
+                        <path d="M326.5 20.1 A310 310 0 0 1 534.6 106.3 L441.8 203.0 A176 176 0 0 0 323.7 154.0 Z"/>
+                        <text x="413.0" y="103.5" class="seg-name">Monsoon</text>
+                        <text x="413.0" y="123.5" class="seg-sub">Jun – Sep</text>
+                    </g>
+                    <g class="climate-seg" role="tab" tabindex="0" data-scene="humidity" aria-selected="false" aria-controls="climateStage"
+                       style="--seg:#2E9A8B;--tx:10.2px;--ty:-4.2px">
+                        <path d="M543.7 115.4 A310 310 0 0 1 629.9 323.5 L496.0 326.3 A176 176 0 0 0 447.0 208.2 Z"/>
+                        <text x="544.5" y="235.0" class="seg-name">Humidity</text>
+                        <text x="544.5" y="255.0" class="seg-sub">36% – 99%</text>
+                    </g>
+                    </g>
+
+                </svg>
+
+                <p class="sr-only" id="climateLive" aria-live="polite">Winter, December to February. Average 11 to 29 degrees Celsius.</p>
 
             </div>
 
+            <p class="climate-hint">Select a segment to explore the climate</p>
 
-            <div class="climate-grid">
+        </div>
 
-                <div>
-                    <span>Winter</span>
-                    <strong>December – February</strong>
-                    <small>Average: 11°C – 29°C</small>
+
+        <div class="chart-grid">
+
+            <div class="chart-card">
+                <div class="chart-head">
+                    <span>LINE DIAGRAM</span>
+                    <h3>Average Temperature by Season (°C)</h3>
+                </div>
+                <div class="chart-body" id="chartTemp"></div>
+                <p class="chart-note">Lower and upper ends of the average range given for winter and summer.</p>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-head">
+                    <span>RANGE CHART</span>
+                    <h3>Climate Ranges</h3>
                 </div>
 
-                <div>
-                    <span>Summer</span>
-                    <strong>March – June</strong>
-                    <small>Average: 21°C – 32°C</small>
+                <div class="range-row">
+                    <div class="range-meta"><span>Winter temperature</span><strong>11°C – 29°C</strong></div>
+                    <div class="range-track"><div class="range-fill" style="--from:27.5%;--to:72.5%"></div></div>
+                    <div class="range-scale"><span>0°C</span><span>40°C</span></div>
                 </div>
 
-                <div>
-                    <span>Monsoon</span>
-                    <strong>June – September</strong>
-                    <small>Rainfall: 1,194 – 3,454 mm</small>
+                <div class="range-row">
+                    <div class="range-meta"><span>Summer temperature</span><strong>21°C – 32°C</strong></div>
+                    <div class="range-track"><div class="range-fill range-fill--warm" style="--from:52.5%;--to:80%"></div></div>
+                    <div class="range-scale"><span>0°C</span><span>40°C</span></div>
                 </div>
 
-                <div>
-                    <span>Humidity</span>
-                    <strong>36% – 99%</strong>
-                    <small>Highest in July</small>
+                <div class="range-row">
+                    <div class="range-meta"><span>Monsoon rainfall</span><strong>1,194 – 3,454 mm</strong></div>
+                    <div class="range-track"><div class="range-fill range-fill--dark" style="--from:29.85%;--to:86.35%"></div></div>
+                    <div class="range-scale"><span>0 mm</span><span>4,000 mm</span></div>
+                </div>
+
+                <div class="range-row">
+                    <div class="range-meta"><span>Humidity</span><strong>36% – 99%</strong></div>
+                    <div class="range-track"><div class="range-fill range-fill--teal" style="--from:36%;--to:99%"></div></div>
+                    <div class="range-scale"><span>0%</span><span>100%</span></div>
                 </div>
 
             </div>
 
         </div>
+
 
 
         <div class="rivers-box">
@@ -349,6 +520,34 @@
                 and Karnaphuli, among approximately 230 rivers
                 including their tributaries.
             </p>
+
+        </div>
+
+        <div class="river-gallery">
+
+            <figure class="g-photo rg-big">
+    <img src="{% static 'images/glance/river-padma.jpg' %}" alt="Padma" loading="lazy" onerror="this.remove()">
+    <span class="g-photo-hint"><b>images/glance/river-padma.jpg</b>Wide shot of the Padma River with country boats, ideally at sunrise or sunset</span>
+    <figcaption>Padma</figcaption>
+</figure>
+
+            <figure class="g-photo ">
+    <img src="{% static 'images/glance/river-jamuna-meghna.jpg' %}" alt="Jamuna &amp; Meghna" loading="lazy" onerror="this.remove()">
+    <span class="g-photo-hint"><b>images/glance/river-jamuna-meghna.jpg</b>Broad Jamuna or Meghna river with sandbars and boats</span>
+    <figcaption>Jamuna &amp; Meghna</figcaption>
+</figure>
+
+            <figure class="g-photo ">
+    <img src="{% static 'images/glance/river-teesta-surma.jpg' %}" alt="Teesta &amp; Surma" loading="lazy" onerror="this.remove()">
+    <span class="g-photo-hint"><b>images/glance/river-teesta-surma.jpg</b>Teesta or Surma river, hills or a bridge in the background</span>
+    <figcaption>Teesta &amp; Surma</figcaption>
+</figure>
+
+            <figure class="g-photo rg-wide">
+    <img src="{% static 'images/glance/river-karnaphuli.jpg' %}" alt="Karnaphuli" loading="lazy" onerror="this.remove()">
+    <span class="g-photo-hint"><b>images/glance/river-karnaphuli.jpg</b>Karnaphuli River in Chittagong with boats</span>
+    <figcaption>Karnaphuli</figcaption>
+</figure>
 
         </div>
 
@@ -380,7 +579,15 @@
         </div>
 
 
-        <div class="demography-grid">
+        <figure class="g-photo g-photo--banner">
+    <img src="{% static 'images/glance/people-banner.jpg' %}" alt="Wide photo of everyday Bangladeshi life: a busy street, market, school or village scene" loading="lazy" onerror="this.remove()">
+    <span class="g-photo-hint"><b>images/glance/people-banner.jpg</b>Wide photo of everyday Bangladeshi life: a busy street, market, school or village scene</span>
+    <div class="banner-stat"><span>POPULATION</span><strong>165 Million</strong></div>
+</figure>
+
+
+        
+<div class="demography-grid">
 
             <div class="demography-card">
                 <span>Population</span>
@@ -466,6 +673,36 @@
 
         </div>
 
+        <div class="chart-grid chart-grid--demo">
+
+            <div class="chart-card">
+                <div class="chart-head">
+                    <span>PIE CHART</span>
+                    <h3>Major Religions</h3>
+                </div>
+                <div class="chart-body" id="chartReligion"></div>
+                <p class="chart-note">The four listed shares add up to 99.7%; the remaining 0.3% is shown as &ldquo;Others&rdquo;.</p>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-head">
+                    <span>GAUGE</span>
+                    <h3>Adult Literacy</h3>
+                </div>
+                <div class="chart-body" id="chartLiteracy"></div>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-head">
+                    <span>GAUGE</span>
+                    <h3>Bangla as Mother Tongue</h3>
+                </div>
+                <div class="chart-body" id="chartBangla"></div>
+                <p class="chart-note">Approximately 98% of the population.</p>
+            </div>
+
+        </div>
+
     </div>
 
 </section>
@@ -498,7 +735,13 @@
 
             <div class="resource-card">
 
-                <div class="resource-icon">
+                <figure class="g-photo g-photo--resource">
+    <img src="{% static 'images/glance/crops-fields.jpg' %}" alt="Paddy field, jute harvest or a tea garden" loading="lazy" onerror="this.remove()">
+    <span class="g-photo-hint"><b>images/glance/crops-fields.jpg</b>Paddy field, jute harvest or a tea garden</span>
+</figure>
+
+                
+<div class="resource-icon">
                     01
                 </div>
 
@@ -515,7 +758,13 @@
 
             <div class="resource-card">
 
-                <div class="resource-icon">
+                <figure class="g-photo g-photo--resource">
+    <img src="{% static 'images/glance/minerals.jpg' %}" alt="Natural gas facility, limestone or coal, or silica sand" loading="lazy" onerror="this.remove()">
+    <span class="g-photo-hint"><b>images/glance/minerals.jpg</b>Natural gas facility, limestone or coal, or silica sand</span>
+</figure>
+
+                
+<div class="resource-icon">
                     02
                 </div>
 
@@ -585,7 +834,26 @@
         </div>
 
 
-        <div class="economy-content-grid">
+                <div class="econ-strip">
+            <figure class="g-photo ">
+    <img src="{% static 'images/glance/industry-garments.jpg' %}" alt="Readymade Garments" loading="lazy" onerror="this.remove()">
+    <span class="g-photo-hint"><b>images/glance/industry-garments.jpg</b>Garment factory floor with sewing lines</span>
+    <figcaption>Readymade Garments</figcaption>
+</figure>
+            <figure class="g-photo ">
+    <img src="{% static 'images/glance/industry-jute-tea.jpg' %}" alt="Jute &amp; Tea" loading="lazy" onerror="this.remove()">
+    <span class="g-photo-hint"><b>images/glance/industry-jute-tea.jpg</b>Jute bundles or tea leaves being processed</span>
+    <figcaption>Jute &amp; Tea</figcaption>
+</figure>
+            <figure class="g-photo ">
+    <img src="{% static 'images/glance/industry-fish-leather.jpg' %}" alt="Fish Processing &amp; Leather Goods" loading="lazy" onerror="this.remove()">
+    <span class="g-photo-hint"><b>images/glance/industry-fish-leather.jpg</b>Fish or shrimp processing, or leather goods</span>
+    <figcaption>Fish Processing &amp; Leather Goods</figcaption>
+</figure>
+        </div>
+
+        
+<div class="economy-content-grid">
 
             <div class="economy-content-card">
 
@@ -676,6 +944,28 @@
 
         </div>
 
+        <div class="chart-grid">
+
+            <div class="chart-card">
+                <div class="chart-head">
+                    <span>BAR GRAPH</span>
+                    <h3>Items Listed per Category</h3>
+                </div>
+                <div class="chart-body" id="chartLists"></div>
+                <p class="chart-note">Counted from the crops, minerals, industries, exports, imports and trade-partner lists on this page.</p>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-head">
+                    <span>HISTOGRAM</span>
+                    <h3>How Long Are the Lists?</h3>
+                </div>
+                <div class="chart-body" id="chartHist"></div>
+                <p class="chart-note">Ten lists on this page (the seven at left plus international airports, domestic airports and seaports), grouped by number of items.</p>
+            </div>
+
+        </div>
+
     </div>
 
 </section>
@@ -708,7 +998,13 @@
 
             <div class="port-card">
 
-                <span class="port-number">
+                <figure class="g-photo g-photo--port">
+    <img src="{% static 'images/glance/port-shahjalal.jpg' %}" alt="Hazrat Shahjalal International Airport terminal or aircraft" loading="lazy" onerror="this.remove()">
+    <span class="g-photo-hint"><b>images/glance/port-shahjalal.jpg</b>Hazrat Shahjalal International Airport terminal or aircraft</span>
+</figure>
+
+                
+<span class="port-number">
                     01
                 </span>
 
@@ -727,7 +1023,13 @@
 
             <div class="port-card">
 
-                <span class="port-number">
+                <figure class="g-photo g-photo--port">
+    <img src="{% static 'images/glance/port-domestic.jpg' %}" alt="Domestic aircraft at a regional airport such as Cox's Bazar" loading="lazy" onerror="this.remove()">
+    <span class="g-photo-hint"><b>images/glance/port-domestic.jpg</b>Domestic aircraft at a regional airport such as Cox's Bazar</span>
+</figure>
+
+                
+<span class="port-number">
                     02
                 </span>
 
@@ -745,7 +1047,13 @@
 
             <div class="port-card">
 
-                <span class="port-number">
+                <figure class="g-photo g-photo--port">
+    <img src="{% static 'images/glance/port-seaport.jpg' %}" alt="Chittagong seaport with container ships and cranes" loading="lazy" onerror="this.remove()">
+    <span class="g-photo-hint"><b>images/glance/port-seaport.jpg</b>Chittagong seaport with container ships and cranes</span>
+</figure>
+
+                
+<span class="port-number">
                     03
                 </span>
 
@@ -759,6 +1067,14 @@
 
             </div>
 
+        </div>
+
+        <div class="chart-card chart-card--wide">
+            <div class="chart-head">
+                <span>BAR GRAPH</span>
+                <h3>Airports &amp; Seaports</h3>
+            </div>
+            <div class="chart-body" id="chartPorts"></div>
         </div>
 
     </div>
@@ -839,7 +1155,13 @@
 
             <div class="culture-card">
 
-                <h3>
+                <figure class="g-photo g-photo--culture">
+    <img src="{% static 'images/glance/games-sports.jpg' %}" alt="Ha-du-du match, or village cricket / football" loading="lazy" onerror="this.remove()">
+    <span class="g-photo-hint"><b>images/glance/games-sports.jpg</b>Ha-du-du match, or village cricket / football</span>
+</figure>
+
+                
+<h3>
                     Games & Sports
                 </h3>
 
@@ -853,7 +1175,13 @@
 
             <div class="culture-card">
 
-                <h3>
+                <figure class="g-photo g-photo--culture">
+    <img src="{% static 'images/glance/food.jpg' %}" alt="Spread of rice, fish, vegetables and ruti" loading="lazy" onerror="this.remove()">
+    <span class="g-photo-hint"><b>images/glance/food.jpg</b>Spread of rice, fish, vegetables and ruti</span>
+</figure>
+
+                
+<h3>
                     Food
                 </h3>
 
@@ -864,6 +1192,44 @@
 
             </div>
 
+        </div>
+
+        <div class="rail-title">
+            <span>CELEBRATIONS</span>
+            <h3>Major Festivals</h3>
+        </div>
+
+        <div class="poster-rail" tabindex="0" aria-label="Festival posters, scroll sideways">
+            <figure class="g-photo g-photo--poster">
+    <img src="{% static 'images/glance/festival-new-year-eve.jpg' %}" alt="New Year's Eve" loading="lazy" onerror="this.remove()">
+    <span class="g-photo-hint"><b>images/glance/festival-new-year-eve.jpg</b>Night celebration or fireworks (portrait photo)</span>
+    <figcaption>New Year's Eve</figcaption>
+</figure>
+            <figure class="g-photo g-photo--poster">
+    <img src="{% static 'images/glance/festival-eid-ul-fitr.jpg' %}" alt="Eid-ul-Fitr" loading="lazy" onerror="this.remove()">
+    <span class="g-photo-hint"><b>images/glance/festival-eid-ul-fitr.jpg</b>Eid prayer congregation or festive scene (portrait photo)</span>
+    <figcaption>Eid-ul-Fitr</figcaption>
+</figure>
+            <figure class="g-photo g-photo--poster">
+    <img src="{% static 'images/glance/festival-eid-ul-adha.jpg' %}" alt="Eid-ul-Adha" loading="lazy" onerror="this.remove()">
+    <span class="g-photo-hint"><b>images/glance/festival-eid-ul-adha.jpg</b>Eid-ul-Adha gathering or market (portrait photo)</span>
+    <figcaption>Eid-ul-Adha</figcaption>
+</figure>
+            <figure class="g-photo g-photo--poster">
+    <img src="{% static 'images/glance/festival-independence-day.jpg' %}" alt="Independence Day" loading="lazy" onerror="this.remove()">
+    <span class="g-photo-hint"><b>images/glance/festival-independence-day.jpg</b>Flag raising or parade (portrait photo)</span>
+    <figcaption>Independence Day<small>March 26, 1971</small></figcaption>
+</figure>
+            <figure class="g-photo g-photo--poster">
+    <img src="{% static 'images/glance/festival-victory-day.jpg' %}" alt="Victory Day" loading="lazy" onerror="this.remove()">
+    <span class="g-photo-hint"><b>images/glance/festival-victory-day.jpg</b>Victory Day parade or memorial (portrait photo)</span>
+    <figcaption>Victory Day<small>December 16, 1971</small></figcaption>
+</figure>
+            <figure class="g-photo g-photo--poster">
+    <img src="{% static 'images/glance/festival-durga-puja.jpg' %}" alt="Durga Puja" loading="lazy" onerror="this.remove()">
+    <span class="g-photo-hint"><b>images/glance/festival-durga-puja.jpg</b>Durga Puja idol and pandal (portrait photo)</span>
+    <figcaption>Durga Puja</figcaption>
+</figure>
         </div>
 
     </div>
@@ -909,67 +1275,73 @@
         </div>
 
 
-        <div class="attractions-grid">
-
-            <div class="attraction-card">
-                <span>01</span>
-                <h3>Cox's Bazar</h3>
-                <p>
-                    Home to one of the world's longest natural
-                    sea beaches.
-                </p>
+        <div class="tour-panels">
+            <div class="tour-panel is-active" tabindex="0" role="button" aria-expanded="true">
+                <figure class="g-photo ">
+    <img src="{% static 'images/glance/tour-coxs-bazar.jpg' %}" alt="Cox's Bazar" loading="lazy" onerror="this.remove()">
+    <span class="g-photo-hint"><b>images/glance/tour-coxs-bazar.jpg</b>Long beach shoreline with waves, sunset or fishing boats</span>
+</figure>
+                <div class="tour-info">
+                    <span>01</span>
+                    <h3>Cox's Bazar</h3>
+                    <p>Home to one of the world's longest natural sea beaches.</p>
+                </div>
             </div>
-
-
-            <div class="attraction-card">
-                <span>02</span>
-                <h3>Sundarbans</h3>
-                <p>
-                    The world's largest mangrove forest and home
-                    of the Royal Bengal Tiger.
-                </p>
+            <div class="tour-panel" tabindex="0" role="button" aria-expanded="false">
+                <figure class="g-photo ">
+    <img src="{% static 'images/glance/tour-sundarbans.jpg' %}" alt="Sundarbans" loading="lazy" onerror="this.remove()">
+    <span class="g-photo-hint"><b>images/glance/tour-sundarbans.jpg</b>Mangrove forest creek, boat or Royal Bengal Tiger</span>
+</figure>
+                <div class="tour-info">
+                    <span>02</span>
+                    <h3>Sundarbans</h3>
+                    <p>The world's largest mangrove forest and home of the Royal Bengal Tiger.</p>
+                </div>
             </div>
-
-
-            <div class="attraction-card">
-                <span>03</span>
-                <h3>Hill Tracts</h3>
-                <p>
-                    Known for colorful tribal communities,
-                    landscapes and cultural diversity.
-                </p>
+            <div class="tour-panel" tabindex="0" role="button" aria-expanded="false">
+                <figure class="g-photo ">
+    <img src="{% static 'images/glance/tour-hill-tracts.jpg' %}" alt="Hill Tracts" loading="lazy" onerror="this.remove()">
+    <span class="g-photo-hint"><b>images/glance/tour-hill-tracts.jpg</b>Green hills, lake or tribal community in traditional dress</span>
+</figure>
+                <div class="tour-info">
+                    <span>03</span>
+                    <h3>Hill Tracts</h3>
+                    <p>Known for colorful tribal communities, landscapes and cultural diversity.</p>
+                </div>
             </div>
-
-
-            <div class="attraction-card">
-                <span>04</span>
-                <h3>Historical Sites</h3>
-                <p>
-                    Historic destinations including Dhaka,
-                    Paharpur, Mainamati and Mahasthangarh.
-                </p>
+            <div class="tour-panel" tabindex="0" role="button" aria-expanded="false">
+                <figure class="g-photo ">
+    <img src="{% static 'images/glance/tour-historical-sites.jpg' %}" alt="Historical Sites" loading="lazy" onerror="this.remove()">
+    <span class="g-photo-hint"><b>images/glance/tour-historical-sites.jpg</b>Paharpur or Mahasthangarh ruins, or old Dhaka architecture</span>
+</figure>
+                <div class="tour-info">
+                    <span>04</span>
+                    <h3>Historical Sites</h3>
+                    <p>Historic destinations including Dhaka, Paharpur, Mainamati and Mahasthangarh.</p>
+                </div>
             </div>
-
-
-            <div class="attraction-card">
-                <span>05</span>
-                <h3>Tea Gardens</h3>
-                <p>
-                    Sylhet and surrounding regions are renowned
-                    for their extensive tea gardens.
-                </p>
+            <div class="tour-panel" tabindex="0" role="button" aria-expanded="false">
+                <figure class="g-photo ">
+    <img src="{% static 'images/glance/tour-tea-gardens.jpg' %}" alt="Tea Gardens" loading="lazy" onerror="this.remove()">
+    <span class="g-photo-hint"><b>images/glance/tour-tea-gardens.jpg</b>Rolling tea garden rows in Sylhet</span>
+</figure>
+                <div class="tour-info">
+                    <span>05</span>
+                    <h3>Tea Gardens</h3>
+                    <p>Sylhet and surrounding regions are renowned for their extensive tea gardens.</p>
+                </div>
             </div>
-
-
-            <div class="attraction-card">
-                <span>06</span>
-                <h3>Riverine Life</h3>
-                <p>
-                    Extensive rivers and waterways shape the
-                    country's landscape and way of life.
-                </p>
+            <div class="tour-panel" tabindex="0" role="button" aria-expanded="false">
+                <figure class="g-photo ">
+    <img src="{% static 'images/glance/tour-riverine-life.jpg' %}" alt="Riverine Life" loading="lazy" onerror="this.remove()">
+    <span class="g-photo-hint"><b>images/glance/tour-riverine-life.jpg</b>Country boats, ferries or a village on the river</span>
+</figure>
+                <div class="tour-info">
+                    <span>06</span>
+                    <h3>Riverine Life</h3>
+                    <p>Extensive rivers and waterways shape the country's landscape and way of life.</p>
+                </div>
             </div>
-
         </div>
 
     </div>
@@ -1008,6 +1380,334 @@
 </section>
 
 
+
+<script>
+(function () {
+    'use strict';
+
+    var NS = 'http://www.w3.org/2000/svg';
+
+    function svgEl(name, attrs, parent) {
+        var e = document.createElementNS(NS, name);
+        for (var k in attrs) { e.setAttribute(k, attrs[k]); }
+        if (parent) { parent.appendChild(e); }
+        return e;
+    }
+
+    function html(tag, cls, parent, text) {
+        var e = document.createElement(tag);
+        if (cls) { e.className = cls; }
+        if (text) { e.textContent = text; }
+        if (parent) { parent.appendChild(e); }
+        return e;
+    }
+
+    function fmt(n) { return Number(n).toLocaleString('en-US'); }
+
+    function cardOf(host) { return host.closest('.chart-card'); }
+
+    function onView(host, fn) {
+        var c = cardOf(host);
+        (c._v = c._v || []).push(fn);
+    }
+
+
+    /* =====================================================
+       CLIMATE SEMICIRCLE
+       ===================================================== */
+
+    var segs = Array.prototype.slice.call(document.querySelectorAll('.climate-seg'));
+    var scenes = Array.prototype.slice.call(document.querySelectorAll('.climate-scene'));
+    var live = document.getElementById('climateLive');
+
+    function activate(id, focus) {
+        segs.forEach(function (s) {
+            var on = s.getAttribute('data-scene') === id;
+            s.classList.toggle('is-active', on);
+            s.setAttribute('aria-selected', on ? 'true' : 'false');
+            if (on && focus) { s.focus(); }
+        });
+        scenes.forEach(function (sc) {
+            var on = sc.getAttribute('data-scene') === id;
+            sc.classList.toggle('is-active', on);
+            if (on && live) { live.textContent = sc.getAttribute('data-summary'); }
+        });
+    }
+
+    segs.forEach(function (s, i) {
+        s.addEventListener('click', function () { activate(s.getAttribute('data-scene')); });
+        s.addEventListener('keydown', function (e) {
+            var k = e.key, n = null;
+            if (k === 'Enter' || k === ' ') { e.preventDefault(); activate(s.getAttribute('data-scene')); return; }
+            if (k === 'ArrowRight' || k === 'ArrowDown') { n = segs[(i + 1) % segs.length]; }
+            if (k === 'ArrowLeft' || k === 'ArrowUp') { n = segs[(i - 1 + segs.length) % segs.length]; }
+            if (n) { e.preventDefault(); activate(n.getAttribute('data-scene'), true); }
+        });
+    });
+
+
+    /* =====================================================
+       LINE CHART
+       ===================================================== */
+
+    function lineChart(host, o) {
+        var W = 640, H = 300, L = 62, R = 30, T = 28, B = 50;
+        var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': o.aria }, host);
+        var n = o.labels.length;
+
+        function yPos(v) {
+            if (o.log) {
+                var a = Math.log(Math.max(v, o.min)) / Math.LN10;
+                var lo = Math.log(o.min) / Math.LN10, hi = Math.log(o.max) / Math.LN10;
+                return T + (H - T - B) * (1 - (a - lo) / (hi - lo));
+            }
+            return T + (H - T - B) * (1 - (v - o.min) / (o.max - o.min));
+        }
+        function xPos(i) { return L + (i + 0.5) * (W - L - R) / n; }
+
+        o.ticks.forEach(function (t) {
+            svgEl('line', { x1: L, x2: W - R, y1: yPos(t), y2: yPos(t), 'class': 'ch-grid' }, svg);
+            var tx = svgEl('text', { x: L - 10, y: yPos(t) + 4, 'class': 'ch-axis', 'text-anchor': 'end' }, svg);
+            tx.textContent = fmt(t);
+        });
+        svgEl('line', { x1: L, x2: L, y1: T, y2: H - B, 'class': 'ch-axisline' }, svg);
+        svgEl('line', { x1: L, x2: W - R, y1: H - B, y2: H - B, 'class': 'ch-axisline' }, svg);
+
+        o.labels.forEach(function (l, i) {
+            var tx = svgEl('text', { x: xPos(i), y: H - B + 24, 'class': 'ch-axis ch-cat', 'text-anchor': 'middle' }, svg);
+            tx.textContent = l;
+        });
+        if (o.unit) {
+            var u = svgEl('text', { x: L, y: 14, 'class': 'ch-axis ch-unit' }, svg);
+            u.textContent = o.unit;
+        }
+
+        if (o.band && o.series.length === 2) {
+            var pts = [];
+            o.series[0].values.forEach(function (v, i) { pts.push(xPos(i) + ',' + yPos(v)); });
+            for (var j = n - 1; j >= 0; j--) { pts.push(xPos(j) + ',' + yPos(o.series[1].values[j])); }
+            svgEl('polygon', { points: pts.join(' '), 'class': 'lc-band lc-fade' }, svg);
+        }
+
+        o.series.forEach(function (s) {
+            var d = '';
+            s.values.forEach(function (v, i) { d += (i ? 'L' : 'M') + xPos(i) + ' ' + yPos(v) + ' '; });
+            var path = svgEl('path', { d: d, 'class': 'lc-line', stroke: s.color }, svg);
+            var len = path.getTotalLength();
+            path.style.strokeDasharray = len;
+            path.style.strokeDashoffset = len;
+            onView(host, function () { path.style.strokeDashoffset = 0; });
+
+            s.values.forEach(function (v, i) {
+                svgEl('circle', { cx: xPos(i), cy: yPos(v), r: 6, 'class': 'lc-dot lc-fade', stroke: s.color }, svg);
+                var tx = svgEl('text', {
+                    x: xPos(i), y: yPos(v) + (s.below ? 24 : -14), 'class': 'lc-val lc-fade', 'text-anchor': 'middle'
+                }, svg);
+                tx.textContent = fmt(v) + (o.suffix || '');
+            });
+        });
+
+        if (o.series.length > 1) {
+            var lg = html('div', 'chart-legend', host);
+            o.series.forEach(function (s) {
+                var item = html('span', '', lg);
+                var sw = html('i', '', item); sw.style.background = s.color;
+                item.appendChild(document.createTextNode(s.name));
+            });
+        }
+    }
+
+    var admin = document.getElementById('chartAdmin');
+    if (admin) {
+        lineChart(admin, {
+            aria: 'Line chart of divisions, districts, upazilas and unions on a logarithmic scale',
+            labels: ['Divisions', 'Districts', 'Upazilas', 'Unions'],
+            series: [{ name: 'Units', color: '#3B7092', values: [7, 64, 488, 4550] }],
+            min: 1, max: 10000, log: true, ticks: [1, 10, 100, 1000, 10000],
+            unit: 'Number of units (log scale)'
+        });
+    }
+
+    var temp = document.getElementById('chartTemp');
+    if (temp) {
+        lineChart(temp, {
+            aria: 'Line chart of lowest and highest average temperature in winter and summer',
+            labels: ['Winter', 'Summer'],
+            series: [
+                { name: 'Highest average', color: '#D9822B', values: [29, 32] },
+                { name: 'Lowest average', color: '#3B7092', values: [11, 21], below: true }
+            ],
+            min: 0, max: 40, ticks: [0, 10, 20, 30, 40], suffix: '°C', band: true,
+            unit: 'Degrees Celsius'
+        });
+    }
+
+
+    /* =====================================================
+       PIE AND RING GAUGES
+       ===================================================== */
+
+    function pie(host, data) {
+        var wrap = html('div', 'pie-layout', host);
+        var svg = svgEl('svg', { viewBox: '0 0 200 200', 'class': 'pie-svg', role: 'img', 'aria-label': 'Pie chart of major religions' }, wrap);
+        var C = 2 * Math.PI * 50, off = 0;
+        var ul = html('ul', 'pie-legend', wrap);
+
+        data.forEach(function (d, i) {
+            var len = C * d.v / 100;
+            var c = svgEl('circle', {
+                cx: 100, cy: 100, r: 50, fill: 'none', stroke: d.c, 'stroke-width': 100,
+                'stroke-dasharray': '0 ' + C, 'stroke-dashoffset': -off, transform: 'rotate(-90 100 100)'
+            }, svg);
+            c.style.transition = 'stroke-dasharray 0.9s ease ' + (i * 0.15) + 's';
+            (function (circle, l) {
+                onView(host, function () { circle.style.strokeDasharray = l + ' ' + (C - l); });
+            })(c, len);
+            off += len;
+
+            var li = html('li', '', ul);
+            var sw = html('i', '', li); sw.style.background = d.c;
+            li.appendChild(document.createTextNode(d.n));
+            html('b', '', li, d.v + '%');
+        });
+    }
+
+    function ring(host, value, color, label) {
+        var wrap = html('div', 'ring-wrap', host);
+        var svg = svgEl('svg', { viewBox: '0 0 140 140', 'class': 'ring-svg', role: 'img', 'aria-label': label + ' ' + value + ' percent' }, wrap);
+        var C = 2 * Math.PI * 52;
+        svgEl('circle', { cx: 70, cy: 70, r: 52, 'class': 'ring-track' }, svg);
+        var v = svgEl('circle', {
+            cx: 70, cy: 70, r: 52, 'class': 'ring-val', stroke: color,
+            'stroke-dasharray': '0 ' + C, transform: 'rotate(-90 70 70)'
+        }, svg);
+        var t = svgEl('text', { x: 70, y: 79, 'class': 'ring-text', 'text-anchor': 'middle' }, svg);
+        t.textContent = value + '%';
+        onView(host, function () { v.style.strokeDasharray = (C * value / 100) + ' ' + C; });
+    }
+
+    var rel = document.getElementById('chartReligion');
+    if (rel) {
+        pie(rel, [
+            { n: 'Muslims', v: 88.3, c: '#3B7092' },
+            { n: 'Hindus', v: 10.5, c: '#D9822B' },
+            { n: 'Buddhists', v: 0.6, c: '#2E9A8B' },
+            { n: 'Christians', v: 0.3, c: '#8A6FB0' },
+            { n: 'Others', v: 0.3, c: '#B8C4CC' }
+        ]);
+    }
+    var lit = document.getElementById('chartLiteracy');
+    if (lit) { ring(lit, 55, '#3B7092', 'Adult literacy'); }
+    var ban = document.getElementById('chartBangla');
+    if (ban) { ring(ban, 98, '#2E9A8B', 'Bangla mother tongue'); }
+
+
+    /* =====================================================
+       BAR GRAPHS AND HISTOGRAM
+       ===================================================== */
+
+    function hbars(host, data, max) {
+        data.forEach(function (d, i) {
+            var row = html('div', 'hbar-row', host);
+            html('span', 'hbar-label', row, d[0]);
+            var track = html('div', 'hbar-track', row);
+            var fill = html('div', 'hbar-fill', track);
+            fill.style.setProperty('--w', (d[1] / max * 100) + '%');
+            fill.style.setProperty('--delay', (i * 0.08) + 's');
+            html('b', 'hbar-val', row, String(d[1]));
+        });
+    }
+
+    function vbars(host, data, max, hist) {
+        var wrap = html('div', 'vbar-wrap' + (hist ? ' vbar-wrap--hist' : ''), host);
+        data.forEach(function (d, i) {
+            var col = html('div', 'vbar-col', wrap);
+            var bar = html('div', 'vbar' + (hist ? ' vbar--hist' : ''), col);
+            bar.style.setProperty('--h', (d[1] / max * 88) + '%');
+            bar.style.transitionDelay = (i * 0.08) + 's';
+            html('span', 'vbar-val', bar, String(d[1]));
+        });
+        var labels = html('div', 'vbar-labels' + (hist ? ' vbar-labels--hist' : ''), host);
+        data.forEach(function (d) { html('span', '', labels, d[0]); });
+    }
+
+    var lists = document.getElementById('chartLists');
+    if (lists) {
+        hbars(lists, [
+            ['Principal crops', 6],
+            ['Principal minerals', 8],
+            ['Major industries', 13],
+            ['Traditional exports', 4],
+            ['Non-traditional exports', 8],
+            ['Major imports', 10],
+            ['Trade partners', 14]
+        ], 14);
+    }
+
+    var hist = document.getElementById('chartHist');
+    if (hist) {
+        vbars(hist, [['1–3', 2], ['4–6', 2], ['7–9', 3], ['10–12', 1], ['13–15', 2]], 4, true);
+        html('p', 'hist-axis', hist, 'Number of items in a list  →  (bars show how many lists fall in each group)');
+    }
+
+    var ports = document.getElementById('chartPorts');
+    if (ports) {
+        vbars(ports, [['International Airports', 3], ['Domestic Airports', 9], ['Seaports', 2]], 10, false);
+    }
+
+
+    /* =====================================================
+       REVEAL CHARTS WHEN SCROLLED INTO VIEW
+       ===================================================== */
+
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.chart-card'));
+
+    function reveal(card) {
+        if (card.classList.contains('in-view')) { return; }
+        card.classList.add('in-view');
+        (card._v || []).forEach(function (f) { f(); });
+    }
+
+    if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (e.isIntersecting) { reveal(e.target); io.unobserve(e.target); }
+            });
+        }, { threshold: 0.25 });
+        cards.forEach(function (c) { io.observe(c); });
+    } else {
+        cards.forEach(reveal);
+    }
+
+
+    /* =====================================================
+       TOURISM EXPANDING PANELS
+       ===================================================== */
+
+    var panels = Array.prototype.slice.call(document.querySelectorAll('.tour-panel'));
+
+    function openPanel(p) {
+        panels.forEach(function (x) {
+            var on = x === p;
+            x.classList.toggle('is-active', on);
+            x.setAttribute('aria-expanded', on ? 'true' : 'false');
+        });
+    }
+
+    panels.forEach(function (p) {
+        p.addEventListener('click', function () { openPanel(p); });
+        p.addEventListener('focus', function () { openPanel(p); });
+        p.addEventListener('mouseenter', function () {
+            if (window.matchMedia('(hover: hover)').matches) { openPanel(p); }
+        });
+        p.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPanel(p); }
+        });
+    });
+
+})();
+
+</script>
 
 {% include "master/footer.html" %}
 
