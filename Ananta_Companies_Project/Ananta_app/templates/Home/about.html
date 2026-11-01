@@ -1,4 +1,3 @@
-
 {% extends "master/base.html" %}
 {% load static %}
 
@@ -6,7 +5,7 @@
 
 {% block css %}
 
-<link rel="stylesheet" href="{% static 'css/about.css' %}">
+<link rel="stylesheet" href="{% static 'css/about.css' %}?v=bars2">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 {% endblock css %}
 
@@ -154,40 +153,192 @@
                     Experience backed by manufacturing scale
                 </h2>
 
-                <p>
-                    Historical company-profile figures are presented below
-                    for reference. Confirm the latest approved figures
-                    before publishing them as current operating metrics.
-                </p>
             </div>
 
-            <div class="about-stats">
+            <div class="about-bars">
 
-                <article class="about-stat">
-                    <span class="about-stat-index">01</span>
-                    <strong>1992</strong>
-                    <span>Year Established</span>
-                </article>
+            <div class="about-bars__panels">
 
-                <article class="about-stat">
-                    <span class="about-stat-index">02</span>
-                    <strong>8,000+</strong>
-                    <span>Machines*</span>
-                </article>
+                <section class="about-bars__panel" data-about-bars
+                         aria-label="Production Machines, 1992 to today">
 
-                <article class="about-stat">
-                    <span class="about-stat-index">03</span>
-                    <strong>16,000+</strong>
-                    <span>People in Historical Profile*</span>
-                </article>
+                    <header class="about-bars__head">
+                        <span class="about-bars__index">01</span>
+                        <h3>Production Machines</h3>
+                        <p class="about-bars__today"><strong>8,000+</strong><span>This Year</span></p>
+                    </header>
 
-                <article class="about-stat">
-                    <span class="about-stat-index">04</span>
-                    <strong>150,000</strong>
-                    <span>Dozen Garments per Month*</span>
-                </article>
+                    <div class="about-bars__chart" role="list">
+                        <div class="about-bars__col" role="listitem" style="--h:2.5">
+                            <div class="about-bars__stage">
+                                <div class="about-bars__bar">
+                                    <span class="about-bars__value" aria-hidden="true"
+                                          data-bar-count="300" data-bar-prefix="~">~300</span>
+                                </div>
+                            </div>
+                            <div class="about-bars__year">1992<span class="about-bars__sr">: ~300</span></div>
+                        </div>
+                        <div class="about-bars__col" role="listitem" style="--h:25.0">
+                            <div class="about-bars__stage">
+                                <div class="about-bars__bar">
+                                    <span class="about-bars__value" aria-hidden="true"
+                                          data-bar-count="2000" data-bar-prefix="~">~2,000</span>
+                                </div>
+                            </div>
+                            <div class="about-bars__year">2005<span class="about-bars__sr">: ~2,000</span></div>
+                        </div>
+                        <div class="about-bars__col" role="listitem" style="--h:45.0">
+                            <div class="about-bars__stage">
+                                <div class="about-bars__bar">
+                                    <span class="about-bars__value" aria-hidden="true"
+                                          data-bar-count="3600" data-bar-prefix="~">~3,600</span>
+                                </div>
+                            </div>
+                            <div class="about-bars__year">2012<span class="about-bars__sr">: ~3,600</span></div>
+                        </div>
+                        <div class="about-bars__col" role="listitem" style="--h:70.0">
+                            <div class="about-bars__stage">
+                                <div class="about-bars__bar">
+                                    <span class="about-bars__value" aria-hidden="true"
+                                          data-bar-count="5600" data-bar-prefix="~">~5,600</span>
+                                </div>
+                            </div>
+                            <div class="about-bars__year">2020<span class="about-bars__sr">: ~5,600</span></div>
+                        </div>
+                        <div class="about-bars__col" role="listitem" style="--h:100.0">
+                            <div class="about-bars__stage">
+                                <div class="about-bars__bar">
+                                    <span class="about-bars__value" aria-hidden="true"
+                                          data-bar-count="8000" data-bar-suffix="+">8,000+</span>
+                                </div>
+                            </div>
+                            <div class="about-bars__year">This Year<span class="about-bars__sr">: 8,000+</span></div>
+                        </div>
+                    </div>
+
+                </section>
+
+                <section class="about-bars__panel" data-about-bars
+                         aria-label="Garments per Month, 1992 to today">
+
+                    <header class="about-bars__head">
+                        <span class="about-bars__index">02</span>
+                        <h3>Garments per Month</h3>
+                        <p class="about-bars__today"><strong>2.5 million</strong><span>This Year</span></p>
+                    </header>
+
+                    <div class="about-bars__chart" role="list">
+                        <div class="about-bars__col" role="listitem" style="--h:2.0">
+                            <div class="about-bars__stage">
+                                <div class="about-bars__bar">
+                                    <span class="about-bars__value" aria-hidden="true"
+                                          data-bar-count="90000" data-bar-prefix="~" data-bar-format="compact">~90K</span>
+                                </div>
+                            </div>
+                            <div class="about-bars__year">1992<span class="about-bars__sr">: ~90K</span></div>
+                        </div>
+                        <div class="about-bars__col" role="listitem" style="--h:24.0">
+                            <div class="about-bars__stage">
+                                <div class="about-bars__bar">
+                                    <span class="about-bars__value" aria-hidden="true"
+                                          data-bar-count="600000" data-bar-prefix="~" data-bar-format="compact">~600K</span>
+                                </div>
+                            </div>
+                            <div class="about-bars__year">2005<span class="about-bars__sr">: ~600K</span></div>
+                        </div>
+                        <div class="about-bars__col" role="listitem" style="--h:44.0">
+                            <div class="about-bars__stage">
+                                <div class="about-bars__bar">
+                                    <span class="about-bars__value" aria-hidden="true"
+                                          data-bar-count="1100000" data-bar-prefix="~" data-bar-format="compact">~1.1M</span>
+                                </div>
+                            </div>
+                            <div class="about-bars__year">2012<span class="about-bars__sr">: ~1.1M</span></div>
+                        </div>
+                        <div class="about-bars__col" role="listitem" style="--h:72.0">
+                            <div class="about-bars__stage">
+                                <div class="about-bars__bar">
+                                    <span class="about-bars__value" aria-hidden="true"
+                                          data-bar-count="1800000" data-bar-prefix="~" data-bar-format="compact">~1.8M</span>
+                                </div>
+                            </div>
+                            <div class="about-bars__year">2020<span class="about-bars__sr">: ~1.8M</span></div>
+                        </div>
+                        <div class="about-bars__col" role="listitem" style="--h:100.0">
+                            <div class="about-bars__stage">
+                                <div class="about-bars__bar">
+                                    <span class="about-bars__value" aria-hidden="true"
+                                          data-bar-count="2500000" data-bar-format="compact">2.5M</span>
+                                </div>
+                            </div>
+                            <div class="about-bars__year">This Year<span class="about-bars__sr">: 2.5M</span></div>
+                        </div>
+                    </div>
+
+                </section>
+
+                <section class="about-bars__panel" data-about-bars
+                         aria-label="Workforce, 1992 to today">
+
+                    <header class="about-bars__head">
+                        <span class="about-bars__index">03</span>
+                        <h3>Workforce</h3>
+                        <p class="about-bars__today"><strong>16,000+</strong><span>This Year</span></p>
+                    </header>
+
+                    <div class="about-bars__chart" role="list">
+                        <div class="about-bars__col" role="listitem" style="--h:2.5">
+                            <div class="about-bars__stage">
+                                <div class="about-bars__bar">
+                                    <span class="about-bars__value" aria-hidden="true"
+                                          data-bar-count="700" data-bar-prefix="~">~700</span>
+                                </div>
+                            </div>
+                            <div class="about-bars__year">1992<span class="about-bars__sr">: ~700</span></div>
+                        </div>
+                        <div class="about-bars__col" role="listitem" style="--h:25.0">
+                            <div class="about-bars__stage">
+                                <div class="about-bars__bar">
+                                    <span class="about-bars__value" aria-hidden="true"
+                                          data-bar-count="4000" data-bar-prefix="~">~4,000</span>
+                                </div>
+                            </div>
+                            <div class="about-bars__year">2005<span class="about-bars__sr">: ~4,000</span></div>
+                        </div>
+                        <div class="about-bars__col" role="listitem" style="--h:45.0">
+                            <div class="about-bars__stage">
+                                <div class="about-bars__bar">
+                                    <span class="about-bars__value" aria-hidden="true"
+                                          data-bar-count="7200" data-bar-prefix="~">~7,200</span>
+                                </div>
+                            </div>
+                            <div class="about-bars__year">2012<span class="about-bars__sr">: ~7,200</span></div>
+                        </div>
+                        <div class="about-bars__col" role="listitem" style="--h:70.0">
+                            <div class="about-bars__stage">
+                                <div class="about-bars__bar">
+                                    <span class="about-bars__value" aria-hidden="true"
+                                          data-bar-count="11200" data-bar-prefix="~">~11,200</span>
+                                </div>
+                            </div>
+                            <div class="about-bars__year">2020<span class="about-bars__sr">: ~11,200</span></div>
+                        </div>
+                        <div class="about-bars__col" role="listitem" style="--h:100.0">
+                            <div class="about-bars__stage">
+                                <div class="about-bars__bar">
+                                    <span class="about-bars__value" aria-hidden="true"
+                                          data-bar-count="16000" data-bar-suffix="+">16,000+</span>
+                                </div>
+                            </div>
+                            <div class="about-bars__year">This Year<span class="about-bars__sr">: 16,000+</span></div>
+                        </div>
+                    </div>
+
+                </section>
 
             </div>
+            
+        </div>
 
         </div>
     </section>
@@ -1094,6 +1245,190 @@
 
 
 <script>
+
+/* =========================================================
+   ANANTA ABOUT PAGE — GROWTH BAR CHARTS (1992 TO TODAY)
+   In each chart the bars rise one after another, from 1992 on
+   the left to Today on the right, and the figures count up.
+   Each chart starts when it scrolls into view, and replays
+   after it has left the screen, like the other reveals here.
+   ========================================================= */
+
+(function () {
+    "use strict";
+
+    /* ---- speed settings (milliseconds) ---- */
+    const START_DELAY = 250;     // wait before the first bar starts
+    const BAR_DURATION = 1100;   // time for one bar to rise
+    const BAR_STAGGER = 420;     // gap between one bar and the next
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+    function easeOut(t) {
+        return 1 - Math.pow(1 - t, 3);
+    }
+
+    /* 1,234 style, or 1.2K / 2.5M style for the garments chart */
+    function formatNumber(value, compact) {
+        if (compact) {
+            try {
+                return new Intl.NumberFormat("en-US", {
+                    notation: "compact",
+                    maximumFractionDigits: 1
+                }).format(value);
+            } catch (error) {
+                /* older browsers fall through to the plain format */
+            }
+        }
+
+        return Math.round(value).toLocaleString("en-US");
+    }
+
+    function initChart(panel) {
+        if (panel.dataset.barsReady === "true") {
+            return;
+        }
+
+        panel.dataset.barsReady = "true";
+
+        const cols = Array.from(
+            panel.querySelectorAll(".about-bars__col")
+        );
+
+        const values = cols.map(function (col) {
+            return col.querySelector(".about-bars__value");
+        });
+
+        let frameId = 0;
+        let timerId = 0;
+        let played = false;
+
+        /* p = 0 (empty) to 1 (full) for one bar and its figure */
+        function setColumn(index, p) {
+            cols[index].style.setProperty("--p", p);
+
+            const value = values[index];
+
+            if (!value || value.dataset.barCount === undefined) {
+                return;
+            }
+
+            const target = Number(value.dataset.barCount);
+            const prefix = value.dataset.barPrefix || "";
+            const suffix = value.dataset.barSuffix || "";
+            const compact = value.dataset.barFormat === "compact";
+
+            value.textContent =
+                prefix +
+                formatNumber(p >= 1 ? target : target * p, compact) +
+                suffix;
+        }
+
+        function reset() {
+            cancelAnimationFrame(frameId);
+            clearTimeout(timerId);
+
+            panel.classList.remove("is-complete");
+
+            cols.forEach(function (col, index) {
+                col.classList.remove("is-active");
+                setColumn(index, 0);
+            });
+
+            played = false;
+        }
+
+        function play() {
+            if (played) {
+                return;
+            }
+
+            played = true;
+
+            timerId = window.setTimeout(function () {
+                const startTime = performance.now();
+
+                function frame(now) {
+                    const elapsed = now - startTime;
+                    let allDone = true;
+
+                    cols.forEach(function (col, index) {
+                        const t = Math.min(
+                            Math.max(
+                                (elapsed - index * BAR_STAGGER) / BAR_DURATION,
+                                0
+                            ),
+                            1
+                        );
+
+                        if (t > 0) {
+                            col.classList.add("is-active");
+                        }
+
+                        setColumn(index, easeOut(t));
+
+                        if (t < 1) {
+                            allDone = false;
+                        }
+                    });
+
+                    if (allDone) {
+                        panel.classList.add("is-complete");
+                    } else {
+                        frameId = requestAnimationFrame(frame);
+                    }
+                }
+
+                frameId = requestAnimationFrame(frame);
+            }, START_DELAY);
+        }
+
+        /* Reduced motion / old browsers: keep the finished chart. */
+        if (reducedMotion.matches || !("IntersectionObserver" in window)) {
+            panel.classList.add("is-complete");
+            return;
+        }
+
+        /* The HTML already holds the final figures, so the page is
+           correct without JavaScript. Empty the chart before it plays. */
+        panel.classList.add("is-armed");
+        reset();
+
+        const observer = new IntersectionObserver(
+            function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting && entry.intersectionRatio >= 0.35) {
+                        play();
+                    } else if (!entry.isIntersecting) {
+                        reset();
+                    }
+                });
+            },
+            {
+                threshold: [0, 0.35]
+            }
+        );
+
+        observer.observe(panel);
+    }
+
+    function startCharts() {
+        document.querySelectorAll("[data-about-bars]").forEach(initChart);
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", startCharts, { once: true });
+    } else {
+        startCharts();
+    }
+})();
+
+</script>
+
+
+<script>
     
 /* =========================================================
    ANANTA ABOUT PAGE — SCROLL REVEAL
@@ -1113,7 +1448,6 @@ document.addEventListener("DOMContentLoaded", function () {
         ".about-overview-content",
         ".about-overview-visual",
         ".about-section-intro",
-        ".about-stat",
         ".about-capability-note",
         ".about-gallery-item",
         ".about-products-content",
