@@ -459,6 +459,8 @@
 
             <p class="climate-hint">Select a segment to explore the climate</p>
 
+            <div class="climate-progress" aria-hidden="true"><i></i></div>
+
         </div>
 
 
@@ -1425,6 +1427,7 @@
             var on = s.getAttribute('data-scene') === id;
             s.classList.toggle('is-active', on);
             s.setAttribute('aria-selected', on ? 'true' : 'false');
+            if (on) { current = segs.indexOf(s); }
             if (on && focus) { s.focus(); }
         });
         scenes.forEach(function (sc) {
@@ -1434,16 +1437,69 @@
         });
     }
 
+    /* ---- auto-play loop ---- */
+
+    var AUTO_MS = 3000;
+    var semi = document.getElementById('climateSemi');
+    var bar = document.querySelector('.climate-progress');
+    var autoTimer = null, paused = false, inView = false, current = 0;
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (bar) { bar.style.setProperty('--climate-interval', (AUTO_MS / 1000) + 's'); }
+
+    function stopBar() { if (bar) { bar.classList.remove('is-running'); } }
+
+    function startBar() {
+        if (!bar) { return; }
+        bar.classList.remove('is-running');
+        void bar.offsetWidth;
+        bar.classList.add('is-running');
+    }
+
+    function schedule() {
+        clearTimeout(autoTimer);
+        if (reduceMotion || paused || !inView || document.hidden) { stopBar(); return; }
+        startBar();
+        autoTimer = setTimeout(function () {
+            activate(segs[(current + 1) % segs.length].getAttribute('data-scene'));
+            schedule();
+        }, AUTO_MS);
+    }
+
+    function pick(id, focus) {
+        activate(id, focus);
+        schedule();
+    }
+
     segs.forEach(function (s, i) {
-        s.addEventListener('click', function () { activate(s.getAttribute('data-scene')); });
+        s.addEventListener('click', function () { pick(s.getAttribute('data-scene')); });
         s.addEventListener('keydown', function (e) {
             var k = e.key, n = null;
-            if (k === 'Enter' || k === ' ') { e.preventDefault(); activate(s.getAttribute('data-scene')); return; }
+            if (k === 'Enter' || k === ' ') { e.preventDefault(); pick(s.getAttribute('data-scene')); return; }
             if (k === 'ArrowRight' || k === 'ArrowDown') { n = segs[(i + 1) % segs.length]; }
             if (k === 'ArrowLeft' || k === 'ArrowUp') { n = segs[(i - 1 + segs.length) % segs.length]; }
-            if (n) { e.preventDefault(); activate(n.getAttribute('data-scene'), true); }
+            if (n) { e.preventDefault(); pick(n.getAttribute('data-scene'), true); }
         });
     });
+
+    if (semi) {
+        semi.addEventListener('mouseenter', function () { paused = true; schedule(); });
+        semi.addEventListener('mouseleave', function () { paused = false; schedule(); });
+        semi.addEventListener('focusin', function () { paused = true; schedule(); });
+        semi.addEventListener('focusout', function () { paused = false; schedule(); });
+
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (entries) {
+                inView = entries[0].isIntersecting;
+                schedule();
+            }, { threshold: 0.4 }).observe(semi);
+        } else {
+            inView = true;
+            schedule();
+        }
+    }
+
+    document.addEventListener('visibilitychange', schedule);
 
 
     /* =====================================================
