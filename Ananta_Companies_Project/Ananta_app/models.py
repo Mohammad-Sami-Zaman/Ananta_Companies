@@ -20,7 +20,7 @@ class client(models.Model):
     
 
 class recognition(models.Model):
-    name = models.CharField(max_length=100, null=True, blank=True)
+    name = models.CharField(max_length=300, null=True, blank=True)
     description = models.TextField(null=True, blank=True)
     image = models.ImageField(upload_to='media/recognition_images/', null=True, blank=True)
 

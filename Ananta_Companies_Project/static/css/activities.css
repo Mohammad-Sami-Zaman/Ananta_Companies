@@ -82,177 +82,185 @@
 
 
 /* ============================================================
-   3. ACTIVITIES SHOWCASE
+   3. ACTIVITIES SHOWCASE — MODERN EDITORIAL ASYMMETRIC GRID
+      (mirror image of the Recognition page layout)
    ============================================================ */
 
 .activities-page .activities-showcase {
     width: 100%;
-    padding: 90px 0;
+    padding: 100px 0 90px;
     background-color: #FFFFFF;
 }
+
+/*
+   12-column grid. The pagination script gives the visible items
+   data-slot="1..4", so every page uses the same arrangement.
+
+   Page layout (desktop) — opposite of Recognition:
+
+   [ 01 NARROW ]  [ 02 ████████ LARGE ████████ ]
+   [ (pushed   ]
+   [  down)    ]
+   [ 03 ████████ LARGE ████████ ]  [ 04 NARROW ]
+   [ (pushed down)              ]
+*/
 
 .activities-page .activities-container {
     width: 90%;
-    max-width: 1700px;
+    max-width: 1280px;
     margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(20px, 3vw, 44px);
+    row-gap: clamp(50px, 7vw, 90px);
+    align-items: start;
 }
 
-
 /* ============================================================
-   4. ACTIVITY ROW
+   4. ACTIVITY CARD
    ============================================================ */
 
 .activities-page .activities-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: stretch;
-    min-height: 430px;
-    margin-bottom: 90px;
-    background-color: #FFFFFF;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: transparent;
 }
 
-.activities-page .activities-row:last-child {
-    margin-bottom: 0;
-}
+/* ---------- Asymmetric slots (explicit rows keep the mirror order) ---------- */
 
+.activities-page .activities-container .activities-row[data-slot="1"] { grid-column: 1 / 6;  grid-row: 1; margin-top: 110px; }
+.activities-page .activities-container .activities-row[data-slot="2"] { grid-column: 6 / 13; grid-row: 1; }
+.activities-page .activities-container .activities-row[data-slot="3"] { grid-column: 1 / 8;  grid-row: 2; margin-top: 80px; }
+.activities-page .activities-container .activities-row[data-slot="4"] { grid-column: 8 / 13; grid-row: 2; }
+
+/* Large cards are landscape, narrow cards are portrait */
+.activities-page .activities-row[data-slot="2"] .activities-image-wrapper,
+.activities-page .activities-row[data-slot="3"] .activities-image-wrapper { aspect-ratio: 4 / 3; }
+
+.activities-page .activities-row[data-slot="1"] .activities-image-wrapper,
+.activities-page .activities-row[data-slot="4"] .activities-image-wrapper { aspect-ratio: 4 / 5; }
+
+.activities-page .activities-row[data-slot="2"] .activities-content h2,
+.activities-page .activities-row[data-slot="3"] .activities-content h2 { font-size: clamp(26px, 2.8vw, 38px); }
 
 /* ============================================================
    5. ACTIVITY IMAGE
    ============================================================ */
 
 .activities-page .activities-image-wrapper {
+    position: relative;
     width: 100%;
-    height: 430px;
+    aspect-ratio: 4 / 3;
     overflow: hidden;
     background-color: #F3F7FA;
-    border: 1px solid #DCE6EC;
+}
+
+/* Accent bar grows from the RIGHT on hover */
+.activities-page .activities-image-wrapper::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 0;
+    height: 5px;
+    background-color: #3B7092;
+    transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .activities-page .activities-image {
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: auto;
     object-position: center;
-    opacity: 1;
-    filter: none;
-    transition: transform 0.6s ease;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.activities-page .activities-row:hover .activities-image {
-    transform: scale(1.04);
+/* Missing image placeholder */
+.activities-page .activities-no-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: #3B7092;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
 }
-
 
 /* ============================================================
    6. ACTIVITY CONTENT
    ============================================================ */
 
 .activities-page .activities-content {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-
     width: 100%;
     min-width: 0;
-    min-height: 430px;
-
-    padding: 55px 65px;
-
-    background-color: #F3F7FA;
-    border: 1px solid #DCE6EC;
+    min-height: 0;
+    padding: 0 6px;
+    background: none;
+    border: none;
 }
 
-
-/* Activity number */
-
+/* Big outlined number overlapping the image edge — on the RIGHT */
 .activities-page .activities-number {
+    position: relative;
+    z-index: 2;
     display: block;
-    margin-bottom: 15px;
+    align-self: flex-end;
+    margin: -0.52em 18px 16px 0;
 
-    color: #3B7092;
+    color: #FFFFFF;
+    -webkit-text-stroke: 2px #3B7092;
+    paint-order: stroke fill;
 
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 2px;
+    font-size: clamp(54px, 6vw, 84px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -2px;
 }
-
-
-/* Activity heading */
 
 .activities-page .activities-content h2 {
     margin: 0;
-
     color: #244D68;
-
-    font-size: 32px;
+    font-size: clamp(23px, 2.2vw, 30px);
     font-weight: 700;
-    line-height: 1.3;
+    line-height: 1.2;
+    transition: color 0.3s ease;
 }
-
-
-/* Heading underline */
 
 .activities-page .activities-line {
     width: 55px;
     height: 3px;
     flex-shrink: 0;
-
-    margin: 22px 0;
-
+    margin: 20px 0;
     background-color: #3B7092;
+    transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-
-/* Activity description */
-
 .activities-page .activities-content p {
+    max-width: 56ch;
     margin: 0;
-
     color: #4B5563;
-
     font-size: 15px;
-    line-height: 1.9;
+    line-height: 1.85;
     overflow-wrap: anywhere;
 }
 
+/* ---------- Hover (children only: the row itself is animated by the pager) ---------- */
 
-/* ============================================================
-   7. ALTERNATING / REVERSE ROWS
-   Desktop:
-   IMAGE | CONTENT
-   CONTENT | IMAGE
-   ============================================================ */
-
-.activities-page .activities-row.reverse .activities-image-wrapper {
-    order: 2;
-}
-
-.activities-page .activities-row.reverse .activities-content {
-    order: 1;
-}
-
-
-/* ============================================================
-   8. MISSING IMAGE PLACEHOLDER
-   ============================================================ */
-
-.activities-page .activities-no-image {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 100%;
-    height: 100%;
-
-    background-color: #F3F7FA;
-    color: #3B7092;
-
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
+.activities-page .activities-row:hover .activities-image { transform: scale(1.05); }
+.activities-page .activities-row:hover .activities-image-wrapper::after { width: 100%; }
+.activities-page .activities-row:hover .activities-content h2 { color: #3B7092; }
+.activities-page .activities-row:hover .activities-line { width: 100px; }
 
 
 /* ============================================================
@@ -316,121 +324,73 @@
 }
 
 
-/* ============================================================
-   10. TABLET
-   ============================================================ */
 
-@media (max-width: 992px) {
-
-    .activities-page .activities-hero {
-        padding: 110px 20px 75px;
-    }
-
-    .activities-page .activities-hero h1 {
-        font-size: 42px;
-    }
-
-    .activities-page .activities-showcase {
-        padding: 70px 0;
-    }
-
-    .activities-page .activities-row {
-        min-height: 380px;
-        margin-bottom: 65px;
-    }
-
-    .activities-page .activities-image-wrapper {
-        height: 380px;
-    }
-
-    .activities-page .activities-content {
-        min-height: 380px;
-        padding: 40px;
-    }
-
-    .activities-page .activities-content h2 {
-        font-size: 28px;
-    }
-
-    .activities-page .activities-content p {
-        font-size: 14px;
-        line-height: 1.8;
-    }
+/* The empty state spans the full grid */
+.activities-page .activities-container .activities-empty {
+    grid-column: 1 / -1;
+    grid-row: auto;
 }
 
 
 /* ============================================================
-   11. MOBILE
-   Image first, content second
+   10. TABLET  (two even columns, staggered)
    ============================================================ */
 
-@media (max-width: 768px) {
+@media (max-width: 992px) {
 
-    .activities-page .activities-hero {
-        padding: 100px 20px 65px;
+    .activities-page .activities-hero { padding: 110px 20px 75px; }
+    .activities-page .activities-hero h1 { font-size: 42px; }
+
+    .activities-page .activities-showcase { padding: 70px 0; }
+
+    .activities-page .activities-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .activities-page .activities-hero h1 {
-        font-size: 36px;
+    .activities-page .activities-container .activities-row[data-slot] {
+        grid-column: auto;
+        grid-row: auto;
+        margin-top: 0;
     }
 
-    .activities-page .activities-hero p {
-        font-size: 15px;
-        line-height: 1.7;
-    }
+    .activities-page .activities-container .activities-row[data-slot="1"],
+    .activities-page .activities-container .activities-row[data-slot="3"] { margin-top: 60px; }
 
-    .activities-page .activities-showcase {
-        padding: 55px 0;
-    }
+    .activities-page .activities-row[data-slot] .activities-image-wrapper { aspect-ratio: 4 / 5; }
+
+    .activities-page .activities-row[data-slot] .activities-content h2 { font-size: 26px; }
+
+    .activities-page .activities-content p { font-size: 14px; line-height: 1.8; }
+}
+
+
+/* ============================================================
+   11. MOBILE  (single column)
+   ============================================================ */
+
+@media (max-width: 640px) {
+
+    .activities-page .activities-hero { padding: 100px 20px 65px; }
+    .activities-page .activities-hero h1 { font-size: 36px; }
+    .activities-page .activities-hero p { font-size: 15px; line-height: 1.7; }
+
+    .activities-page .activities-showcase { padding: 55px 0; }
 
     .activities-page .activities-container {
         width: 92%;
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 56px;
     }
 
-    .activities-page .activities-row,
-    .activities-page .activities-row.reverse {
-        display: flex;
-        flex-direction: column;
+    .activities-page .activities-container .activities-row[data-slot] { margin-top: 0; }
 
-        width: 100%;
-        min-height: auto;
+    .activities-page .activities-row[data-slot] .activities-image-wrapper { aspect-ratio: 4 / 3; }
 
-        margin-bottom: 50px;
-    }
+    .activities-page .activities-row[data-slot] .activities-content h2 { font-size: 24px; }
 
-    /* Keep every image above its content on mobile */
+    .activities-page .activities-number { margin-right: 12px; }
 
-    .activities-page .activities-row .activities-image-wrapper,
-    .activities-page .activities-row.reverse .activities-image-wrapper {
-        order: 1;
-
-        width: 100%;
-        height: 330px;
-        flex-shrink: 0;
-    }
-
-    .activities-page .activities-row .activities-content,
-    .activities-page .activities-row.reverse .activities-content {
-        order: 2;
-
-        width: 100%;
-        min-height: auto;
-
-        padding: 35px 30px;
-    }
-
-    .activities-page .activities-content h2 {
-        font-size: 26px;
-    }
-
-    .activities-page .activities-content p {
-        font-size: 14px;
-        line-height: 1.8;
-    }
-
-    .activities-page .activities-empty {
-        padding: 60px 25px;
-    }
+    .activities-page .activities-empty { padding: 60px 25px; }
 }
 
 
@@ -440,72 +400,19 @@
 
 @media (max-width: 480px) {
 
-    .activities-page .activities-hero {
-        padding: 90px 15px 55px;
-    }
+    .activities-page .activities-hero { padding: 90px 15px 55px; }
+    .activities-page .activities-hero h1 { font-size: 30px; }
+    .activities-page .activities-hero p { font-size: 14px; line-height: 1.75; }
 
-    .activities-page .activities-hero h1 {
-        font-size: 30px;
-    }
+    .activities-page .activities-showcase { padding: 45px 0; }
+    .activities-page .activities-container { width: 94%; }
 
-    .activities-page .activities-hero p {
-        font-size: 14px;
-        line-height: 1.75;
-    }
+    .activities-page .activities-content p { font-size: 14px; line-height: 1.75; }
+    .activities-page .activities-line { margin: 16px 0; }
 
-    .activities-page .activities-showcase {
-        padding: 45px 0;
-    }
-
-    .activities-page .activities-container {
-        width: 94%;
-    }
-
-    .activities-page .activities-row,
-    .activities-page .activities-row.reverse {
-        margin-bottom: 40px;
-    }
-
-    .activities-page .activities-image-wrapper,
-    .activities-page .activities-row.reverse .activities-image-wrapper {
-        height: 260px;
-    }
-
-    .activities-page .activities-content,
-    .activities-page .activities-row.reverse .activities-content {
-        padding: 30px 22px;
-    }
-
-    .activities-page .activities-number {
-        margin-bottom: 12px;
-        font-size: 12px;
-    }
-
-    .activities-page .activities-content h2 {
-        font-size: 23px;
-        line-height: 1.35;
-    }
-
-    .activities-page .activities-content p {
-        font-size: 14px;
-        line-height: 1.75;
-    }
-
-    .activities-page .activities-line {
-        margin: 18px 0;
-    }
-
-    .activities-page .activities-empty {
-        padding: 45px 20px;
-    }
-
-    .activities-page .activities-empty h2 {
-        font-size: 22px;
-    }
-
-    .activities-page .activities-empty p {
-        font-size: 14px;
-    }
+    .activities-page .activities-empty { padding: 45px 20px; }
+    .activities-page .activities-empty h2 { font-size: 22px; }
+    .activities-page .activities-empty p { font-size: 14px; }
 }
 
 
@@ -515,7 +422,10 @@
 
 @media (prefers-reduced-motion: reduce) {
 
-    .activities-page .activities-image {
+    .activities-page .activities-image,
+    .activities-page .activities-line,
+    .activities-page .activities-content h2,
+    .activities-page .activities-image-wrapper::after {
         transition: none;
     }
 

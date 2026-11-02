@@ -8,7 +8,7 @@
 
 
 {% block css %}
-    <link rel="stylesheet" href="{% static 'css/machines.css' %}?v=4">
+    <link rel="stylesheet" href="{% static 'css/machines.css' %}?v=5">
     <link rel="stylesheet" href="{% static 'css/about.css' %}">
 {% endblock css %}
 
@@ -395,6 +395,99 @@
     }
 
     // The site swaps #page-content via AJAX — pick up the grid when it arrives.
+    new MutationObserver(function (mutations) {
+        mutations.forEach(function (m) {
+            m.addedNodes.forEach(function (n) { if (n.nodeType === 1) scan(n); });
+        });
+    }).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+
+<script>
+/* ============================================================
+   ANANTA — MACHINE GALLERY DRIFT
+   Visual only. It never touches the pagination script: it just
+   reads which cards are visible and sets --shift on each card.
+   Even columns drift one way, odd columns the opposite way.
+   ============================================================ */
+(function () {
+    "use strict";
+
+    var AMP  = 50;   // px of drift while scrolling
+    var BASE = 50;   // px the middle column sits lower, permanently
+    var reduceMotion = window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function columnCount() {
+        var w = window.innerWidth;
+        return w <= 650 ? 1 : (w <= 992 ? 2 : 3);
+    }
+
+    function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+
+    function update(grid) {
+        var n = columnCount();
+        var rect = grid.getBoundingClientRect();
+        var vh = window.innerHeight;
+
+        // -1 … 1  (0 when the grid's centre is at the screen's centre)
+        var p = clamp(((rect.top + rect.height / 2) - vh / 2) / (vh / 2 + rect.height / 2), -1, 1);
+        var amp = reduceMotion ? 0 : AMP;
+
+        var visible = Array.prototype.filter.call(
+            grid.querySelectorAll(".machine-card"),
+            function (c) { return !c.hidden; }
+        );
+
+        visible.forEach(function (card, i) {
+            var col = i % n;
+            var shift = 0;
+            if (n > 1) {
+                shift = (col % 2 === 0) ? p * amp : (-p * amp + BASE);
+            }
+            card.setAttribute("data-col", col);
+            card.style.setProperty("--shift", shift.toFixed(1) + "px");
+        });
+    }
+
+    function setup(grid) {
+        if (!grid || grid.dataset.galleryReady === "true") return;
+        grid.dataset.galleryReady = "true";
+
+        var queued = false;
+        function request() {
+            if (queued) return;
+            queued = true;
+            requestAnimationFrame(function () {
+                queued = false;
+                update(grid);
+            });
+        }
+
+        window.addEventListener("scroll", request, { passive: true });
+        window.addEventListener("resize", request);
+
+        // Re-run when the pager shows another page (cards get/lose `hidden`)
+        new MutationObserver(request).observe(grid, {
+            subtree: true, attributes: true, attributeFilter: ["hidden"]
+        });
+
+        request();
+    }
+
+    function scan(root) {
+        if (!root || !root.querySelectorAll) return;
+        if (root.matches && root.matches(".machines-grid")) setup(root);
+        root.querySelectorAll(".machines-grid").forEach(setup);
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", function () { scan(document); });
+    } else {
+        scan(document);
+    }
+
+    // Pick the gallery up if the site swaps #page-content via AJAX
     new MutationObserver(function (mutations) {
         mutations.forEach(function (m) {
             m.addedNodes.forEach(function (n) { if (n.nodeType === 1) scan(n); });

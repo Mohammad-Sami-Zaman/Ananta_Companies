@@ -66,7 +66,7 @@
 
             {% for recognition in recognitions %}
 
-                <div class="recognition-row {% cycle '' 'reverse' %}">
+                <div class="recognition-row">
 
                     <!-- IMAGE -->
                     <div class="recognition-image-wrapper">
@@ -187,11 +187,23 @@
         var itemLabel = grid.dataset.itemLabel || "machines";
         var cards = Array.prototype.slice.call(grid.querySelectorAll(itemSelector));
         cards.forEach(function (c) { c.classList.add("paginated-item"); });
+
+        /* Editorial layout: give the visible items a repeating slot (1-4)
+           so every page uses the same asymmetric arrangement. */
+        var SLOT_COUNT = 4;
+        function assignSlots(list) {
+            list.forEach(function (c, i) {
+                c.setAttribute("data-slot", (i % SLOT_COUNT) + 1);
+            });
+        }
         var pageSize = parseInt(grid.dataset.pageSize, 10) || 6;
         var pager = grid.parentElement.querySelector(".machines-pagination");
         var totalPages = Math.ceil(cards.length / pageSize);
 
-        if (!pager || totalPages <= 1) return;   // everything fits on one page
+        if (!pager || totalPages <= 1) {          // everything fits on one page
+            assignSlots(cards);
+            return;
+        }
 
         grid.dataset.paginationReady = "true";
 
@@ -304,6 +316,7 @@
 
         function showPage(page, animate) {
             var show = pageCards(page);
+            assignSlots(show);
             cards.forEach(function (card) {
                 card.classList.remove("is-entering", "is-leaving", "is-page-last");
                 card.hidden = show.indexOf(card) === -1;
