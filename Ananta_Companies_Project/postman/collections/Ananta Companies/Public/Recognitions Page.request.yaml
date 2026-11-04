@@ -1,0 +1,5 @@
+$kind: http-request
+name: Recognitions Page
+order: 4000
+method: GET
+url: '{{base_url}}/recognition/'

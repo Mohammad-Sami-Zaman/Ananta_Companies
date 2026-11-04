@@ -1,0 +1,20 @@
+$kind: http-request
+name: Admin News Add
+order: 39000
+method: POST
+url: '{{base_url}}/control-ajan/any-routes/news/add/'
+headers:
+  - key: X-CSRFToken
+    value: '{{csrf_token}}'
+body:
+  type: formdata
+  content:
+    - key: title
+      type: text
+      value: 'Example News'
+    - key: describtion
+      type: text
+      value: 'Example news description'
+    - key: image
+      type: file
+      src: ''

@@ -1,0 +1,17 @@
+$kind: http-request
+name: Admin Update Application Status
+order: 37000
+method: POST
+url: '{{base_url}}/control-ajan/any-routes/applications/{{application_id}}/status/'
+pathVariables:
+  - key: application_id
+    value: '{{application_id}}'
+headers:
+  - key: X-CSRFToken
+    value: '{{csrf_token}}'
+body:
+  type: formdata
+  content:
+    - key: status
+      type: text
+      value: 'Reviewed'

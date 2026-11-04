@@ -1,0 +1,5 @@
+$kind: http-request
+name: Admin Dashboard
+order: 29000
+method: GET
+url: '{{base_url}}/control-ajan/any-routes/dashboard/'

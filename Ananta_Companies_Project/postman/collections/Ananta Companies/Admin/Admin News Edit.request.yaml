@@ -1,0 +1,23 @@
+$kind: http-request
+name: Admin News Edit
+order: 40000
+method: POST
+url: '{{base_url}}/control-ajan/any-routes/news/{{news_id}}/edit/'
+pathVariables:
+  - key: news_id
+    value: '{{news_id}}'
+headers:
+  - key: X-CSRFToken
+    value: '{{csrf_token}}'
+body:
+  type: formdata
+  content:
+    - key: title
+      type: text
+      value: 'Updated News'
+    - key: describtion
+      type: text
+      value: 'Updated news description'
+    - key: image
+      type: file
+      src: ''

@@ -1,0 +1,8 @@
+$kind: http-request
+name: Admin Application Detail
+order: 36000
+method: GET
+url: '{{base_url}}/control-ajan/any-routes/applications/{{application_id}}/'
+pathVariables:
+  - key: application_id
+    value: '{{application_id}}'

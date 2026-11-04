@@ -1,0 +1,5 @@
+$kind: http-request
+name: Abm Fashions
+order: 17000
+method: GET
+url: '{{base_url}}/abm_fashions/'

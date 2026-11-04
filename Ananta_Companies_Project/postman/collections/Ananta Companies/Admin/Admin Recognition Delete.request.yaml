@@ -1,0 +1,14 @@
+$kind: http-request
+name: Admin Recognition Delete
+order: 45000
+method: POST
+url: '{{base_url}}/control-ajan/any-routes/recognition/{{recognition_id}}/delete/'
+pathVariables:
+  - key: recognition_id
+    value: '{{recognition_id}}'
+headers:
+  - key: X-CSRFToken
+    value: '{{csrf_token}}'
+body:
+  type: formdata
+  content: []

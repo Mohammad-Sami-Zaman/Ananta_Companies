@@ -1,0 +1,5 @@
+$kind: http-request
+name: News Page
+order: 24000
+method: GET
+url: '{{base_url}}/news/'

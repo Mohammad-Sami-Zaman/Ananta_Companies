@@ -1,0 +1,17 @@
+$kind: http-request
+name: Admin Login
+order: 28000
+method: POST
+url: '{{base_url}}/control-ajan/any-routes/admin_login/'
+headers:
+  - key: X-CSRFToken
+    value: '{{csrf_token}}'
+body:
+  type: formdata
+  content:
+    - key: username
+      type: text
+      value: 'admin'
+    - key: password
+      type: text
+      value: 'password'

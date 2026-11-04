@@ -1,0 +1,5 @@
+$kind: http-request
+name: Machines Page
+order: 12000
+method: GET
+url: '{{base_url}}/machines/'

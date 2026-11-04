@@ -1,0 +1,5 @@
+$kind: http-request
+name: Admin Jobs
+order: 31000
+method: GET
+url: '{{base_url}}/control-ajan/any-routes/jobs/'

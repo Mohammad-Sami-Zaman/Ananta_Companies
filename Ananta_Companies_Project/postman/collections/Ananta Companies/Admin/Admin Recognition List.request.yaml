@@ -1,0 +1,5 @@
+$kind: http-request
+name: Admin Recognition List
+order: 42000
+method: GET
+url: '{{base_url}}/control-ajan/any-routes/recognition/'

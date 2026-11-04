@@ -1,0 +1,5 @@
+$kind: http-request
+name: Csr Page
+order: 11000
+method: GET
+url: '{{base_url}}/csr/'

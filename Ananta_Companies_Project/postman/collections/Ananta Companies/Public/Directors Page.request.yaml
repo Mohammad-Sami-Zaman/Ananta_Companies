@@ -1,0 +1,5 @@
+$kind: http-request
+name: Directors Page
+order: 9000
+method: GET
+url: '{{base_url}}/directors/'

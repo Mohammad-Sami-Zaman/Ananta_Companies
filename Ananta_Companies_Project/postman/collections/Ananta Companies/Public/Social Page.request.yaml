@@ -1,0 +1,5 @@
+$kind: http-request
+name: Social Page
+order: 21000
+method: GET
+url: '{{base_url}}/social/'

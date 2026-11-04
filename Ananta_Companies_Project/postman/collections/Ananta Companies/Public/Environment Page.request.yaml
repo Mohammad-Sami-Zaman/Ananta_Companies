@@ -1,0 +1,5 @@
+$kind: http-request
+name: Environment Page
+order: 20000
+method: GET
+url: '{{base_url}}/environment/'

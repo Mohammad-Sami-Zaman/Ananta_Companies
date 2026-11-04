@@ -1,0 +1,14 @@
+$kind: http-request
+name: Admin Activities Delete
+order: 49000
+method: POST
+url: '{{base_url}}/control-ajan/any-routes/activities/{{activity_id}}/delete/'
+pathVariables:
+  - key: activity_id
+    value: '{{activity_id}}'
+headers:
+  - key: X-CSRFToken
+    value: '{{csrf_token}}'
+body:
+  type: formdata
+  content: []

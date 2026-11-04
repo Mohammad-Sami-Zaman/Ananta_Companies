@@ -1,0 +1,14 @@
+$kind: http-request
+name: Admin News Delete
+order: 41000
+method: POST
+url: '{{base_url}}/control-ajan/any-routes/news/{{news_id}}/delete/'
+pathVariables:
+  - key: news_id
+    value: '{{news_id}}'
+headers:
+  - key: X-CSRFToken
+    value: '{{csrf_token}}'
+body:
+  type: formdata
+  content: []

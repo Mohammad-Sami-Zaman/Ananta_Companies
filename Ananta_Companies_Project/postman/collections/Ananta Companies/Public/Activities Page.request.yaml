@@ -1,0 +1,5 @@
+$kind: http-request
+name: Activities Page
+order: 10000
+method: GET
+url: '{{base_url}}/activities/'

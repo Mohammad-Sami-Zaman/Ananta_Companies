@@ -1,0 +1,5 @@
+$kind: http-request
+name: About
+order: 2000
+method: GET
+url: '{{base_url}}/about/'

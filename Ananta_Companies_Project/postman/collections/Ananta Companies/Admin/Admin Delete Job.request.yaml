@@ -1,0 +1,14 @@
+$kind: http-request
+name: Admin Delete Job
+order: 34000
+method: POST
+url: '{{base_url}}/control-ajan/any-routes/jobs/{{job_id}}/delete/'
+pathVariables:
+  - key: job_id
+    value: '{{job_id}}'
+headers:
+  - key: X-CSRFToken
+    value: '{{csrf_token}}'
+body:
+  type: formdata
+  content: []

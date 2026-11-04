@@ -1,0 +1,5 @@
+$kind: http-request
+name: Jeans Page
+order: 6000
+method: GET
+url: '{{base_url}}/jeans/'

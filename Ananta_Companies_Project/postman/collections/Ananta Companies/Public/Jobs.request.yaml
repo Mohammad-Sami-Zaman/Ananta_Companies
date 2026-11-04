@@ -1,0 +1,5 @@
+$kind: http-request
+name: Jobs
+order: 25000
+method: GET
+url: '{{base_url}}/jobs/'

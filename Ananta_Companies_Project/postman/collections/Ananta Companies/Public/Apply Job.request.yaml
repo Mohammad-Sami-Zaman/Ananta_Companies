@@ -1,0 +1,32 @@
+$kind: http-request
+name: Apply Job
+order: 27000
+method: POST
+url: '{{base_url}}/jobs/{{job_id}}/apply/'
+pathVariables:
+  - key: job_id
+    value: '{{job_id}}'
+headers:
+  - key: X-CSRFToken
+    value: '{{csrf_token}}'
+body:
+  type: formdata
+  content:
+    - key: name
+      type: text
+      value: 'Example Applicant'
+    - key: email
+      type: text
+      value: 'applicant@example.com'
+    - key: phone
+      type: text
+      value: '0123456789'
+    - key: address
+      type: text
+      value: 'Example address'
+    - key: cover_letter
+      type: text
+      value: 'Example cover letter'
+    - key: cv
+      type: file
+      src: ''

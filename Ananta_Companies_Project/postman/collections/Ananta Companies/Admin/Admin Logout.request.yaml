@@ -1,0 +1,5 @@
+$kind: http-request
+name: Admin Logout
+order: 30000
+method: GET
+url: '{{base_url}}/control-ajan/any-routes/logout/'

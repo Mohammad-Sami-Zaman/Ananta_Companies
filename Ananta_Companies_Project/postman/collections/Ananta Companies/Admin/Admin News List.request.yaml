@@ -1,0 +1,5 @@
+$kind: http-request
+name: Admin News List
+order: 38000
+method: GET
+url: '{{base_url}}/control-ajan/any-routes/news/'

@@ -1,0 +1,18 @@
+$kind: collection
+name: Ananta Companies
+description: Django HTML endpoints discovered from Ananta_app URL and view implementations. Admin requests use Django session cookies and CSRF protection.
+variables:
+  - key: base_url
+    value: 'http://127.0.0.1:8000'
+  - key: job_id
+    value: '1'
+  - key: application_id
+    value: '1'
+  - key: news_id
+    value: '1'
+  - key: recognition_id
+    value: '1'
+  - key: activity_id
+    value: '1'
+  - key: csrf_token
+    value: ''

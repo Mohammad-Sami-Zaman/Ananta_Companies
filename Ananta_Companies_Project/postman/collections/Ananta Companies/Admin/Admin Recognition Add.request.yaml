@@ -1,0 +1,20 @@
+$kind: http-request
+name: Admin Recognition Add
+order: 43000
+method: POST
+url: '{{base_url}}/control-ajan/any-routes/recognition/add/'
+headers:
+  - key: X-CSRFToken
+    value: '{{csrf_token}}'
+body:
+  type: formdata
+  content:
+    - key: name
+      type: text
+      value: 'Example Recognition'
+    - key: description
+      type: text
+      value: 'Example description'
+    - key: image
+      type: file
+      src: ''

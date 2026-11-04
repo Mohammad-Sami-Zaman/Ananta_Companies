@@ -1,0 +1,5 @@
+$kind: http-request
+name: Admin Activities List
+order: 46000
+method: GET
+url: '{{base_url}}/control-ajan/any-routes/activities/'

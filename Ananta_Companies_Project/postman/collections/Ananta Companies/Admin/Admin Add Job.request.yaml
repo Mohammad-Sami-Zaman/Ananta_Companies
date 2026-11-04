@@ -1,0 +1,38 @@
+$kind: http-request
+name: Admin Add Job
+order: 32000
+method: POST
+url: '{{base_url}}/control-ajan/any-routes/jobs/add/'
+headers:
+  - key: X-CSRFToken
+    value: '{{csrf_token}}'
+body:
+  type: formdata
+  content:
+    - key: title
+      type: text
+      value: 'Example Job'
+    - key: department
+      type: text
+      value: 'Operations'
+    - key: location
+      type: text
+      value: 'Dhaka'
+    - key: employment_type
+      type: text
+      value: 'Full Time'
+    - key: vacancy
+      type: text
+      value: '1'
+    - key: salary
+      type: text
+      value: 'Negotiable'
+    - key: description
+      type: text
+      value: 'Example description'
+    - key: requirements
+      type: text
+      value: 'Example requirements'
+    - key: deadline
+      type: text
+      value: '2026-12-31'

@@ -1,0 +1,41 @@
+$kind: http-request
+name: Admin Edit Job
+order: 33000
+method: POST
+url: '{{base_url}}/control-ajan/any-routes/jobs/{{job_id}}/edit/'
+pathVariables:
+  - key: job_id
+    value: '{{job_id}}'
+headers:
+  - key: X-CSRFToken
+    value: '{{csrf_token}}'
+body:
+  type: formdata
+  content:
+    - key: title
+      type: text
+      value: 'Updated Job'
+    - key: department
+      type: text
+      value: 'Operations'
+    - key: location
+      type: text
+      value: 'Dhaka'
+    - key: employment_type
+      type: text
+      value: 'Full Time'
+    - key: vacancy
+      type: text
+      value: '1'
+    - key: salary
+      type: text
+      value: 'Negotiable'
+    - key: description
+      type: text
+      value: 'Updated description'
+    - key: requirements
+      type: text
+      value: 'Updated requirements'
+    - key: deadline
+      type: text
+      value: '2026-12-31'

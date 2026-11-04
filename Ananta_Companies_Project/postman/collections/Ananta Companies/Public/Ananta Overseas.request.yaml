@@ -1,0 +1,5 @@
+$kind: http-request
+name: Ananta Overseas
+order: 19000
+method: GET
+url: '{{base_url}}/ananta_overseas/'

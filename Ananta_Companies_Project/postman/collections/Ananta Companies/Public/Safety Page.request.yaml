@@ -1,0 +1,5 @@
+$kind: http-request
+name: Safety Page
+order: 22000
+method: GET
+url: '{{base_url}}/safety/'

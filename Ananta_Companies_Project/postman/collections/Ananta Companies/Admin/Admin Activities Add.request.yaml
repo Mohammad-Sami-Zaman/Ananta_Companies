@@ -1,0 +1,20 @@
+$kind: http-request
+name: Admin Activities Add
+order: 47000
+method: POST
+url: '{{base_url}}/control-ajan/any-routes/activities/add/'
+headers:
+  - key: X-CSRFToken
+    value: '{{csrf_token}}'
+body:
+  type: formdata
+  content:
+    - key: name
+      type: text
+      value: 'Example Activity'
+    - key: description
+      type: text
+      value: 'Example description'
+    - key: image
+      type: file
+      src: ''
