@@ -1,5 +1,7 @@
 import re
 import unicodedata
+import zipfile
+import olefile
 
 from django import forms
 from Ananta_app.models import *
@@ -70,6 +72,10 @@ class JobApplicationForm(forms.ModelForm):
             'cover_letter': forms.Textarea(attrs={
                 'placeholder': 'Write your cover letter...',
                 'rows': 6,
+            }),
+            
+            'cv': forms.ClearableFileInput(attrs={
+                'accept': '.pdf,.doc,.docx',
             }),
         }
 
@@ -200,6 +206,138 @@ class JobApplicationForm(forms.ModelForm):
             )
 
         return cover_letter
+    
+    
+    
+    # -----------------------------------------------------
+    # CV FILE VALIDATION
+    # Allows genuine PDF, DOC and DOCX files only.
+    # Maximum file size: 5 MB.
+    # -----------------------------------------------------
+
+    def clean_cv(self):
+
+        cv = self.cleaned_data.get('cv')
+
+        if not cv:
+            raise forms.ValidationError(
+                'Please upload your CV.'
+            )
+
+        # Maximum file size: 5 MB
+        MAX_FILE_SIZE = 5 * 1024 * 1024
+
+        if cv.size > MAX_FILE_SIZE:
+            raise forms.ValidationError(
+                'CV file size must not exceed 5 MB.'
+            )
+
+        filename = cv.name.lower()
+
+        # -------------------------------------------------
+        # PDF VALIDATION
+        # -------------------------------------------------
+
+        if filename.endswith('.pdf'):
+
+            file_header = cv.read(5)
+            cv.seek(0)
+
+            if file_header != b'%PDF-':
+                raise forms.ValidationError(
+                    'Invalid PDF file. Please upload a genuine PDF.'
+                )
+
+        # -------------------------------------------------
+        # DOCX VALIDATION
+        # -------------------------------------------------
+
+        elif filename.endswith('.docx'):
+
+            try:
+                with zipfile.ZipFile(cv) as archive:
+
+                    file_list = archive.infolist()
+
+                    # Prevent excessively complex archives.
+                    if len(file_list) > 1000:
+                        raise forms.ValidationError(
+                            'Invalid Word document.'
+                        )
+
+                    total_uncompressed_size = sum(
+                        item.file_size for item in file_list
+                    )
+
+                    if total_uncompressed_size > 20 * 1024 * 1024:
+                        raise forms.ValidationError(
+                            'Word document contains too much data.'
+                        )
+
+                    required_files = {
+                        '[Content_Types].xml',
+                        'word/document.xml'
+                    }
+
+                    archive_files = set(archive.namelist())
+
+                    if not required_files.issubset(archive_files):
+                        raise forms.ValidationError(
+                            'Invalid DOCX file. Upload a genuine Word document.'
+                        )
+
+                    if archive.testzip() is not None:
+                        raise forms.ValidationError(
+                            'The Word document is corrupted.'
+                        )
+
+            except zipfile.BadZipFile:
+                raise forms.ValidationError(
+                    'Invalid DOCX file.'
+                )
+
+            finally:
+                cv.seek(0)
+
+        # -------------------------------------------------
+        # DOC VALIDATION
+        # -------------------------------------------------
+
+        elif filename.endswith('.doc'):
+
+            try:
+                if not olefile.isOleFile(cv):
+                    raise forms.ValidationError(
+                        'Invalid DOC file.'
+                    )
+
+                with olefile.OleFileIO(cv) as document:
+
+                    if not document.exists('WordDocument'):
+                        raise forms.ValidationError(
+                            'Invalid Word DOC document.'
+                        )
+
+            except (OSError, IOError):
+                raise forms.ValidationError(
+                    'Invalid or corrupted DOC file.'
+                )
+
+            finally:
+                cv.seek(0)
+
+        # -------------------------------------------------
+        # REJECT ALL OTHER FILE EXTENSIONS
+        # -------------------------------------------------
+
+        else:
+
+            raise forms.ValidationError(
+                'Only PDF, DOC and DOCX files are accepted.'
+            )
+
+        return cv
+
         
         
         
