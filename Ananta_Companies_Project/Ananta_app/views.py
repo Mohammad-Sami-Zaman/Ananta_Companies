@@ -4,6 +4,8 @@ from django.contrib.auth.decorators import login_required, user_passes_test
 from django.contrib import messages
 from django.shortcuts import get_object_or_404
 from django.views.decorators.http import require_POST
+from django.core.cache import cache
+import hashlib
 from Ananta_app.forms import *
 
 # Create your views here.
@@ -26,9 +28,68 @@ def admin_required(view_func):
     )(view_func)
 
 
+# =========================================================
+# ADMIN LOGIN RATE LIMIT CONFIGURATION
+# =========================================================
+
+LOGIN_MAX_ATTEMPTS = 3
+
+# Temporary testing duration.
+# Later, you can change this to 300 (5 minutes).
+LOGIN_LOCKOUT_SECONDS = 10
 
 
+def get_login_rate_limit_keys(request, username):
 
+    ip_address = request.META.get('REMOTE_ADDR', 'unknown')
+
+    # Combine IP address and username.
+    identity = f'{ip_address}:{username.strip().lower()}'
+
+    # Hash the identity to create safe cache keys.
+    identity_hash = hashlib.sha256(
+        identity.encode('utf-8')
+    ).hexdigest()
+
+    attempt_key = f'admin_login_attempts_{identity_hash}'
+    lock_key = f'admin_login_lock_{identity_hash}'
+
+    return attempt_key, lock_key
+
+
+def register_failed_login(attempt_key, lock_key):
+
+    # Create the counter if it does not already exist.
+    cache.add(
+        attempt_key,
+        0,
+        timeout=LOGIN_LOCKOUT_SECONDS
+    )
+
+    try:
+        attempts = cache.incr(attempt_key)
+
+    except ValueError:
+        # Counter may have expired between operations.
+        cache.set(
+            attempt_key,
+            1,
+            timeout=LOGIN_LOCKOUT_SECONDS
+        )
+        attempts = 1
+
+    # Lock the login after the third failed attempt.
+    if attempts >= LOGIN_MAX_ATTEMPTS:
+
+        cache.set(
+            lock_key,
+            True,
+            timeout=LOGIN_LOCKOUT_SECONDS
+        )
+
+        return True
+
+    return False
 
 
 
@@ -36,8 +97,34 @@ def admin_login(request):
 
     if request.method == "POST":
 
-        username = request.POST.get("username")
-        password = request.POST.get("password")
+        username = request.POST.get("username", "").strip()
+        password = request.POST.get("password", "")
+
+        attempt_key, lock_key = get_login_rate_limit_keys(
+            request,
+            username
+        )
+
+        # -------------------------------------------------
+        # CHECK WHETHER LOGIN IS TEMPORARILY LOCKED
+        # -------------------------------------------------
+
+        if cache.get(lock_key):
+
+            return render(
+                request,
+                "auth_user/login.html",
+                {
+                    "error": (
+                        "Too many failed login attempts. "
+                        "Please wait 10 seconds before trying again."
+                    )
+                }
+            )
+
+        # -------------------------------------------------
+        # AUTHENTICATE USER
+        # -------------------------------------------------
 
         user = authenticate(
             request,
@@ -45,35 +132,52 @@ def admin_login(request):
             password=password
         )
 
-        if user is not None:
+        if user is not None and user.is_staff:
 
-            if user.is_staff:
+            # Successful login: reset failed attempts.
+            cache.delete(attempt_key)
+            cache.delete(lock_key)
 
-                login(request, user)
+            login(request, user)
 
-                return redirect("admin_dashboard")
+            return redirect("admin_dashboard")
 
-            else:
+        # -------------------------------------------------
+        # FAILED LOGIN
+        # -------------------------------------------------
 
-                return render(
-                    request,
-                    "auth_user/login.html",
-                    {
-                        "error": "You do not have permission to access the admin panel."
-                    }
-                )
+        locked = register_failed_login(
+            attempt_key,
+            lock_key
+        )
+
+        if locked:
+
+            error_message = (
+                "Too many failed login attempts. "
+                "Your login has been locked for 10 seconds."
+            )
+
+        elif user is not None:
+
+            error_message = (
+                "You do not have permission to access the admin panel."
+            )
 
         else:
 
-            return render(
-                request,
-                "auth_user/login.html",
-                {
-                    "error": "Invalid username or password."
-                }
-            )
+            error_message = "Invalid username or password."
+
+        return render(
+            request,
+            "auth_user/login.html",
+            {
+                "error": error_message
+            }
+        )
 
     return render(request, "auth_user/login.html")
+
 
 
 @admin_required

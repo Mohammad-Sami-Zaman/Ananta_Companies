@@ -145,3 +145,13 @@ MAILERS = {
 
 
 LOGIN_URL = 'admin_login'
+
+
+# Admin login rate-limiting cache
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+        "LOCATION": "ananta-admin-login-cache",
+        "TIMEOUT": 300,
+    }
+}
