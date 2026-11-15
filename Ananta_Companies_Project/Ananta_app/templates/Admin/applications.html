@@ -10,6 +10,7 @@
 
 <link rel="stylesheet" href="{% static 'css/admin.css' %}">
 <link rel="stylesheet" href="{% static 'css/admin_activities.css' %}">
+<link rel="stylesheet" href="{% static 'css/admin_applications.css' %}">
 
 {% endblock css %}
 
@@ -211,7 +212,10 @@
                                 </td>
 
 
-                                <td>
+                                
+                                <td class="application-actions">
+
+                                    <!-- VIEW BUTTON -->
 
                                     <a
                                         href="{% url 'admin_application_detail' application.id %}"
@@ -220,7 +224,29 @@
                                         View
                                     </a>
 
+
+                                    <!-- DELETE BUTTON -->
+
+                                    <form
+                                        method="POST"
+                                        action="{% url 'admin_delete_application' application.id %}"
+                                        class="delete-application-form"
+                                        onsubmit="return confirm('Are you sure you want to delete this application? This action cannot be undone.');"
+                                    >
+
+                                        {% csrf_token %}
+
+                                        <button
+                                            type="submit"
+                                            class="action-delete"
+                                        >
+                                            Delete
+                                        </button>
+
+                                    </form>
+
                                 </td>
+
 
                             </tr>
 

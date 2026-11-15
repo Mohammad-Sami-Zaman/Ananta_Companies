@@ -1,6 +1,7 @@
 from django.urls import path
 
 from Ananta_app.views import (
+    admin_delete_application,
     admin_login,
     admin_logout,
     admin_dashboard,
@@ -15,6 +16,7 @@ from Ananta_app.views import (
     admin_applications,
     admin_application_detail,
     admin_update_application_status,
+    admin_delete_application,
 
     # News
     admin_news_list,
@@ -121,6 +123,15 @@ urlpatterns = [
         admin_update_application_status,
         name='admin_update_application_status'
     ),
+    
+    
+    
+    path(
+        'control-ajan/any-routes/applications/<int:application_id>/delete/',
+        admin_delete_application,
+        name='admin_delete_application'
+    ),
+
 
 
     # =========================================================

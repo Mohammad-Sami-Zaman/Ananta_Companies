@@ -219,36 +219,6 @@
 </section>
 
 
-<!-- ========================================================= -->
-<!-- CTA -->
-<!-- ========================================================= -->
-
-<section class="job-detail-cta">
-
-    <div>
-
-        <span>
-            ANANTA Companies
-        </span>
-
-        <h2>
-            Ready to Take the Next Step?
-        </h2>
-
-        <p>
-            Submit your application and become part of
-            our growing team.
-        </p>
-
-        <a
-            href="{% url 'apply_job' job.id %}"
-            class="cta-button"
-        >
-            Apply Now
-        </a>
-
-    </div>
-
-</section>
+{% include "master/footer.html" %}
 
 {% endblock body %}
