@@ -1,610 +1,813 @@
-/* ============================================================
-   ANANTA — NAVBAR  (static/css/navbar.css)
-   Matches the nav markup using: home-navbar, home-navbar-container,
-   home-logo, home-nav-links, home-nav-dropdown, home-nav-dropdown-link,
-   home-dropdown-arrow, home-dropdown-menu.
 
-   Remove the old NAVIGATION / PRODUCTS DROPDOWN blocks from home.css
-   (and their navbar rules in the RESPONSIVE blocks) so they do not clash.
-   ============================================================ */
+/* ============================================================
+   ANANTA GROUP — COMPLETE NAVBAR CSS
+   Desktop + Tablet + Smartphone
+============================================================ */
+
+
+/* ============================================================
+   1. ROOT SETTINGS
+============================================================ */
 
 :root {
     --nav-primary: #3B7092;
-    --nav-light:   #F3F7FA;
-    --nav-bg:      #DCE6EC;
-    --nav-dark:    #1F2933;
-    --nav-text:    #4B5563;
-    --nav-border:  #DCE6EC;
-    --nav-height:  75px;
-    --nav-ease:    0.3s ease;
+    --nav-light: #F3F7FA;
+    --nav-bg: #DCE6EC;
+    --nav-dark: #1F2933;
+    --nav-text: #4B5563;
+    --nav-border: #DCE6EC;
+
+    --nav-height: 75px;
+    --nav-ease: 0.3s ease;
 }
 
-/* ---------- Bar ---------- */
+
+/* ============================================================
+   2. MAIN NAVBAR
+============================================================ */
+
 .home-navbar {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     z-index: 9999;
+
     background: var(--nav-light);
+
     border-bottom: 1px solid var(--nav-primary);
+
     box-shadow: 0 2px 12px rgba(31, 41, 51, 0.08);
 }
 
+
+/* ============================================================
+   3. NAVBAR CONTAINER
+============================================================ */
+
 .home-navbar-container {
-    width: 92%;
-    max-width: 1300px;
+    width: 96%;
+    max-width: 1800px;
+
     min-height: var(--nav-height);
+
     margin: 0 auto;
-    display: flex;
+
+    display: grid;
+
+    grid-template-columns: auto minmax(0, 1fr) auto;
+
     align-items: center;
-    justify-content: space-between;
-    gap: 30px;
+
+    gap: 20px;
 }
 
-/* ---------- Logo ---------- */
+
+/* ============================================================
+   4. LOGO
+============================================================ */
+
 .home-logo {
     display: flex;
     align-items: center;
+
+    justify-self: start;
+
     flex-shrink: 0;
+
     text-decoration: none;
 }
 
 .home-logo img {
     display: block;
+
     width: auto;
     max-height: 62px;
 }
 
-/* ---------- Links ---------- */
+
+/* ============================================================
+   5. NAVIGATION LINKS
+============================================================ */
+
 .home-nav-links {
     display: flex;
+
     align-items: center;
+    justify-content: center;
+
+    justify-self: center;
+
+    min-width: 0;
+
     gap: 2px;
 }
 
 .home-nav-links > a,
 .home-nav-dropdown-link {
+
     position: relative;
+
     display: flex;
     align-items: center;
+    justify-content: center;
+
     gap: 6px;
-    padding: 0 14px;
+
     height: var(--nav-height);
+
+    padding: 0 10px;
+
     color: var(--nav-primary);
-    font-size: 15px;
+
+    font-family: inherit;
+
+    font-size: 14px;
     font-weight: 600;
+
     line-height: 1;
+
     text-decoration: none;
+
     white-space: nowrap;
+
     transition: color var(--nav-ease);
 }
 
-/* underline that grows from the centre */
+
+/* ============================================================
+   6. DROPDOWN BUTTON RESET
+============================================================ */
+
+.home-nav-dropdown-link {
+
+    background: transparent;
+
+    border: none;
+
+    cursor: pointer;
+
+    outline-offset: -4px;
+}
+
+
+/* ============================================================
+   7. NAVIGATION UNDERLINE
+============================================================ */
+
 .home-nav-links > a::after,
 .home-nav-dropdown-link::after {
+
     content: "";
+
     position: absolute;
-    left: 14px;
-    right: 14px;
+
+    left: 10px;
+    right: 10px;
+
     bottom: 20px;
+
     height: 2px;
+
     background: var(--nav-dark);
+
     transform: scaleX(0);
+
     transform-origin: center;
+
     transition: transform var(--nav-ease);
 }
 
-.home-nav-links > a:hover,
-.home-nav-dropdown:hover > .home-nav-dropdown-link,
-.home-nav-dropdown:focus-within > .home-nav-dropdown-link {
-    color: var(--nav-dark);
-}
 
 .home-nav-links > a:hover::after,
 .home-nav-dropdown:hover > .home-nav-dropdown-link::after,
 .home-nav-dropdown:focus-within > .home-nav-dropdown-link::after {
+
     transform: scaleX(1);
 }
 
-.home-nav-links a:focus-visible {
+
+.home-nav-links > a:hover,
+.home-nav-dropdown:hover > .home-nav-dropdown-link,
+.home-nav-dropdown:focus-within > .home-nav-dropdown-link {
+
+    color: var(--nav-dark);
+}
+
+
+.home-nav-links a:focus-visible,
+.home-nav-dropdown-link:focus-visible {
+
     outline: 2px solid var(--nav-primary);
+
     outline-offset: -4px;
 }
 
-/* ---------- Dropdown arrow (the "^" character) ---------- */
+
+/* ============================================================
+   8. DROPDOWN ARROW
+============================================================ */
+
 .home-dropdown-arrow {
+
     display: inline-block;
-    font-size: 14px;
+
+    font-size: 15px;
+
     line-height: 1;
-    transform: rotate(180deg);            /* points down when closed */
+
+    transform: rotate(180deg);
+
     transition: transform var(--nav-ease);
 }
 
+
 .home-nav-dropdown:hover .home-dropdown-arrow,
 .home-nav-dropdown:focus-within .home-dropdown-arrow {
-    transform: rotate(0deg);              /* points up when open */
+
+    transform: rotate(0deg);
 }
 
-/* ---------- Dropdown ---------- */
+
+/* ============================================================
+   9. DROPDOWN CONTAINER
+============================================================ */
+
 .home-nav-dropdown {
+
     position: relative;
+
+    display: flex;
+    align-items: center;
 }
+
+
+/* ============================================================
+   10. DESKTOP DROPDOWN MENU
+============================================================ */
 
 .home-dropdown-menu {
+
     position: absolute;
+
     top: 100%;
     left: 0;
+
     min-width: 230px;
+
     padding: 8px 0;
+
     background: #FFFFFF;
+
     border: 1px solid var(--nav-border);
+
     border-top: 3px solid var(--nav-primary);
+
     box-shadow: 0 10px 28px rgba(31, 41, 51, 0.14);
+
     opacity: 0;
+
     visibility: hidden;
+
     transform: translateY(10px);
-    transition: opacity var(--nav-ease), transform var(--nav-ease), visibility var(--nav-ease);
+
+    transition:
+        opacity var(--nav-ease),
+        transform var(--nav-ease),
+        visibility var(--nav-ease);
+
     z-index: 10000;
 }
 
+
+/* Open dropdown on desktop hover */
+
 .home-nav-dropdown:hover .home-dropdown-menu,
 .home-nav-dropdown:focus-within .home-dropdown-menu {
+
     opacity: 1;
+
     visibility: visible;
+
     transform: translateY(0);
 }
 
+
+/* ============================================================
+   11. DROPDOWN LINKS
+============================================================ */
+
 .home-nav-links .home-dropdown-menu a {
+
     display: block;
+
     height: auto;
+
     padding: 11px 20px;
+
     color: var(--nav-text);
+
     font-size: 14px;
+
     font-weight: 500;
+
     line-height: 1.4;
+
     white-space: nowrap;
-    transition: color var(--nav-ease), background var(--nav-ease), padding-left var(--nav-ease);
+
+    text-decoration: none;
+
+    transition:
+        color var(--nav-ease),
+        background var(--nav-ease),
+        padding-left var(--nav-ease);
 }
 
-.home-nav-links .home-dropdown-menu a::after { display: none; }
+
+.home-nav-links .home-dropdown-menu a::after {
+
+    display: none;
+}
+
 
 .home-nav-links .home-dropdown-menu a:hover {
+
     color: var(--nav-primary);
+
     background: var(--nav-light);
+
     padding-left: 26px;
 }
 
-/* keep the last dropdowns inside the screen on narrower desktops */
+
+/* ============================================================
+   12. POSITION LAST DROPDOWNS
+============================================================ */
+
 .home-nav-links .home-nav-dropdown:nth-last-of-type(-n+2) .home-dropdown-menu {
+
     left: auto;
+
     right: 0;
 }
 
-/* ---------- Medium screens: tighten spacing ---------- */
-@media (max-width: 1199px) {
-    .home-navbar-container { gap: 16px; }
-    .home-nav-links > a,
-    .home-nav-dropdown-link { padding: 0 10px; font-size: 14px; }
-    .home-nav-links > a::after,
-    .home-nav-dropdown-link::after { left: 10px; right: 10px; }
-}
 
-/* ---------- Tablet / phone: stacked bar, menus open inline ---------- */
-@media (max-width: 991px) {
-    .home-navbar { position: relative; }
+/* ============================================================
+   13. FACEBOOK CONTACT — RIGHT SIDE
+============================================================ */
 
-    .home-navbar-container {
-        flex-direction: column;
-        gap: 6px;
-        padding: 10px 0;
-    }
-
-    .home-logo img { max-height: 54px; }
-
-    .home-nav-links {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 0;
-    }
-
-    .home-nav-links > a,
-    .home-nav-dropdown-link {
-        height: auto;
-        padding: 10px 12px;
-    }
-
-    .home-nav-links > a::after,
-    .home-nav-dropdown-link::after {
-        bottom: 4px;
-        left: 12px;
-        right: 12px;
-    }
-
-    /* menu opens in the page flow instead of floating */
-    .home-nav-dropdown { text-align: center; }
-
-    .home-dropdown-menu,
-    .home-nav-links .home-nav-dropdown:nth-last-of-type(-n+2) .home-dropdown-menu {
-        position: static;
-        display: none;
-        min-width: 0;
-        opacity: 1;
-        visibility: visible;
-        transform: none;
-        box-shadow: none;
-        border: 0;
-        border-top: 0;
-        background: rgba(255, 255, 255, 0.6);
-    }
-
-    .home-nav-dropdown:hover .home-dropdown-menu,
-    .home-nav-dropdown:focus-within .home-dropdown-menu {
-        display: block;
-    }
-
-    .home-nav-links .home-dropdown-menu a { text-align: center; }
-    .home-nav-links .home-dropdown-menu a:hover { padding-left: 20px; }
-}
-
-@media (max-width: 600px) {
-    .home-nav-links > a,
-    .home-nav-dropdown-link { padding: 8px 9px; font-size: 13px; }
-}
-
-/* ---------- Reduced motion ---------- */
-@media (prefers-reduced-motion: reduce) {
-    .home-nav-links a,
-    .home-nav-links a::after,
-    .home-dropdown-arrow,
-    .home-dropdown-menu { transition: none; }
-}
-
-
-
-
-
-
-
-
-
-
-
-
-/* =========================================================
-   CONTACT INFORMATION — FAR RIGHT OF NAVBAR
-   ========================================================= */
-
-.home-navbar-container {
-    width: 96%;
-    max-width: 1800px;
-    gap: 14px;
-}
-
-/* Contact group */
 .ananta-nav-contact-info {
+
     display: flex;
+
     align-items: center;
     justify-content: flex-end;
-    gap: 16px;
+
+    justify-self: end;
+
+    gap: 12px;
+
     flex-shrink: 0;
-    margin-left: auto;
-    padding-left: 16px;
+
+    margin-left: 0;
+
+    padding-left: 14px;
+
     border-left: 1px solid #B8CBD7;
 }
 
-/* Individual contact items */
+
 .ananta-nav-contact-item {
+
     display: flex;
+
     align-items: center;
+
     gap: 7px;
+
     white-space: nowrap;
 }
 
-.ananta-nav-contact-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 27px;
-    height: 27px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: #3B7092;
-    color: #FFFFFF;
-    font-size: 13px;
-}
-
-.ananta-nav-contact-item > div {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-}
-
-.ananta-nav-contact-item small {
-    color: #647789;
-    font-size: 8px;
-    font-weight: 700;
-    letter-spacing: 0.65px;
-}
 
 .ananta-nav-contact-item a {
-    color: #1F2933;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    color: var(--nav-dark);
+
     font-size: 11px;
+
     font-weight: 600;
+
     text-decoration: none;
+
     transition: color 0.25s ease;
 }
+
 
 .ananta-nav-contact-item a:hover {
-    color: #3B7092;
+
+    color: var(--nav-primary);
 }
 
-/* Back to top */
-.ananta-nav-top {
+
+.ananta-nav-contact-item a span {
+
     display: flex;
+
     align-items: center;
-    gap: 6px;
-    padding-left: 14px;
-    border-left: 1px solid #B8CBD7;
-    color: #3B7092;
-    font-size: 11px;
-    font-weight: 600;
-    white-space: nowrap;
-    text-decoration: none;
-    transition: color 0.25s ease;
+    justify-content: center;
+
+    width: 25px;
+    height: 25px;
+
+    border-radius: 50%;
+
+    background: var(--nav-primary);
+
+    color: #FFFFFF;
+
+    font-size: 14px;
+
+    font-weight: 700;
 }
 
-.ananta-nav-top span {
-    font-size: 19px;
-    line-height: 1;
-}
 
-.ananta-nav-top:hover {
-    color: #1F2933;
-}
+/* ============================================================
+   14. MEDIUM DESKTOP SCREENS
+============================================================ */
 
-/* Keep navbar links compact enough to share the row */
-.home-nav-links {
-    flex-shrink: 1;
-    min-width: 0;
-}
+@media (max-width: 1450px) and (min-width: 992px) {
 
-.home-nav-links > a,
-.home-nav-dropdown-link {
-    padding-left: 9px;
-    padding-right: 9px;
-    font-size: 13px;
-}
-
-/* Smaller desktop screens */
-@media (max-width: 1450px) {
     .home-navbar-container {
+
         width: 98%;
+
         gap: 8px;
     }
 
     .home-logo img {
+
         max-height: 52px;
     }
 
     .home-nav-links > a,
     .home-nav-dropdown-link {
-        padding-left: 6px;
-        padding-right: 6px;
-        font-size: 12px;
+
+        padding-left: 7px;
+        padding-right: 7px;
+
+        font-size: 13px;
     }
 
     .ananta-nav-contact-info {
+
         gap: 9px;
+
         padding-left: 9px;
     }
 
-    .ananta-nav-contact-icon {
+    .ananta-nav-contact-item a {
+
+        font-size: 10px;
+    }
+
+    .ananta-nav-contact-item a span {
+
         display: none;
     }
 
-    .ananta-nav-contact-item a {
-        font-size: 10px;
-    }
-
-    .ananta-nav-contact-item small {
-        font-size: 7px;
-    }
-
-    .ananta-nav-top {
-        padding-left: 9px;
-        font-size: 10px;
-    }
 }
 
-/* Tablet and mobile: place contact details below navigation */
+
+/* ============================================================
+   15. TABLET AND SMARTPHONE NAVBAR
+============================================================ */
+
 @media (max-width: 991px) {
-    .home-navbar-container {
-        width: 94%;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px;
+
+    /* Navbar becomes part of normal document flow */
+
+    .home-navbar {
+
+        position: relative;
+
+        top: auto;
+        left: auto;
     }
 
-    .ananta-nav-contact-info {
-        width: 100%;
+
+    /* Main container */
+
+    .home-navbar-container {
+
+        width: 94%;
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: center;
+
         justify-content: center;
-        flex-wrap: wrap;
-        margin-left: 0;
-        padding: 10px 0;
+
+        gap: 8px;
+
+        padding: 12px 0;
+    }
+
+
+    /* Logo */
+
+    .home-logo {
+
+        justify-content: center;
+    }
+
+    .home-logo img {
+
+        max-height: 54px;
+    }
+
+
+    /* Navigation becomes vertical */
+
+    .home-nav-links {
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        justify-content: center;
+
+        width: 100%;
+
+        gap: 0;
+    }
+
+
+    /* Normal navigation links and dropdown buttons */
+
+    .home-nav-links > a,
+    .home-nav-dropdown-link {
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        width: 100%;
+
+        height: auto;
+
+        min-height: 42px;
+
+        padding: 11px 12px;
+
+        font-size: 14px;
+
+        white-space: normal;
+    }
+
+
+    /* Remove desktop underline positioning */
+
+    .home-nav-links > a::after,
+    .home-nav-dropdown-link::after {
+
+        bottom: 4px;
+
+        left: 35%;
+        right: 35%;
+    }
+
+
+    /* Dropdown container */
+
+    .home-nav-dropdown {
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        width: 100%;
+
+        text-align: center;
+    }
+
+
+    /* Hide dropdowns by default */
+
+    .home-dropdown-menu {
+
+        display: none !important;
+
+        position: static !important;
+
+        width: 100%;
+
+        min-width: 0;
+
+        padding: 5px 0;
+
+        margin: 0;
+
+        background: #FFFFFF;
+
+        border: none;
+
+        border-top: 2px solid var(--nav-primary);
+
+        box-shadow: none;
+
+        opacity: 1;
+
+        visibility: visible;
+
+        transform: none;
+
+        transition: none;
+    }
+
+
+    /* Show dropdown only after tapping its button */
+
+    .home-nav-dropdown.is-open > .home-dropdown-menu {
+
+        display: block !important;
+    }
+
+
+    /* Mobile dropdown links */
+
+    .home-nav-links .home-dropdown-menu a {
+
+        display: block;
+
+        width: 100%;
+
+        padding: 12px 15px;
+
+        color: var(--nav-text);
+
+        font-size: 14px;
+
+        line-height: 1.5;
+
+        text-align: center;
+
+        white-space: normal;
+
+        border-bottom: 1px solid #E8EEF2;
+    }
+
+
+    .home-nav-links .home-dropdown-menu a:last-child {
+
+        border-bottom: none;
+    }
+
+
+    .home-nav-links .home-dropdown-menu a:hover {
+
+        color: var(--nav-primary);
+
+        background: var(--nav-light);
+
+        padding-left: 15px;
+    }
+
+
+    /* Arrow rotation */
+
+    .home-nav-dropdown.is-open .home-dropdown-arrow {
+
+        transform: rotate(0deg);
+    }
+
+
+    /* Do not allow mobile hover to open dropdowns */
+
+    .home-nav-dropdown:hover > .home-dropdown-menu {
+
+        display: none !important;
+    }
+
+
+    .home-nav-dropdown.is-open:hover > .home-dropdown-menu {
+
+        display: block !important;
+    }
+
+
+    /* Facebook information */
+
+    .ananta-nav-contact-info {
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        width: 100%;
+
+        margin: 0;
+
+        padding: 12px 0 5px;
+
         border-left: none;
+
         border-top: 1px solid #B8CBD7;
     }
 
-    .ananta-nav-contact-icon {
-        display: flex;
-    }
-}
-
-@media (max-width: 480px) {
-    .ananta-nav-contact-info {
-        gap: 12px;
-    }
 
     .ananta-nav-contact-item a {
-        font-size: 10px;
-    }
 
-    .ananta-nav-contact-item small {
-        font-size: 7px;
-    }
-
-    .ananta-nav-top {
-        border-left: none;
-        padding-left: 0;
-    }
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* =========================================================
-   NAVBAR LAYOUT — LOGO LEFT, LINKS CENTER, CONTACT RIGHT
-   ========================================================= */
-
-@media (min-width: 992px) {
-
-    .home-navbar-container {
-        width: 96%;
-        max-width: 1800px;
-        display: grid;
-        grid-template-columns: auto minmax(0, 1fr) auto;
-        align-items: center;
-        gap: 20px;
-    }
-
-    /* Logo stays on the left */
-    .home-logo {
-        justify-self: start;
-    }
-
-    /* All navigation buttons move to the center */
-    .home-nav-links {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        justify-self: center;
-        flex-wrap: nowrap;
-        min-width: 0;
-        gap: 2px;
-    }
-
-    /* Contact information stays at the far right */
-    .ananta-nav-contact-info {
-        justify-self: end;
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        margin-left: 0;
-        padding-left: 14px;
-        gap: 12px;
-    }
-
-    /* Keep navigation buttons compact */
-    .home-nav-links > a,
-    .home-nav-dropdown-link {
-        padding-left: 8px;
-        padding-right: 8px;
         font-size: 12px;
     }
+
+
+    .ananta-nav-contact-item a span {
+
+        display: flex;
+    }
+
 }
 
-/* Tablet and mobile layout remains stacked */
-@media (max-width: 991px) {
+
+/* ============================================================
+   16. SMALL SMARTPHONES
+============================================================ */
+
+@media (max-width: 480px) {
 
     .home-navbar-container {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
+
+        width: 96%;
+
+        padding: 10px 0;
+
+        gap: 5px;
     }
 
-    .home-nav-links {
-        justify-content: center;
-        flex-wrap: wrap;
+
+    .home-logo img {
+
+        max-height: 48px;
     }
+
+
+    .home-nav-links > a,
+    .home-nav-dropdown-link {
+
+        min-height: 40px;
+
+        padding: 10px 8px;
+
+        font-size: 14px;
+    }
+
+
+    .home-nav-links .home-dropdown-menu a {
+
+        padding: 11px 10px;
+
+        font-size: 13px;
+    }
+
 
     .ananta-nav-contact-info {
-        justify-content: center;
-        margin-left: 0;
+
+        padding-top: 10px;
     }
+
 }
 
 
+/* ============================================================
+   17. REDUCED MOTION
+============================================================ */
 
+@media (prefers-reduced-motion: reduce) {
 
+    .home-nav-links a,
+    .home-nav-dropdown-link,
+    .home-nav-links a::after,
+    .home-nav-dropdown-link::after,
+    .home-dropdown-arrow,
+    .home-dropdown-menu {
 
-
-
-
-
-
-
-/* =========================================================
-   INCREASE NAVIGATION TEXT SIZE
-   ========================================================= */
-
-@media (min-width: 992px) {
-
-    .home-nav-links > a,
-    .home-nav-dropdown-link {
-        font-size: 14px;
-        font-weight: 600;
-        padding-left: 10px;
-        padding-right: 10px;
+        transition: none !important;
     }
 
-    .home-dropdown-arrow {
-        font-size: 15px;
-    }
-
-    /* Dropdown menu text */
-    .home-nav-links .home-dropdown-menu a {
-        font-size: 14px;
-    }
 }
-
-/* Medium desktop screens */
-@media (min-width: 992px) and (max-width: 1450px) {
-
-    .home-nav-links > a,
-    .home-nav-dropdown-link {
-        font-size: 13px;
-        padding-left: 7px;
-        padding-right: 7px;
-    }
-}
-
-/* Tablet and mobile */
-@media (max-width: 991px) {
-
-    .home-nav-links > a,
-    .home-nav-dropdown-link {
-        font-size: 14px;
-        font-weight: 600;
-    }
-
-    .home-nav-links .home-dropdown-menu a {
-        font-size: 14px;
-    }
-}
-

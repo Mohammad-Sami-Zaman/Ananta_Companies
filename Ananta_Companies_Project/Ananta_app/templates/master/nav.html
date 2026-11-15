@@ -1,19 +1,15 @@
+
 {% load static %}
 
-
-<!-- ========================================================= -->
-<!-- NAVIGATION -->
-<!-- ========================================================= -->
+<!-- =========================================================
+     ANANTA GROUP — NAVIGATION
+========================================================= -->
 
 <nav class="home-navbar">
 
     <div class="home-navbar-container">
 
-
-        <!-- ================================================= -->
         <!-- LOGO -->
-        <!-- ================================================= -->
-
         <a href="{% url 'home' %}" class="home-logo">
 
             <img
@@ -24,202 +20,137 @@
         </a>
 
 
-        <!-- ================================================= -->
         <!-- NAVIGATION LINKS -->
-        <!-- ================================================= -->
-
         <div class="home-nav-links">
 
-
             <!-- HOME -->
-
             <a href="{% url 'home' %}">
                 Home
             </a>
 
 
-
-            <!-- ================================================= -->
             <!-- ABOUT DROPDOWN -->
-            <!-- ================================================= -->
-
             <div class="home-nav-dropdown">
 
-                <a
-                    href="#"
+                <button
+                    type="button"
                     class="home-nav-dropdown-link"
+                    aria-expanded="false"
+                    aria-controls="about-dropdown"
                 >
-
                     About
 
-                    <span class="home-dropdown-arrow">
+                    <span class="home-dropdown-arrow" aria-hidden="true">
                         ^
                     </span>
+                </button>
 
-                </a>
+                <div class="home-dropdown-menu" id="about-dropdown">
 
+                    <a href="{% url 'about' %}">Company Overview</a>
 
-                <div class="home-dropdown-menu">
+                    <a href="{% url 'directors' %}">Board of Directors</a>
 
-                    <a href="{% url 'about' %}">
-                        Company Overview
-                    </a>
+                    <a href="{% url 'activities' %}">Activities</a>
 
-                    <a href="{% url 'directors' %}">
-                        Board of Directors
-                    </a>
+                    <a href="{% url 'csr' %}">CSR</a>
 
-                    <a href="{% url 'activities' %}">
-                        Activities
-                    </a>
+                    <a href="{% url 'sub_business' %}">Sub Business</a>
 
-                    <a href="{% url 'csr' %}">
-                        CSR
-                    </a>
+                    <a href="{% url 'machines' %}">Machines &amp; Equipments</a>
 
-                    <a href="{% url 'sub_business' %}">
-                        Sub Business
-                    </a>
+                    <a href="{% url 'news' %}">News</a>
 
-                    <a href="{% url 'machines' %}">
-                        Machines & Equipments
-                    </a>
-
-                    <a href="{% url 'news' %}">
-                        News
-                    </a>
-
-                    <a href="{% url 'glance' %}">
-                        Bangladesh at a glance
-                    </a>
-
-                    
+                    <a href="{% url 'glance' %}">Bangladesh at a glance</a>
 
                 </div>
 
             </div>
 
 
-
-            <!-- ================================================= -->
             <!-- RECOGNITION -->
-            <!-- ================================================= -->
-
             <a href="{% url 'recognition' %}">
                 Recognition
             </a>
 
 
-
-            <!-- ================================================= -->
             <!-- PRODUCTS DROPDOWN -->
-            <!-- ================================================= -->
-
             <div class="home-nav-dropdown">
 
-                <a
-                    href="#"
+                <button
+                    type="button"
                     class="home-nav-dropdown-link"
+                    aria-expanded="false"
+                    aria-controls="products-dropdown"
                 >
-
                     Products
 
-                    <span class="home-dropdown-arrow">
+                    <span class="home-dropdown-arrow" aria-hidden="true">
                         ^
                     </span>
+                </button>
 
-                </a>
+                <div class="home-dropdown-menu" id="products-dropdown">
 
+                    <a href="{% url 'jeans' %}">Long Pants</a>
 
-                <div class="home-dropdown-menu">
+                    <a href="{% url 'shorts' %}">Shorts</a>
 
-                    <a href="{% url 'jeans' %}">
-                        Long Pants
-                    </a>
-
-                    <a href="{% url 'shorts' %}">
-                        Shorts
-                    </a>
-
-                    <a href="{% url 'kids' %}">
-                        Kids Wear
-                    </a>
+                    <a href="{% url 'kids' %}">Kids Wear</a>
 
                 </div>
 
             </div>
 
 
-
-            <!-- ================================================= -->
             <!-- CLIENTS -->
-            <!-- ================================================= -->
-
             <a href="{% url 'clients' %}">
                 Clients
             </a>
 
 
-
-            <!-- ================================================= -->
             <!-- CAREERS -->
-            <!-- ================================================= -->
-
             <a href="{% url 'jobs' %}">
                 Careers
             </a>
 
 
-
-            <!-- ================================================= -->
             <!-- COMPLIANCE DROPDOWN -->
-            <!-- ================================================= -->
-
             <div class="home-nav-dropdown">
 
-                <a
-                    href="#"
+                <button
+                    type="button"
                     class="home-nav-dropdown-link"
+                    aria-expanded="false"
+                    aria-controls="compliance-dropdown"
                 >
-
                     Compliance
 
-                    <span class="home-dropdown-arrow">
+                    <span class="home-dropdown-arrow" aria-hidden="true">
                         ^
                     </span>
+                </button>
 
-                </a>
+                <div class="home-dropdown-menu" id="compliance-dropdown">
 
+                    <a href="{% url 'environment' %}">Environment</a>
 
-                <div class="home-dropdown-menu">
+                    <a href="{% url 'social' %}">Social</a>
 
-                    <a href="{% url 'environment' %}">
-                        Environment
-                    </a>
-
-                    <a href="{% url 'social' %}">
-                        Social
-                    </a>
-
-                    <a href="{% url 'safety' %}">
-                        Safety
-                    </a>
+                    <a href="{% url 'safety' %}">Safety</a>
 
                 </div>
 
             </div>
 
 
-
-            <!-- ================================================= -->
             <!-- CONTACT -->
-            <!-- ================================================= -->
-
             <a href="{% url 'contact' %}">
                 Contact
             </a>
 
 
+            <!-- ADMIN LINKS -->
             {% if request.user.is_authenticated and request.user.is_staff %}
 
                 <a href="{% url 'admin_dashboard' %}">
@@ -232,48 +163,112 @@
 
             {% endif %}
 
-
         </div>
 
-    
 
-
-
-
-
-
-<!-- CONTACT INFORMATION AT THE FAR RIGHT -->
+        <!-- FACEBOOK — RIGHT SIDE -->
         <div class="ananta-nav-contact-info">
 
             <div class="ananta-nav-contact-item">
-                <a href="https://www.facebook.com/AnantaGroupOfCompanies"
-                   class="ananta-footer-social"
-                   target="_blank"
-                   rel="noopener noreferrer">
+
+                <a
+                    href="https://www.facebook.com/AnantaGroupOfCompanies"
+                    class="ananta-footer-social"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
 
                     <span aria-hidden="true">f</span>
+
                     Follow us on Facebook
 
                 </a>
-            </div>
 
-            <!-- <div class="ananta-nav-contact-item">
-                <span class="ananta-nav-contact-icon" aria-hidden="true">↗</span>
-                <div>
-                    <small>VISIT OUR WEBSITE</small>
-                    <a href="https://www.ananta.com.bd/"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        www.ananta.com.bd
-                    </a>
-                </div>
-            </div> -->
+            </div>
 
         </div>
 
-
-</div>
-
-
+    </div>
 
 </nav>
+
+
+<!-- =========================================================
+     MOBILE DROPDOWN JAVASCRIPT
+========================================================= -->
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const dropdowns = document.querySelectorAll('.home-nav-dropdown');
+
+    function closeAllDropdowns() {
+
+        dropdowns.forEach(function (dropdown) {
+
+            dropdown.classList.remove('is-open');
+
+            const button = dropdown.querySelector('.home-nav-dropdown-link');
+
+            if (button) {
+                button.setAttribute('aria-expanded', 'false');
+            }
+
+        });
+
+    }
+
+
+    dropdowns.forEach(function (dropdown) {
+
+        const button = dropdown.querySelector('.home-nav-dropdown-link');
+
+        if (!button) return;
+
+
+        button.addEventListener('click', function () {
+
+            // Desktop uses hover.
+            // Mobile and tablet use click.
+            if (window.innerWidth > 991) return;
+
+            const wasOpen = dropdown.classList.contains('is-open');
+
+            // Close every dropdown first.
+            closeAllDropdowns();
+
+            // Open the selected dropdown if it was previously closed.
+            if (!wasOpen) {
+
+                dropdown.classList.add('is-open');
+
+                button.setAttribute('aria-expanded', 'true');
+
+            }
+
+        });
+
+    });
+
+
+    // Close dropdowns when the user presses Escape.
+    document.addEventListener('keydown', function (event) {
+
+        if (event.key === 'Escape') {
+            closeAllDropdowns();
+        }
+
+    });
+
+
+    // Close mobile dropdowns when switching to desktop.
+    window.addEventListener('resize', function () {
+
+        if (window.innerWidth > 991) {
+            closeAllDropdowns();
+        }
+
+    });
+
+});
+</script>
