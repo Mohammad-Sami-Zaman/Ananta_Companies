@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" translate="yes">
   <head>
     <!-- Required meta tags -->
     <meta charset="utf-8">
@@ -39,7 +39,6 @@
     {% include "master/messages.html" %}
     {% include 'master/nav.html' %}
     
-    
 
           <div id="page-content">
           
@@ -54,21 +53,6 @@
 
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 <script>
@@ -100,21 +84,6 @@
     updateFooterVisibility();
 })();
 </script>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 <script>
@@ -223,7 +192,8 @@
             const observer = new MutationObserver(function (mutations) {
                 mutations.forEach(function (mutation) {
                     mutation.addedNodes.forEach(function (node) {
-                        if (node.nodeType !== 1) return;
+                        // Skip <font> nodes inserted by browser translation.
+                        if (node.nodeType !== 1 || node.nodeName === "FONT") return;
 
                         if (node.matches?.(".stat-number")) {
                             startStatistics(node.parentElement);
@@ -250,20 +220,6 @@
     }
 })();
 </script>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
     <script>
@@ -468,6 +424,100 @@
         else window.location.href = url;
     }
 
+    /* ---------- run page scripts after an AJAX swap ----------
+       Pages that contain their own <script> used to force a full page
+       reload, which resets the browser's translation. Their scripts are
+       now run in place, so the page is never reloaded. */
+
+    const ranScripts = new Set();
+    const loadedSrc = new Set(
+        Array.from(document.scripts)
+            .filter(function (s) { return s.src; })
+            .map(function (s) { return s.src; })
+    );
+
+    // Scripts inserted with innerHTML never execute, so run them manually.
+    // document-ready / window-load callbacks are run right away, because
+    // the document has already finished loading.
+    function runInline(code) {
+        const deferred = [];
+        const realAdd = EventTarget.prototype.addEventListener;
+
+        document.addEventListener = function (type, fn, opts) {
+            if (type === "DOMContentLoaded" && typeof fn === "function") {
+                deferred.push(fn);
+                return;
+            }
+            return realAdd.call(this, type, fn, opts);
+        };
+        window.addEventListener = function (type, fn, opts) {
+            if (type === "load" && typeof fn === "function") {
+                deferred.push(fn);
+                return;
+            }
+            return realAdd.call(this, type, fn, opts);
+        };
+
+        try {
+            const s = document.createElement("script");
+            // Block wrapper: top-level const/let cannot clash on a second visit.
+            s.textContent = "{\n" + code + "\n}";
+            document.body.appendChild(s);
+            s.remove();
+        } catch (error) {
+            console.error("Ananta page script failed:", error);
+        } finally {
+            delete document.addEventListener;
+            delete window.addEventListener;
+        }
+
+        deferred.forEach(function (fn) {
+            try { fn.call(document, new Event("DOMContentLoaded")); }
+            catch (error) { console.error("Ananta page init failed:", error); }
+        });
+    }
+
+    async function runPageScripts(scripts) {
+        for (const old of scripts) {
+            const type = (old.getAttribute("type") || "").toLowerCase();
+            if (type && type !== "text/javascript" && type !== "application/javascript") continue;
+
+            if (old.src) {
+                if (loadedSrc.has(old.src)) continue;
+                loadedSrc.add(old.src);
+                await new Promise(function (resolve) {
+                    const s = document.createElement("script");
+                    s.src = old.src;
+                    s.onload = s.onerror = resolve;
+                    document.body.appendChild(s);
+                });
+                continue;
+            }
+
+            const code = old.textContent;
+
+            // Scripts that already watch #page-content with a MutationObserver
+            // (Machines, CSR, News...) set themselves up for new content.
+            // Running them again would only stack duplicate observers.
+            if (ranScripts.has(code) && /MutationObserver/.test(code)) continue;
+            ranScripts.add(code);
+
+            runInline(code);
+        }
+    }
+
+    /* ---------- keep dynamic / non-translatable text untouched ---------- */
+
+    const NO_TRANSLATE =
+        '.stat-number, .home-dropdown-arrow, a[href^="mailto:"], a[href^="tel:"], [data-brand]';
+
+    function markNoTranslate(root) {
+        (root || document).querySelectorAll(NO_TRANSLATE).forEach(function (el) {
+            el.setAttribute("translate", "no");
+            el.classList.add("notranslate");
+        });
+    }
+
     /* ---------- navigation ---------- */
 
     /* ---------- Sub Business: in-page expand (no full swap) ---------- */
@@ -583,11 +633,10 @@
                 return;
             }
 
-            // Pages with their own scripts (Home) need a full load.
-            if (nextContent.querySelector("script")) {
-                hardLoad(path, !push);
-                return;
-            }
+            // Collect the new page's scripts. They are run after the swap
+            // below, so the page never reloads and a translated page
+            // stays translated.
+            const pageScripts = Array.from(nextContent.querySelectorAll("script"));
 
             if (requestNumber !== navigationNumber) return;
 
@@ -607,7 +656,19 @@
                 updateBusinessDetails(currentContent, nextContent);
             } else {
                 currentContent.innerHTML = nextContent.innerHTML;
+                await runPageScripts(pageScripts);
             }
+            markNoTranslate(currentContent);
+
+            // Notify other page scripts that AJAX content has changed.
+            document.dispatchEvent(
+                new CustomEvent("ananta:page-updated", {
+                    detail: {
+                        path: path,
+                        partial: partial
+                    }
+                })
+            );
 
             document.title = nextDocument.title || document.title;
 
@@ -647,6 +708,9 @@
         }
     }
 
+    // Mark non-translatable text on the first page load too.
+    markNoTranslate(document);
+
     /* ---------- events ---------- */
 
     document.addEventListener("click", function (event) {
@@ -681,15 +745,6 @@
 
 })();
 </script>
-
-
-
-
-
-
-
-
-
 
 
 <!-- =========================================================
@@ -834,7 +889,8 @@
     const pageObserver = new MutationObserver(function (mutations) {
         mutations.forEach(function (mutation) {
             mutation.addedNodes.forEach(function (node) {
-                if (node.nodeType === 1) {
+                // Skip <font> nodes inserted by browser translation.
+                if (node.nodeType === 1 && node.nodeName !== "FONT") {
                     prepareAnimations(node);
                 }
             });
