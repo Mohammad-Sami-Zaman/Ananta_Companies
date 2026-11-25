@@ -2818,3 +2818,113 @@
         animation: none;
     }
 }
+
+
+
+
+
+
+
+/* =========================================================
+   ACCESSIBILITY FIX — ABOUT PAGE
+   WCAG 2.1 AA COLOR CONTRAST
+   ========================================================= */
+
+/* ---------- Overview section ---------- */
+
+.about-overview-content > .about-label,
+.about-products-content > .about-label,
+.about-people-content > .about-label,
+.about-cycle-intro > .about-label,
+.about-buyer-intro > .about-label,
+.footprint-heading > .about-label {
+    color: #244D68 !important;
+}
+
+.about-overview-content > h2,
+.about-overview-content > h2 span,
+.about-products-content > h2,
+.about-people-content > h2,
+.about-cycle-intro > h2,
+.about-buyer-intro > h2 {
+    color: #17374D !important;
+}
+
+.about-overview-content > p,
+.about-products-content > p,
+.about-people-content > p,
+.about-buyer-intro > p,
+.about-cycle-intro > p {
+    color: #4B5563 !important;
+}
+
+/* ---------- Manufacturing capability steps ---------- */
+
+.about-cycle-number,
+.about-cycle-step-label,
+.about-buyer-number {
+    color: #244D68 !important;
+}
+
+.about-cycle-step-content h3,
+.about-buyer-item h3 {
+    color: #17374D !important;
+}
+
+.about-cycle-step-content p,
+.about-buyer-item p {
+    color: #4B5563 !important;
+}
+
+/* ---------- Manufacturing gallery: dark background ---------- */
+
+.about-gallery-intro .about-label {
+    color: #FFFFFF !important;
+}
+
+.about-gallery-intro > p {
+    color: #FFFFFF !important;
+}
+
+/* ---------- Business unit cards ---------- */
+
+.about-product-details h3 {
+    color: #17374D !important;
+}
+
+.about-product-details p {
+    color: #4B5563 !important;
+}
+
+/* ---------- Manufacturing network ---------- */
+
+.footprint-heading > p {
+    color: #4B5563 !important;
+}
+
+/* ---------- Buyer support ---------- */
+
+.about-inline-link {
+    color: #244D68 !important;
+}
+
+/* ---------- People and community ---------- */
+
+.about-people-caption > strong {
+    color: #17374D !important;
+}
+
+.about-people-caption > span {
+    color: #4B5563 !important;
+}
+
+/* Improve button contrast */
+.about-button[href$="activities/"] {
+    background-color: #244D68 !important;
+    color: #FFFFFF !important;
+}
+
+.about-button[href$="activities/"]:hover {
+    background-color: #17374D !important;
+    color: #FFFFFF !important;
+}

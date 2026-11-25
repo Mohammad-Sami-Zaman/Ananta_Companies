@@ -687,3 +687,14 @@
 .recognition-row.is-page-last {
     margin-bottom: 0;
 }
+
+
+
+/* ============================================================
+   ACCESSIBILITY FIX — WCAG 2.1 AA COLOR CONTRAST
+   Recognition page
+   ============================================================ */
+
+.recognition-hero p {
+    color: #FFFFFF !important;
+}

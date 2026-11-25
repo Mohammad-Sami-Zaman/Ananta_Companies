@@ -1,0 +1,152 @@
+2026-11-25 12:25:38,053 | INFO | Chrome browser session started.
+2026-11-25 12:25:41,056 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_1_invalid_url_shows_404_page | PASSED
+2026-11-25 12:25:43,203 | INFO | Chrome browser session closed.
+2026-11-25 12:25:44,155 | INFO | Chrome browser session started.
+2026-11-25 12:25:48,306 | ERROR | Failure screenshot saved: D:\test_4\Ananta_Companies\Ananta_Companies_Project\test_reports\screenshots\FAILED_test_16_2_internal_navigation_links_20261125_122548.png
+2026-11-25 12:25:48,307 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_2_internal_navigation_links | FAILED
+2026-11-25 12:25:50,456 | INFO | Chrome browser session closed.
+2026-11-25 12:25:51,566 | INFO | Chrome browser session started.
+2026-11-25 12:25:54,126 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_3_form_validation_errors | SKIPPED
+2026-11-25 12:25:56,262 | INFO | Chrome browser session closed.
+2026-11-25 12:25:57,176 | INFO | Chrome browser session started.
+2026-11-25 12:26:00,937 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_4_public_pages_do_not_show_server_errors | PASSED
+2026-11-25 12:26:03,073 | INFO | Chrome browser session closed.
+2026-11-25 12:26:04,060 | INFO | Chrome browser session started.
+2026-11-25 12:26:09,673 | ERROR | Failure screenshot saved: D:\test_4\Ananta_Companies\Ananta_Companies_Project\test_reports\screenshots\FAILED_test_16_5_javascript_console_errors_20261125_122609.png
+2026-11-25 12:26:09,674 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_5_javascript_console_errors | FAILED
+2026-11-25 12:26:11,853 | INFO | Chrome browser session closed.
+2026-11-25 12:26:11,859 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_6_failure_screenshot_hook_is_configured | PASSED
+2026-11-25 12:26:12,931 | INFO | Chrome browser session started.
+2026-11-25 12:26:16,737 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_7_success_screenshot | PASSED
+2026-11-25 12:26:18,868 | INFO | Chrome browser session closed.
+2026-11-25 12:26:18,872 | INFO | Category 16.8 test logging verification.
+2026-11-25 12:26:18,874 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_8_test_logging | PASSED
+2026-11-25 12:26:18,878 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_9_execution_summary_configuration | PASSED
+2026-11-25 12:26:18,880 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_10_html_report_directory | PASSED
+2026-11-25 12:26:19,869 | INFO | Chrome browser session started.
+2026-11-25 12:26:22,793 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_11_browser_cleanup_configuration | PASSED
+2026-11-25 12:26:24,962 | INFO | Chrome browser session closed.
+2026-11-25 12:26:25,914 | INFO | Chrome browser session started.
+2026-11-25 12:26:29,338 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_12_repeated_page_execution | PASSED
+2026-11-25 12:26:31,465 | INFO | Chrome browser session closed.
+2026-11-25 12:28:23,588 | INFO | Chrome browser session started.
+2026-11-25 12:28:25,786 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_1_invalid_url_shows_404_page | PASSED
+2026-11-25 12:28:27,984 | INFO | Chrome browser session closed.
+2026-11-25 12:28:28,913 | INFO | Chrome browser session started.
+2026-11-25 12:28:32,685 | ERROR | Failure screenshot saved: D:\test_4\Ananta_Companies\Ananta_Companies_Project\test_reports\screenshots\FAILED_test_16_2_internal_navigation_links_20261125_122832.png
+2026-11-25 12:28:32,685 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_2_internal_navigation_links | FAILED
+2026-11-25 12:28:34,810 | INFO | Chrome browser session closed.
+2026-11-25 12:28:35,783 | INFO | Chrome browser session started.
+2026-11-25 12:28:38,419 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_3_form_validation_errors | SKIPPED
+2026-11-25 12:28:40,625 | INFO | Chrome browser session closed.
+2026-11-25 12:28:41,630 | INFO | Chrome browser session started.
+2026-11-25 12:28:45,171 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_4_public_pages_do_not_show_server_errors | PASSED
+2026-11-25 12:28:47,316 | INFO | Chrome browser session closed.
+2026-11-25 12:28:48,228 | INFO | Chrome browser session started.
+2026-11-25 12:28:53,401 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_5_javascript_console_errors | PASSED
+2026-11-25 12:28:55,521 | INFO | Chrome browser session closed.
+2026-11-25 12:28:55,528 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_6_failure_screenshot_hook_is_configured | PASSED
+2026-11-25 12:28:56,450 | INFO | Chrome browser session started.
+2026-11-25 12:28:59,618 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_7_success_screenshot | PASSED
+2026-11-25 12:29:01,738 | INFO | Chrome browser session closed.
+2026-11-25 12:29:01,744 | INFO | Category 16.8 test logging verification.
+2026-11-25 12:29:01,746 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_8_test_logging | PASSED
+2026-11-25 12:29:01,752 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_9_execution_summary_configuration | PASSED
+2026-11-25 12:29:01,760 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_10_html_report_directory | PASSED
+2026-11-25 12:29:03,028 | INFO | Chrome browser session started.
+2026-11-25 12:29:05,758 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_11_browser_cleanup_configuration | PASSED
+2026-11-25 12:29:07,887 | INFO | Chrome browser session closed.
+2026-11-25 12:29:08,730 | INFO | Chrome browser session started.
+2026-11-25 12:29:11,963 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_12_repeated_page_execution | PASSED
+2026-11-25 12:29:14,073 | INFO | Chrome browser session closed.
+2026-11-25 12:34:21,781 | INFO | Chrome browser session started.
+2026-11-25 12:34:24,059 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_1_invalid_url_shows_404_page | PASSED
+2026-11-25 12:34:26,266 | INFO | Chrome browser session closed.
+2026-11-25 12:34:27,353 | INFO | Chrome browser session started.
+2026-11-25 12:34:36,654 | ERROR | Failure screenshot saved: D:\test_4\Ananta_Companies\Ananta_Companies_Project\test_reports\screenshots\FAILED_test_16_2_internal_navigation_links_20261125_123436.png
+2026-11-25 12:34:36,655 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_2_internal_navigation_links | FAILED
+2026-11-25 12:34:38,793 | INFO | Chrome browser session closed.
+2026-11-25 12:34:40,011 | INFO | Chrome browser session started.
+2026-11-25 12:34:44,902 | ERROR | Failure screenshot saved: D:\test_4\Ananta_Companies\Ananta_Companies_Project\test_reports\screenshots\FAILED_test_16_3_form_validation_errors_20261125_123444.png
+2026-11-25 12:34:44,902 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_3_form_validation_errors | FAILED
+2026-11-25 12:34:47,000 | INFO | Chrome browser session closed.
+2026-11-25 12:34:47,930 | INFO | Chrome browser session started.
+2026-11-25 12:34:51,454 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_4_public_pages_do_not_show_server_errors | PASSED
+2026-11-25 12:34:53,577 | INFO | Chrome browser session closed.
+2026-11-25 12:34:54,525 | INFO | Chrome browser session started.
+2026-11-25 12:34:59,637 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_5_javascript_console_errors | PASSED
+2026-11-25 12:35:01,829 | INFO | Chrome browser session closed.
+2026-11-25 12:35:01,841 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_6_failure_screenshot_hook_is_configured | PASSED
+2026-11-25 12:35:02,870 | INFO | Chrome browser session started.
+2026-11-25 12:35:06,027 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_7_success_screenshot | PASSED
+2026-11-25 12:35:08,136 | INFO | Chrome browser session closed.
+2026-11-25 12:35:08,144 | INFO | Category 16.8 test logging verification.
+2026-11-25 12:35:08,147 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_8_test_logging | PASSED
+2026-11-25 12:35:08,160 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_9_execution_summary_configuration | PASSED
+2026-11-25 12:35:08,166 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_10_html_report_directory | PASSED
+2026-11-25 12:35:09,126 | INFO | Chrome browser session started.
+2026-11-25 12:35:12,210 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_11_browser_cleanup_configuration | PASSED
+2026-11-25 12:35:14,384 | INFO | Chrome browser session closed.
+2026-11-25 12:35:15,336 | INFO | Chrome browser session started.
+2026-11-25 12:35:18,892 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_12_repeated_page_execution | PASSED
+2026-11-25 12:35:21,015 | INFO | Chrome browser session closed.
+2026-11-25 12:39:09,789 | INFO | Chrome browser session started.
+2026-11-25 12:39:11,934 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_1_invalid_url_shows_404_page | PASSED
+2026-11-25 12:39:14,152 | INFO | Chrome browser session closed.
+2026-11-25 12:39:15,190 | INFO | Chrome browser session started.
+2026-11-25 12:39:24,838 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_2_internal_navigation_links | PASSED
+2026-11-25 12:39:27,741 | INFO | Chrome browser session closed.
+2026-11-25 12:39:30,212 | INFO | Chrome browser session started.
+2026-11-25 12:39:50,070 | ERROR | Failure screenshot saved: D:\test_4\Ananta_Companies\Ananta_Companies_Project\test_reports\screenshots\FAILED_test_16_3_form_validation_errors_20261125_123949.png
+2026-11-25 12:39:50,071 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_3_form_validation_errors | FAILED
+2026-11-25 12:39:52,440 | INFO | Chrome browser session closed.
+2026-11-25 12:39:53,567 | INFO | Chrome browser session started.
+2026-11-25 12:39:57,935 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_4_public_pages_do_not_show_server_errors | PASSED
+2026-11-25 12:40:00,084 | INFO | Chrome browser session closed.
+2026-11-25 12:40:01,052 | INFO | Chrome browser session started.
+2026-11-25 12:40:06,110 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_5_javascript_console_errors | PASSED
+2026-11-25 12:40:08,258 | INFO | Chrome browser session closed.
+2026-11-25 12:40:08,265 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_6_failure_screenshot_hook_is_configured | PASSED
+2026-11-25 12:40:09,403 | INFO | Chrome browser session started.
+2026-11-25 12:40:12,598 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_7_success_screenshot | PASSED
+2026-11-25 12:40:14,736 | INFO | Chrome browser session closed.
+2026-11-25 12:40:14,743 | INFO | Category 16.8 test logging verification.
+2026-11-25 12:40:14,747 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_8_test_logging | PASSED
+2026-11-25 12:40:14,760 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_9_execution_summary_configuration | PASSED
+2026-11-25 12:40:14,764 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_10_html_report_directory | PASSED
+2026-11-25 12:40:15,639 | INFO | Chrome browser session started.
+2026-11-25 12:40:19,033 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_11_browser_cleanup_configuration | PASSED
+2026-11-25 12:40:21,204 | INFO | Chrome browser session closed.
+2026-11-25 12:40:22,253 | INFO | Chrome browser session started.
+2026-11-25 12:40:25,811 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_12_repeated_page_execution | PASSED
+2026-11-25 12:40:27,946 | INFO | Chrome browser session closed.
+2026-11-25 12:43:15,124 | INFO | Chrome browser session started.
+2026-11-25 12:43:20,216 | ERROR | Failure screenshot saved: D:\test_4\Ananta_Companies\Ananta_Companies_Project\test_reports\screenshots\FAILED_test_16_3_form_validation_errors_20261125_124319.png
+2026-11-25 12:43:20,217 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_3_form_validation_errors | FAILED
+2026-11-25 12:43:22,372 | INFO | Chrome browser session closed.
+2026-11-25 12:46:20,248 | INFO | Chrome browser session started.
+2026-11-25 12:46:22,607 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_1_invalid_url_shows_404_page | PASSED
+2026-11-25 12:46:24,811 | INFO | Chrome browser session closed.
+2026-11-25 12:46:25,755 | INFO | Chrome browser session started.
+2026-11-25 12:46:32,679 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_2_internal_navigation_links | PASSED
+2026-11-25 12:46:34,830 | INFO | Chrome browser session closed.
+2026-11-25 12:46:35,846 | INFO | Chrome browser session started.
+2026-11-25 12:46:40,478 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_3_public_pages_do_not_show_server_errors | PASSED
+2026-11-25 12:46:42,614 | INFO | Chrome browser session closed.
+2026-11-25 12:46:43,591 | INFO | Chrome browser session started.
+2026-11-25 12:46:48,951 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_4_javascript_console_errors | PASSED
+2026-11-25 12:46:51,095 | INFO | Chrome browser session closed.
+2026-11-25 12:46:51,105 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_5_failure_screenshot_hook_is_configured | PASSED
+2026-11-25 12:46:52,088 | INFO | Chrome browser session started.
+2026-11-25 12:46:55,784 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_6_success_screenshot | PASSED
+2026-11-25 12:46:57,907 | INFO | Chrome browser session closed.
+2026-11-25 12:46:57,912 | INFO | Category 16.7 test logging verification.
+2026-11-25 12:46:57,914 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_7_test_logging | PASSED
+2026-11-25 12:46:57,920 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_8_execution_summary_configuration | PASSED
+2026-11-25 12:46:57,928 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_9_html_report_directory | PASSED
+2026-11-25 12:46:58,830 | INFO | Chrome browser session started.
+2026-11-25 12:47:02,034 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_10_browser_cleanup_configuration | PASSED
+2026-11-25 12:47:04,228 | INFO | Chrome browser session closed.
+2026-11-25 12:47:05,250 | INFO | Chrome browser session started.
+2026-11-25 12:47:08,786 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_11_repeated_page_execution | PASSED
+2026-11-25 12:47:10,895 | INFO | Chrome browser session closed.

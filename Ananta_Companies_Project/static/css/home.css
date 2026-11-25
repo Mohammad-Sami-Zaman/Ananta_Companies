@@ -3442,3 +3442,130 @@
     }
 }
 
+
+
+
+
+
+
+
+/* ============================================================
+   ACCESSIBILITY FIX — WCAG 2.1 AA COLOR CONTRAST
+   Homepage
+   ============================================================ */
+
+/* Growth section */
+#facts .ah-growth__eyebrow,
+#facts .ah-growth__footer > span:nth-child(2) {
+    color: #244D68 !important;
+}
+
+#facts .ah-growth__heading > h2 {
+    color: #17374D !important;
+}
+
+#facts .ah-growth__heading > p {
+    color: #4B5563 !important;
+}
+
+/* Section headings */
+.ah-section-heading.ah-reveal > span,
+.ah-process-heading > .ah-eyebrow,
+.ah-heading-main > .ah-eyebrow {
+    color: #244D68 !important;
+}
+
+.ah-section-heading.ah-reveal > h2,
+.ah-process-heading > h2,
+.ah-heading-main > h2 {
+    color: #17374D !important;
+}
+
+.ah-process-heading > p,
+#business > .ah-container > .ah-section-heading.ah-reveal > p,
+#products > .ah-container > header > p {
+    color: #4B5563 !important;
+}
+
+/* Business cards */
+.ah-business-content .ah-business-number {
+    color: #244D68 !important;
+}
+
+.ah-business-content h3 {
+    color: #17374D !important;
+}
+
+.ah-business-content p {
+    color: #4B5563 !important;
+}
+
+.ah-business-content .ah-business-link {
+    background-color: #244D68 !important;
+    color: #FFFFFF !important;
+}
+
+/* About section on homepage */
+.ah-about__content > .ah-eyebrow {
+    color: #244D68 !important;
+}
+
+.ah-about__content > h2,
+.ah-about__content > h2 > span {
+    color: #17374D !important;
+}
+
+.ah-about__content > p {
+    color: #4B5563 !important;
+}
+
+.ah-about__highlights > div > span:nth-child(2) {
+    color: #4B5563 !important;
+}
+
+.ah-btn--dark {
+    background-color: #244D68 !important;
+    color: #FFFFFF !important;
+    border-color: #244D68 !important;
+}
+
+/* Client section */
+.ah-section-heading--center > div > .ah-eyebrow {
+    color: #244D68 !important;
+}
+
+.ah-section-heading--center > div > h2,
+.ah-section-heading--center > div > h2 > span {
+    color: #17374D !important;
+}
+
+.ah-section-heading--center > p {
+    color: #4B5563 !important;
+}
+
+/* News section */
+#news .ah-section-heading > div > .ah-eyebrow {
+    color: #244D68 !important;
+}
+
+#news .ah-section-heading h2,
+#news .ah-section-heading h2 span {
+    color: #17374D !important;
+}
+
+#news .ah-section-heading p,
+#news .ah-text-link {
+    color: #4B5563 !important;
+}
+
+.ah-news-card__body h3 a {
+    color: #17374D !important;
+}
+
+.ah-news-card__body p {
+    color: #4B5563 !important;
+}
+
+.ah-news-card__body .ah-text-link {
+    color: #244D68 !important;
+}
