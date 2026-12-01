@@ -150,3 +150,1231 @@
 2026-11-25 12:47:05,250 | INFO | Chrome browser session started.
 2026-11-25 12:47:08,786 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_11_repeated_page_execution | PASSED
 2026-11-25 12:47:10,895 | INFO | Chrome browser session closed.
+2026-11-30 15:17:42,179 | INFO | Chrome browser session started.
+2026-11-30 15:17:45,885 | ERROR | Failure screenshot saved: D:\test_4\Ananta_Companies\Ananta_Companies_Project\test_reports\screenshots\FAILED_test_15_1_keyboard_navigation_20261130_151745.png
+2026-11-30 15:17:45,887 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_1_keyboard_navigation | FAILED
+2026-11-30 15:17:48,403 | INFO | Chrome browser session closed.
+2026-11-30 15:17:49,651 | INFO | Chrome browser session started.
+2026-11-30 15:17:56,668 | ERROR | Failure screenshot saved: D:\test_4\Ananta_Companies\Ananta_Companies_Project\test_reports\screenshots\FAILED_test_15_2_enter_key_enter_on_link__20261130_151756.png
+2026-11-30 15:17:56,669 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_2_enter_key[enter_on_link] | FAILED
+2026-11-30 15:17:58,780 | INFO | Chrome browser session closed.
+2026-11-30 15:17:59,831 | INFO | Chrome browser session started.
+2026-11-30 15:19:06,774 | INFO | Chrome browser session started.
+2026-11-30 15:19:13,210 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_1_keyboard_navigation | PASSED
+2026-11-30 15:19:15,440 | INFO | Chrome browser session closed.
+2026-11-30 15:19:17,386 | INFO | Chrome browser session started.
+2026-11-30 15:19:21,500 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_2_enter_key[enter_on_link] | PASSED
+2026-11-30 15:19:23,858 | INFO | Chrome browser session closed.
+2026-11-30 15:19:25,453 | INFO | Chrome browser session started.
+2026-11-30 15:19:28,517 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_2_enter_key[enter_on_button] | PASSED
+2026-11-30 15:19:30,632 | INFO | Chrome browser session closed.
+2026-11-30 15:19:31,632 | INFO | Chrome browser session started.
+2026-11-30 15:19:35,208 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_3_space_key | PASSED
+2026-11-30 15:19:37,381 | INFO | Chrome browser session closed.
+2026-11-30 15:19:39,296 | INFO | Chrome browser session started.
+2026-11-30 15:19:42,351 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_4_focus_visibility | PASSED
+2026-11-30 15:19:44,517 | INFO | Chrome browser session closed.
+2026-11-30 15:19:45,666 | INFO | Chrome browser session started.
+2026-11-30 15:19:49,601 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_5_form_labels | SKIPPED
+2026-11-30 15:19:51,804 | INFO | Chrome browser session closed.
+2026-11-30 15:19:52,665 | INFO | Chrome browser session started.
+2026-11-30 15:19:56,007 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_6_image_alt_text[/] | PASSED
+2026-11-30 15:19:58,129 | INFO | Chrome browser session closed.
+2026-11-30 15:19:59,901 | INFO | Chrome browser session started.
+2026-11-30 15:20:02,712 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_6_image_alt_text[/about/] | PASSED
+2026-11-30 15:20:04,849 | INFO | Chrome browser session closed.
+2026-11-30 15:20:05,814 | INFO | Chrome browser session started.
+2026-11-30 15:20:09,115 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_6_image_alt_text[/recognition/] | PASSED
+2026-11-30 15:20:11,247 | INFO | Chrome browser session closed.
+2026-11-30 15:20:12,163 | INFO | Chrome browser session started.
+2026-11-30 15:20:15,307 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_6_image_alt_text[/clients/] | PASSED
+2026-11-30 15:20:17,432 | INFO | Chrome browser session closed.
+2026-11-30 15:20:18,413 | INFO | Chrome browser session started.
+2026-11-30 15:20:21,570 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_6_image_alt_text[/jobs/] | PASSED
+2026-11-30 15:20:23,864 | INFO | Chrome browser session closed.
+2026-11-30 15:20:24,883 | INFO | Chrome browser session started.
+2026-11-30 15:20:28,158 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_7_button_names[/] | PASSED
+2026-11-30 15:20:30,303 | INFO | Chrome browser session closed.
+2026-11-30 15:20:31,384 | INFO | Chrome browser session started.
+2026-11-30 15:20:34,534 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_7_button_names[/about/] | PASSED
+2026-11-30 15:20:36,649 | INFO | Chrome browser session closed.
+2026-11-30 15:20:37,720 | INFO | Chrome browser session started.
+2026-11-30 15:20:41,420 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_7_button_names[/recognition/] | PASSED
+2026-11-30 15:20:43,568 | INFO | Chrome browser session closed.
+2026-11-30 15:20:44,880 | INFO | Chrome browser session started.
+2026-11-30 15:20:47,809 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_7_button_names[/clients/] | PASSED
+2026-11-30 15:20:49,900 | INFO | Chrome browser session closed.
+2026-11-30 15:20:50,863 | INFO | Chrome browser session started.
+2026-11-30 15:20:54,101 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_7_button_names[/jobs/] | PASSED
+2026-11-30 15:20:56,238 | INFO | Chrome browser session closed.
+2026-11-30 15:20:57,142 | INFO | Chrome browser session started.
+2026-11-30 15:21:00,888 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_8_heading_hierarchy[/] | PASSED
+2026-11-30 15:21:02,997 | INFO | Chrome browser session closed.
+2026-11-30 15:21:03,941 | INFO | Chrome browser session started.
+2026-11-30 15:21:07,550 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_8_heading_hierarchy[/about/] | PASSED
+2026-11-30 15:21:09,653 | INFO | Chrome browser session closed.
+2026-11-30 15:21:10,900 | INFO | Chrome browser session started.
+2026-11-30 15:21:13,950 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_8_heading_hierarchy[/recognition/] | PASSED
+2026-11-30 15:21:16,073 | INFO | Chrome browser session closed.
+2026-11-30 15:21:17,024 | INFO | Chrome browser session started.
+2026-11-30 15:21:20,585 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_8_heading_hierarchy[/clients/] | PASSED
+2026-11-30 15:21:22,708 | INFO | Chrome browser session closed.
+2026-11-30 15:21:23,724 | INFO | Chrome browser session started.
+2026-11-30 15:21:26,798 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_8_heading_hierarchy[/jobs/] | PASSED
+2026-11-30 15:21:28,909 | INFO | Chrome browser session closed.
+2026-11-30 15:21:29,947 | INFO | Chrome browser session started.
+2026-11-30 15:21:32,748 | INFO | TEST RESULT | tests/selenium/test_admin_authentication.py::test_7_1_admin_login_page | PASSED
+2026-11-30 15:21:34,998 | INFO | Chrome browser session closed.
+2026-11-30 15:21:35,924 | INFO | Chrome browser session started.
+2026-11-30 15:21:38,707 | INFO | TEST RESULT | tests/selenium/test_admin_authentication.py::test_7_2_login_page_title | PASSED
+2026-11-30 15:21:40,908 | INFO | Chrome browser session closed.
+2026-11-30 15:21:41,947 | INFO | Chrome browser session started.
+2026-11-30 15:21:44,381 | INFO | TEST RESULT | tests/selenium/test_admin_authentication.py::test_7_3_username_field | PASSED
+2026-11-30 15:21:46,638 | INFO | Chrome browser session closed.
+2026-11-30 15:21:47,801 | INFO | Chrome browser session started.
+2026-11-30 15:21:50,334 | INFO | TEST RESULT | tests/selenium/test_admin_authentication.py::test_7_4_password_field | PASSED
+2026-11-30 15:21:52,524 | INFO | Chrome browser session closed.
+2026-11-30 15:21:53,483 | INFO | Chrome browser session started.
+2026-11-30 15:21:56,791 | INFO | TEST RESULT | tests/selenium/test_admin_authentication.py::test_7_5_password_masking | PASSED
+2026-11-30 15:21:59,370 | INFO | Chrome browser session closed.
+2026-11-30 15:22:00,624 | INFO | Chrome browser session started.
+2026-11-30 15:22:02,865 | INFO | Chrome browser session closed.
+2026-11-30 15:22:03,883 | INFO | Chrome browser session started.
+2026-11-30 15:22:07,319 | INFO | TEST RESULT | tests/selenium/test_admin_authentication.py::test_7_7_invalid_username | PASSED
+2026-11-30 15:22:09,419 | INFO | Chrome browser session closed.
+2026-11-30 15:22:10,396 | INFO | Chrome browser session started.
+2026-11-30 15:22:12,664 | INFO | Chrome browser session closed.
+2026-11-30 15:22:13,926 | INFO | Chrome browser session started.
+2026-11-30 15:22:16,366 | INFO | TEST RESULT | tests/selenium/test_admin_authentication.py::test_7_9_empty_credentials | PASSED
+2026-11-30 15:22:18,617 | INFO | Chrome browser session closed.
+2026-11-30 15:22:19,590 | INFO | Chrome browser session started.
+2026-11-30 15:22:22,799 | INFO | TEST RESULT | tests/selenium/test_admin_authentication.py::test_7_10_login_error_message | PASSED
+2026-11-30 15:22:24,908 | INFO | Chrome browser session closed.
+2026-11-30 15:22:25,871 | INFO | Chrome browser session started.
+2026-11-30 15:22:29,496 | INFO | TEST RESULT | tests/selenium/test_admin_authentication.py::test_7_11_login_button | PASSED
+2026-11-30 15:22:31,583 | INFO | Chrome browser session closed.
+2026-11-30 15:22:32,708 | INFO | Chrome browser session started.
+2026-11-30 15:22:37,129 | INFO | TEST RESULT | tests/selenium/test_admin_authentication.py::test_7_12_multiple_login_attempts | PASSED
+2026-11-30 15:22:39,260 | INFO | Chrome browser session closed.
+2026-11-30 15:22:40,332 | INFO | Chrome browser session started.
+2026-11-30 15:22:42,508 | INFO | Chrome browser session closed.
+2026-11-30 15:22:43,460 | INFO | Chrome browser session started.
+2026-11-30 15:22:45,644 | INFO | Chrome browser session closed.
+2026-11-30 15:22:46,486 | INFO | Chrome browser session started.
+2026-11-30 15:22:48,687 | INFO | Chrome browser session closed.
+2026-11-30 15:22:50,003 | INFO | Chrome browser session started.
+2026-11-30 15:22:52,093 | INFO | Chrome browser session closed.
+2026-11-30 15:22:53,079 | INFO | Chrome browser session started.
+2026-11-30 15:22:55,279 | INFO | Chrome browser session closed.
+2026-11-30 15:22:56,374 | INFO | Chrome browser session started.
+2026-11-30 15:22:58,559 | INFO | Chrome browser session closed.
+2026-11-30 15:22:59,738 | INFO | Chrome browser session started.
+2026-11-30 15:23:01,911 | INFO | Chrome browser session closed.
+2026-11-30 15:23:03,148 | INFO | Chrome browser session started.
+2026-11-30 15:23:05,398 | INFO | Chrome browser session closed.
+2026-11-30 15:23:06,376 | INFO | Chrome browser session started.
+2026-11-30 15:23:08,523 | INFO | Chrome browser session closed.
+2026-11-30 15:23:09,742 | INFO | Chrome browser session started.
+2026-11-30 15:23:11,879 | INFO | Chrome browser session closed.
+2026-11-30 15:23:12,817 | INFO | Chrome browser session started.
+2026-11-30 15:23:15,020 | INFO | Chrome browser session closed.
+2026-11-30 15:23:15,987 | INFO | Chrome browser session started.
+2026-11-30 15:23:18,141 | INFO | Chrome browser session closed.
+2026-11-30 15:23:19,008 | INFO | Chrome browser session started.
+2026-11-30 15:23:21,265 | INFO | Chrome browser session closed.
+2026-11-30 15:23:22,248 | INFO | Chrome browser session started.
+2026-11-30 15:23:24,358 | INFO | Chrome browser session closed.
+2026-11-30 15:23:25,356 | INFO | Chrome browser session started.
+2026-11-30 15:23:27,631 | INFO | Chrome browser session closed.
+2026-11-30 15:23:28,626 | INFO | Chrome browser session started.
+2026-11-30 15:23:30,859 | INFO | Chrome browser session closed.
+2026-11-30 15:23:31,834 | INFO | Chrome browser session started.
+2026-11-30 15:23:33,933 | INFO | Chrome browser session closed.
+2026-11-30 15:23:34,867 | INFO | Chrome browser session started.
+2026-11-30 15:23:37,023 | INFO | Chrome browser session closed.
+2026-11-30 15:23:37,950 | INFO | Chrome browser session started.
+2026-11-30 15:23:40,319 | INFO | Chrome browser session closed.
+2026-11-30 15:23:41,304 | INFO | Chrome browser session started.
+2026-11-30 15:23:43,458 | INFO | Chrome browser session closed.
+2026-11-30 15:23:44,449 | INFO | Chrome browser session started.
+2026-11-30 15:23:46,769 | INFO | Chrome browser session closed.
+2026-11-30 15:23:47,721 | INFO | Chrome browser session started.
+2026-11-30 15:23:49,860 | INFO | Chrome browser session closed.
+2026-11-30 15:23:50,794 | INFO | Chrome browser session started.
+2026-11-30 15:23:52,970 | INFO | Chrome browser session closed.
+2026-11-30 15:23:53,815 | INFO | Chrome browser session started.
+2026-11-30 15:23:55,984 | INFO | Chrome browser session closed.
+2026-11-30 15:23:56,948 | INFO | Chrome browser session started.
+2026-11-30 15:23:59,201 | INFO | Chrome browser session closed.
+2026-11-30 15:24:00,095 | INFO | Chrome browser session started.
+2026-11-30 15:24:02,276 | INFO | Chrome browser session closed.
+2026-11-30 15:24:03,232 | INFO | Chrome browser session started.
+2026-11-30 15:24:05,449 | INFO | Chrome browser session closed.
+2026-11-30 15:24:06,337 | INFO | Chrome browser session started.
+2026-11-30 15:24:08,541 | INFO | Chrome browser session closed.
+2026-11-30 15:24:09,564 | INFO | Chrome browser session started.
+2026-11-30 15:24:11,696 | INFO | Chrome browser session closed.
+2026-11-30 15:24:12,617 | INFO | Chrome browser session started.
+2026-11-30 15:24:14,882 | INFO | Chrome browser session closed.
+2026-11-30 15:24:15,795 | INFO | Chrome browser session started.
+2026-11-30 15:24:17,990 | INFO | Chrome browser session closed.
+2026-11-30 15:24:18,985 | INFO | Chrome browser session started.
+2026-11-30 15:24:21,129 | INFO | Chrome browser session closed.
+2026-11-30 15:24:22,217 | INFO | Chrome browser session started.
+2026-11-30 15:24:24,438 | INFO | Chrome browser session closed.
+2026-11-30 15:24:25,356 | INFO | Chrome browser session started.
+2026-11-30 15:24:27,531 | INFO | Chrome browser session closed.
+2026-11-30 15:24:28,638 | INFO | Chrome browser session started.
+2026-11-30 15:24:30,903 | INFO | Chrome browser session closed.
+2026-11-30 15:24:32,036 | INFO | Chrome browser session started.
+2026-11-30 15:24:34,246 | INFO | Chrome browser session closed.
+2026-11-30 15:24:35,114 | INFO | Chrome browser session started.
+2026-11-30 15:24:37,291 | INFO | Chrome browser session closed.
+2026-11-30 15:24:38,380 | INFO | Chrome browser session started.
+2026-11-30 15:24:40,573 | INFO | Chrome browser session closed.
+2026-11-30 15:24:41,471 | INFO | Chrome browser session started.
+2026-11-30 15:24:43,789 | INFO | Chrome browser session closed.
+2026-11-30 15:24:44,657 | INFO | Chrome browser session started.
+2026-11-30 15:24:46,741 | INFO | Chrome browser session closed.
+2026-11-30 15:24:47,766 | INFO | Chrome browser session started.
+2026-11-30 15:24:49,924 | INFO | Chrome browser session closed.
+2026-11-30 15:24:50,860 | INFO | Chrome browser session started.
+2026-11-30 15:24:53,124 | INFO | Chrome browser session closed.
+2026-11-30 15:24:54,000 | INFO | Chrome browser session started.
+2026-11-30 15:24:56,277 | INFO | Chrome browser session closed.
+2026-11-30 15:24:57,419 | INFO | Chrome browser session started.
+2026-11-30 15:24:59,698 | INFO | Chrome browser session closed.
+2026-11-30 15:25:00,594 | INFO | Chrome browser session started.
+2026-11-30 15:25:02,896 | INFO | Chrome browser session closed.
+2026-11-30 15:25:03,977 | INFO | Chrome browser session started.
+2026-11-30 15:25:07,260 | INFO | TEST RESULT | tests/selenium/test_admin_dashboard.py::test_8_14_unauthorized_dashboard_access | PASSED
+2026-11-30 15:25:09,366 | INFO | Chrome browser session closed.
+2026-11-30 15:25:10,333 | INFO | Chrome browser session started.
+2026-11-30 15:25:13,909 | INFO | TEST RESULT | tests/selenium/test_browser_setup.py::test_chrome_opens_ananta_homepage | PASSED
+2026-11-30 15:25:16,000 | INFO | Chrome browser session closed.
+2026-11-30 15:25:16,930 | INFO | Chrome browser session started.
+2026-11-30 15:25:20,068 | INFO | TEST RESULT | tests/selenium/test_career.py::test_6_1_career_page_loading | PASSED
+2026-11-30 15:25:22,182 | INFO | Chrome browser session closed.
+2026-11-30 15:25:23,089 | INFO | Chrome browser session started.
+2026-11-30 15:25:26,358 | INFO | TEST RESULT | tests/selenium/test_career.py::test_6_2_job_listing | PASSED
+2026-11-30 15:25:28,467 | INFO | Chrome browser session closed.
+2026-11-30 15:25:29,451 | INFO | Chrome browser session started.
+2026-11-30 15:25:32,313 | INFO | TEST RESULT | tests/selenium/test_career.py::test_6_3_job_title | PASSED
+2026-11-30 15:25:34,403 | INFO | Chrome browser session closed.
+2026-11-30 15:25:35,384 | INFO | Chrome browser session started.
+2026-11-30 15:25:38,926 | INFO | TEST RESULT | tests/selenium/test_career.py::test_6_4_job_details | PASSED
+2026-11-30 15:25:41,014 | INFO | Chrome browser session closed.
+2026-11-30 15:25:41,937 | INFO | Chrome browser session started.
+2026-11-30 15:25:46,172 | INFO | TEST RESULT | tests/selenium/test_career.py::test_6_5_apply_button | PASSED
+2026-11-30 15:25:48,272 | INFO | Chrome browser session closed.
+2026-11-30 15:25:49,173 | INFO | Chrome browser session started.
+2026-11-30 15:25:52,896 | INFO | TEST RESULT | tests/selenium/test_career.py::test_6_6_application_form | PASSED
+2026-11-30 15:25:55,059 | INFO | Chrome browser session closed.
+2026-11-30 15:25:56,134 | INFO | Chrome browser session started.
+2026-11-30 15:25:59,761 | INFO | TEST RESULT | tests/selenium/test_career.py::test_6_7_name_field | PASSED
+2026-11-30 15:26:01,861 | INFO | Chrome browser session closed.
+2026-11-30 15:26:02,835 | INFO | Chrome browser session started.
+2026-11-30 15:26:06,339 | INFO | TEST RESULT | tests/selenium/test_career.py::test_6_8_email_field | PASSED
+2026-11-30 15:26:08,441 | INFO | Chrome browser session closed.
+2026-11-30 15:26:09,485 | INFO | Chrome browser session started.
+2026-11-30 15:26:12,949 | INFO | TEST RESULT | tests/selenium/test_career.py::test_6_9_phone_field | PASSED
+2026-11-30 15:26:15,043 | INFO | Chrome browser session closed.
+2026-11-30 15:26:16,104 | INFO | Chrome browser session started.
+2026-11-30 15:26:19,615 | INFO | TEST RESULT | tests/selenium/test_career.py::test_6_10_required_fields | PASSED
+2026-11-30 15:26:21,804 | INFO | Chrome browser session closed.
+2026-11-30 15:26:22,739 | INFO | Chrome browser session started.
+2026-11-30 15:26:26,033 | INFO | TEST RESULT | tests/selenium/test_career.py::test_6_11_empty_submission | PASSED
+2026-11-30 15:26:28,186 | INFO | Chrome browser session closed.
+2026-11-30 15:26:29,441 | INFO | Chrome browser session started.
+2026-11-30 15:26:33,836 | INFO | TEST RESULT | tests/selenium/test_career.py::test_6_12_invalid_email | PASSED
+2026-11-30 15:26:35,940 | INFO | Chrome browser session closed.
+2026-11-30 15:26:37,142 | INFO | Chrome browser session started.
+2026-11-30 15:26:41,021 | INFO | TEST RESULT | tests/selenium/test_career.py::test_6_13_invalid_phone | PASSED
+2026-11-30 15:26:43,121 | INFO | Chrome browser session closed.
+2026-11-30 15:26:44,197 | INFO | Chrome browser session started.
+2026-11-30 15:26:47,686 | INFO | TEST RESULT | tests/selenium/test_career.py::test_6_14_long_input | PASSED
+2026-11-30 15:26:49,788 | INFO | Chrome browser session closed.
+2026-11-30 15:26:50,849 | INFO | Chrome browser session started.
+2026-11-30 15:26:54,912 | INFO | TEST RESULT | tests/selenium/test_career.py::test_6_15_special_characters | PASSED
+2026-11-30 15:26:57,033 | INFO | Chrome browser session closed.
+2026-11-30 15:26:57,960 | INFO | Chrome browser session started.
+2026-11-30 15:27:01,173 | INFO | TEST RESULT | tests/selenium/test_career.py::test_6_16_cv_upload | PASSED
+2026-11-30 15:27:03,371 | INFO | Chrome browser session closed.
+2026-11-30 15:27:04,402 | INFO | Chrome browser session started.
+2026-11-30 15:27:07,799 | INFO | TEST RESULT | tests/selenium/test_career.py::test_6_17_invalid_file_type | PASSED
+2026-11-30 15:27:09,891 | INFO | Chrome browser session closed.
+2026-11-30 15:27:10,830 | INFO | Chrome browser session started.
+2026-11-30 15:27:14,890 | INFO | TEST RESULT | tests/selenium/test_career.py::test_6_18_file_size | PASSED
+2026-11-30 15:27:16,990 | INFO | Chrome browser session closed.
+2026-11-30 15:27:17,923 | INFO | Chrome browser session started.
+2026-11-30 15:27:22,097 | INFO | TEST RESULT | tests/selenium/test_career.py::test_6_19_successful_submission | PASSED
+2026-11-30 15:27:24,216 | INFO | Chrome browser session closed.
+2026-11-30 15:27:25,453 | INFO | Chrome browser session started.
+2026-11-30 15:27:29,720 | INFO | TEST RESULT | tests/selenium/test_career.py::test_6_20_confirmation_message | PASSED
+2026-11-30 15:27:31,835 | INFO | Chrome browser session closed.
+2026-11-30 15:27:35,593 | INFO | Chrome browser session started.
+2026-11-30 15:27:37,244 | ERROR | Failure screenshot saved: D:\test_4\Ananta_Companies\Ananta_Companies_Project\test_reports\screenshots\FAILED_test_6_21_database_persistence_20261130_152737.png
+2026-11-30 15:27:37,244 | INFO | TEST RESULT | tests/selenium/test_career.py::test_6_21_database_persistence | FAILED
+2026-11-30 15:27:39,344 | INFO | Chrome browser session closed.
+2026-11-30 15:27:40,458 | INFO | Chrome browser session started.
+2026-11-30 15:27:45,276 | ERROR | Failure screenshot saved: D:\test_4\Ananta_Companies\Ananta_Companies_Project\test_reports\screenshots\FAILED_test_6_22_double_click_submission_20261130_152745.png
+2026-11-30 15:27:45,277 | INFO | TEST RESULT | tests/selenium/test_career.py::test_6_22_double_click_submission | FAILED
+2026-11-30 15:27:47,420 | INFO | Chrome browser session closed.
+2026-11-30 15:27:48,639 | INFO | Chrome browser session started.
+2026-11-30 15:27:53,171 | ERROR | Failure screenshot saved: D:\test_4\Ananta_Companies\Ananta_Companies_Project\test_reports\screenshots\FAILED_test_6_23_duplicate_application_20261130_152753.png
+2026-11-30 15:27:53,172 | INFO | TEST RESULT | tests/selenium/test_career.py::test_6_23_duplicate_application | FAILED
+2026-11-30 15:27:55,276 | INFO | Chrome browser session closed.
+2026-11-30 15:27:56,180 | INFO | Chrome browser session started.
+2026-11-30 15:28:01,130 | ERROR | Failure screenshot saved: D:\test_4\Ananta_Companies\Ananta_Companies_Project\test_reports\screenshots\FAILED_test_6_24_different_job_application_20261130_152801.png
+2026-11-30 15:28:01,131 | INFO | TEST RESULT | tests/selenium/test_career.py::test_6_24_different_job_application | FAILED
+2026-11-30 15:28:03,252 | INFO | Chrome browser session closed.
+2026-11-30 15:28:04,173 | INFO | Chrome browser session started.
+2026-11-30 15:28:08,359 | ERROR | Failure screenshot saved: D:\test_4\Ananta_Companies\Ananta_Companies_Project\test_reports\screenshots\FAILED_test_6_25_refresh_after_submission_20261130_152808.png
+2026-11-30 15:28:08,359 | INFO | TEST RESULT | tests/selenium/test_career.py::test_6_25_refresh_after_submission | FAILED
+2026-11-30 15:28:10,449 | INFO | Chrome browser session closed.
+2026-11-30 15:28:11,321 | INFO | Chrome browser session started.
+2026-11-30 15:28:15,723 | ERROR | Failure screenshot saved: D:\test_4\Ananta_Companies\Ananta_Companies_Project\test_reports\screenshots\FAILED_test_6_26_back_button_behavior_20261130_152815.png
+2026-11-30 15:28:15,723 | INFO | TEST RESULT | tests/selenium/test_career.py::test_6_26_back_button_behavior | FAILED
+2026-11-30 15:28:17,831 | INFO | Chrome browser session closed.
+2026-11-30 15:28:18,767 | INFO | Chrome browser session started.
+2026-11-30 15:28:22,205 | INFO | TEST RESULT | tests/selenium/test_career.py::test_6_27_submission_error | PASSED
+2026-11-30 15:28:24,315 | INFO | Chrome browser session closed.
+2026-11-30 15:28:30,594 | INFO | TEST RESULT | tests/selenium/test_cross_browser.py::test_14_1_homepage_chrome | PASSED
+2026-11-30 15:28:57,371 | INFO | TEST RESULT | tests/selenium/test_cross_browser.py::test_14_2_homepage_firefox | PASSED
+2026-11-30 15:29:13,628 | INFO | TEST RESULT | tests/selenium/test_cross_browser.py::test_14_3_homepage_edge | PASSED
+2026-11-30 15:29:18,043 | INFO | TEST RESULT | tests/selenium/test_cross_browser.py::test_14_4_navigation[chrome] | PASSED
+2026-11-30 15:29:33,991 | INFO | TEST RESULT | tests/selenium/test_cross_browser.py::test_14_4_navigation[firefox] | PASSED
+2026-11-30 15:29:43,596 | INFO | TEST RESULT | tests/selenium/test_cross_browser.py::test_14_4_navigation[edge] | PASSED
+2026-11-30 15:29:51,987 | INFO | TEST RESULT | tests/selenium/test_cross_browser.py::test_14_5_career_form[chrome] | SKIPPED
+2026-11-30 15:30:03,280 | INFO | TEST RESULT | tests/selenium/test_cross_browser.py::test_14_5_career_form[firefox] | SKIPPED
+2026-11-30 15:30:11,718 | INFO | TEST RESULT | tests/selenium/test_cross_browser.py::test_14_5_career_form[edge] | SKIPPED
+2026-11-30 15:31:00,709 | INFO | TEST RESULT | tests/selenium/test_cross_browser.py::test_14_8_images_and_video[chrome] | PASSED
+2026-11-30 15:31:15,659 | INFO | TEST RESULT | tests/selenium/test_cross_browser.py::test_14_8_images_and_video[firefox] | PASSED
+2026-11-30 15:31:26,606 | INFO | TEST RESULT | tests/selenium/test_cross_browser.py::test_14_8_images_and_video[edge] | PASSED
+2026-11-30 15:31:34,132 | INFO | TEST RESULT | tests/selenium/test_cross_browser.py::test_14_9_responsive_layout[chrome] | PASSED
+2026-11-30 15:31:47,599 | INFO | TEST RESULT | tests/selenium/test_cross_browser.py::test_14_9_responsive_layout[firefox] | PASSED
+2026-11-30 15:31:57,681 | INFO | TEST RESULT | tests/selenium/test_cross_browser.py::test_14_9_responsive_layout[edge] | PASSED
+2026-11-30 15:32:04,278 | INFO | TEST RESULT | tests/selenium/test_cross_browser.py::test_14_10_javascript_functionality[chrome] | PASSED
+2026-11-30 15:32:16,367 | INFO | TEST RESULT | tests/selenium/test_cross_browser.py::test_14_10_javascript_functionality[firefox] | PASSED
+2026-11-30 15:32:25,165 | INFO | TEST RESULT | tests/selenium/test_cross_browser.py::test_14_10_javascript_functionality[edge] | PASSED
+2026-11-30 15:32:28,225 | INFO | Chrome browser session started.
+2026-11-30 15:32:30,578 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_1_invalid_url_shows_404_page | PASSED
+2026-11-30 15:32:32,809 | INFO | Chrome browser session closed.
+2026-11-30 15:32:33,717 | INFO | Chrome browser session started.
+2026-11-30 15:32:41,384 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_2_internal_navigation_links | PASSED
+2026-11-30 15:32:43,515 | INFO | Chrome browser session closed.
+2026-11-30 15:32:44,433 | INFO | Chrome browser session started.
+2026-11-30 15:32:48,276 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_3_public_pages_do_not_show_server_errors | PASSED
+2026-11-30 15:32:50,423 | INFO | Chrome browser session closed.
+2026-11-30 15:32:51,509 | INFO | Chrome browser session started.
+2026-11-30 15:32:56,524 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_4_javascript_console_errors | PASSED
+2026-11-30 15:32:58,671 | INFO | Chrome browser session closed.
+2026-11-30 15:32:58,681 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_5_failure_screenshot_hook_is_configured | PASSED
+2026-11-30 15:32:59,551 | INFO | Chrome browser session started.
+2026-11-30 15:33:02,969 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_6_success_screenshot | PASSED
+2026-11-30 15:33:05,110 | INFO | Chrome browser session closed.
+2026-11-30 15:33:05,118 | INFO | Category 16.7 test logging verification.
+2026-11-30 15:33:05,120 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_7_test_logging | PASSED
+2026-11-30 15:33:05,125 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_8_execution_summary_configuration | PASSED
+2026-11-30 15:33:05,128 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_9_html_report_directory | PASSED
+2026-11-30 15:33:06,010 | INFO | Chrome browser session started.
+2026-11-30 15:33:09,529 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_10_browser_cleanup_configuration | PASSED
+2026-11-30 15:33:11,661 | INFO | Chrome browser session closed.
+2026-11-30 15:33:12,685 | INFO | Chrome browser session started.
+2026-11-30 15:33:16,624 | INFO | TEST RESULT | tests/selenium/test_error_handling.py::test_16_11_repeated_page_execution | PASSED
+2026-11-30 15:33:18,737 | INFO | Chrome browser session closed.
+2026-11-30 15:33:19,864 | INFO | Chrome browser session started.
+2026-11-30 15:33:22,902 | INFO | TEST RESULT | tests/selenium/test_footer.py::test_5_1_footer_visibility[/-True] | PASSED
+2026-11-30 15:33:25,018 | INFO | Chrome browser session closed.
+2026-11-30 15:33:26,141 | INFO | Chrome browser session started.
+2026-11-30 15:33:29,280 | INFO | TEST RESULT | tests/selenium/test_footer.py::test_5_1_footer_visibility[/about/-True] | PASSED
+2026-11-30 15:33:31,515 | INFO | Chrome browser session closed.
+2026-11-30 15:33:32,422 | INFO | Chrome browser session started.
+2026-11-30 15:33:35,233 | INFO | TEST RESULT | tests/selenium/test_footer.py::test_5_1_footer_visibility[/sub-business/-True] | PASSED
+2026-11-30 15:33:37,342 | INFO | Chrome browser session closed.
+2026-11-30 15:33:38,230 | INFO | Chrome browser session started.
+2026-11-30 15:33:41,056 | INFO | TEST RESULT | tests/selenium/test_footer.py::test_5_1_footer_visibility[/ananta_garments/-True] | PASSED
+2026-11-30 15:33:43,214 | INFO | Chrome browser session closed.
+2026-11-30 15:33:44,194 | INFO | Chrome browser session started.
+2026-11-30 15:33:47,075 | INFO | TEST RESULT | tests/selenium/test_footer.py::test_5_1_footer_visibility[/ananta_sportswear/-True] | PASSED
+2026-11-30 15:33:49,193 | INFO | Chrome browser session closed.
+2026-11-30 15:33:50,198 | INFO | Chrome browser session started.
+2026-11-30 15:33:53,371 | INFO | TEST RESULT | tests/selenium/test_footer.py::test_5_1_footer_visibility[/ananta_jeanswear/-True] | PASSED
+2026-11-30 15:33:55,504 | INFO | Chrome browser session closed.
+2026-11-30 15:33:56,672 | INFO | Chrome browser session started.
+2026-11-30 15:33:59,709 | INFO | TEST RESULT | tests/selenium/test_footer.py::test_5_1_footer_visibility[/abm_fashions/-True] | PASSED
+2026-11-30 15:34:01,881 | INFO | Chrome browser session closed.
+2026-11-30 15:34:02,947 | INFO | Chrome browser session started.
+2026-11-30 15:34:05,844 | INFO | TEST RESULT | tests/selenium/test_footer.py::test_5_1_footer_visibility[/paradise_washing/-True] | PASSED
+2026-11-30 15:34:07,973 | INFO | Chrome browser session closed.
+2026-11-30 15:34:08,853 | INFO | Chrome browser session started.
+2026-11-30 15:34:12,168 | INFO | TEST RESULT | tests/selenium/test_footer.py::test_5_1_footer_visibility[/ananta_overseas/-True] | PASSED
+2026-11-30 15:34:14,287 | INFO | Chrome browser session closed.
+2026-11-30 15:34:15,254 | INFO | Chrome browser session started.
+2026-11-30 15:34:18,313 | INFO | TEST RESULT | tests/selenium/test_footer.py::test_5_1_footer_visibility[/news/-True] | PASSED
+2026-11-30 15:34:20,430 | INFO | Chrome browser session closed.
+2026-11-30 15:34:21,434 | INFO | Chrome browser session started.
+2026-11-30 15:34:24,265 | INFO | TEST RESULT | tests/selenium/test_footer.py::test_5_1_footer_visibility[/recognition/-True] | PASSED
+2026-11-30 15:34:26,386 | INFO | Chrome browser session closed.
+2026-11-30 15:34:27,479 | INFO | Chrome browser session started.
+2026-11-30 15:34:30,428 | INFO | TEST RESULT | tests/selenium/test_footer.py::test_5_1_footer_visibility[/clients/-True] | PASSED
+2026-11-30 15:34:32,618 | INFO | Chrome browser session closed.
+2026-11-30 15:34:33,560 | INFO | Chrome browser session started.
+2026-11-30 15:34:36,748 | INFO | TEST RESULT | tests/selenium/test_footer.py::test_5_1_footer_visibility[/activities/-True] | PASSED
+2026-11-30 15:34:38,866 | INFO | Chrome browser session closed.
+2026-11-30 15:34:39,839 | INFO | Chrome browser session started.
+2026-11-30 15:34:42,702 | INFO | TEST RESULT | tests/selenium/test_footer.py::test_5_1_footer_visibility[/csr/-True] | PASSED
+2026-11-30 15:34:44,833 | INFO | Chrome browser session closed.
+2026-11-30 15:34:45,693 | INFO | Chrome browser session started.
+2026-11-30 15:34:48,777 | INFO | TEST RESULT | tests/selenium/test_footer.py::test_5_1_footer_visibility[/jobs/-True] | PASSED
+2026-11-30 15:34:50,880 | INFO | Chrome browser session closed.
+2026-11-30 15:34:51,804 | INFO | Chrome browser session started.
+2026-11-30 15:34:56,583 | INFO | TEST RESULT | tests/selenium/test_footer.py::test_5_1_footer_visibility[/contact/-False] | PASSED
+2026-11-30 15:34:58,722 | INFO | Chrome browser session closed.
+2026-11-30 15:34:59,872 | INFO | Chrome browser session started.
+2026-11-30 15:35:02,800 | INFO | TEST RESULT | tests/selenium/test_footer.py::test_5_2_footer_content | PASSED
+2026-11-30 15:35:04,938 | INFO | Chrome browser session closed.
+2026-11-30 15:35:06,206 | INFO | Chrome browser session started.
+2026-11-30 15:35:09,447 | INFO | TEST RESULT | tests/selenium/test_footer.py::test_5_3_footer_navigation[Home-/] | PASSED
+2026-11-30 15:35:11,576 | INFO | Chrome browser session closed.
+2026-11-30 15:35:12,606 | INFO | Chrome browser session started.
+2026-11-30 15:35:16,155 | INFO | TEST RESULT | tests/selenium/test_footer.py::test_5_3_footer_navigation[About Us-/about/] | PASSED
+2026-11-30 15:35:18,268 | INFO | Chrome browser session closed.
+2026-11-30 15:35:19,212 | INFO | Chrome browser session started.
+2026-11-30 15:35:22,666 | INFO | TEST RESULT | tests/selenium/test_footer.py::test_5_3_footer_navigation[Our Clients-/clients/] | PASSED
+2026-11-30 15:35:24,791 | INFO | Chrome browser session closed.
+2026-11-30 15:35:25,682 | INFO | Chrome browser session started.
+2026-11-30 15:35:29,485 | INFO | TEST RESULT | tests/selenium/test_footer.py::test_5_3_footer_navigation[Recognition-/recognition/] | PASSED
+2026-11-30 15:35:31,605 | INFO | Chrome browser session closed.
+2026-11-30 15:35:32,478 | INFO | Chrome browser session started.
+2026-11-30 15:35:36,356 | INFO | TEST RESULT | tests/selenium/test_footer.py::test_5_3_footer_navigation[Our Activities-/activities/] | PASSED
+2026-11-30 15:35:38,477 | INFO | Chrome browser session closed.
+2026-11-30 15:35:39,477 | INFO | Chrome browser session started.
+2026-11-30 15:35:44,680 | INFO | TEST RESULT | tests/selenium/test_footer.py::test_5_3_footer_navigation[Career Opportunities-/jobs/] | PASSED
+2026-11-30 15:35:46,778 | INFO | Chrome browser session closed.
+2026-11-30 15:35:47,693 | INFO | Chrome browser session started.
+2026-11-30 15:35:51,427 | INFO | TEST RESULT | tests/selenium/test_footer.py::test_5_3_footer_navigation[Contact Us-/contact/] | PASSED
+2026-11-30 15:35:53,524 | INFO | Chrome browser session closed.
+2026-11-30 15:35:54,584 | INFO | Chrome browser session started.
+2026-11-30 15:35:58,046 | INFO | TEST RESULT | tests/selenium/test_footer.py::test_5_4_footer_email_links | PASSED
+2026-11-30 15:36:00,162 | INFO | Chrome browser session closed.
+2026-11-30 15:36:01,157 | INFO | Chrome browser session started.
+2026-11-30 15:36:04,272 | INFO | TEST RESULT | tests/selenium/test_footer.py::test_5_5_footer_external_links | PASSED
+2026-11-30 15:36:06,410 | INFO | Chrome browser session closed.
+2026-11-30 15:36:07,403 | INFO | Chrome browser session started.
+2026-11-30 15:36:10,642 | INFO | TEST RESULT | tests/selenium/test_footer.py::test_5_6_footer_social_media | PASSED
+2026-11-30 15:36:12,774 | INFO | Chrome browser session closed.
+2026-11-30 15:36:13,680 | INFO | Chrome browser session started.
+2026-11-30 15:36:18,229 | INFO | TEST RESULT | tests/selenium/test_footer.py::test_5_7_footer_not_duplicated_after_ajax | PASSED
+2026-11-30 15:36:20,331 | INFO | Chrome browser session closed.
+2026-11-30 15:36:21,608 | INFO | Chrome browser session started.
+2026-11-30 15:36:25,127 | INFO | TEST RESULT | tests/selenium/test_footer.py::test_5_8_contact_page_hides_footer_on_direct_load | PASSED
+2026-11-30 15:36:27,243 | INFO | Chrome browser session closed.
+2026-11-30 15:36:28,605 | INFO | Chrome browser session started.
+2026-11-30 15:36:31,749 | INFO | TEST RESULT | tests/selenium/test_footer.py::test_5_8_contact_page_hides_footer_after_ajax | PASSED
+2026-11-30 15:36:33,886 | INFO | Chrome browser session closed.
+2026-11-30 15:36:34,867 | INFO | Chrome browser session started.
+2026-11-30 15:36:38,157 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_1_empty_application_form | PASSED
+2026-11-30 15:36:40,274 | INFO | Chrome browser session closed.
+2026-11-30 15:36:41,338 | INFO | Chrome browser session started.
+2026-11-30 15:36:45,474 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_2_valid_application_submission | PASSED
+2026-11-30 15:36:47,581 | INFO | Chrome browser session closed.
+2026-11-30 15:36:48,528 | INFO | Chrome browser session started.
+2026-11-30 15:36:51,999 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_3_invalid_email | PASSED
+2026-11-30 15:36:54,121 | INFO | Chrome browser session closed.
+2026-11-30 15:36:55,127 | INFO | Chrome browser session started.
+2026-11-30 15:36:58,706 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_4_invalid_phone_numbers[abcdefg] | PASSED
+2026-11-30 15:37:00,813 | INFO | Chrome browser session closed.
+2026-11-30 15:37:01,762 | INFO | Chrome browser session started.
+2026-11-30 15:37:05,457 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_4_invalid_phone_numbers[12345] | PASSED
+2026-11-30 15:37:07,574 | INFO | Chrome browser session closed.
+2026-11-30 15:37:08,528 | INFO | Chrome browser session started.
+2026-11-30 15:37:12,254 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_4_invalid_phone_numbers[1234567890123456] | PASSED
+2026-11-30 15:37:14,370 | INFO | Chrome browser session closed.
+2026-11-30 15:37:15,317 | INFO | Chrome browser session started.
+2026-11-30 15:37:19,150 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_4_invalid_phone_numbers[01712ABC789] | PASSED
+2026-11-30 15:37:21,272 | INFO | Chrome browser session closed.
+2026-11-30 15:37:22,140 | INFO | Chrome browser session started.
+2026-11-30 15:37:25,704 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_4_invalid_phone_numbers[123-456-789] | PASSED
+2026-11-30 15:37:27,802 | INFO | Chrome browser session closed.
+2026-11-30 15:37:28,869 | INFO | Chrome browser session started.
+2026-11-30 15:37:32,656 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_4_invalid_phone_numbers[+8801712345678] | PASSED
+2026-11-30 15:37:34,756 | INFO | Chrome browser session closed.
+2026-11-30 15:37:35,947 | INFO | Chrome browser session started.
+2026-11-30 15:37:39,214 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_5_name_maximum_length | PASSED
+2026-11-30 15:37:41,326 | INFO | Chrome browser session closed.
+2026-11-30 15:37:42,339 | INFO | Chrome browser session started.
+2026-11-30 15:37:45,833 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_5_name_exceeds_maximum_length | PASSED
+2026-11-30 15:37:47,961 | INFO | Chrome browser session closed.
+2026-11-30 15:37:48,992 | INFO | Chrome browser session started.
+2026-11-30 15:37:52,441 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_6_name_below_minimum_length | PASSED
+2026-11-30 15:37:54,564 | INFO | Chrome browser session closed.
+2026-11-30 15:37:55,466 | INFO | Chrome browser session started.
+2026-11-30 15:37:59,970 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_7_allowed_special_characters | PASSED
+2026-11-30 15:38:02,075 | INFO | Chrome browser session closed.
+2026-11-30 15:38:03,228 | INFO | Chrome browser session started.
+2026-11-30 15:38:07,278 | ERROR | Failure screenshot saved: D:\test_4\Ananta_Companies\Ananta_Companies_Project\test_reports\screenshots\FAILED_test_11_8_unicode_input_20261130_153807.png
+2026-11-30 15:38:07,279 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_8_unicode_input | FAILED
+2026-11-30 15:38:09,386 | INFO | Chrome browser session closed.
+2026-11-30 15:38:10,297 | INFO | Chrome browser session started.
+2026-11-30 15:38:14,912 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_9_leading_trailing_spaces | PASSED
+2026-11-30 15:38:17,020 | INFO | Chrome browser session closed.
+2026-11-30 15:38:18,029 | INFO | Chrome browser session started.
+2026-11-30 15:38:21,774 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_10_html_looking_input | PASSED
+2026-11-30 15:38:23,867 | INFO | Chrome browser session closed.
+2026-11-30 15:38:24,767 | INFO | Chrome browser session started.
+2026-11-30 15:38:28,149 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_11_validation_error_messages | PASSED
+2026-11-30 15:38:30,256 | INFO | Chrome browser session closed.
+2026-11-30 15:38:31,184 | INFO | Chrome browser session started.
+2026-11-30 15:38:34,865 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_12_error_near_invalid_field | PASSED
+2026-11-30 15:38:36,977 | INFO | Chrome browser session closed.
+2026-11-30 15:38:37,915 | INFO | Chrome browser session started.
+2026-11-30 15:38:41,195 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_13_reset_control_not_implemented | SKIPPED
+2026-11-30 15:38:43,300 | INFO | Chrome browser session closed.
+2026-11-30 15:38:44,223 | INFO | Chrome browser session started.
+2026-11-30 15:38:48,932 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_14_duplicate_application_prevention | PASSED
+2026-11-30 15:38:51,034 | INFO | Chrome browser session closed.
+2026-11-30 15:38:52,046 | INFO | Chrome browser session started.
+2026-11-30 15:38:55,615 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_15_csrf_token_present | PASSED
+2026-11-30 15:38:57,725 | INFO | Chrome browser session closed.
+2026-11-30 15:38:58,646 | INFO | Chrome browser session started.
+2026-11-30 15:39:03,292 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_15_missing_csrf_token_rejected | PASSED
+2026-11-30 15:39:05,401 | INFO | Chrome browser session closed.
+2026-11-30 15:39:06,722 | INFO | Chrome browser session started.
+2026-11-30 15:39:09,478 | INFO | TEST RESULT | tests/selenium/test_homepage.py::test_1_1_homepage_loading | PASSED
+2026-11-30 15:39:11,618 | INFO | Chrome browser session closed.
+2026-11-30 15:39:12,582 | INFO | Chrome browser session started.
+2026-11-30 15:39:15,518 | INFO | TEST RESULT | tests/selenium/test_homepage.py::test_1_2_page_title | PASSED
+2026-11-30 15:39:17,665 | INFO | Chrome browser session closed.
+2026-11-30 15:39:18,546 | INFO | Chrome browser session started.
+2026-11-30 15:39:21,919 | INFO | TEST RESULT | tests/selenium/test_homepage.py::test_1_3_main_heading | PASSED
+2026-11-30 15:39:24,037 | INFO | Chrome browser session closed.
+2026-11-30 15:39:24,985 | INFO | Chrome browser session started.
+2026-11-30 15:39:28,050 | INFO | TEST RESULT | tests/selenium/test_homepage.py::test_1_4_hero_section_visible | PASSED
+2026-11-30 15:39:30,222 | INFO | Chrome browser session closed.
+2026-11-30 15:39:31,236 | INFO | Chrome browser session started.
+2026-11-30 15:39:34,187 | INFO | TEST RESULT | tests/selenium/test_homepage.py::test_1_5_hero_background_image | PASSED
+2026-11-30 15:39:36,333 | INFO | Chrome browser session closed.
+2026-11-30 15:39:37,226 | INFO | Chrome browser session started.
+2026-11-30 15:39:40,471 | INFO | TEST RESULT | tests/selenium/test_homepage.py::test_1_6_hero_video | PASSED
+2026-11-30 15:39:42,685 | INFO | Chrome browser session closed.
+2026-11-30 15:39:43,650 | INFO | Chrome browser session started.
+2026-11-30 15:39:46,993 | INFO | TEST RESULT | tests/selenium/test_homepage.py::test_1_7_hero_text | PASSED
+2026-11-30 15:39:49,119 | INFO | Chrome browser session closed.
+2026-11-30 15:39:50,077 | INFO | Chrome browser session started.
+2026-11-30 15:39:53,451 | INFO | TEST RESULT | tests/selenium/test_homepage.py::test_1_8_hero_buttons | PASSED
+2026-11-30 15:39:55,589 | INFO | Chrome browser session closed.
+2026-11-30 15:39:56,466 | INFO | Chrome browser session started.
+2026-11-30 15:39:59,918 | INFO | TEST RESULT | tests/selenium/test_homepage.py::test_1_9_company_introduction | PASSED
+2026-11-30 15:40:02,042 | INFO | Chrome browser session closed.
+2026-11-30 15:40:02,934 | INFO | Chrome browser session started.
+2026-11-30 15:40:21,962 | ERROR | Failure screenshot saved: D:\test_4\Ananta_Companies\Ananta_Companies_Project\test_reports\screenshots\FAILED_test_1_10_company_statistics_20261130_154021.png
+2026-11-30 15:40:21,962 | INFO | TEST RESULT | tests/selenium/test_homepage.py::test_1_10_company_statistics | FAILED
+2026-11-30 15:40:24,237 | INFO | Chrome browser session closed.
+2026-11-30 15:40:25,160 | INFO | Chrome browser session started.
+2026-11-30 15:40:28,293 | INFO | TEST RESULT | tests/selenium/test_homepage.py::test_1_11_growth_section | PASSED
+2026-11-30 15:40:30,529 | INFO | Chrome browser session closed.
+2026-11-30 15:40:31,569 | INFO | Chrome browser session started.
+2026-11-30 15:40:34,665 | INFO | TEST RESULT | tests/selenium/test_homepage.py::test_1_12_business_section | PASSED
+2026-11-30 15:40:36,771 | INFO | Chrome browser session closed.
+2026-11-30 15:40:37,682 | INFO | Chrome browser session started.
+2026-11-30 15:40:40,653 | INFO | TEST RESULT | tests/selenium/test_homepage.py::test_1_15_footer | PASSED
+2026-11-30 15:40:42,857 | INFO | Chrome browser session closed.
+2026-11-30 15:40:43,825 | INFO | Chrome browser session started.
+2026-11-30 15:40:54,503 | INFO | TEST RESULT | tests/selenium/test_homepage.py::test_1_16_broken_images | PASSED
+2026-11-30 15:40:56,645 | INFO | Chrome browser session closed.
+2026-11-30 15:40:58,048 | INFO | Chrome browser session started.
+2026-11-30 15:41:00,827 | INFO | TEST RESULT | tests/selenium/test_homepage.py::test_1_17_javascript_errors | PASSED
+2026-11-30 15:41:03,437 | INFO | Chrome browser session closed.
+2026-11-30 15:41:04,414 | INFO | Chrome browser session started.
+2026-11-30 15:41:08,436 | INFO | TEST RESULT | tests/selenium/test_homepage.py::test_1_18_page_scrolling | PASSED
+2026-11-30 15:41:10,588 | INFO | Chrome browser session closed.
+2026-11-30 15:41:11,586 | INFO | Chrome browser session started.
+2026-11-30 15:41:15,010 | INFO | TEST RESULT | tests/selenium/test_homepage.py::test_1_19_page_refresh | PASSED
+2026-11-30 15:41:17,133 | INFO | Chrome browser session closed.
+2026-11-30 15:41:18,039 | INFO | Chrome browser session started.
+2026-11-30 15:41:21,410 | INFO | TEST RESULT | tests/selenium/test_homepage.py::test_1_20_direct_url_access | PASSED
+2026-11-30 15:41:23,573 | INFO | Chrome browser session closed.
+2026-11-30 15:41:24,527 | INFO | Chrome browser session started.
+2026-11-30 15:41:33,503 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_1_images_load_successfully[/-Homepage] | PASSED
+2026-11-30 15:41:35,719 | INFO | Chrome browser session closed.
+2026-11-30 15:41:36,833 | INFO | Chrome browser session started.
+2026-11-30 15:41:41,042 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_1_images_load_successfully[/about/-About] | PASSED
+2026-11-30 15:41:43,156 | INFO | Chrome browser session closed.
+2026-11-30 15:41:46,852 | INFO | Chrome browser session started.
+2026-11-30 15:41:47,600 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_1_images_load_successfully[/sub-business/-Business overview] | PASSED
+2026-11-30 15:41:49,699 | INFO | Chrome browser session closed.
+2026-11-30 15:41:53,427 | INFO | Chrome browser session started.
+2026-11-30 15:41:54,235 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_1_images_load_successfully[/ananta_garments/-Ananta Garments] | PASSED
+2026-11-30 15:41:56,367 | INFO | Chrome browser session closed.
+2026-11-30 15:41:58,254 | INFO | Chrome browser session started.
+2026-11-30 15:42:00,659 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_1_images_load_successfully[/ananta_sportswear/-Ananta Sportswear] | PASSED
+2026-11-30 15:42:02,780 | INFO | Chrome browser session closed.
+2026-11-30 15:42:03,960 | INFO | Chrome browser session started.
+2026-11-30 15:42:06,793 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_1_images_load_successfully[/ananta_jeanswear/-Ananta Jeanswear] | PASSED
+2026-11-30 15:42:08,968 | INFO | Chrome browser session closed.
+2026-11-30 15:42:10,022 | INFO | Chrome browser session started.
+2026-11-30 15:42:12,874 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_1_images_load_successfully[/abm_fashions/-ABM Fashions] | PASSED
+2026-11-30 15:42:14,983 | INFO | Chrome browser session closed.
+2026-11-30 15:42:16,061 | INFO | Chrome browser session started.
+2026-11-30 15:42:19,740 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_1_images_load_successfully[/paradise_washing/-Paradise Washing] | PASSED
+2026-11-30 15:42:21,920 | INFO | Chrome browser session closed.
+2026-11-30 15:42:23,174 | INFO | Chrome browser session started.
+2026-11-30 15:42:26,318 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_1_images_load_successfully[/ananta_overseas/-Ananta Overseas] | PASSED
+2026-11-30 15:42:28,440 | INFO | Chrome browser session closed.
+2026-11-30 15:42:32,409 | INFO | Chrome browser session started.
+2026-11-30 15:42:32,897 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_1_images_load_successfully[/news/-News] | PASSED
+2026-11-30 15:42:35,029 | INFO | Chrome browser session closed.
+2026-11-30 15:42:35,903 | INFO | Chrome browser session started.
+2026-11-30 15:42:39,710 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_1_images_load_successfully[/recognition/-Recognition] | PASSED
+2026-11-30 15:42:41,828 | INFO | Chrome browser session closed.
+2026-11-30 15:42:42,869 | INFO | Chrome browser session started.
+2026-11-30 15:42:46,144 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_1_images_load_successfully[/clients/-Clients] | PASSED
+2026-11-30 15:42:48,263 | INFO | Chrome browser session closed.
+2026-11-30 15:42:52,450 | INFO | Chrome browser session started.
+2026-11-30 15:42:52,908 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_1_images_load_successfully[/activities/-Activities] | PASSED
+2026-11-30 15:42:55,092 | INFO | Chrome browser session closed.
+2026-11-30 15:42:58,917 | INFO | Chrome browser session started.
+2026-11-30 15:43:00,390 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_1_images_load_successfully[/csr/-CSR] | PASSED
+2026-11-30 15:43:02,488 | INFO | Chrome browser session closed.
+2026-11-30 15:43:04,658 | INFO | Chrome browser session started.
+2026-11-30 15:43:12,098 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_2_image_sources[/-Homepage] | PASSED
+2026-11-30 15:43:14,219 | INFO | Chrome browser session closed.
+2026-11-30 15:43:15,209 | INFO | Chrome browser session started.
+2026-11-30 15:43:19,681 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_2_image_sources[/about/-About] | PASSED
+2026-11-30 15:43:21,801 | INFO | Chrome browser session closed.
+2026-11-30 15:43:22,821 | INFO | Chrome browser session started.
+2026-11-30 15:43:25,876 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_2_image_sources[/sub-business/-Business overview] | PASSED
+2026-11-30 15:43:27,967 | INFO | Chrome browser session closed.
+2026-11-30 15:43:29,028 | INFO | Chrome browser session started.
+2026-11-30 15:43:32,059 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_2_image_sources[/ananta_garments/-Ananta Garments] | PASSED
+2026-11-30 15:43:34,197 | INFO | Chrome browser session closed.
+2026-11-30 15:43:35,171 | INFO | Chrome browser session started.
+2026-11-30 15:43:38,442 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_2_image_sources[/ananta_sportswear/-Ananta Sportswear] | PASSED
+2026-11-30 15:43:40,692 | INFO | Chrome browser session closed.
+2026-11-30 15:43:41,741 | INFO | Chrome browser session started.
+2026-11-30 15:43:44,860 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_2_image_sources[/ananta_jeanswear/-Ananta Jeanswear] | PASSED
+2026-11-30 15:43:47,036 | INFO | Chrome browser session closed.
+2026-11-30 15:43:50,500 | INFO | Chrome browser session started.
+2026-11-30 15:43:50,987 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_2_image_sources[/abm_fashions/-ABM Fashions] | PASSED
+2026-11-30 15:43:53,100 | INFO | Chrome browser session closed.
+2026-11-30 15:43:54,036 | INFO | Chrome browser session started.
+2026-11-30 15:43:57,243 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_2_image_sources[/paradise_washing/-Paradise Washing] | PASSED
+2026-11-30 15:43:59,367 | INFO | Chrome browser session closed.
+2026-11-30 15:44:00,315 | INFO | Chrome browser session started.
+2026-11-30 15:44:03,979 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_2_image_sources[/ananta_overseas/-Ananta Overseas] | PASSED
+2026-11-30 15:44:06,211 | INFO | Chrome browser session closed.
+2026-11-30 15:44:07,088 | INFO | Chrome browser session started.
+2026-11-30 15:44:10,336 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_2_image_sources[/news/-News] | PASSED
+2026-11-30 15:44:12,430 | INFO | Chrome browser session closed.
+2026-11-30 15:44:13,466 | INFO | Chrome browser session started.
+2026-11-30 15:44:16,502 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_2_image_sources[/recognition/-Recognition] | PASSED
+2026-11-30 15:44:18,647 | INFO | Chrome browser session closed.
+2026-11-30 15:44:22,418 | INFO | Chrome browser session started.
+2026-11-30 15:44:22,934 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_2_image_sources[/clients/-Clients] | PASSED
+2026-11-30 15:44:25,052 | INFO | Chrome browser session closed.
+2026-11-30 15:44:27,207 | INFO | Chrome browser session started.
+2026-11-30 15:44:29,093 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_2_image_sources[/activities/-Activities] | PASSED
+2026-11-30 15:44:31,225 | INFO | Chrome browser session closed.
+2026-11-30 15:44:34,802 | INFO | Chrome browser session started.
+2026-11-30 15:44:36,421 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_2_image_sources[/csr/-CSR] | PASSED
+2026-11-30 15:44:38,527 | INFO | Chrome browser session closed.
+2026-11-30 15:44:39,525 | INFO | Chrome browser session started.
+2026-11-30 15:44:48,047 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_3_image_dimensions[/-Homepage] | PASSED
+2026-11-30 15:44:50,190 | INFO | Chrome browser session closed.
+2026-11-30 15:44:51,146 | INFO | Chrome browser session started.
+2026-11-30 15:44:55,474 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_3_image_dimensions[/about/-About] | PASSED
+2026-11-30 15:44:57,567 | INFO | Chrome browser session closed.
+2026-11-30 15:44:58,480 | INFO | Chrome browser session started.
+2026-11-30 15:45:02,157 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_3_image_dimensions[/sub-business/-Business overview] | PASSED
+2026-11-30 15:45:04,457 | INFO | Chrome browser session closed.
+2026-11-30 15:45:05,581 | INFO | Chrome browser session started.
+2026-11-30 15:45:08,526 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_3_image_dimensions[/ananta_garments/-Ananta Garments] | PASSED
+2026-11-30 15:45:10,771 | INFO | Chrome browser session closed.
+2026-11-30 15:45:11,876 | INFO | Chrome browser session started.
+2026-11-30 15:45:14,827 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_3_image_dimensions[/ananta_sportswear/-Ananta Sportswear] | PASSED
+2026-11-30 15:45:16,985 | INFO | Chrome browser session closed.
+2026-11-30 15:45:17,925 | INFO | Chrome browser session started.
+2026-11-30 15:45:20,963 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_3_image_dimensions[/ananta_jeanswear/-Ananta Jeanswear] | PASSED
+2026-11-30 15:45:23,077 | INFO | Chrome browser session closed.
+2026-11-30 15:45:24,055 | INFO | Chrome browser session started.
+2026-11-30 15:45:27,400 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_3_image_dimensions[/abm_fashions/-ABM Fashions] | PASSED
+2026-11-30 15:45:29,527 | INFO | Chrome browser session closed.
+2026-11-30 15:45:31,292 | INFO | Chrome browser session started.
+2026-11-30 15:45:34,107 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_3_image_dimensions[/paradise_washing/-Paradise Washing] | PASSED
+2026-11-30 15:45:36,275 | INFO | Chrome browser session closed.
+2026-11-30 15:45:37,330 | INFO | Chrome browser session started.
+2026-11-30 15:45:40,622 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_3_image_dimensions[/ananta_overseas/-Ananta Overseas] | PASSED
+2026-11-30 15:45:42,832 | INFO | Chrome browser session closed.
+2026-11-30 15:45:43,914 | INFO | Chrome browser session started.
+2026-11-30 15:45:47,720 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_3_image_dimensions[/news/-News] | PASSED
+2026-11-30 15:45:49,931 | INFO | Chrome browser session closed.
+2026-11-30 15:45:51,112 | INFO | Chrome browser session started.
+2026-11-30 15:45:55,122 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_3_image_dimensions[/recognition/-Recognition] | PASSED
+2026-11-30 15:45:57,548 | INFO | Chrome browser session closed.
+2026-11-30 15:45:58,586 | INFO | Chrome browser session started.
+2026-11-30 15:46:01,720 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_3_image_dimensions[/clients/-Clients] | PASSED
+2026-11-30 15:46:03,875 | INFO | Chrome browser session closed.
+2026-11-30 15:46:07,656 | INFO | Chrome browser session started.
+2026-11-30 15:46:08,159 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_3_image_dimensions[/activities/-Activities] | PASSED
+2026-11-30 15:46:10,275 | INFO | Chrome browser session closed.
+2026-11-30 15:46:12,275 | INFO | Chrome browser session started.
+2026-11-30 15:46:15,388 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_3_image_dimensions[/csr/-CSR] | PASSED
+2026-11-30 15:46:17,498 | INFO | Chrome browser session closed.
+2026-11-30 15:46:18,388 | INFO | Chrome browser session started.
+2026-11-30 15:46:27,438 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_4_no_broken_images[/-Homepage] | PASSED
+2026-11-30 15:46:29,569 | INFO | Chrome browser session closed.
+2026-11-30 15:46:30,451 | INFO | Chrome browser session started.
+2026-11-30 15:46:34,741 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_4_no_broken_images[/about/-About] | PASSED
+2026-11-30 15:46:36,850 | INFO | Chrome browser session closed.
+2026-11-30 15:46:37,764 | INFO | Chrome browser session started.
+2026-11-30 15:46:40,683 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_4_no_broken_images[/sub-business/-Business overview] | PASSED
+2026-11-30 15:46:42,802 | INFO | Chrome browser session closed.
+2026-11-30 15:46:43,728 | INFO | Chrome browser session started.
+2026-11-30 15:46:46,920 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_4_no_broken_images[/ananta_garments/-Ananta Garments] | PASSED
+2026-11-30 15:46:49,084 | INFO | Chrome browser session closed.
+2026-11-30 15:46:50,467 | INFO | Chrome browser session started.
+2026-11-30 15:46:53,147 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_4_no_broken_images[/ananta_sportswear/-Ananta Sportswear] | PASSED
+2026-11-30 15:46:55,248 | INFO | Chrome browser session closed.
+2026-11-30 15:46:59,724 | INFO | Chrome browser session started.
+2026-11-30 15:47:00,258 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_4_no_broken_images[/ananta_jeanswear/-Ananta Jeanswear] | PASSED
+2026-11-30 15:47:02,391 | INFO | Chrome browser session closed.
+2026-11-30 15:47:03,942 | INFO | Chrome browser session started.
+2026-11-30 15:47:07,207 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_4_no_broken_images[/abm_fashions/-ABM Fashions] | PASSED
+2026-11-30 15:47:09,374 | INFO | Chrome browser session closed.
+2026-11-30 15:47:10,381 | INFO | Chrome browser session started.
+2026-11-30 15:47:13,217 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_4_no_broken_images[/paradise_washing/-Paradise Washing] | PASSED
+2026-11-30 15:47:15,398 | INFO | Chrome browser session closed.
+2026-11-30 15:47:16,532 | INFO | Chrome browser session started.
+2026-11-30 15:47:19,240 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_4_no_broken_images[/ananta_overseas/-Ananta Overseas] | PASSED
+2026-11-30 15:47:21,365 | INFO | Chrome browser session closed.
+2026-11-30 15:47:25,265 | INFO | Chrome browser session started.
+2026-11-30 15:47:25,806 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_4_no_broken_images[/news/-News] | PASSED
+2026-11-30 15:47:27,904 | INFO | Chrome browser session closed.
+2026-11-30 15:47:31,482 | INFO | Chrome browser session started.
+2026-11-30 15:47:31,960 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_4_no_broken_images[/recognition/-Recognition] | PASSED
+2026-11-30 15:47:34,075 | INFO | Chrome browser session closed.
+2026-11-30 15:47:34,964 | INFO | Chrome browser session started.
+2026-11-30 15:47:38,153 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_4_no_broken_images[/clients/-Clients] | PASSED
+2026-11-30 15:47:40,275 | INFO | Chrome browser session closed.
+2026-11-30 15:47:41,219 | INFO | Chrome browser session started.
+2026-11-30 15:47:44,664 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_4_no_broken_images[/activities/-Activities] | PASSED
+2026-11-30 15:47:46,923 | INFO | Chrome browser session closed.
+2026-11-30 15:47:50,554 | INFO | Chrome browser session started.
+2026-11-30 15:47:52,064 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_4_no_broken_images[/csr/-CSR] | PASSED
+2026-11-30 15:47:54,189 | INFO | Chrome browser session closed.
+2026-11-30 15:47:55,734 | INFO | Chrome browser session started.
+2026-11-30 15:48:03,992 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_5_lazy_loaded_images[/-Homepage] | PASSED
+2026-11-30 15:48:06,136 | INFO | Chrome browser session closed.
+2026-11-30 15:48:12,165 | INFO | Chrome browser session started.
+2026-11-30 15:48:13,712 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_5_lazy_loaded_images[/about/-About] | PASSED
+2026-11-30 15:48:15,830 | INFO | Chrome browser session closed.
+2026-11-30 15:48:16,875 | INFO | Chrome browser session started.
+2026-11-30 15:48:19,985 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_5_lazy_loaded_images[/sub-business/-Business overview] | SKIPPED
+2026-11-30 15:48:22,174 | INFO | Chrome browser session closed.
+2026-11-30 15:48:23,232 | INFO | Chrome browser session started.
+2026-11-30 15:48:26,970 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_5_lazy_loaded_images[/ananta_garments/-Ananta Garments] | SKIPPED
+2026-11-30 15:48:29,152 | INFO | Chrome browser session closed.
+2026-11-30 15:48:30,158 | INFO | Chrome browser session started.
+2026-11-30 15:48:33,672 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_5_lazy_loaded_images[/ananta_sportswear/-Ananta Sportswear] | SKIPPED
+2026-11-30 15:48:35,803 | INFO | Chrome browser session closed.
+2026-11-30 15:48:36,829 | INFO | Chrome browser session started.
+2026-11-30 15:48:39,569 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_5_lazy_loaded_images[/ananta_jeanswear/-Ananta Jeanswear] | SKIPPED
+2026-11-30 15:48:41,771 | INFO | Chrome browser session closed.
+2026-11-30 15:48:45,361 | INFO | Chrome browser session started.
+2026-11-30 15:48:45,842 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_5_lazy_loaded_images[/abm_fashions/-ABM Fashions] | SKIPPED
+2026-11-30 15:48:47,970 | INFO | Chrome browser session closed.
+2026-11-30 15:48:49,452 | INFO | Chrome browser session started.
+2026-11-30 15:48:51,923 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_5_lazy_loaded_images[/paradise_washing/-Paradise Washing] | SKIPPED
+2026-11-30 15:48:54,032 | INFO | Chrome browser session closed.
+2026-11-30 15:48:55,065 | INFO | Chrome browser session started.
+2026-11-30 15:48:57,990 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_5_lazy_loaded_images[/ananta_overseas/-Ananta Overseas] | SKIPPED
+2026-11-30 15:49:00,109 | INFO | Chrome browser session closed.
+2026-11-30 15:49:01,160 | INFO | Chrome browser session started.
+2026-11-30 15:49:04,696 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_5_lazy_loaded_images[/news/-News] | SKIPPED
+2026-11-30 15:49:06,810 | INFO | Chrome browser session closed.
+2026-11-30 15:49:07,771 | INFO | Chrome browser session started.
+2026-11-30 15:49:12,340 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_5_lazy_loaded_images[/recognition/-Recognition] | SKIPPED
+2026-11-30 15:49:15,065 | INFO | Chrome browser session closed.
+2026-11-30 15:49:16,666 | INFO | Chrome browser session started.
+2026-11-30 15:49:20,315 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_5_lazy_loaded_images[/clients/-Clients] | SKIPPED
+2026-11-30 15:49:22,663 | INFO | Chrome browser session closed.
+2026-11-30 15:49:52,453 | INFO | Chrome browser session started.
+2026-11-30 15:49:56,164 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_5_lazy_loaded_images[/activities/-Activities] | SKIPPED
+2026-11-30 15:49:59,490 | INFO | Chrome browser session closed.
+2026-11-30 15:50:03,433 | INFO | Chrome browser session started.
+2026-11-30 15:50:10,311 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_5_lazy_loaded_images[/csr/-CSR] | PASSED
+2026-11-30 15:50:12,425 | INFO | Chrome browser session closed.
+2026-11-30 15:50:18,143 | INFO | Chrome browser session started.
+2026-11-30 15:50:27,460 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_6_image_visibility[/-Homepage] | PASSED
+2026-11-30 15:50:29,845 | INFO | Chrome browser session closed.
+2026-11-30 15:50:36,045 | INFO | Chrome browser session started.
+2026-11-30 15:50:38,815 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_6_image_visibility[/about/-About] | PASSED
+2026-11-30 15:50:40,925 | INFO | Chrome browser session closed.
+2026-11-30 15:50:43,058 | INFO | Chrome browser session started.
+2026-11-30 15:50:48,124 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_6_image_visibility[/sub-business/-Business overview] | PASSED
+2026-11-30 15:50:51,584 | INFO | Chrome browser session closed.
+2026-11-30 15:50:52,647 | INFO | Chrome browser session started.
+2026-11-30 15:50:58,668 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_6_image_visibility[/ananta_garments/-Ananta Garments] | PASSED
+2026-11-30 15:51:01,502 | INFO | Chrome browser session closed.
+2026-11-30 15:51:02,471 | INFO | Chrome browser session started.
+2026-11-30 15:51:08,074 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_6_image_visibility[/ananta_sportswear/-Ananta Sportswear] | PASSED
+2026-11-30 15:51:10,523 | INFO | Chrome browser session closed.
+2026-11-30 15:51:11,943 | INFO | Chrome browser session started.
+2026-11-30 15:51:17,551 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_6_image_visibility[/ananta_jeanswear/-Ananta Jeanswear] | PASSED
+2026-11-30 15:51:20,378 | INFO | Chrome browser session closed.
+2026-11-30 15:51:27,390 | INFO | Chrome browser session started.
+2026-11-30 15:51:27,859 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_6_image_visibility[/abm_fashions/-ABM Fashions] | PASSED
+2026-11-30 15:51:31,105 | INFO | Chrome browser session closed.
+2026-11-30 15:51:32,017 | INFO | Chrome browser session started.
+2026-11-30 15:51:38,318 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_6_image_visibility[/paradise_washing/-Paradise Washing] | PASSED
+2026-11-30 15:51:40,448 | INFO | Chrome browser session closed.
+2026-11-30 15:51:44,235 | INFO | Chrome browser session started.
+2026-11-30 15:51:44,898 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_6_image_visibility[/ananta_overseas/-Ananta Overseas] | PASSED
+2026-11-30 15:51:47,194 | INFO | Chrome browser session closed.
+2026-11-30 15:51:49,658 | INFO | Chrome browser session started.
+2026-11-30 15:51:51,543 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_6_image_visibility[/news/-News] | PASSED
+2026-11-30 15:51:53,661 | INFO | Chrome browser session closed.
+2026-11-30 15:51:54,694 | INFO | Chrome browser session started.
+2026-11-30 15:51:58,099 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_6_image_visibility[/recognition/-Recognition] | PASSED
+2026-11-30 15:52:00,207 | INFO | Chrome browser session closed.
+2026-11-30 15:52:01,235 | INFO | Chrome browser session started.
+2026-11-30 15:52:04,221 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_6_image_visibility[/clients/-Clients] | PASSED
+2026-11-30 15:52:06,346 | INFO | Chrome browser session closed.
+2026-11-30 15:52:07,403 | INFO | Chrome browser session started.
+2026-11-30 15:52:10,794 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_6_image_visibility[/activities/-Activities] | PASSED
+2026-11-30 15:52:12,940 | INFO | Chrome browser session closed.
+2026-11-30 15:52:13,847 | INFO | Chrome browser session started.
+2026-11-30 15:52:17,981 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_6_image_visibility[/csr/-CSR] | PASSED
+2026-11-30 15:52:20,078 | INFO | Chrome browser session closed.
+2026-11-30 15:52:20,986 | INFO | Chrome browser session started.
+2026-11-30 15:52:24,559 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_7_homepage_video_exists | PASSED
+2026-11-30 15:52:26,749 | INFO | Chrome browser session closed.
+2026-11-30 15:52:28,277 | INFO | Chrome browser session started.
+2026-11-30 15:52:33,536 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_8_homepage_video_source | PASSED
+2026-11-30 15:52:35,799 | INFO | Chrome browser session closed.
+2026-11-30 15:52:37,180 | INFO | Chrome browser session started.
+2026-11-30 15:52:40,613 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_9_homepage_video_playback | PASSED
+2026-11-30 15:52:42,779 | INFO | Chrome browser session closed.
+2026-11-30 15:52:46,818 | INFO | Chrome browser session started.
+2026-11-30 15:52:47,376 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_10_homepage_video_controls | PASSED
+2026-11-30 15:52:49,527 | INFO | Chrome browser session closed.
+2026-11-30 15:52:51,474 | INFO | Chrome browser session started.
+2026-11-30 15:53:12,072 | ERROR | Failure screenshot saved: D:\test_4\Ananta_Companies\Ananta_Companies_Project\test_reports\screenshots\FAILED_test_4_11_media_after_ajax_navigation_20261130_155311.png
+2026-11-30 15:53:12,074 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_11_media_after_ajax_navigation | FAILED
+2026-11-30 15:53:14,214 | INFO | Chrome browser session closed.
+2026-11-30 15:53:15,083 | INFO | Chrome browser session started.
+2026-11-30 15:53:35,439 | ERROR | Failure screenshot saved: D:\test_4\Ananta_Companies\Ananta_Companies_Project\test_reports\screenshots\FAILED_test_4_12_media_after_refresh_20261130_155335.png
+2026-11-30 15:53:35,440 | INFO | TEST RESULT | tests/selenium/test_media.py::test_4_12_media_after_refresh | FAILED
+2026-11-30 15:53:37,583 | INFO | Chrome browser session closed.
+2026-11-30 15:53:38,534 | INFO | Chrome browser session started.
+2026-11-30 15:53:41,675 | INFO | TEST RESULT | tests/selenium/test_media.py::test_debug_about_dropdown_button | PASSED
+2026-11-30 15:53:43,834 | INFO | Chrome browser session closed.
+2026-11-30 15:53:44,765 | INFO | Chrome browser session started.
+2026-11-30 15:53:48,446 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_1_navbar_visibility[/] | PASSED
+2026-11-30 15:53:50,575 | INFO | Chrome browser session closed.
+2026-11-30 15:53:54,249 | INFO | Chrome browser session started.
+2026-11-30 15:53:54,716 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_1_navbar_visibility[/about/] | PASSED
+2026-11-30 15:53:56,947 | INFO | Chrome browser session closed.
+2026-11-30 15:53:58,907 | INFO | Chrome browser session started.
+2026-11-30 15:54:01,128 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_1_navbar_visibility[/jobs/] | PASSED
+2026-11-30 15:54:03,243 | INFO | Chrome browser session closed.
+2026-11-30 15:54:07,107 | INFO | Chrome browser session started.
+2026-11-30 15:54:08,689 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_1_navbar_visibility[/contact/] | PASSED
+2026-11-30 15:54:10,834 | INFO | Chrome browser session closed.
+2026-11-30 15:54:12,390 | INFO | Chrome browser session started.
+2026-11-30 15:54:15,711 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_2_logo_navigation | PASSED
+2026-11-30 15:54:17,848 | INFO | Chrome browser session closed.
+2026-11-30 15:54:18,826 | INFO | Chrome browser session started.
+2026-11-30 15:54:22,590 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_3_home_navigation | PASSED
+2026-11-30 15:54:24,714 | INFO | Chrome browser session closed.
+2026-11-30 15:54:26,102 | INFO | Chrome browser session started.
+2026-11-30 15:54:30,173 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_4_about_navigation | PASSED
+2026-11-30 15:54:32,318 | INFO | Chrome browser session closed.
+2026-11-30 15:54:33,396 | INFO | Chrome browser session started.
+2026-11-30 15:54:37,305 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_5_business_navigation | PASSED
+2026-11-30 15:54:39,416 | INFO | Chrome browser session closed.
+2026-11-30 15:54:41,031 | INFO | Chrome browser session started.
+2026-11-30 15:54:44,372 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_6_career_navigation | PASSED
+2026-11-30 15:54:46,493 | INFO | Chrome browser session closed.
+2026-11-30 15:54:48,026 | INFO | Chrome browser session started.
+2026-11-30 15:54:51,355 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_7_contact_navigation | PASSED
+2026-11-30 15:54:53,492 | INFO | Chrome browser session closed.
+2026-11-30 15:54:54,463 | INFO | Chrome browser session started.
+2026-11-30 15:54:57,772 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_8_dropdown_open_and_close | PASSED
+2026-11-30 15:54:59,870 | INFO | Chrome browser session closed.
+2026-11-30 15:55:00,763 | INFO | Chrome browser session started.
+2026-11-30 15:55:08,582 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_9_about_dropdown_links | PASSED
+2026-11-30 15:55:10,695 | INFO | Chrome browser session closed.
+2026-11-30 15:55:11,777 | INFO | Chrome browser session started.
+2026-11-30 15:55:16,919 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_9_products_dropdown_links | PASSED
+2026-11-30 15:55:19,040 | INFO | Chrome browser session closed.
+2026-11-30 15:55:20,096 | INFO | Chrome browser session started.
+2026-11-30 15:55:25,135 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_9_compliance_dropdown_links | PASSED
+2026-11-30 15:55:27,270 | INFO | Chrome browser session closed.
+2026-11-30 15:55:28,267 | INFO | Chrome browser session started.
+2026-11-30 15:55:32,013 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_10_ajax_navigation | PASSED
+2026-11-30 15:55:34,137 | INFO | Chrome browser session closed.
+2026-11-30 15:55:35,031 | INFO | Chrome browser session started.
+2026-11-30 15:55:38,861 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_11_url_behavior_during_ajax_navigation | PASSED
+2026-11-30 15:55:40,993 | INFO | Chrome browser session closed.
+2026-11-30 15:55:42,107 | INFO | Chrome browser session started.
+2026-11-30 15:55:47,061 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_12_browser_back | PASSED
+2026-11-30 15:55:49,169 | INFO | Chrome browser session closed.
+2026-11-30 15:55:50,092 | INFO | Chrome browser session started.
+2026-11-30 15:55:55,441 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_13_browser_forward | PASSED
+2026-11-30 15:55:57,576 | INFO | Chrome browser session closed.
+2026-11-30 15:55:58,533 | INFO | Chrome browser session started.
+2026-11-30 15:56:01,600 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_14_direct_page_access[/] | PASSED
+2026-11-30 15:56:03,729 | INFO | Chrome browser session closed.
+2026-11-30 15:56:04,828 | INFO | Chrome browser session started.
+2026-11-30 15:56:07,900 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_14_direct_page_access[/about/] | PASSED
+2026-11-30 15:56:10,029 | INFO | Chrome browser session closed.
+2026-11-30 15:56:10,965 | INFO | Chrome browser session started.
+2026-11-30 15:56:13,902 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_14_direct_page_access[/recognition/] | PASSED
+2026-11-30 15:56:16,041 | INFO | Chrome browser session closed.
+2026-11-30 15:56:17,232 | INFO | Chrome browser session started.
+2026-11-30 15:56:20,181 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_14_direct_page_access[/clients/] | PASSED
+2026-11-30 15:56:22,359 | INFO | Chrome browser session closed.
+2026-11-30 15:56:23,369 | INFO | Chrome browser session started.
+2026-11-30 15:56:26,532 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_14_direct_page_access[/jeans/] | PASSED
+2026-11-30 15:56:28,648 | INFO | Chrome browser session closed.
+2026-11-30 15:56:29,591 | INFO | Chrome browser session started.
+2026-11-30 15:56:33,258 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_14_direct_page_access[/shorts/] | PASSED
+2026-11-30 15:56:35,379 | INFO | Chrome browser session closed.
+2026-11-30 15:56:36,769 | INFO | Chrome browser session started.
+2026-11-30 15:56:39,635 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_14_direct_page_access[/kids/] | PASSED
+2026-11-30 15:56:41,808 | INFO | Chrome browser session closed.
+2026-11-30 15:56:42,781 | INFO | Chrome browser session started.
+2026-11-30 15:56:46,340 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_14_direct_page_access[/directors/] | PASSED
+2026-11-30 15:56:48,466 | INFO | Chrome browser session closed.
+2026-11-30 15:56:49,393 | INFO | Chrome browser session started.
+2026-11-30 15:56:52,512 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_14_direct_page_access[/activities/] | PASSED
+2026-11-30 15:56:54,650 | INFO | Chrome browser session closed.
+2026-11-30 15:56:55,543 | INFO | Chrome browser session started.
+2026-11-30 15:56:58,927 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_14_direct_page_access[/csr/] | PASSED
+2026-11-30 15:57:01,089 | INFO | Chrome browser session closed.
+2026-11-30 15:57:02,040 | INFO | Chrome browser session started.
+2026-11-30 15:57:05,467 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_14_direct_page_access[/machines/] | PASSED
+2026-11-30 15:57:07,626 | INFO | Chrome browser session closed.
+2026-11-30 15:57:08,546 | INFO | Chrome browser session started.
+2026-11-30 15:57:12,177 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_14_direct_page_access[/sub-business/] | PASSED
+2026-11-30 15:57:14,301 | INFO | Chrome browser session closed.
+2026-11-30 15:57:15,266 | INFO | Chrome browser session started.
+2026-11-30 15:57:18,279 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_14_direct_page_access[/environment/] | PASSED
+2026-11-30 15:57:20,372 | INFO | Chrome browser session closed.
+2026-11-30 15:57:21,305 | INFO | Chrome browser session started.
+2026-11-30 15:57:24,340 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_14_direct_page_access[/social/] | PASSED
+2026-11-30 15:57:26,507 | INFO | Chrome browser session closed.
+2026-11-30 15:57:27,454 | INFO | Chrome browser session started.
+2026-11-30 15:57:30,406 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_14_direct_page_access[/safety/] | PASSED
+2026-11-30 15:57:32,512 | INFO | Chrome browser session closed.
+2026-11-30 15:57:33,480 | INFO | Chrome browser session started.
+2026-11-30 15:57:36,808 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_14_direct_page_access[/glance/] | PASSED
+2026-11-30 15:57:38,941 | INFO | Chrome browser session closed.
+2026-11-30 15:57:39,867 | INFO | Chrome browser session started.
+2026-11-30 15:57:42,930 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_14_direct_page_access[/news/] | PASSED
+2026-11-30 15:57:45,104 | INFO | Chrome browser session closed.
+2026-11-30 15:57:46,078 | INFO | Chrome browser session started.
+2026-11-30 15:57:49,282 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_14_direct_page_access[/jobs/] | PASSED
+2026-11-30 15:57:51,406 | INFO | Chrome browser session closed.
+2026-11-30 15:57:52,349 | INFO | Chrome browser session started.
+2026-11-30 15:57:56,316 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_14_direct_page_access[/contact/] | PASSED
+2026-11-30 15:57:58,490 | INFO | Chrome browser session closed.
+2026-11-30 15:57:59,485 | INFO | Chrome browser session started.
+2026-11-30 15:58:02,737 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_15_page_refresh | PASSED
+2026-11-30 15:58:04,842 | INFO | Chrome browser session closed.
+2026-11-30 15:58:05,796 | INFO | Chrome browser session started.
+2026-11-30 15:58:07,969 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_16_invalid_url | PASSED
+2026-11-30 15:58:10,149 | INFO | Chrome browser session closed.
+2026-11-30 15:58:11,186 | INFO | Chrome browser session started.
+2026-11-30 15:58:16,346 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_17_navbar_not_duplicated_after_ajax | PASSED
+2026-11-30 15:58:18,479 | INFO | Chrome browser session closed.
+2026-11-30 15:58:19,481 | INFO | Chrome browser session started.
+2026-11-30 15:58:23,338 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_18_navigation_after_refresh | PASSED
+2026-11-30 15:58:25,471 | INFO | Chrome browser session closed.
+2026-11-30 15:58:26,550 | INFO | Chrome browser session started.
+2026-11-30 15:58:29,166 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_19_admin_route_isolation | PASSED
+2026-11-30 15:58:31,343 | INFO | Chrome browser session closed.
+2026-11-30 15:58:32,284 | INFO | Chrome browser session started.
+2026-11-30 15:58:37,562 | INFO | TEST RESULT | tests/selenium/test_navigation.py::test_2_20_navigation_consistency | PASSED
+2026-11-30 15:58:39,697 | INFO | Chrome browser session closed.
+2026-11-30 15:58:40,645 | INFO | Chrome browser session started.
+2026-11-30 15:58:43,884 | INFO | TEST RESULT | tests/selenium/test_public_pages.py::test_3_1_about_page_content_and_layout | PASSED
+2026-11-30 15:58:46,028 | INFO | Chrome browser session closed.
+2026-11-30 15:58:46,890 | INFO | Chrome browser session started.
+2026-11-30 15:58:50,299 | INFO | TEST RESULT | tests/selenium/test_public_pages.py::test_3_2_company_overview_information | PASSED
+2026-11-30 15:58:52,428 | INFO | Chrome browser session closed.
+2026-11-30 15:58:53,252 | INFO | Chrome browser session started.
+2026-11-30 15:58:56,949 | INFO | TEST RESULT | tests/selenium/test_public_pages.py::test_3_3_business_cards_and_navigation | PASSED
+2026-11-30 15:58:59,056 | INFO | Chrome browser session closed.
+2026-11-30 15:59:00,015 | INFO | Chrome browser session started.
+2026-11-30 15:59:03,121 | INFO | TEST RESULT | tests/selenium/test_public_pages.py::test_3_4_to_3_9_company_detail_pages[3.4-/ananta_garments/-.garments-section-ananta garments] | PASSED
+2026-11-30 15:59:05,245 | INFO | Chrome browser session closed.
+2026-11-30 15:59:06,146 | INFO | Chrome browser session started.
+2026-11-30 15:59:08,904 | INFO | TEST RESULT | tests/selenium/test_public_pages.py::test_3_4_to_3_9_company_detail_pages[3.5-/ananta_sportswear/-.garments-section-ananta sportswear] | PASSED
+2026-11-30 15:59:11,029 | INFO | Chrome browser session closed.
+2026-11-30 15:59:12,062 | INFO | Chrome browser session started.
+2026-11-30 15:59:15,114 | INFO | TEST RESULT | tests/selenium/test_public_pages.py::test_3_4_to_3_9_company_detail_pages[3.6-/ananta_jeanswear/-.jeanswear-section-ananta jeanswear] | PASSED
+2026-11-30 15:59:17,229 | INFO | Chrome browser session closed.
+2026-11-30 15:59:18,109 | INFO | Chrome browser session started.
+2026-11-30 15:59:21,180 | INFO | TEST RESULT | tests/selenium/test_public_pages.py::test_3_4_to_3_9_company_detail_pages[3.7-/abm_fashions/-.abm-section-abm fashions] | PASSED
+2026-11-30 15:59:23,297 | INFO | Chrome browser session closed.
+2026-11-30 15:59:24,275 | INFO | Chrome browser session started.
+2026-11-30 15:59:27,468 | INFO | TEST RESULT | tests/selenium/test_public_pages.py::test_3_4_to_3_9_company_detail_pages[3.8-/paradise_washing/-.pwpl-section-paradise washing] | PASSED
+2026-11-30 15:59:29,698 | INFO | Chrome browser session closed.
+2026-11-30 15:59:30,771 | INFO | Chrome browser session started.
+2026-11-30 15:59:33,699 | INFO | TEST RESULT | tests/selenium/test_public_pages.py::test_3_4_to_3_9_company_detail_pages[3.9-/ananta_overseas/-.overseas-section-ananta overseas] | PASSED
+2026-11-30 15:59:35,833 | INFO | Chrome browser session closed.
+2026-11-30 15:59:36,662 | INFO | Chrome browser session started.
+2026-11-30 15:59:40,070 | INFO | TEST RESULT | tests/selenium/test_public_pages.py::test_3_10_career_page_and_job_vacancies | PASSED
+2026-11-30 15:59:42,242 | INFO | Chrome browser session closed.
+2026-11-30 15:59:43,135 | INFO | Chrome browser session started.
+2026-11-30 15:59:46,908 | INFO | TEST RESULT | tests/selenium/test_public_pages.py::test_3_10_job_detail_and_application_navigation | PASSED
+2026-11-30 15:59:49,006 | INFO | Chrome browser session closed.
+2026-11-30 15:59:50,342 | INFO | Chrome browser session started.
+2026-11-30 15:59:53,743 | INFO | TEST RESULT | tests/selenium/test_public_pages.py::test_3_11_news_cards_and_content | PASSED
+2026-11-30 15:59:55,849 | INFO | Chrome browser session closed.
+2026-11-30 15:59:56,947 | INFO | Chrome browser session started.
+2026-11-30 15:59:59,807 | INFO | TEST RESULT | tests/selenium/test_public_pages.py::test_3_11_news_pagination_when_needed | PASSED
+2026-11-30 16:00:01,922 | INFO | Chrome browser session closed.
+2026-11-30 16:00:03,033 | INFO | Chrome browser session started.
+2026-11-30 16:00:05,826 | INFO | TEST RESULT | tests/selenium/test_public_pages.py::test_3_12_recognition_content | PASSED
+2026-11-30 16:00:07,930 | INFO | Chrome browser session closed.
+2026-11-30 16:00:11,544 | INFO | Chrome browser session started.
+2026-11-30 16:00:12,103 | INFO | TEST RESULT | tests/selenium/test_public_pages.py::test_3_13_clients_content_and_images | PASSED
+2026-11-30 16:00:14,218 | INFO | Chrome browser session closed.
+2026-11-30 16:00:15,682 | INFO | Chrome browser session started.
+2026-11-30 16:00:18,415 | INFO | TEST RESULT | tests/selenium/test_public_pages.py::test_3_14_activities_content | PASSED
+2026-11-30 16:00:20,543 | INFO | Chrome browser session closed.
+2026-11-30 16:00:21,735 | INFO | Chrome browser session started.
+2026-11-30 16:00:24,745 | INFO | TEST RESULT | tests/selenium/test_public_pages.py::test_3_14_csr_page_loads | PASSED
+2026-11-30 16:00:26,865 | INFO | Chrome browser session closed.
+2026-11-30 16:00:27,822 | INFO | Chrome browser session started.
+2026-11-30 16:00:31,644 | INFO | TEST RESULT | tests/selenium/test_public_pages.py::test_3_15_contact_information_and_functionality | PASSED
+2026-11-30 16:00:33,754 | INFO | Chrome browser session closed.
+2026-11-30 16:00:34,958 | INFO | Chrome browser session started.
+2026-11-30 16:00:37,286 | INFO | TEST RESULT | tests/selenium/test_public_pages.py::test_3_16_invalid_url_returns_404 | PASSED
+2026-11-30 16:00:39,511 | INFO | Chrome browser session closed.
+2026-11-30 16:00:40,416 | INFO | Chrome browser session started.
+2026-11-30 16:00:43,569 | INFO | TEST RESULT | tests/selenium/test_responsive_ui.py::test_13_1_to_13_8_responsive_viewport_sizes[desktop_1920x1080] | PASSED
+2026-11-30 16:00:45,694 | INFO | Chrome browser session closed.
+2026-11-30 16:00:46,629 | INFO | Chrome browser session started.
+2026-11-30 16:00:49,806 | INFO | TEST RESULT | tests/selenium/test_responsive_ui.py::test_13_1_to_13_8_responsive_viewport_sizes[laptop_1366x768] | PASSED
+2026-11-30 16:00:51,913 | INFO | Chrome browser session closed.
+2026-11-30 16:00:52,849 | INFO | Chrome browser session started.
+2026-11-30 16:00:55,961 | INFO | TEST RESULT | tests/selenium/test_responsive_ui.py::test_13_1_to_13_8_responsive_viewport_sizes[small_laptop_1280x720] | PASSED
+2026-11-30 16:00:58,136 | INFO | Chrome browser session closed.
+2026-11-30 16:00:59,113 | INFO | Chrome browser session started.
+2026-11-30 16:01:02,111 | INFO | TEST RESULT | tests/selenium/test_responsive_ui.py::test_13_1_to_13_8_responsive_viewport_sizes[tablet_landscape_1024x768] | PASSED
+2026-11-30 16:01:04,209 | INFO | Chrome browser session closed.
+2026-11-30 16:01:05,177 | INFO | Chrome browser session started.
+2026-11-30 16:01:08,126 | INFO | TEST RESULT | tests/selenium/test_responsive_ui.py::test_13_1_to_13_8_responsive_viewport_sizes[tablet_portrait_768x1024] | PASSED
+2026-11-30 16:01:10,328 | INFO | Chrome browser session closed.
+2026-11-30 16:01:11,373 | INFO | Chrome browser session started.
+2026-11-30 16:01:14,535 | INFO | TEST RESULT | tests/selenium/test_responsive_ui.py::test_13_1_to_13_8_responsive_viewport_sizes[mobile_large_430x932] | PASSED
+2026-11-30 16:01:16,681 | INFO | Chrome browser session closed.
+2026-11-30 16:01:17,763 | INFO | Chrome browser session started.
+2026-11-30 16:01:20,788 | INFO | TEST RESULT | tests/selenium/test_responsive_ui.py::test_13_1_to_13_8_responsive_viewport_sizes[mobile_standard_390x844] | PASSED
+2026-11-30 16:01:22,938 | INFO | Chrome browser session closed.
+2026-11-30 16:01:23,905 | INFO | Chrome browser session started.
+2026-11-30 16:01:26,831 | INFO | TEST RESULT | tests/selenium/test_responsive_ui.py::test_13_1_to_13_8_responsive_viewport_sizes[mobile_small_360x800] | PASSED
+2026-11-30 16:01:28,972 | INFO | Chrome browser session closed.
+2026-11-30 16:01:29,993 | INFO | Chrome browser session started.
+2026-11-30 16:01:35,267 | INFO | TEST RESULT | tests/selenium/test_responsive_ui.py::test_13_9_navbar_responsiveness | PASSED
+2026-11-30 16:01:37,391 | INFO | Chrome browser session closed.
+2026-11-30 16:01:38,426 | INFO | Chrome browser session started.
+2026-11-30 16:01:41,593 | INFO | TEST RESULT | tests/selenium/test_responsive_ui.py::test_13_10_mobile_menu_opens_and_closes | PASSED
+2026-11-30 16:01:43,703 | INFO | Chrome browser session closed.
+2026-11-30 16:01:44,755 | INFO | Chrome browser session started.
+2026-11-30 16:01:49,713 | INFO | TEST RESULT | tests/selenium/test_responsive_ui.py::test_13_11_hero_responsiveness | PASSED
+2026-11-30 16:01:51,829 | INFO | Chrome browser session closed.
+2026-11-30 16:01:53,533 | INFO | Chrome browser session started.
+2026-11-30 16:01:59,420 | INFO | TEST RESULT | tests/selenium/test_responsive_ui.py::test_13_12_images_do_not_overflow | PASSED
+2026-11-30 16:02:01,577 | INFO | Chrome browser session closed.
+2026-11-30 16:02:02,719 | INFO | Chrome browser session started.
+2026-11-30 16:02:14,353 | INFO | TEST RESULT | tests/selenium/test_responsive_ui.py::test_13_13_text_does_not_overflow | PASSED
+2026-11-30 16:02:16,481 | INFO | Chrome browser session closed.
+2026-11-30 16:02:17,595 | INFO | Chrome browser session started.
+2026-11-30 16:02:20,474 | INFO | TEST RESULT | tests/selenium/test_responsive_ui.py::test_13_14_cards_fit_responsive_layout | SKIPPED
+2026-11-30 16:02:22,601 | INFO | Chrome browser session closed.
+2026-11-30 16:02:23,587 | INFO | Chrome browser session started.
+2026-11-30 16:02:26,698 | INFO | TEST RESULT | tests/selenium/test_responsive_ui.py::test_13_15_forms_remain_usable | SKIPPED
+2026-11-30 16:02:28,819 | INFO | Chrome browser session closed.
+2026-11-30 16:02:29,873 | INFO | Chrome browser session started.
+2026-11-30 16:02:35,025 | INFO | TEST RESULT | tests/selenium/test_responsive_ui.py::test_13_16_footer_responsiveness | PASSED
+2026-11-30 16:02:37,148 | INFO | Chrome browser session closed.
+2026-11-30 16:02:38,532 | INFO | Chrome browser session started.
+2026-11-30 16:02:41,274 | INFO | TEST RESULT | tests/selenium/test_responsive_ui.py::test_13_17_no_horizontal_overflow[desktop_1920x1080] | PASSED
+2026-11-30 16:02:43,428 | INFO | Chrome browser session closed.
+2026-11-30 16:02:44,440 | INFO | Chrome browser session started.
+2026-11-30 16:02:47,411 | INFO | TEST RESULT | tests/selenium/test_responsive_ui.py::test_13_17_no_horizontal_overflow[laptop_1366x768] | PASSED
+2026-11-30 16:02:49,592 | INFO | Chrome browser session closed.
+2026-11-30 16:02:50,489 | INFO | Chrome browser session started.
+2026-11-30 16:02:53,692 | INFO | TEST RESULT | tests/selenium/test_responsive_ui.py::test_13_17_no_horizontal_overflow[small_laptop_1280x720] | PASSED
+2026-11-30 16:02:55,845 | INFO | Chrome browser session closed.
+2026-11-30 16:02:56,739 | INFO | Chrome browser session started.
+2026-11-30 16:03:00,375 | INFO | TEST RESULT | tests/selenium/test_responsive_ui.py::test_13_17_no_horizontal_overflow[tablet_landscape_1024x768] | PASSED
+2026-11-30 16:03:02,532 | INFO | Chrome browser session closed.
+2026-11-30 16:03:03,453 | INFO | Chrome browser session started.
+2026-11-30 16:03:07,675 | INFO | TEST RESULT | tests/selenium/test_responsive_ui.py::test_13_17_no_horizontal_overflow[tablet_portrait_768x1024] | PASSED
+2026-11-30 16:03:09,854 | INFO | Chrome browser session closed.
+2026-11-30 16:03:10,877 | INFO | Chrome browser session started.
+2026-11-30 16:03:13,706 | INFO | TEST RESULT | tests/selenium/test_responsive_ui.py::test_13_17_no_horizontal_overflow[mobile_large_430x932] | PASSED
+2026-11-30 16:03:15,840 | INFO | Chrome browser session closed.
+2026-11-30 16:03:16,838 | INFO | Chrome browser session started.
+2026-11-30 16:03:19,639 | INFO | TEST RESULT | tests/selenium/test_responsive_ui.py::test_13_17_no_horizontal_overflow[mobile_standard_390x844] | PASSED
+2026-11-30 16:03:21,774 | INFO | Chrome browser session closed.
+2026-11-30 16:03:22,655 | INFO | Chrome browser session started.
+2026-11-30 16:03:26,238 | INFO | TEST RESULT | tests/selenium/test_responsive_ui.py::test_13_17_no_horizontal_overflow[mobile_small_360x800] | PASSED
+2026-11-30 16:03:28,407 | INFO | Chrome browser session closed.
+2026-11-30 16:03:29,336 | INFO | Chrome browser session started.
+2026-11-30 16:03:31,496 | INFO | Chrome browser session closed.
+2026-11-30 16:03:32,507 | INFO | Chrome browser session started.
+2026-11-30 16:03:34,673 | INFO | Chrome browser session closed.
+2026-11-30 16:03:35,673 | INFO | Chrome browser session started.
+2026-11-30 16:03:37,908 | INFO | Chrome browser session closed.
+2026-11-30 16:03:38,868 | INFO | Chrome browser session started.
+2026-11-30 16:03:41,233 | INFO | Chrome browser session closed.
+2026-11-30 16:03:42,189 | INFO | Chrome browser session started.
+2026-11-30 16:03:44,522 | INFO | Chrome browser session closed.
+2026-11-30 16:03:45,501 | INFO | Chrome browser session started.
+2026-11-30 16:03:47,864 | INFO | Chrome browser session closed.
+2026-11-30 16:03:48,939 | INFO | Chrome browser session started.
+2026-11-30 16:03:51,639 | INFO | TEST RESULT | tests/selenium/test_security_access.py::test_12_1_anonymous_dashboard_access | PASSED
+2026-11-30 16:03:53,792 | INFO | Chrome browser session closed.
+2026-11-30 16:03:54,891 | INFO | Chrome browser session started.
+2026-11-30 16:03:57,944 | INFO | TEST RESULT | tests/selenium/test_security_access.py::test_12_2_anonymous_crud_access[/control-ajan/any-routes/jobs/] | PASSED
+2026-11-30 16:04:00,194 | INFO | Chrome browser session closed.
+2026-11-30 16:04:01,403 | INFO | Chrome browser session started.
+2026-11-30 16:04:03,735 | INFO | TEST RESULT | tests/selenium/test_security_access.py::test_12_2_anonymous_crud_access[/control-ajan/any-routes/jobs/add/] | PASSED
+2026-11-30 16:04:05,851 | INFO | Chrome browser session closed.
+2026-11-30 16:04:06,820 | INFO | Chrome browser session started.
+2026-11-30 16:04:09,540 | INFO | TEST RESULT | tests/selenium/test_security_access.py::test_12_2_anonymous_crud_access[/control-ajan/any-routes/applications/] | PASSED
+2026-11-30 16:04:11,733 | INFO | Chrome browser session closed.
+2026-11-30 16:04:12,646 | INFO | Chrome browser session started.
+2026-11-30 16:04:14,972 | INFO | TEST RESULT | tests/selenium/test_security_access.py::test_12_2_anonymous_crud_access[/control-ajan/any-routes/applications/1/] | PASSED
+2026-11-30 16:04:17,208 | INFO | Chrome browser session closed.
+2026-11-30 16:04:18,150 | INFO | Chrome browser session started.
+2026-11-30 16:04:20,897 | INFO | TEST RESULT | tests/selenium/test_security_access.py::test_12_2_anonymous_crud_access[/control-ajan/any-routes/news/] | PASSED
+2026-11-30 16:04:23,130 | INFO | Chrome browser session closed.
+2026-11-30 16:04:24,185 | INFO | Chrome browser session started.
+2026-11-30 16:04:26,861 | INFO | TEST RESULT | tests/selenium/test_security_access.py::test_12_2_anonymous_crud_access[/control-ajan/any-routes/news/add/] | PASSED
+2026-11-30 16:04:29,020 | INFO | Chrome browser session closed.
+2026-11-30 16:04:29,974 | INFO | Chrome browser session started.
+2026-11-30 16:04:32,267 | INFO | TEST RESULT | tests/selenium/test_security_access.py::test_12_2_anonymous_crud_access[/control-ajan/any-routes/recognition/] | PASSED
+2026-11-30 16:04:34,493 | INFO | Chrome browser session closed.
+2026-11-30 16:04:35,644 | INFO | Chrome browser session started.
+2026-11-30 16:04:38,033 | INFO | TEST RESULT | tests/selenium/test_security_access.py::test_12_2_anonymous_crud_access[/control-ajan/any-routes/recognition/add/] | PASSED
+2026-11-30 16:04:40,234 | INFO | Chrome browser session closed.
+2026-11-30 16:04:41,141 | INFO | Chrome browser session started.
+2026-11-30 16:04:43,746 | INFO | TEST RESULT | tests/selenium/test_security_access.py::test_12_2_anonymous_crud_access[/control-ajan/any-routes/activities/] | PASSED
+2026-11-30 16:04:45,896 | INFO | Chrome browser session closed.
+2026-11-30 16:04:46,886 | INFO | Chrome browser session started.
+2026-11-30 16:04:49,002 | INFO | TEST RESULT | tests/selenium/test_security_access.py::test_12_2_anonymous_crud_access[/control-ajan/any-routes/activities/add/] | PASSED
+2026-11-30 16:04:51,227 | INFO | Chrome browser session closed.
+2026-11-30 16:04:52,465 | INFO | Chrome browser session started.
+2026-11-30 16:04:54,954 | INFO | TEST RESULT | tests/selenium/test_security_access.py::test_12_3_direct_application_url_access[/control-ajan/any-routes/applications/] | PASSED
+2026-11-30 16:04:57,147 | INFO | Chrome browser session closed.
+2026-11-30 16:04:58,085 | INFO | Chrome browser session started.
+2026-11-30 16:05:00,707 | INFO | TEST RESULT | tests/selenium/test_security_access.py::test_12_3_direct_application_url_access[/control-ajan/any-routes/applications/1/] | PASSED
+2026-11-30 16:05:02,985 | INFO | Chrome browser session closed.
+2026-11-30 16:05:03,924 | INFO | Chrome browser session started.
+2026-11-30 16:05:06,491 | INFO | TEST RESULT | tests/selenium/test_security_access.py::test_12_3_direct_application_url_access[/control-ajan/any-routes/applications/999999/] | PASSED
+2026-11-30 16:05:08,734 | INFO | Chrome browser session closed.
+2026-11-30 16:05:09,641 | INFO | Chrome browser session started.
+2026-11-30 16:05:11,858 | INFO | Chrome browser session closed.
+2026-11-30 16:05:12,916 | INFO | Chrome browser session started.
+2026-11-30 16:05:15,121 | INFO | Chrome browser session closed.
+2026-11-30 16:05:15,999 | INFO | Chrome browser session started.
+2026-11-30 16:05:18,166 | INFO | Chrome browser session closed.
+2026-11-30 16:05:19,116 | INFO | Chrome browser session started.
+2026-11-30 16:05:24,276 | INFO | TEST RESULT | tests/selenium/test_security_access.py::test_12_7_reflected_xss_display | SKIPPED
+2026-11-30 16:05:26,412 | INFO | Chrome browser session closed.
+2026-11-30 16:05:27,434 | INFO | Chrome browser session started.
+2026-11-30 16:05:29,769 | INFO | TEST RESULT | tests/selenium/test_security_access.py::test_12_8_admin_password_field_is_hidden | PASSED
+2026-11-30 16:05:31,964 | INFO | Chrome browser session closed.
+2026-11-30 16:05:32,932 | INFO | Chrome browser session started.
+2026-11-30 16:05:35,742 | ERROR | Failure screenshot saved: D:\test_4\Ananta_Companies\Ananta_Companies_Project\test_reports\screenshots\FAILED_test_12_9_anonymous_cv_access_is_blocked_20261130_160535.png
+2026-11-30 16:05:35,742 | INFO | TEST RESULT | tests/selenium/test_security_access.py::test_12_9_anonymous_cv_access_is_blocked | FAILED
+2026-11-30 16:05:37,833 | INFO | Chrome browser session closed.
+2026-11-30 16:05:38,749 | INFO | Chrome browser session started.
+2026-11-30 16:05:41,810 | INFO | TEST RESULT | tests/selenium/test_security_access.py::test_12_10_browser_console_errors | PASSED
+2026-11-30 16:05:44,012 | INFO | Chrome browser session closed.
+2026-11-30 16:05:44,948 | INFO | Chrome browser session started.
+2026-11-30 16:05:44,949 | INFO | TEST RESULT | tests/selenium/test_security_access.py::test_12_11_mixed_content | SKIPPED
+2026-11-30 16:05:47,125 | INFO | Chrome browser session closed.
+2026-11-30 16:05:48,458 | INFO | Chrome browser session started.
+2026-11-30 16:05:52,009 | INFO | TEST RESULT | tests/selenium/test_security_access.py::test_12_12_external_navigation_security | PASSED
+2026-11-30 16:05:54,146 | INFO | Chrome browser session closed.
+2026-11-30 16:10:26,480 | INFO | Chrome browser session started.
+2026-11-30 16:10:30,350 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_1_keyboard_navigation | PASSED
+2026-11-30 16:10:32,496 | INFO | Chrome browser session closed.
+2026-11-30 16:10:33,390 | INFO | Chrome browser session started.
+2026-11-30 16:10:37,297 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_2_enter_key[enter_on_link] | PASSED
+2026-11-30 16:10:39,424 | INFO | Chrome browser session closed.
+2026-11-30 16:10:40,480 | INFO | Chrome browser session started.
+2026-11-30 16:10:43,702 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_2_enter_key[enter_on_button] | PASSED
+2026-11-30 16:10:46,161 | INFO | Chrome browser session closed.
+2026-11-30 16:10:47,357 | INFO | Chrome browser session started.
+2026-11-30 16:10:50,513 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_3_space_key | PASSED
+2026-11-30 16:10:52,673 | INFO | Chrome browser session closed.
+2026-11-30 16:10:53,650 | INFO | Chrome browser session started.
+2026-11-30 16:10:57,468 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_4_focus_visibility | PASSED
+2026-11-30 16:10:59,612 | INFO | Chrome browser session closed.
+2026-11-30 16:11:00,857 | INFO | Chrome browser session started.
+2026-11-30 16:11:04,171 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_5_form_labels | SKIPPED
+2026-11-30 16:11:06,270 | INFO | Chrome browser session closed.
+2026-11-30 16:11:07,192 | INFO | Chrome browser session started.
+2026-11-30 16:11:10,398 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_6_image_alt_text[/] | PASSED
+2026-11-30 16:11:12,536 | INFO | Chrome browser session closed.
+2026-11-30 16:11:13,571 | INFO | Chrome browser session started.
+2026-11-30 16:11:16,938 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_6_image_alt_text[/about/] | PASSED
+2026-11-30 16:11:19,051 | INFO | Chrome browser session closed.
+2026-11-30 16:11:20,400 | INFO | Chrome browser session started.
+2026-11-30 16:11:23,084 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_6_image_alt_text[/recognition/] | PASSED
+2026-11-30 16:11:25,220 | INFO | Chrome browser session closed.
+2026-11-30 16:11:26,212 | INFO | Chrome browser session started.
+2026-11-30 16:11:29,409 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_6_image_alt_text[/clients/] | PASSED
+2026-11-30 16:11:31,516 | INFO | Chrome browser session closed.
+2026-11-30 16:11:32,599 | INFO | Chrome browser session started.
+2026-11-30 16:11:35,550 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_6_image_alt_text[/jobs/] | PASSED
+2026-11-30 16:11:37,665 | INFO | Chrome browser session closed.
+2026-11-30 16:11:38,638 | INFO | Chrome browser session started.
+2026-11-30 16:11:41,790 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_7_button_names[/] | PASSED
+2026-11-30 16:11:43,927 | INFO | Chrome browser session closed.
+2026-11-30 16:11:44,871 | INFO | Chrome browser session started.
+2026-11-30 16:11:48,214 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_7_button_names[/about/] | PASSED
+2026-11-30 16:11:50,361 | INFO | Chrome browser session closed.
+2026-11-30 16:11:51,252 | INFO | Chrome browser session started.
+2026-11-30 16:11:54,468 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_7_button_names[/recognition/] | PASSED
+2026-11-30 16:11:56,578 | INFO | Chrome browser session closed.
+2026-11-30 16:11:57,479 | INFO | Chrome browser session started.
+2026-11-30 16:12:00,819 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_7_button_names[/clients/] | PASSED
+2026-11-30 16:12:02,963 | INFO | Chrome browser session closed.
+2026-11-30 16:12:03,980 | INFO | Chrome browser session started.
+2026-11-30 16:12:07,189 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_7_button_names[/jobs/] | PASSED
+2026-11-30 16:12:09,351 | INFO | Chrome browser session closed.
+2026-11-30 16:12:10,268 | INFO | Chrome browser session started.
+2026-11-30 16:12:14,638 | ERROR | Failure screenshot saved: D:\test_4\Ananta_Companies\Ananta_Companies_Project\test_reports\screenshots\FAILED_test_15_8_heading_hierarchy____20261130_161214.png
+2026-11-30 16:12:14,639 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_8_heading_hierarchy[/] | FAILED
+2026-11-30 16:12:16,773 | INFO | Chrome browser session closed.
+2026-11-30 16:12:17,765 | INFO | Chrome browser session started.
+2026-11-30 16:12:21,160 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_8_heading_hierarchy[/about/] | PASSED
+2026-11-30 16:12:23,277 | INFO | Chrome browser session closed.
+2026-11-30 16:12:24,176 | INFO | Chrome browser session started.
+2026-11-30 16:12:27,666 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_8_heading_hierarchy[/recognition/] | PASSED
+2026-11-30 16:12:29,785 | INFO | Chrome browser session closed.
+2026-11-30 16:12:30,725 | INFO | Chrome browser session started.
+2026-11-30 16:12:34,377 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_8_heading_hierarchy[/clients/] | PASSED
+2026-11-30 16:12:36,493 | INFO | Chrome browser session closed.
+2026-11-30 16:12:37,376 | INFO | Chrome browser session started.
+2026-11-30 16:12:41,297 | INFO | TEST RESULT | tests/selenium/test_accessibility_usability.py::test_15_8_heading_hierarchy[/jobs/] | PASSED
+2026-11-30 16:12:43,398 | INFO | Chrome browser session closed.
+2026-11-30 16:13:09,340 | INFO | Chrome browser session started.
+2026-11-30 16:13:11,695 | INFO | TEST RESULT | tests/selenium/test_admin_authentication.py::test_7_1_admin_login_page | PASSED
+2026-11-30 16:13:14,348 | INFO | Chrome browser session closed.
+2026-11-30 16:13:15,378 | INFO | Chrome browser session started.
+2026-11-30 16:13:18,388 | INFO | TEST RESULT | tests/selenium/test_admin_authentication.py::test_7_2_login_page_title | PASSED
+2026-11-30 16:13:20,633 | INFO | Chrome browser session closed.
+2026-11-30 16:13:21,515 | INFO | Chrome browser session started.

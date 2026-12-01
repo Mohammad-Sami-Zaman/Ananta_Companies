@@ -1,0 +1,20 @@
+
+[run]
+branch = True
+source =
+    Ananta_app
+omit =
+    */migrations/*
+    */tests/*
+    */test_*.py
+    */__pycache__/*
+
+[report]
+show_missing = True
+skip_covered = False
+precision = 2
+exclude_also =
+    pragma: no cover
+
+[html]
+directory = htmlcov
