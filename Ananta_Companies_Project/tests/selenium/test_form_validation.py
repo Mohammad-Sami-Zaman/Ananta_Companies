@@ -35,7 +35,6 @@ WAIT_TIME = 20
 # ============================================================
 
 def wait_for_page(driver):
-
     WebDriverWait(driver, WAIT_TIME).until(
         lambda d: d.execute_script(
             "return document.readyState"
@@ -47,8 +46,8 @@ def wait_for_new_document(driver, old_time_origin):
     """
     Waits until the browser loads a new document.
 
-    This avoids relying on Selenium's staleness_of()
-    when Chrome replaces the original document.
+    Avoids relying on Selenium staleness_of() when Chrome
+    replaces the original document.
     """
 
     WebDriverWait(driver, WAIT_TIME).until(
@@ -61,7 +60,6 @@ def wait_for_new_document(driver, old_time_origin):
 
 
 def body_text(driver):
-
     return driver.find_element(
         By.TAG_NAME,
         "body"
@@ -69,7 +67,6 @@ def body_text(driver):
 
 
 def unique_email():
-
     return (
         f"selenium_{uuid.uuid4().hex[:12]}"
         "@example.com"
@@ -198,7 +195,6 @@ def field_error(driver, field_name):
 
 
 def collect_application_errors(driver):
-
     errors = {}
 
     for field_name in [
@@ -230,7 +226,6 @@ def collect_application_errors(driver):
 
 
 def assert_application_form_visible(driver):
-
     forms = driver.find_elements(
         By.CSS_SELECTOR,
         "form.application-form"
@@ -246,7 +241,6 @@ def assert_application_form_visible(driver):
 
 
 def assert_application_path(driver):
-
     path = urlparse(
         logical_page_path(driver)
     ).path
@@ -261,7 +255,6 @@ def assert_application_path(driver):
 
 
 def assert_job_detail_path(driver):
-
     path = urlparse(
         logical_page_path(driver)
     ).path
@@ -317,14 +310,12 @@ def submit_and_wait(driver):
     """, form, actual_path)
 
     try:
-
         wait_for_new_document(
             driver,
             old_time_origin
         )
 
     except TimeoutException as exc:
-
         raise AssertionError(
             "The form did not return a new server response.\n"
             f"Submission URL: {actual_path}\n"
@@ -337,7 +328,7 @@ def submit_using_button(driver):
     """
     Submits through the actual HTML submit button.
 
-    Used for successful applications and duplicate applications.
+    Used for successful applications and duplicate tests.
 
     Uses normal browser form submission and waits for a new document.
     """
@@ -358,7 +349,6 @@ def submit_using_button(driver):
         "button[type='submit']"
     )
 
-    # Explicitly set the correct Django URL.
     driver.execute_script("""
         arguments[0].action = new URL(
             arguments[1],
@@ -366,7 +356,6 @@ def submit_using_button(driver):
         ).href;
     """, form, actual_path)
 
-    # Bring the submit button into the viewport.
     driver.execute_script("""
         arguments[0].scrollIntoView({
             behavior: "instant",
@@ -384,27 +373,21 @@ def submit_using_button(driver):
     )
 
     try:
-
         submit_button.click()
 
     except ElementClickInterceptedException:
-
-        # Fallback if an overlay intercepts the click.
-        # This still triggers normal browser form validation.
         driver.execute_script(
             "arguments[0].click();",
             submit_button
         )
 
     try:
-
         wait_for_new_document(
             driver,
             old_time_origin
         )
 
     except TimeoutException as exc:
-
         raise AssertionError(
             "The application form was not submitted.\n"
             "Possible reasons: browser validation failure, "
@@ -493,7 +476,6 @@ def job_apply_url(driver):
             job_ids.append(match.group(1))
 
     if not job_ids:
-
         pytest.skip(
             "No published job was found. "
             "Publish a job or set SELENIUM_TEST_JOB_ID."
@@ -719,13 +701,13 @@ def test_11_3_invalid_email(
         "1234567890123456",
         "01712ABC789",
         "123-456-789",
-        "0171234567",       # 10 digits
-        "017123456789",     # 12 digits
-        "+880171234567",    # 13 characters
-        "+88017123456789",  # 15 characters
-        "+881712345678",    # Incorrect country prefix
-        "8801712345678",    # Missing plus sign
-        "01712 345678",     # Contains internal space
+        "0171234567",
+        "017123456789",
+        "+880171234567",
+        "+88017123456789",
+        "+881712345678",
+        "8801712345678",
+        "01712 345678",
     ]
 )
 def test_11_4_invalid_phone_numbers(
@@ -804,14 +786,32 @@ def test_11_5_name_maximum_length(
     open_application_form,
     tmp_path
 ):
+    """
+    Tests the 150-character boundary.
+
+    Uses varied synthetic name-like data to avoid triggering
+    unrelated anti-spam validation rules.
+
+    This isolates the maximum-length validation.
+    """
+
+    name_pattern = (
+        "MohammadSamiZamanAbdulKarimNurulIslam"
+    )
+
+    valid_150_character_name = (
+        name_pattern * 5
+    )[:150]
+
+    assert len(valid_150_character_name) == 150
 
     fill_valid_application(
         driver,
         tmp_path,
-        name="A" * 150
+        name=valid_150_character_name
     )
 
-    submit_and_wait(driver)
+    submit_using_button(driver)
 
     assert_successful_redirect(driver)
 
@@ -821,22 +821,30 @@ def test_11_5_name_exceeds_maximum_length(
     open_application_form,
     tmp_path
 ):
+    """
+    Tests a 151-character name.
+
+    Removes the HTML maxlength restriction so the value
+    reaches Django's server-side validation.
+    """
+
+    invalid_151_character_name = ("Ab" * 75) + "A"
+
+    assert len(invalid_151_character_name) == 151
 
     fill_valid_application(
         driver,
         tmp_path,
-        name="A" * 151
+        name=invalid_151_character_name
     )
 
     name_field = find_field(driver, "name")
 
-    # Remove HTML maxlength restriction for this test only.
     driver.execute_script(
         "arguments[0].removeAttribute('maxlength');",
         name_field
     )
 
-    # Set 151 characters directly into the input.
     driver.execute_script(
         """
         arguments[0].value = arguments[1];
@@ -845,10 +853,9 @@ def test_11_5_name_exceeds_maximum_length(
         );
         """,
         name_field,
-        "A" * 151
+        invalid_151_character_name
     )
 
-    # Verify that Selenium has prepared the correct value.
     name_value = name_field.get_attribute("value")
 
     assert len(name_value) == 151, (
@@ -857,7 +864,6 @@ def test_11_5_name_exceeds_maximum_length(
 
     submit_and_wait(driver)
 
-    # Django should reject the submitted value.
     assert_server_validation_response(driver)
 
     assert field_error(driver, "name"), (
@@ -922,7 +928,7 @@ def test_11_7_allowed_special_characters(
         "I can work with Python, Django and SQL."
     )
 
-    submit_and_wait(driver)
+    submit_using_button(driver)
 
     assert_successful_redirect(driver)
 
@@ -955,7 +961,7 @@ def test_11_8_unicode_input(
         "আমি এই পদের জন্য আবেদন করতে আগ্রহী।"
     )
 
-    submit_and_wait(driver)
+    submit_using_button(driver)
 
     assert_successful_redirect(driver)
 
@@ -996,7 +1002,7 @@ def test_11_9_leading_trailing_spaces(
         "  Dhaka, Bangladesh  "
     )
 
-    submit_and_wait(driver)
+    submit_using_button(driver)
 
     assert_successful_redirect(driver)
 
@@ -1036,7 +1042,6 @@ def test_11_10_html_looking_input(
         "by the cover-letter validator."
     )
 
-    # Check that the payload did not become an executable script.
     executable_payloads = driver.execute_script("""
         return Array.from(document.scripts).filter(
             script => script.textContent.includes(
@@ -1203,7 +1208,6 @@ def test_11_14_duplicate_application_prevention(
 
     submit_using_button(driver)
 
-    # Your Django view redirects duplicates to job_detail.
     assert_job_detail_path(driver)
 
     assert not driver.find_elements(
@@ -1286,14 +1290,12 @@ def test_11_16_missing_csrf_token_rejected(
     """, form, actual_path)
 
     try:
-
         wait_for_new_document(
             driver,
             old_time_origin
         )
 
     except TimeoutException as exc:
-
         raise AssertionError(
             "The missing-CSRF-token submission did not return "
             "a server response.\n"
@@ -1311,4 +1313,250 @@ def test_11_16_missing_csrf_token_rejected(
         "Django did not reject the missing CSRF token.\n"
         f"Page title: {driver.title}\n"
         f"Response: {response[:1500]}"
+    )
+
+
+# ------------------------------------------------------------
+# 11.17 — Repeated identical words in applicant name
+# ------------------------------------------------------------
+
+@pytest.mark.parametrize(
+    "repeated_name",
+    [
+        "Sami Sami Sami",
+        "Mohammad Mohammad Mohammad",
+        "John John John John",
+    ]
+)
+def test_11_17_repeated_words_in_name_rejected(
+    driver,
+    open_application_form,
+    tmp_path,
+    repeated_name
+):
+
+    fill_valid_application(
+        driver,
+        tmp_path,
+        name=repeated_name
+    )
+
+    submit_and_wait(driver)
+
+    assert_server_validation_response(driver)
+
+    errors = field_error(
+        driver,
+        "name"
+    )
+
+    assert errors, (
+        "A name containing repeated identical words was accepted.\n"
+        f"Name: {repeated_name}\n"
+        f"Page text: {body_text(driver)[:1000]}"
+    )
+
+
+# ------------------------------------------------------------
+# 11.18 — Repeated single alphabetic characters in name
+# ------------------------------------------------------------
+
+@pytest.mark.parametrize(
+    "repeated_name",
+    [
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "bbbbbbbbbbbbbbbbbbbbbbbb",
+        "xxxxxxxxxxxxxxxxxxxxxxxx",
+        "AAAAAAAAAAAAAAAAAAAAAAAA",
+    ]
+)
+def test_11_18_repeated_characters_in_name_rejected(
+    driver,
+    open_application_form,
+    tmp_path,
+    repeated_name
+):
+
+    fill_valid_application(
+        driver,
+        tmp_path,
+        name=repeated_name
+    )
+
+    submit_and_wait(driver)
+
+    assert_server_validation_response(driver)
+
+    errors = field_error(
+        driver,
+        "name"
+    )
+
+    assert errors, (
+        "A name containing only repeated characters was accepted.\n"
+        f"Name: {repeated_name}\n"
+        f"Page text: {body_text(driver)[:1000]}"
+    )
+
+
+# ------------------------------------------------------------
+# 11.19 — Valid names should not be rejected by anti-spam rules
+# ------------------------------------------------------------
+
+@pytest.mark.parametrize(
+    "valid_name",
+    [
+        "Mohammad Sami Zaman",
+        "Abdul Karim",
+        "Nurul Islam",
+        "O'Connor-Smith",
+        "মোহাম্মদ সামি জামান",
+    ]
+)
+def test_11_19_legitimate_names_accepted(
+    driver,
+    open_application_form,
+    tmp_path,
+    valid_name
+):
+
+    fill_valid_application(
+        driver,
+        tmp_path,
+        name=valid_name
+    )
+
+    submit_using_button(driver)
+
+    assert_successful_redirect(driver)
+
+
+# ------------------------------------------------------------
+# 11.20 — Repeated short character patterns in name
+# ------------------------------------------------------------
+
+@pytest.mark.parametrize(
+    "invalid_name",
+    [
+        "AbAbAbAbAbAbAbAbAbAbAbAb",
+        "abcabcabcabcabcabc",
+        "xyzxyzxyzxyzxyzxyz",
+        "SamiSamiSamiSamiSamiSami",
+    ]
+)
+def test_11_20_repeated_character_patterns_rejected(
+    driver,
+    open_application_form,
+    tmp_path,
+    invalid_name
+):
+
+    fill_valid_application(
+        driver,
+        tmp_path,
+        name=invalid_name
+    )
+
+    submit_and_wait(driver)
+
+    assert_server_validation_response(driver)
+
+    errors = field_error(
+        driver,
+        "name"
+    )
+
+    assert errors, (
+        "A name containing a repeated short character pattern "
+        "was accepted.\n"
+        f"Name: {invalid_name}\n"
+        f"Page text: {body_text(driver)[:1000]}"
+    )
+
+
+# ------------------------------------------------------------
+# 11.21 — Ascending and descending alphabetical sequences
+# ------------------------------------------------------------
+
+@pytest.mark.parametrize(
+    "invalid_name",
+    [
+        "ABCDEFGH",
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "ZYXWVUTSRQPONMLKJIHGFEDCBA",
+        (
+            "ABCDEFGHIJKLMNOPQRSTUVWXYZ" * 5
+            + "ABCDEFGHIJKLMNOPQRST"
+        ),
+    ]
+)
+def test_11_21_alphabetical_sequences_rejected(
+    driver,
+    open_application_form,
+    tmp_path,
+    invalid_name
+):
+
+    fill_valid_application(
+        driver,
+        tmp_path,
+        name=invalid_name
+    )
+
+    submit_and_wait(driver)
+
+    assert_server_validation_response(driver)
+
+    errors = field_error(
+        driver,
+        "name"
+    )
+
+    assert errors, (
+        "An alphabetical sequence was accepted as an applicant name.\n"
+        f"Name: {invalid_name}\n"
+        f"Page text: {body_text(driver)[:1000]}"
+    )
+
+
+# ------------------------------------------------------------
+# 11.22 — Long English consonant sequences
+# ------------------------------------------------------------
+
+@pytest.mark.parametrize(
+    "invalid_name",
+    [
+        "bcdfghjklmnpqrst",
+        "bcdfghjkl",
+        "MohammadxxxxxxxxxSami",
+        "qwrtypsdfghjkl",
+    ]
+)
+def test_11_22_long_consonant_sequences_rejected(
+    driver,
+    open_application_form,
+    tmp_path,
+    invalid_name
+):
+
+    fill_valid_application(
+        driver,
+        tmp_path,
+        name=invalid_name
+    )
+
+    submit_and_wait(driver)
+
+    assert_server_validation_response(driver)
+
+    errors = field_error(
+        driver,
+        "name"
+    )
+
+    assert errors, (
+        "A name containing a long English consonant sequence "
+        "was accepted.\n"
+        f"Name: {invalid_name}\n"
+        f"Page text: {body_text(driver)[:1000]}"
     )

@@ -81,6 +81,7 @@ class JobApplicationForm(forms.ModelForm):
             'name': forms.TextInput(attrs={
                 'placeholder': 'Enter your full name',
                 'autocomplete': 'name',
+                'maxlength': '150',
             }),
 
             'email': forms.EmailInput(attrs={
@@ -115,13 +116,27 @@ class JobApplicationForm(forms.ModelForm):
 
     # -----------------------------------------------------
     # FULL NAME VALIDATION
+    #
     # Supports Unicode letters, combining marks and
     # Unicode punctuation.
+    #
+    # Rejects:
+    # 1. Names without letters.
+    # 2. Repeated single characters.
+    # 3. Repeated short character patterns.
+    # 4. Excessively repeated words.
+    # 5. Long ascending/descending English sequences.
+    # 6. Unusually long English consonant sequences.
+    # 7. Names exceeding 150 characters.
     # -----------------------------------------------------
 
     def clean_name(self):
 
         name = self.cleaned_data.get('name', '').strip()
+
+        # -----------------------------------------------
+        # BASIC VALIDATION
+        # -----------------------------------------------
 
         if not name:
             raise forms.ValidationError(
@@ -137,6 +152,10 @@ class JobApplicationForm(forms.ModelForm):
             raise forms.ValidationError(
                 'Full name cannot exceed 150 characters.'
             )
+
+        # -----------------------------------------------
+        # UNICODE CHARACTER VALIDATION
+        # -----------------------------------------------
 
         has_letter = False
 
@@ -161,6 +180,217 @@ class JobApplicationForm(forms.ModelForm):
                 'Full name must contain at least one letter.'
             )
 
+        # -----------------------------------------------
+        # NORMALIZE NAME FOR ANTI-SPAM VALIDATION
+        #
+        # Keep Unicode letters and combining marks.
+        # Ignore spaces and punctuation so that inserting
+        # separators does not bypass repeated-pattern checks.
+        # -----------------------------------------------
+
+        normalized_name = ''.join(
+            character.casefold()
+            for character in name
+            if (
+                unicodedata.category(character).startswith('L')
+                or unicodedata.category(character).startswith('M')
+            )
+        )
+
+        # -----------------------------------------------
+        # REJECT LONG ASCENDING OR DESCENDING
+        # ENGLISH ALPHABET SEQUENCES
+        #
+        # Examples:
+        # ABCDEFGH
+        # JKLMNOPQRST
+        # ZYXWVUTS
+        #
+        # Rejects 8 or more consecutive letters moving
+        # forward or backward through the English alphabet.
+        # -----------------------------------------------
+
+        sequence_length = 1
+
+        for index in range(1, len(normalized_name)):
+
+            previous_character = normalized_name[index - 1]
+            current_character = normalized_name[index]
+
+            if (
+                previous_character.isascii()
+                and current_character.isascii()
+                and previous_character.isalpha()
+                and current_character.isalpha()
+            ):
+
+                difference = (
+                    ord(current_character)
+                    - ord(previous_character)
+                )
+
+                if difference in (1, -1):
+                    sequence_length += 1
+
+                else:
+                    sequence_length = 1
+
+                if sequence_length >= 8:
+                    raise forms.ValidationError(
+                        'Please enter a realistic name. '
+                        'Long alphabetical sequences are not allowed.'
+                    )
+
+            else:
+                sequence_length = 1
+
+        # -----------------------------------------------
+        # REJECT UNUSUALLY LONG ENGLISH CONSONANT SEQUENCES
+        #
+        # Examples:
+        # bcdfghjkl
+        # qwrtypsdfgh
+        #
+        # Checks 8 or more consecutive English consonants.
+        #
+        # Spaces and punctuation have already been removed
+        # from normalized_name, so inserting separators
+        # cannot bypass this check.
+        #
+        # This check applies only to English alphabetic
+        # characters. Other scripts are not affected.
+        # -----------------------------------------------
+
+        consonant_run = 0
+
+        english_vowels = 'aeiouy'
+
+        for character in normalized_name:
+
+            if character.isascii() and character.isalpha():
+
+                if character not in english_vowels:
+                    consonant_run += 1
+
+                else:
+                    consonant_run = 0
+
+                if consonant_run >= 8:
+                    raise forms.ValidationError(
+                        'Please enter a realistic name. '
+                        'Unusually long consonant sequences '
+                        'are not allowed.'
+                    )
+
+            else:
+                consonant_run = 0
+
+        # -----------------------------------------------
+        # REJECT REPEATED SINGLE CHARACTERS
+        #
+        # Examples:
+        # aaaaaaaaaaaaa
+        # bbbbbbbbbbbbb
+        # xxxxxxxxxxxxx
+        # -----------------------------------------------
+
+        if (
+            len(normalized_name) >= 3
+            and len(set(normalized_name)) == 1
+        ):
+
+            raise forms.ValidationError(
+                'Please enter a valid name instead of '
+                'repeating the same character.'
+            )
+
+        # -----------------------------------------------
+        # REJECT REPEATED SHORT CHARACTER PATTERNS
+        #
+        # Examples:
+        # AbAbAbAbAbAbAbAb
+        # abcabcabcabcabcabc
+        # xyzxyzxyzxyzxyzxyz
+        # SamiSamiSamiSamiSamiSami
+        #
+        # Checks patterns of 1–4 characters repeated
+        # at least 6 times.
+        # -----------------------------------------------
+
+        for pattern_length in range(
+            1,
+            min(5, len(normalized_name) // 6 + 1)
+        ):
+
+            if len(normalized_name) % pattern_length != 0:
+                continue
+
+            repetitions = (
+                len(normalized_name) // pattern_length
+            )
+
+            if repetitions < 6:
+                continue
+
+            pattern = normalized_name[:pattern_length]
+
+            if normalized_name == pattern * repetitions:
+
+                raise forms.ValidationError(
+                    'Please enter a realistic name instead of '
+                    'repeating a character pattern.'
+                )
+
+        # -----------------------------------------------
+        # REJECT EXCESSIVELY REPEATED WORDS
+        #
+        # Examples:
+        # Sami Sami Sami
+        # Mohammad Mohammad Mohammad
+        # John John John John
+        # -----------------------------------------------
+
+        words = name.split()
+
+        normalized_words = [
+            word.casefold()
+            for word in words
+        ]
+
+        if (
+            len(normalized_words) >= 3
+            and len(set(normalized_words)) == 1
+        ):
+
+            raise forms.ValidationError(
+                'Please enter your actual name instead '
+                'of repeating the same word.'
+            )
+
+        # -----------------------------------------------
+        # COUNT WORD REPETITIONS
+        #
+        # Reject a word repeated four or more times.
+        # -----------------------------------------------
+
+        word_counts = {}
+
+        for word in normalized_words:
+
+            word_counts[word] = (
+                word_counts.get(word, 0) + 1
+            )
+
+        if any(
+            count >= 4
+            for count in word_counts.values()
+        ):
+
+            raise forms.ValidationError(
+                'Please avoid repeating the same name '
+                'multiple times.'
+            )
+
         return name
 
     # -----------------------------------------------------
@@ -169,7 +399,10 @@ class JobApplicationForm(forms.ModelForm):
 
     def clean_email(self):
 
-        email = self.cleaned_data.get('email', '').strip().lower()
+        email = self.cleaned_data.get(
+            'email',
+            ''
+        ).strip().lower()
 
         if not email:
             raise forms.ValidationError(
@@ -180,6 +413,7 @@ class JobApplicationForm(forms.ModelForm):
 
     # -----------------------------------------------------
     # PHONE VALIDATION
+    #
     # ACCEPTS ONLY TWO BANGLADESH PHONE FORMATS
     #
     # 1. Local:         01XXXXXXXXX (11 digits)
@@ -188,7 +422,10 @@ class JobApplicationForm(forms.ModelForm):
 
     def clean_phone(self):
 
-        phone = self.cleaned_data.get('phone', '').strip()
+        phone = self.cleaned_data.get(
+            'phone',
+            ''
+        ).strip()
 
         if not phone:
             raise forms.ValidationError(
@@ -210,8 +447,9 @@ class JobApplicationForm(forms.ModelForm):
 
     # -----------------------------------------------------
     # ADDRESS VALIDATION
+    #
     # Supports Unicode letters, marks, numbers, spaces
-    # and punctuation from all supported scripts.
+    # and punctuation from supported scripts.
     # -----------------------------------------------------
 
     def clean_address(self):
@@ -239,13 +477,17 @@ class JobApplicationForm(forms.ModelForm):
 
     # -----------------------------------------------------
     # COVER LETTER VALIDATION
+    #
     # Supports Unicode letters, marks, numbers, spaces,
     # punctuation and the plus (+) symbol.
     # -----------------------------------------------------
 
     def clean_cover_letter(self):
 
-        cover_letter = self.cleaned_data.get('cover_letter') or ''
+        cover_letter = (
+            self.cleaned_data.get('cover_letter') or ''
+        )
+
         cover_letter = cover_letter.strip()
 
         if not cover_letter:
@@ -257,6 +499,7 @@ class JobApplicationForm(forms.ModelForm):
                 not is_unicode_text_character(character)
                 and character != '+'
             ):
+
                 raise forms.ValidationError(
                     'Cover letter contains unsupported characters. '
                     'Use normal text, numbers and standard punctuation.'
@@ -271,6 +514,7 @@ class JobApplicationForm(forms.ModelForm):
 
     # -----------------------------------------------------
     # CV FILE VALIDATION
+    #
     # Genuine PDF, DOC and DOCX files only.
     # Maximum file size: 5 MB.
     # -----------------------------------------------------
@@ -325,7 +569,8 @@ class JobApplicationForm(forms.ModelForm):
                         )
 
                     total_uncompressed_size = sum(
-                        item.file_size for item in file_list
+                        item.file_size
+                        for item in file_list
                     )
 
                     if total_uncompressed_size > 20 * 1024 * 1024:
@@ -338,7 +583,9 @@ class JobApplicationForm(forms.ModelForm):
                         'word/document.xml'
                     }
 
-                    archive_files = set(archive.namelist())
+                    archive_files = set(
+                        archive.namelist()
+                    )
 
                     if not required_files.issubset(archive_files):
                         raise forms.ValidationError(
@@ -352,6 +599,7 @@ class JobApplicationForm(forms.ModelForm):
                         )
 
             except zipfile.BadZipFile:
+
                 raise forms.ValidationError(
                     'Invalid DOCX file.'
                 )
@@ -380,6 +628,7 @@ class JobApplicationForm(forms.ModelForm):
                         )
 
             except (OSError, IOError):
+
                 raise forms.ValidationError(
                     'Invalid or corrupted DOC file.'
                 )
@@ -465,6 +714,12 @@ class RecognitionForm(forms.ModelForm):
 
             'image': forms.ClearableFileInput(attrs={
                 'class': 'form-control'
+            }),
+
+            'description': forms.Textarea(attrs={
+                'class': 'form-control',
+                'placeholder': 'Write the recognition description...',
+                'rows': 8
             }),
         }
 
