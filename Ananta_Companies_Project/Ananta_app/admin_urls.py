@@ -1,7 +1,7 @@
+
 from django.urls import path
 
 from Ananta_app.views import (
-    admin_delete_application,
     admin_login,
     admin_logout,
     admin_dashboard,
@@ -15,6 +15,7 @@ from Ananta_app.views import (
     # Applications
     admin_applications,
     admin_application_detail,
+    admin_application_cv,
     admin_update_application_status,
     admin_delete_application,
 
@@ -50,7 +51,6 @@ urlpatterns = [
         name='admin_login'
     ),
 
-
     # =========================================================
     # ADMIN DASHBOARD
     # =========================================================
@@ -61,7 +61,6 @@ urlpatterns = [
         name='admin_dashboard'
     ),
 
-
     # =========================================================
     # ADMIN LOGOUT
     # =========================================================
@@ -71,7 +70,6 @@ urlpatterns = [
         admin_logout,
         name='admin_logout'
     ),
-
 
     # =========================================================
     # ADMIN - JOB MANAGEMENT
@@ -101,7 +99,6 @@ urlpatterns = [
         name='admin_delete_job'
     ),
 
-
     # =========================================================
     # ADMIN - JOB APPLICATIONS
     # =========================================================
@@ -118,21 +115,24 @@ urlpatterns = [
         name='admin_application_detail'
     ),
 
+    # Protected CV viewing and downloading
+    path(
+        'applications/<int:application_id>/cv/',
+        admin_application_cv,
+        name='admin_application_cv'
+    ),
+
     path(
         'applications/<int:application_id>/status/',
         admin_update_application_status,
         name='admin_update_application_status'
     ),
-    
-    
-    
+
     path(
-        'control-ajan/any-routes/applications/<int:application_id>/delete/',
+        'applications/<int:application_id>/delete/',
         admin_delete_application,
         name='admin_delete_application'
     ),
-
-
 
     # =========================================================
     # ADMIN - NEWS MANAGEMENT
@@ -162,7 +162,6 @@ urlpatterns = [
         name='admin_news_delete'
     ),
 
-
     # =========================================================
     # ADMIN - RECOGNITION
     # =========================================================
@@ -190,7 +189,6 @@ urlpatterns = [
         admin_recognition_delete,
         name='admin_recognition_delete'
     ),
-
 
     # =========================================================
     # ADMIN - ACTIVITIES

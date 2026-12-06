@@ -1,3 +1,4 @@
+
 {% extends "master/base.html" %}
 {% load static %}
 
@@ -20,13 +21,9 @@
 <!-- APPLICATION DETAIL -->
 <!-- ========================================================= -->
 
-
-
-<section class="admin-page   no-footer-page">
-    
+<section class="admin-page no-footer-page">
 
     <div class="admin-container">
-
 
         <!-- PAGE HEADER -->
 
@@ -272,7 +269,7 @@
 
 
             <!-- ================================================= -->
-            <!-- CV -->
+            <!-- PRIVATE CV -->
             <!-- ================================================= -->
 
             <div class="admin-card">
@@ -294,9 +291,18 @@
 
                     {% if application.cv %}
 
+                        <!--
+                            IMPORTANT:
+                            Do not use application.cv.url here.
+
+                            This URL points to the protected Django view.
+                            Only authorized staff users can access the CV.
+                        -->
+
                         <a
-                            href="{{ application.cv.url }}"
+                            href="{% url 'admin_application_cv' application.id %}"
                             target="_blank"
+                            rel="noopener noreferrer"
                             class="admin-primary-btn"
                         >
                             View / Download CV
@@ -316,7 +322,7 @@
 
 
             <!-- ================================================= -->
-            <!-- STATUS -->
+            <!-- APPLICATION STATUS -->
             <!-- ================================================= -->
 
             <div class="admin-card">
@@ -406,10 +412,5 @@
     </div>
 
 </section>
-
-
-
-
-
 
 {% endblock body %}

@@ -1,82 +1,144 @@
+
 from django.db import models
 from django.db.models.functions import Lower
 
-# Create your models here.
+from .storage import private_cv_storage
+
+
+# ============================================================
+# PRODUCT
+# ============================================================
+
 class product(models.Model):
     name = models.CharField(max_length=100, null=True, blank=True)
-    image = models.ImageField(upload_to='media/product_images/', null=True, blank=True)
+    image = models.ImageField(
+        upload_to='media/product_images/',
+        null=True,
+        blank=True
+    )
 
     def __str__(self):
         return self.name
-    
-    
+
+
+# ============================================================
+# CLIENT
+# ============================================================
 
 class client(models.Model):
     name = models.CharField(max_length=100, null=True, blank=True)
-    image = models.ImageField(upload_to='media/client_images/', null=True, blank=True)
+    image = models.ImageField(
+        upload_to='media/client_images/',
+        null=True,
+        blank=True
+    )
 
     def __str__(self):
         return self.name
-    
-    
+
+
+# ============================================================
+# RECOGNITION
+# ============================================================
 
 class recognition(models.Model):
     name = models.CharField(max_length=300, null=True, blank=True)
     description = models.TextField(null=True, blank=True)
-    image = models.ImageField(upload_to='media/recognition_images/', null=True, blank=True)
+    image = models.ImageField(
+        upload_to='media/recognition_images/',
+        null=True,
+        blank=True
+    )
 
     def __str__(self):
         return self.name
-    
+
+
+# ============================================================
+# JEANS
+# ============================================================
 
 class jeans(models.Model):
     name = models.CharField(max_length=100, null=True, blank=True)
-    image = models.ImageField(upload_to='media/jeans_images/', null=True, blank=True)
+    image = models.ImageField(
+        upload_to='media/jeans_images/',
+        null=True,
+        blank=True
+    )
 
     def __str__(self):
         return self.name
-    
-    
+
+
+# ============================================================
+# SHORTS
+# ============================================================
+
 class shorts(models.Model):
     name = models.CharField(max_length=100, null=True, blank=True)
-    image = models.ImageField(upload_to='media/shorts_images/', null=True, blank=True)
+    image = models.ImageField(
+        upload_to='media/shorts_images/',
+        null=True,
+        blank=True
+    )
 
     def __str__(self):
         return self.name
-    
+
+
+# ============================================================
+# KIDS
+# ============================================================
 
 class kids(models.Model):
     name = models.CharField(max_length=100, null=True, blank=True)
-    image = models.ImageField(upload_to='media/kids_images/', null=True, blank=True)
+    image = models.ImageField(
+        upload_to='media/kids_images/',
+        null=True,
+        blank=True
+    )
 
     def __str__(self):
         return self.name
-    
-    
+
+
+# ============================================================
+# ACTIVITIES
+# ============================================================
 
 class activities(models.Model):
     name = models.CharField(max_length=100, null=True, blank=True)
     description = models.TextField(null=True, blank=True)
-    image = models.ImageField(upload_to='media/activities_images/', null=True, blank=True)
+    image = models.ImageField(
+        upload_to='media/activities_images/',
+        null=True,
+        blank=True
+    )
 
     def __str__(self):
         return self.name
-    
-    
+
+
+# ============================================================
+# MACHINES
+# ============================================================
 
 class machines(models.Model):
     name = models.CharField(max_length=100, null=True, blank=True)
     unit_number = models.CharField(max_length=100, null=True, blank=True)
-    image = models.ImageField(upload_to='media/machine_images/', null=True, blank=True)
+    image = models.ImageField(
+        upload_to='media/machine_images/',
+        null=True,
+        blank=True
+    )
 
     def __str__(self):
         return self.name
 
 
-
-
-
-#========================================================================================================
+# ============================================================
+# ENVIRONMENT
+# ============================================================
 
 class environment(models.Model):
 
@@ -88,7 +150,6 @@ class environment(models.Model):
 
     def __str__(self):
         return self.name
-
 
 
 class Ananta_Garments_Ltd_env_Model(models.Model):
@@ -116,8 +177,6 @@ class Ananta_Garments_Ltd_env_Model(models.Model):
         return self.title
 
 
-
-
 class Ananta_Jeanwear_Ltd_env_Model(models.Model):
 
     env_type = models.ForeignKey(
@@ -141,7 +200,6 @@ class Ananta_Jeanwear_Ltd_env_Model(models.Model):
 
     def __str__(self):
         return self.title
-
 
 
 class ABM_Fashion_Ltd_env_Model(models.Model):
@@ -169,8 +227,6 @@ class ABM_Fashion_Ltd_env_Model(models.Model):
         return self.title
 
 
-
-
 class Paradise_Washing_Plant_Ltd_env_Model(models.Model):
 
     env_type = models.ForeignKey(
@@ -194,17 +250,12 @@ class Paradise_Washing_Plant_Ltd_env_Model(models.Model):
 
     def __str__(self):
         return self.title
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
+
+
+# ============================================================
+# SOCIAL
+# ============================================================
+
 class Social_Model(models.Model):
 
     name = models.CharField(
@@ -215,7 +266,6 @@ class Social_Model(models.Model):
 
     def __str__(self):
         return self.name
-
 
 
 class Ananta_Garments_Ltd_Social_Model(models.Model):
@@ -243,7 +293,6 @@ class Ananta_Garments_Ltd_Social_Model(models.Model):
         return self.title
 
 
-
 class Ananta_Jeanwear_Ltd_Social_Model(models.Model):
 
     social_type = models.ForeignKey(
@@ -267,7 +316,6 @@ class Ananta_Jeanwear_Ltd_Social_Model(models.Model):
 
     def __str__(self):
         return self.title
-
 
 
 class ABM_Fashion_Ltd_Social_Model(models.Model):
@@ -295,7 +343,6 @@ class ABM_Fashion_Ltd_Social_Model(models.Model):
         return self.title
 
 
-
 class Paradise_Washing_Plant_Ltd_Social_Model(models.Model):
 
     social_type = models.ForeignKey(
@@ -319,18 +366,12 @@ class Paradise_Washing_Plant_Ltd_Social_Model(models.Model):
 
     def __str__(self):
         return self.title
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
+
+
+# ============================================================
+# JOB
+# ============================================================
+
 class Job(models.Model):
 
     EMPLOYMENT_TYPES = [
@@ -360,9 +401,7 @@ class Job(models.Model):
         default='full_time'
     )
 
-    vacancy = models.PositiveIntegerField(
-        default=1
-    )
+    vacancy = models.PositiveIntegerField(default=1)
 
     salary = models.CharField(
         max_length=200,
@@ -379,20 +418,18 @@ class Job(models.Model):
         null=True
     )
 
-    created_at = models.DateTimeField(
-        auto_now_add=True
-    )
+    created_at = models.DateTimeField(auto_now_add=True)
 
-    updated_at = models.DateTimeField(
-        auto_now=True
-    )
+    updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):
         return self.title
-    
-    
-    
-    
+
+
+# ============================================================
+# JOB APPLICATION
+# ============================================================
+
 class JobApplication(models.Model):
 
     STATUS_CHOICES = [
@@ -407,15 +444,11 @@ class JobApplication(models.Model):
         related_name='applications'
     )
 
-    name = models.CharField(
-        max_length=150
-    )
+    name = models.CharField(max_length=150)
 
     email = models.EmailField()
 
-    phone = models.CharField(
-        max_length=30
-    )
+    phone = models.CharField(max_length=30)
 
     address = models.TextField(
         blank=True,
@@ -427,8 +460,10 @@ class JobApplication(models.Model):
         null=True
     )
 
+    # PRIVATE CV STORAGE
     cv = models.FileField(
-        upload_to='job_applications/cv/'
+        upload_to='job_applications/cv/',
+        storage=private_cv_storage
     )
 
     status = models.CharField(
@@ -437,12 +472,11 @@ class JobApplication(models.Model):
         default='waiting'
     )
 
-    applied_at = models.DateTimeField(
-        auto_now_add=True
-    )
+    applied_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return f"{self.name} - {self.job.title}"
+
     class Meta:
         constraints = [
             models.UniqueConstraint(
@@ -451,17 +485,17 @@ class JobApplication(models.Model):
                 name="unique_application_per_job_email",
             )
         ]
-        
-    
-    
-    
-    
-    
-    
+
+
+# ============================================================
+# NEWS
+# ============================================================
+
 class News(models.Model):
+
     title = models.CharField(max_length=200, null=True, blank=True)
-    image = models.ImageField(upload_to='media/news', null=True, blank = True)
-    describtion = models.TextField(null=True, blank=True)
-    
+    image = models.ImageField(upload_to='media/news', null=True, blank=True)
+    describtion = models.TextField(null=True, blank=True )
+
     def __str__(self):
         return self.title

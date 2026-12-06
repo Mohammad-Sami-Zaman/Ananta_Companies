@@ -1,3 +1,4 @@
+
 import re
 import unicodedata
 import zipfile
@@ -8,6 +9,34 @@ from Ananta_app.models import *
 
 
 # =========================================================
+# UNICODE VALIDATION HELPERS
+# =========================================================
+
+def is_unicode_text_character(character):
+    """
+    Allows Unicode letters, combining marks, numbers,
+    spaces and punctuation.
+
+    Supports Bengali, English, Arabic and other scripts.
+    """
+
+    category = unicodedata.category(character)
+
+    return category.startswith(('L', 'M', 'N', 'Z', 'P'))
+
+
+def contains_unicode_letter(value):
+    """
+    Checks whether text contains at least one Unicode letter.
+    """
+
+    return any(
+        unicodedata.category(character).startswith('L')
+        for character in value
+    )
+
+
+# =========================================================
 # JOB FORM
 # =========================================================
 
@@ -15,6 +44,7 @@ class JobForm(forms.ModelForm):
 
     class Meta:
         model = Job
+
         fields = [
             'title',
             'department',
@@ -36,6 +66,7 @@ class JobApplicationForm(forms.ModelForm):
 
     class Meta:
         model = JobApplication
+
         fields = [
             'name',
             'email',
@@ -46,6 +77,7 @@ class JobApplicationForm(forms.ModelForm):
         ]
 
         widgets = {
+
             'name': forms.TextInput(attrs={
                 'placeholder': 'Enter your full name',
                 'autocomplete': 'name',
@@ -73,7 +105,7 @@ class JobApplicationForm(forms.ModelForm):
                 'placeholder': 'Write your cover letter...',
                 'rows': 6,
             }),
-            
+
             'cv': forms.ClearableFileInput(attrs={
                 'accept': '.pdf,.doc,.docx',
             }),
@@ -81,20 +113,17 @@ class JobApplicationForm(forms.ModelForm):
 
     # -----------------------------------------------------
     # FULL NAME VALIDATION
-    # Allows letters, spaces, hyphens, apostrophes and dots.
+    # Supports Unicode letters, combining marks and
+    # Unicode punctuation.
     # -----------------------------------------------------
 
     def clean_name(self):
+
         name = self.cleaned_data.get('name', '').strip()
 
         if not name:
-            raise forms.ValidationError('Full name is required.')
-
-        name_pattern = r"[^\W\d_]+(?:[ '\u2019.-][^\W\d_]+)*"
-
-        if not re.fullmatch(name_pattern, name, flags=re.UNICODE):
             raise forms.ValidationError(
-                'Enter a valid name using letters, spaces, hyphens, apostrophes or dots only.'
+                'Full name is required.'
             )
 
         if len(name) < 2:
@@ -102,36 +131,69 @@ class JobApplicationForm(forms.ModelForm):
                 'Full name must contain at least 2 characters.'
             )
 
+        if len(name) > 150:
+            raise forms.ValidationError(
+                'Full name cannot exceed 150 characters.'
+            )
+
+        has_letter = False
+
+        for character in name:
+
+            category = unicodedata.category(character)
+
+            if category.startswith('L'):
+                has_letter = True
+
+            elif category.startswith(('M', 'P', 'Z')):
+                continue
+
+            else:
+                raise forms.ValidationError(
+                    'Enter a valid name using letters, spaces '
+                    'and punctuation only.'
+                )
+
+        if not has_letter:
+            raise forms.ValidationError(
+                'Full name must contain at least one letter.'
+            )
+
         return name
 
     # -----------------------------------------------------
     # EMAIL VALIDATION
-    # Django's EmailField already checks email format.
     # -----------------------------------------------------
 
     def clean_email(self):
+
         email = self.cleaned_data.get('email', '').strip().lower()
 
         if not email:
-            raise forms.ValidationError('Email address is required.')
+            raise forms.ValidationError(
+                'Email address is required.'
+            )
 
         return email
 
     # -----------------------------------------------------
     # PHONE VALIDATION
-    # Allows digits only.
-    # Example: 01712345678
+    # ASCII DIGITS ONLY
     # -----------------------------------------------------
 
     def clean_phone(self):
+
         phone = self.cleaned_data.get('phone', '').strip()
 
         if not phone:
-            raise forms.ValidationError('Phone number is required.')
+            raise forms.ValidationError(
+                'Phone number is required.'
+            )
 
         if not re.fullmatch(r'[0-9]+', phone):
             raise forms.ValidationError(
-                'Phone number must contain digits only. Spaces and special characters are not allowed.'
+                'Phone number must contain digits only. '
+                'Spaces and special characters are not allowed.'
             )
 
         if len(phone) < 7 or len(phone) > 15:
@@ -143,31 +205,27 @@ class JobApplicationForm(forms.ModelForm):
 
     # -----------------------------------------------------
     # ADDRESS VALIDATION
-    # Allows letters, numbers, spaces and common address
-    # punctuation.
+    # Supports Unicode letters, marks, numbers, spaces
+    # and punctuation from all supported scripts.
     # -----------------------------------------------------
 
     def clean_address(self):
+
         address = self.cleaned_data.get('address') or ''
         address = address.strip()
 
         if not address:
             return address
 
-        allowed_punctuation = ".,#/'()-"
-
         for character in address:
-            category = unicodedata.category(character)
 
-            if (
-                not category.startswith(('L', 'M', 'N', 'Z'))
-                and character not in allowed_punctuation
-            ):
+            if not is_unicode_text_character(character):
                 raise forms.ValidationError(
-                    'Address contains unsupported characters. Use letters, numbers, spaces and normal address punctuation only.'
+                    'Address contains unsupported characters. '
+                    'Use letters, numbers, spaces and punctuation only.'
                 )
 
-        if not any(unicodedata.category(c).startswith('L') for c in address):
+        if not contains_unicode_letter(address):
             raise forms.ValidationError(
                 'Address must contain letters.'
             )
@@ -176,42 +234,39 @@ class JobApplicationForm(forms.ModelForm):
 
     # -----------------------------------------------------
     # COVER LETTER VALIDATION
-    # Allows normal writing and standard punctuation.
-    # Rejects emojis and unsupported symbols.
+    # Supports Unicode letters, marks, numbers, spaces,
+    # punctuation and the plus (+) symbol.
     # -----------------------------------------------------
 
     def clean_cover_letter(self):
+
         cover_letter = self.cleaned_data.get('cover_letter') or ''
         cover_letter = cover_letter.strip()
 
         if not cover_letter:
             return cover_letter
 
-        allowed_punctuation = ".,!?;:'\"()-/#&@+"
-
         for character in cover_letter:
-            category = unicodedata.category(character)
 
             if (
-                not category.startswith(('L', 'M', 'N', 'Z'))
-                and character not in allowed_punctuation
+                not is_unicode_text_character(character)
+                and character != '+'
             ):
                 raise forms.ValidationError(
-                    'Cover letter contains unsupported characters. Use normal text, numbers and standard punctuation.'
+                    'Cover letter contains unsupported characters. '
+                    'Use normal text, numbers and standard punctuation.'
                 )
 
-        if not any(unicodedata.category(c).startswith('L') for c in cover_letter):
+        if not contains_unicode_letter(cover_letter):
             raise forms.ValidationError(
                 'Cover letter must contain readable text.'
             )
 
         return cover_letter
-    
-    
-    
+
     # -----------------------------------------------------
     # CV FILE VALIDATION
-    # Allows genuine PDF, DOC and DOCX files only.
+    # Genuine PDF, DOC and DOCX files only.
     # Maximum file size: 5 MB.
     # -----------------------------------------------------
 
@@ -224,7 +279,6 @@ class JobApplicationForm(forms.ModelForm):
                 'Please upload your CV.'
             )
 
-        # Maximum file size: 5 MB
         MAX_FILE_SIZE = 5 * 1024 * 1024
 
         if cv.size > MAX_FILE_SIZE:
@@ -255,11 +309,11 @@ class JobApplicationForm(forms.ModelForm):
         elif filename.endswith('.docx'):
 
             try:
+
                 with zipfile.ZipFile(cv) as archive:
 
                     file_list = archive.infolist()
 
-                    # Prevent excessively complex archives.
                     if len(file_list) > 1000:
                         raise forms.ValidationError(
                             'Invalid Word document.'
@@ -283,7 +337,8 @@ class JobApplicationForm(forms.ModelForm):
 
                     if not required_files.issubset(archive_files):
                         raise forms.ValidationError(
-                            'Invalid DOCX file. Upload a genuine Word document.'
+                            'Invalid DOCX file. '
+                            'Upload a genuine Word document.'
                         )
 
                     if archive.testzip() is not None:
@@ -306,6 +361,7 @@ class JobApplicationForm(forms.ModelForm):
         elif filename.endswith('.doc'):
 
             try:
+
                 if not olefile.isOleFile(cv):
                     raise forms.ValidationError(
                         'Invalid DOC file.'
@@ -338,9 +394,11 @@ class JobApplicationForm(forms.ModelForm):
 
         return cv
 
-        
-        
-        
+
+# =========================================================
+# NEWS FORM
+# =========================================================
+
 class NewsForm(forms.ModelForm):
 
     class Meta:
@@ -369,14 +427,8 @@ class NewsForm(forms.ModelForm):
                 'rows': 8
             }),
         }
-        
-        
-        
-        
-        
-        
-        
-        
+
+
 # =========================================================
 # RECOGNITION FORM
 # =========================================================
@@ -410,14 +462,8 @@ class RecognitionForm(forms.ModelForm):
                 'class': 'form-control'
             }),
         }
-        
-        
-        
-        
-        
-        
-        
-    
+
+
 # =========================================================
 # ACTIVITIES FORM
 # =========================================================

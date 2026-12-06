@@ -125,8 +125,19 @@ STATICFILES_DIRS = [
     BASE_DIR / "static",
 ]
 
+# ============================================================
+# PUBLIC MEDIA FILES
+# ============================================================
+
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
+
+
+# ============================================================
+# PRIVATE MEDIA FILES
+# ============================================================
+
+PRIVATE_MEDIA_ROOT = BASE_DIR / "private_media"
 
 
 # Email

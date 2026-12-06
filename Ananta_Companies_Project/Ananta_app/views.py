@@ -1,16 +1,18 @@
-from django.contrib.auth import authenticate, login, logout
-from django.shortcuts import render, redirect
-from django.contrib.auth.decorators import login_required, user_passes_test
-from django.contrib import messages
-from django.shortcuts import get_object_or_404
-from django.views.decorators.http import require_POST
-from django.core.cache import cache
+
 import hashlib
+import mimetypes
+from pathlib import PurePosixPath
+
+from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.decorators import user_passes_test
+from django.core.cache import cache
+from django.http import FileResponse, Http404
+from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib import messages
+from django.views.decorators.http import require_POST
+
 from Ananta_app.forms import *
-
-# Create your views here.
 from Ananta_app.models import *
-
 
 
 # =========================================================
@@ -92,6 +94,9 @@ def register_failed_login(attempt_key, lock_key):
     return False
 
 
+# =========================================================
+# ADMIN LOGIN
+# =========================================================
 
 def admin_login(request):
 
@@ -132,7 +137,11 @@ def admin_login(request):
             password=password
         )
 
-        if user is not None and user.is_staff:
+        if (
+            user is not None
+            and user.is_active
+            and user.is_staff
+        ):
 
             # Successful login: reset failed attempts.
             cache.delete(attempt_key)
@@ -179,18 +188,17 @@ def admin_login(request):
     return render(request, "auth_user/login.html")
 
 
+# =========================================================
+# ADMIN LOGOUT
+# =========================================================
 
 @admin_required
 def admin_logout(request):
+
     if request.user.is_authenticated and request.user.is_staff:
         logout(request)
 
     return redirect('admin_dashboard')
-
-
-
-
-
 
 
 # =========================================================
@@ -215,42 +223,33 @@ def admin_dashboard(request):
     )
 
 
-
-
-
-
-
-
+# =========================================================
+# PUBLIC HOME PAGE
+# =========================================================
 
 def home(request):
+
     products = product.objects.all()
     clients = client.objects.all()
     news = News.objects.all()
-    
+
     context = {
         'products': products,
         'clients': clients,
         'news': news
     }
+
     return render(request, 'Home/home.html', context)
 
 
 def about(request):
-    
-    
+
     return render(request, 'Home/about.html')
 
 
 def contact(request):
+
     return render(request, 'Home/contact.html')
-
-
-
-
-
-
-
-
 
 
 # =========================================================
@@ -415,35 +414,27 @@ def admin_recognition_delete(request, recognition_id):
     )
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+# =========================================================
+# PUBLIC CLIENTS PAGE
+# =========================================================
 
 def clients(request):
-    clients = client.objects.all()
-    
+
+    clients_list = client.objects.all()
+
     context = {
-        'clients': clients
+        'clients': clients_list
     }
+
     return render(request, 'Home/clients.html', context)
 
 
+# =========================================================
+# PUBLIC PRODUCT PAGES
+# =========================================================
 
 def jeans_page(request):
+
     jeans_list = jeans.objects.all()
 
     context = {
@@ -453,8 +444,8 @@ def jeans_page(request):
     return render(request, 'Products/jeans.html', context)
 
 
-
 def shorts_page(request):
+
     shorts_list = shorts.objects.all()
 
     context = {
@@ -464,8 +455,8 @@ def shorts_page(request):
     return render(request, 'Products/shorts.html', context)
 
 
-
 def kids_page(request):
+
     kids_list = kids.objects.all()
 
     context = {
@@ -475,20 +466,9 @@ def kids_page(request):
     return render(request, 'Products/kids.html', context)
 
 
-
 def directors_page(request):
-    
 
     return render(request, 'Home/directors.html')
-
-
-
-
-
-
-
-
-
 
 
 # =========================================================
@@ -577,7 +557,7 @@ def admin_activities_add(request):
 @admin_required
 def admin_activities_edit(request, activity_id):
 
-    activity = get_object_or_404(
+    activity_item = get_object_or_404(
         activities,
         id=activity_id
     )
@@ -587,7 +567,7 @@ def admin_activities_edit(request, activity_id):
         form = ActivityForm(
             request.POST,
             request.FILES,
-            instance=activity
+            instance=activity_item
         )
 
         if form.is_valid():
@@ -604,12 +584,12 @@ def admin_activities_edit(request, activity_id):
     else:
 
         form = ActivityForm(
-            instance=activity
+            instance=activity_item
         )
 
     context = {
         'form': form,
-        'activity': activity
+        'activity': activity_item
     }
 
     return render(
@@ -626,14 +606,14 @@ def admin_activities_edit(request, activity_id):
 @admin_required
 def admin_activities_delete(request, activity_id):
 
-    activity = get_object_or_404(
+    activity_item = get_object_or_404(
         activities,
         id=activity_id
     )
 
     if request.method == 'POST':
 
-        activity.delete()
+        activity_item.delete()
 
         messages.success(
             request,
@@ -643,7 +623,7 @@ def admin_activities_delete(request, activity_id):
         return redirect('admin_activities_list')
 
     context = {
-        'activity': activity
+        'activity': activity_item
     }
 
     return render(
@@ -653,32 +633,26 @@ def admin_activities_delete(request, activity_id):
     )
 
 
-
-
-
-
-
-
-
-
-
-
+# =========================================================
+# PUBLIC CSR PAGE
+# =========================================================
 
 def csr_page(request):
-    
+
     return render(request, 'Home/csr.html')
 
 
+# =========================================================
+# PUBLIC SUB-BUSINESS PAGES
+# =========================================================
 
 def sub_bus_page(request):
 
     return render(request, 'Home/sub_bus.html')
 
 
-
-
-
 def ananta_garments(request):
+
     return render(
         request,
         "Home/sub_bus.html",
@@ -689,6 +663,7 @@ def ananta_garments(request):
 
 
 def ananta_sportswear(request):
+
     return render(
         request,
         "Home/sub_bus.html",
@@ -699,6 +674,7 @@ def ananta_sportswear(request):
 
 
 def ananta_jeanswear(request):
+
     return render(
         request,
         "Home/sub_bus.html",
@@ -709,6 +685,7 @@ def ananta_jeanswear(request):
 
 
 def abm_fashions(request):
+
     return render(
         request,
         "Home/sub_bus.html",
@@ -719,6 +696,7 @@ def abm_fashions(request):
 
 
 def paradise_washing(request):
+
     return render(
         request,
         "Home/sub_bus.html",
@@ -729,6 +707,7 @@ def paradise_washing(request):
 
 
 def ananta_overseas(request):
+
     return render(
         request,
         "Home/sub_bus.html",
@@ -736,26 +715,33 @@ def ananta_overseas(request):
             "show_business": "overseas"
         }
     )
-    
-    
-    
-    
+
+
+# =========================================================
+# PUBLIC MACHINES PAGE
+# =========================================================
 
 def machines_page(request):
+
     machines_list = machines.objects.all()
 
     context = {
         'machines': machines_list
     }
 
-    return render(request, 'Home/machines.html', context)
+    return render(
+        request,
+        'Home/machines.html',
+        context
+    )
 
 
-
-
+# =========================================================
+# PUBLIC ENVIRONMENT PAGE
+# =========================================================
 
 def environment_page(request):
-    
+
     abm_fashion_env = ABM_Fashion_Ltd_env_Model.objects.all()
     ananta_garments_env = Ananta_Garments_Ltd_env_Model.objects.all()
     ananta_jeanswear_env = Ananta_Jeanwear_Ltd_env_Model.objects.all()
@@ -768,12 +754,19 @@ def environment_page(request):
         'paradise_washing_env': paradise_washing_env
     }
 
-    return render(request, 'Compliance/environment.html', context)
+    return render(
+        request,
+        'Compliance/environment.html',
+        context
+    )
 
 
+# =========================================================
+# PUBLIC SOCIAL PAGE
+# =========================================================
 
 def social_page(request):
-    
+
     abm_fashion_soc = ABM_Fashion_Ltd_Social_Model.objects.all()
     ananta_garments_soc = Ananta_Garments_Ltd_Social_Model.objects.all()
     ananta_jeanswear_soc = Ananta_Jeanwear_Ltd_Social_Model.objects.all()
@@ -786,25 +779,20 @@ def social_page(request):
         'paradise_washing_soc': paradise_washing_soc
     }
 
-    return render(request, 'Compliance/social.html', context)
+    return render(
+        request,
+        'Compliance/social.html',
+        context
+    )
 
 
+# =========================================================
+# PUBLIC SAFETY PAGE
+# =========================================================
 
 def safety_page(request):
-    
 
     return render(request, 'Compliance/safety.html')
-
-
-
-
-
-
-
-
-
-
-
 
 
 # =========================================================
@@ -812,39 +800,57 @@ def safety_page(request):
 # =========================================================
 
 def jobs(request):
+
     job_list = Job.objects.all().order_by('-created_at')
 
     context = {
         'jobs': job_list
     }
 
-    return render(request, 'Home/jobs.html', context)
+    return render(
+        request,
+        'Home/jobs.html',
+        context
+    )
 
 
 def job_detail(request, job_id):
-    job = get_object_or_404(Job, id=job_id)
+
+    job = get_object_or_404(
+        Job,
+        id=job_id
+    )
 
     context = {
         'job': job
     }
 
-    return render(request, 'Home/job_detail.html', context)
-
+    return render(
+        request,
+        'Home/job_detail.html',
+        context
+    )
 
 
 # =========================================================
-# JOB APPLICATION
+# PUBLIC JOB APPLICATION
 # =========================================================
 
 def apply_job(request, job_id):
 
-    job = get_object_or_404(Job, id=job_id)
+    job = get_object_or_404(
+        Job,
+        id=job_id
+    )
 
     # Check whether this email has already applied
-    # for this particular job
+    # for this particular job.
     if request.method == 'POST':
 
-        email = request.POST.get('email', '').strip().lower()
+        email = request.POST.get(
+            'email',
+            ''
+        ).strip().lower()
 
         already_applied = JobApplication.objects.filter(
             job=job,
@@ -853,24 +859,41 @@ def apply_job(request, job_id):
 
         if already_applied:
 
-            messages.error( request, 'You have already applied for this job.')
+            messages.error(
+                request,
+                'You have already applied for this job.'
+            )
 
-            return redirect( 'job_detail', job_id=job.id)
+            return redirect(
+                'job_detail',
+                job_id=job.id
+            )
 
-        form = JobApplicationForm( request.POST, request.FILES)
+        form = JobApplicationForm(
+            request.POST,
+            request.FILES
+        )
 
         if form.is_valid():
 
             application = form.save(commit=False)
 
-            # Connect application with the selected job
+            # Connect application with the selected job.
             application.job = job
 
+            # The model's private storage saves the CV
+            # outside the public MEDIA_ROOT.
             application.save()
 
-            messages.success( request, 'Your application has been submitted successfully.')
+            messages.success(
+                request,
+                'Your application has been submitted successfully.'
+            )
 
-            return redirect( 'job_detail', job_id=job.id)
+            return redirect(
+                'job_detail',
+                job_id=job.id
+            )
 
     else:
 
@@ -888,10 +911,10 @@ def apply_job(request, job_id):
     )
 
 
-
 # =========================================================
 # ADMIN - JOB MANAGEMENT
 # =========================================================
+
 @admin_required
 def admin_jobs(request):
 
@@ -906,6 +929,7 @@ def admin_jobs(request):
         'Admin/jobs.html',
         context
     )
+
 
 @admin_required
 def admin_add_job(request):
@@ -926,6 +950,7 @@ def admin_add_job(request):
             return redirect('admin_jobs')
 
     else:
+
         form = JobForm()
 
     context = {
@@ -938,10 +963,14 @@ def admin_add_job(request):
         context
     )
 
+
 @admin_required
 def admin_edit_job(request, job_id):
 
-    job = get_object_or_404(Job, id=job_id)
+    job = get_object_or_404(
+        Job,
+        id=job_id
+    )
 
     if request.method == 'POST':
 
@@ -962,6 +991,7 @@ def admin_edit_job(request, job_id):
             return redirect('admin_jobs')
 
     else:
+
         form = JobForm(instance=job)
 
     context = {
@@ -975,10 +1005,14 @@ def admin_edit_job(request, job_id):
         context
     )
 
+
 @admin_required
 def admin_delete_job(request, job_id):
 
-    job = get_object_or_404(Job, id=job_id)
+    job = get_object_or_404(
+        Job,
+        id=job_id
+    )
 
     if request.method == 'POST':
 
@@ -995,6 +1029,7 @@ def admin_delete_job(request, job_id):
 # =========================================================
 # ADMIN - JOB APPLICATIONS
 # =========================================================
+
 @admin_required
 def admin_applications(request):
 
@@ -1011,6 +1046,7 @@ def admin_applications(request):
         'Admin/applications.html',
         context
     )
+
 
 @admin_required
 def admin_application_detail(request, application_id):
@@ -1030,6 +1066,112 @@ def admin_application_detail(request, application_id):
         context
     )
 
+
+# =========================================================
+# ADMIN - SECURE CV VIEW / DOWNLOAD
+# =========================================================
+
+@admin_required
+def admin_application_cv(request, application_id):
+
+    application = get_object_or_404(
+        JobApplication,
+        id=application_id
+    )
+
+    # -----------------------------------------------------
+    # CHECK WHETHER A CV EXISTS
+    # -----------------------------------------------------
+
+    if not application.cv:
+        raise Http404("CV not found.")
+
+    # -----------------------------------------------------
+    # GET THE PRIVATE STORAGE AND FILE NAME
+    # -----------------------------------------------------
+
+    cv_storage = application.cv.storage
+    cv_name = application.cv.name
+
+    # -----------------------------------------------------
+    # CHECK WHETHER THE FILE EXISTS
+    # -----------------------------------------------------
+
+    if not cv_storage.exists(cv_name):
+        raise Http404("CV file not found.")
+
+    # -----------------------------------------------------
+    # OPEN THE FILE THROUGH STORAGE
+    # -----------------------------------------------------
+
+    try:
+
+        cv_file = cv_storage.open(
+            cv_name,
+            "rb"
+        )
+
+    except (FileNotFoundError, OSError):
+
+        raise Http404(
+            "CV file could not be opened."
+        )
+
+    # -----------------------------------------------------
+    # GET THE ORIGINAL FILE NAME AND EXTENSION
+    # -----------------------------------------------------
+
+    filename = PurePosixPath(cv_name).name
+
+    extension = PurePosixPath(
+        filename
+    ).suffix.lower()
+
+    # -----------------------------------------------------
+    # DETERMINE CONTENT TYPE
+    # -----------------------------------------------------
+
+    content_type, _ = mimetypes.guess_type(
+        filename
+    )
+
+    if not content_type:
+
+        content_type = "application/octet-stream"
+
+    # -----------------------------------------------------
+    # SERVE PDF INLINE
+    # DOWNLOAD OTHER DOCUMENT TYPES
+    # -----------------------------------------------------
+
+    response = FileResponse(
+        cv_file,
+        content_type=content_type,
+        as_attachment=(extension != ".pdf"),
+        filename=filename
+    )
+
+    # -----------------------------------------------------
+    # SECURITY RESPONSE HEADERS
+    # -----------------------------------------------------
+
+    response["X-Content-Type-Options"] = "nosniff"
+
+    response["Cache-Control"] = (
+        "private, no-store, no-cache, must-revalidate"
+    )
+
+    response["Pragma"] = "no-cache"
+
+    response["Expires"] = "0"
+
+    return response
+
+
+# =========================================================
+# ADMIN - UPDATE APPLICATION STATUS
+# =========================================================
+
 @admin_required
 def admin_update_application_status(
     request,
@@ -1048,6 +1190,7 @@ def admin_update_application_status(
         if status in dict(JobApplication.STATUS_CHOICES):
 
             application.status = status
+
             application.save()
 
             messages.success(
@@ -1059,8 +1202,6 @@ def admin_update_application_status(
         'admin_application_detail',
         application_id=application.id
     )
-    
-    
 
 
 # =========================================================
@@ -1076,11 +1217,12 @@ def admin_delete_application(request, application_id):
         id=application_id
     )
 
-    # Delete the uploaded CV file from storage
+    # Delete the uploaded CV file from its storage.
     if application.cv:
+
         application.cv.delete(save=False)
 
-    # Delete the application from the database
+    # Delete the application from the database.
     application.delete()
 
     messages.success(
@@ -1089,18 +1231,18 @@ def admin_delete_application(request, application_id):
     )
 
     return redirect('admin_applications')
-    
-    
-    
-    
-    
+
+
+# =========================================================
+# PUBLIC GLANCE PAGE
+# =========================================================
+
 def glance_page(request):
-    
-    
-    return render(request, "Home/glance.html")
 
-
-
+    return render(
+        request,
+        "Home/glance.html"
+    )
 
 
 # =========================================================
@@ -1122,10 +1264,6 @@ def news_page(request):
     )
 
 
-
-
-
-
 # =========================================================
 # ADMIN - MANAGE NEWS
 # =========================================================
@@ -1133,10 +1271,10 @@ def news_page(request):
 @admin_required
 def admin_news_list(request):
 
-    news = News.objects.all().order_by('-id')
+    news_list = News.objects.all().order_by('-id')
 
     context = {
-        'news': news
+        'news': news_list
     }
 
     return render(
@@ -1193,7 +1331,7 @@ def admin_news_add(request):
 @admin_required
 def admin_news_edit(request, news_id):
 
-    news = get_object_or_404(
+    news_item = get_object_or_404(
         News,
         id=news_id
     )
@@ -1203,7 +1341,7 @@ def admin_news_edit(request, news_id):
         form = NewsForm(
             request.POST,
             request.FILES,
-            instance=news
+            instance=news_item
         )
 
         if form.is_valid():
@@ -1220,12 +1358,12 @@ def admin_news_edit(request, news_id):
     else:
 
         form = NewsForm(
-            instance=news
+            instance=news_item
         )
 
     context = {
         'form': form,
-        'news': news
+        'news': news_item
     }
 
     return render(
@@ -1242,14 +1380,14 @@ def admin_news_edit(request, news_id):
 @admin_required
 def admin_news_delete(request, news_id):
 
-    news = get_object_or_404(
+    news_item = get_object_or_404(
         News,
         id=news_id
     )
 
     if request.method == 'POST':
 
-        news.delete()
+        news_item.delete()
 
         messages.success(
             request,
@@ -1259,7 +1397,7 @@ def admin_news_delete(request, news_id):
         return redirect('admin_news_list')
 
     context = {
-        'news': news
+        'news': news_item
     }
 
     return render(
