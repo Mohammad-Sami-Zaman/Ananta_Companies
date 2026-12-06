@@ -444,3 +444,161 @@
 2026-12-06 11:45:28,602 | INFO | Chrome browser session started.
 2026-12-06 11:45:33,260 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_15_missing_csrf_token_rejected | PASSED
 2026-12-06 11:45:35,375 | INFO | Chrome browser session closed.
+2026-12-06 12:29:10,552 | INFO | Chrome browser session started.
+2026-12-06 12:29:13,668 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_1_empty_application_form | PASSED
+2026-12-06 12:29:15,959 | INFO | Chrome browser session closed.
+2026-12-06 12:29:19,782 | INFO | Chrome browser session started.
+2026-12-06 12:29:21,307 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_2_valid_application_submission | PASSED
+2026-12-06 12:29:23,410 | INFO | Chrome browser session closed.
+2026-12-06 12:29:24,460 | INFO | Chrome browser session started.
+2026-12-06 12:29:28,773 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_3_invalid_email | PASSED
+2026-12-06 12:29:30,892 | INFO | Chrome browser session closed.
+2026-12-06 12:29:31,794 | INFO | Chrome browser session started.
+2026-12-06 12:29:35,095 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_4_invalid_phone_numbers[abcdefg] | PASSED
+2026-12-06 12:29:37,187 | INFO | Chrome browser session closed.
+2026-12-06 12:29:38,221 | INFO | Chrome browser session started.
+2026-12-06 12:29:42,514 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_4_invalid_phone_numbers[12345] | PASSED
+2026-12-06 12:29:44,606 | INFO | Chrome browser session closed.
+2026-12-06 12:29:45,944 | INFO | Chrome browser session started.
+2026-12-06 12:29:50,081 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_4_invalid_phone_numbers[1234567890123456] | PASSED
+2026-12-06 12:29:52,184 | INFO | Chrome browser session closed.
+2026-12-06 12:29:53,116 | INFO | Chrome browser session started.
+2026-12-06 12:29:57,684 | ERROR | Failure screenshot saved: D:\test_4\Ananta_Companies\Ananta_Companies_Project\test_reports\screenshots\FAILED_test_11_4_invalid_phone_numbers_01712ABC789__20261206_122957.png
+2026-12-06 12:29:57,684 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_4_invalid_phone_numbers[01712ABC789] | FAILED
+2026-12-06 12:29:59,790 | INFO | Chrome browser session closed.
+2026-12-06 12:30:00,830 | INFO | Chrome browser session started.
+2026-12-06 12:30:05,010 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_4_invalid_phone_numbers[123-456-789] | PASSED
+2026-12-06 12:30:07,112 | INFO | Chrome browser session closed.
+2026-12-06 12:30:07,988 | INFO | Chrome browser session started.
+2026-12-06 12:30:12,270 | ERROR | Failure screenshot saved: D:\test_4\Ananta_Companies\Ananta_Companies_Project\test_reports\screenshots\FAILED_test_11_4_invalid_phone_numbers__8801712345678__20261206_123012.png
+2026-12-06 12:30:12,270 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_4_invalid_phone_numbers[+8801712345678] | FAILED
+2026-12-06 12:30:14,377 | INFO | Chrome browser session closed.
+2026-12-06 12:30:15,356 | INFO | Chrome browser session started.
+2026-12-06 12:30:19,142 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_5_name_maximum_length | PASSED
+2026-12-06 12:30:21,255 | INFO | Chrome browser session closed.
+2026-12-06 12:30:22,209 | INFO | Chrome browser session started.
+2026-12-06 12:30:25,622 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_5_name_exceeds_maximum_length | PASSED
+2026-12-06 12:30:27,749 | INFO | Chrome browser session closed.
+2026-12-06 12:30:28,739 | INFO | Chrome browser session started.
+2026-12-06 12:30:32,514 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_6_name_below_minimum_length | PASSED
+2026-12-06 12:30:34,639 | INFO | Chrome browser session closed.
+2026-12-06 12:30:35,907 | INFO | Chrome browser session started.
+2026-12-06 12:30:39,279 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_7_allowed_special_characters | PASSED
+2026-12-06 12:30:41,391 | INFO | Chrome browser session closed.
+2026-12-06 12:30:42,358 | INFO | Chrome browser session started.
+2026-12-06 12:30:46,163 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_8_unicode_input | PASSED
+2026-12-06 12:30:48,259 | INFO | Chrome browser session closed.
+2026-12-06 12:30:49,144 | INFO | Chrome browser session started.
+2026-12-06 12:30:53,122 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_9_leading_trailing_spaces | PASSED
+2026-12-06 12:30:55,237 | INFO | Chrome browser session closed.
+2026-12-06 12:30:56,344 | INFO | Chrome browser session started.
+2026-12-06 12:30:59,922 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_10_html_looking_input | PASSED
+2026-12-06 12:31:02,048 | INFO | Chrome browser session closed.
+2026-12-06 12:31:02,990 | INFO | Chrome browser session started.
+2026-12-06 12:31:06,647 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_11_validation_error_messages | PASSED
+2026-12-06 12:31:08,747 | INFO | Chrome browser session closed.
+2026-12-06 12:31:09,679 | INFO | Chrome browser session started.
+2026-12-06 12:31:13,861 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_12_error_near_invalid_field | PASSED
+2026-12-06 12:31:15,999 | INFO | Chrome browser session closed.
+2026-12-06 12:31:17,064 | INFO | Chrome browser session started.
+2026-12-06 12:31:20,445 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_13_reset_control_not_implemented | SKIPPED
+2026-12-06 12:31:22,575 | INFO | Chrome browser session closed.
+2026-12-06 12:31:23,545 | INFO | Chrome browser session started.
+2026-12-06 12:31:28,287 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_14_duplicate_application_prevention | PASSED
+2026-12-06 12:31:30,410 | INFO | Chrome browser session closed.
+2026-12-06 12:31:31,273 | INFO | Chrome browser session started.
+2026-12-06 12:31:34,614 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_15_csrf_token_present | PASSED
+2026-12-06 12:31:36,751 | INFO | Chrome browser session closed.
+2026-12-06 12:31:37,832 | INFO | Chrome browser session started.
+2026-12-06 12:31:41,398 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_15_missing_csrf_token_rejected | PASSED
+2026-12-06 12:31:43,512 | INFO | Chrome browser session closed.
+2026-12-06 12:34:25,313 | INFO | Chrome browser session started.
+2026-12-06 12:34:31,824 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_1_empty_application_form | PASSED
+2026-12-06 12:34:34,177 | INFO | Chrome browser session closed.
+2026-12-06 12:34:41,639 | INFO | Chrome browser session started.
+2026-12-06 12:34:44,606 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_2_valid_application_submission | PASSED
+2026-12-06 12:34:46,805 | INFO | Chrome browser session closed.
+2026-12-06 12:34:48,380 | INFO | Chrome browser session started.
+2026-12-06 12:34:52,259 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_3_invalid_email | PASSED
+2026-12-06 12:34:54,373 | INFO | Chrome browser session closed.
+2026-12-06 12:34:55,944 | INFO | Chrome browser session started.
+2026-12-06 12:35:01,238 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_4_invalid_phone_numbers[abcdefg] | PASSED
+2026-12-06 12:35:03,350 | INFO | Chrome browser session closed.
+2026-12-06 12:35:04,690 | INFO | Chrome browser session started.
+2026-12-06 12:35:08,177 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_4_invalid_phone_numbers[12345] | PASSED
+2026-12-06 12:35:10,301 | INFO | Chrome browser session closed.
+2026-12-06 12:35:11,341 | INFO | Chrome browser session started.
+2026-12-06 12:35:15,049 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_4_invalid_phone_numbers[1234567890123456] | PASSED
+2026-12-06 12:35:17,150 | INFO | Chrome browser session closed.
+2026-12-06 12:35:18,211 | INFO | Chrome browser session started.
+2026-12-06 12:35:21,875 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_4_invalid_phone_numbers[01712ABC789] | PASSED
+2026-12-06 12:35:23,992 | INFO | Chrome browser session closed.
+2026-12-06 12:35:25,102 | INFO | Chrome browser session started.
+2026-12-06 12:35:30,203 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_4_invalid_phone_numbers[123-456-789] | PASSED
+2026-12-06 12:35:32,319 | INFO | Chrome browser session closed.
+2026-12-06 12:35:33,576 | INFO | Chrome browser session started.
+2026-12-06 12:35:37,637 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_4_invalid_phone_numbers[0171234567] | PASSED
+2026-12-06 12:35:39,744 | INFO | Chrome browser session closed.
+2026-12-06 12:35:40,855 | INFO | Chrome browser session started.
+2026-12-06 12:35:44,477 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_4_invalid_phone_numbers[017123456789] | PASSED
+2026-12-06 12:35:46,573 | INFO | Chrome browser session closed.
+2026-12-06 12:35:47,504 | INFO | Chrome browser session started.
+2026-12-06 12:35:51,969 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_4_invalid_phone_numbers[+880171234567] | PASSED
+2026-12-06 12:35:54,085 | INFO | Chrome browser session closed.
+2026-12-06 12:35:54,997 | INFO | Chrome browser session started.
+2026-12-06 12:36:00,166 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_4_invalid_phone_numbers[+88017123456789] | PASSED
+2026-12-06 12:36:02,272 | INFO | Chrome browser session closed.
+2026-12-06 12:36:03,237 | INFO | Chrome browser session started.
+2026-12-06 12:36:07,542 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_4_invalid_phone_numbers[+881712345678] | PASSED
+2026-12-06 12:36:09,663 | INFO | Chrome browser session closed.
+2026-12-06 12:36:10,956 | INFO | Chrome browser session started.
+2026-12-06 12:36:14,125 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_4_invalid_phone_numbers[8801712345678] | PASSED
+2026-12-06 12:36:16,239 | INFO | Chrome browser session closed.
+2026-12-06 12:36:17,275 | INFO | Chrome browser session started.
+2026-12-06 12:36:20,850 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_4_invalid_phone_numbers[01712 345678] | PASSED
+2026-12-06 12:36:22,970 | INFO | Chrome browser session closed.
+2026-12-06 12:36:23,992 | INFO | Chrome browser session started.
+2026-12-06 12:36:27,993 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_4_valid_bangladesh_phone_numbers[01712345678] | PASSED
+2026-12-06 12:36:30,109 | INFO | Chrome browser session closed.
+2026-12-06 12:36:31,014 | INFO | Chrome browser session started.
+2026-12-06 12:36:34,768 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_4_valid_bangladesh_phone_numbers[+8801712345678] | PASSED
+2026-12-06 12:36:36,871 | INFO | Chrome browser session closed.
+2026-12-06 12:36:38,014 | INFO | Chrome browser session started.
+2026-12-06 12:36:41,594 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_5_name_maximum_length | PASSED
+2026-12-06 12:36:43,694 | INFO | Chrome browser session closed.
+2026-12-06 12:36:44,633 | INFO | Chrome browser session started.
+2026-12-06 12:36:48,087 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_5_name_exceeds_maximum_length | PASSED
+2026-12-06 12:36:50,196 | INFO | Chrome browser session closed.
+2026-12-06 12:36:51,233 | INFO | Chrome browser session started.
+2026-12-06 12:36:54,935 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_6_name_below_minimum_length | PASSED
+2026-12-06 12:36:57,048 | INFO | Chrome browser session closed.
+2026-12-06 12:36:58,130 | INFO | Chrome browser session started.
+2026-12-06 12:37:02,312 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_7_allowed_special_characters | PASSED
+2026-12-06 12:37:04,432 | INFO | Chrome browser session closed.
+2026-12-06 12:37:05,343 | INFO | Chrome browser session started.
+2026-12-06 12:37:08,932 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_8_unicode_input | PASSED
+2026-12-06 12:37:11,044 | INFO | Chrome browser session closed.
+2026-12-06 12:37:12,118 | INFO | Chrome browser session started.
+2026-12-06 12:37:15,991 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_9_leading_trailing_spaces | PASSED
+2026-12-06 12:37:18,086 | INFO | Chrome browser session closed.
+2026-12-06 12:37:19,074 | INFO | Chrome browser session started.
+2026-12-06 12:37:22,499 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_10_html_looking_input | PASSED
+2026-12-06 12:37:24,619 | INFO | Chrome browser session closed.
+2026-12-06 12:37:25,623 | INFO | Chrome browser session started.
+2026-12-06 12:37:29,484 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_11_validation_error_messages | PASSED
+2026-12-06 12:37:31,573 | INFO | Chrome browser session closed.
+2026-12-06 12:37:32,562 | INFO | Chrome browser session started.
+2026-12-06 12:37:36,376 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_12_error_near_invalid_field | PASSED
+2026-12-06 12:37:38,497 | INFO | Chrome browser session closed.
+2026-12-06 12:37:39,513 | INFO | Chrome browser session started.
+2026-12-06 12:37:42,654 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_13_reset_control_not_implemented | SKIPPED
+2026-12-06 12:37:44,772 | INFO | Chrome browser session closed.
+2026-12-06 12:37:45,747 | INFO | Chrome browser session started.
+2026-12-06 12:37:50,391 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_14_duplicate_application_prevention | PASSED
+2026-12-06 12:37:52,493 | INFO | Chrome browser session closed.
+2026-12-06 12:37:53,439 | INFO | Chrome browser session started.
+2026-12-06 12:37:56,641 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_15_csrf_token_present | PASSED
+2026-12-06 12:37:58,849 | INFO | Chrome browser session closed.
+2026-12-06 12:37:59,707 | INFO | Chrome browser session started.
+2026-12-06 12:38:03,223 | INFO | TEST RESULT | tests/selenium/test_form_validation.py::test_11_16_missing_csrf_token_rejected | PASSED
+2026-12-06 12:38:05,325 | INFO | Chrome browser session closed.

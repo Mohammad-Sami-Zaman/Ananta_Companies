@@ -89,10 +89,12 @@ class JobApplicationForm(forms.ModelForm):
             }),
 
             'phone': forms.TextInput(attrs={
-                'placeholder': 'Enter digits only',
-                'inputmode': 'numeric',
-                'pattern': '[0-9]+',
-                'title': 'Enter digits only. Do not use spaces or special characters.',
+                'placeholder': '01XXXXXXXXX or +8801XXXXXXXXX',
+                'inputmode': 'tel',
+                'title': (
+                    'Enter 01XXXXXXXXX (11 digits) or '
+                    '+8801XXXXXXXXX (14 characters).'
+                ),
                 'autocomplete': 'tel',
             }),
 
@@ -178,7 +180,10 @@ class JobApplicationForm(forms.ModelForm):
 
     # -----------------------------------------------------
     # PHONE VALIDATION
-    # ASCII DIGITS ONLY
+    # ACCEPTS ONLY TWO BANGLADESH PHONE FORMATS
+    #
+    # 1. Local:         01XXXXXXXXX (11 digits)
+    # 2. International: +8801XXXXXXXXX (14 characters)
     # -----------------------------------------------------
 
     def clean_phone(self):
@@ -190,18 +195,18 @@ class JobApplicationForm(forms.ModelForm):
                 'Phone number is required.'
             )
 
-        if not re.fullmatch(r'[0-9]+', phone):
-            raise forms.ValidationError(
-                'Phone number must contain digits only. '
-                'Spaces and special characters are not allowed.'
-            )
+        # Local Bangladesh format: 01XXXXXXXXX
+        if re.fullmatch(r'01[0-9]{9}', phone):
+            return phone
 
-        if len(phone) < 7 or len(phone) > 15:
-            raise forms.ValidationError(
-                'Enter a phone number containing 7 to 15 digits.'
-            )
+        # International Bangladesh format: +8801XXXXXXXXX
+        if re.fullmatch(r'\+8801[0-9]{9}', phone):
+            return phone
 
-        return phone
+        raise forms.ValidationError(
+            'Enter a valid Bangladesh phone number using either '
+            '01XXXXXXXXX (11 digits) or +8801XXXXXXXXX (14 characters).'
+        )
 
     # -----------------------------------------------------
     # ADDRESS VALIDATION

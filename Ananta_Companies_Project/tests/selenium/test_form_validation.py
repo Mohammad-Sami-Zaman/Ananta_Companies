@@ -35,6 +35,7 @@ WAIT_TIME = 20
 # ============================================================
 
 def wait_for_page(driver):
+
     WebDriverWait(driver, WAIT_TIME).until(
         lambda d: d.execute_script(
             "return document.readyState"
@@ -42,7 +43,25 @@ def wait_for_page(driver):
     )
 
 
+def wait_for_new_document(driver, old_time_origin):
+    """
+    Waits until the browser loads a new document.
+
+    This avoids relying on Selenium's staleness_of()
+    when Chrome replaces the original document.
+    """
+
+    WebDriverWait(driver, WAIT_TIME).until(
+        lambda d: d.execute_script(
+            "return performance.timeOrigin;"
+        ) != old_time_origin
+    )
+
+    wait_for_page(driver)
+
+
 def body_text(driver):
+
     return driver.find_element(
         By.TAG_NAME,
         "body"
@@ -50,6 +69,7 @@ def body_text(driver):
 
 
 def unique_email():
+
     return (
         f"selenium_{uuid.uuid4().hex[:12]}"
         "@example.com"
@@ -60,7 +80,7 @@ def logical_page_path(driver):
     """
     Gets the actual Django page path.
 
-    Your AJAX navigation keeps the visible browser URL at '/'.
+    AJAX navigation keeps the visible browser URL at '/'.
     The actual path is stored in history.state and sessionStorage.
     """
 
@@ -265,13 +285,12 @@ def submit_and_wait(driver):
     """
     Submits invalid data to Django.
 
-    Important:
     form.submit() bypasses the browser submit event listener.
 
-    Therefore, we explicitly set the form action to the
-    actual Django page URL before submitting.
+    The form action is explicitly set to the actual Django URL.
 
-    Django form validation and CSRF protection remain enabled.
+    Uses performance.timeOrigin to detect a new document
+    instead of EC.staleness_of(form).
     """
 
     form = driver.find_element(
@@ -280,6 +299,10 @@ def submit_and_wait(driver):
     )
 
     actual_path = logical_page_path(driver)
+
+    old_time_origin = driver.execute_script(
+        "return performance.timeOrigin;"
+    )
 
     driver.execute_script("""
         const form = arguments[0];
@@ -295,11 +318,10 @@ def submit_and_wait(driver):
 
     try:
 
-        WebDriverWait(driver, WAIT_TIME).until(
-            EC.staleness_of(form)
+        wait_for_new_document(
+            driver,
+            old_time_origin
         )
-
-        wait_for_page(driver)
 
     except TimeoutException as exc:
 
@@ -317,8 +339,7 @@ def submit_using_button(driver):
 
     Used for successful applications and duplicate applications.
 
-    Waits for the original form to disappear instead of
-    waiting for driver.current_url to change.
+    Uses normal browser form submission and waits for a new document.
     """
 
     form = driver.find_element(
@@ -327,6 +348,10 @@ def submit_using_button(driver):
     )
 
     actual_path = logical_page_path(driver)
+
+    old_time_origin = driver.execute_script(
+        "return performance.timeOrigin;"
+    )
 
     submit_button = form.find_element(
         By.CSS_SELECTOR,
@@ -373,16 +398,13 @@ def submit_using_button(driver):
 
     try:
 
-        WebDriverWait(driver, WAIT_TIME).until(
-            EC.staleness_of(form)
+        wait_for_new_document(
+            driver,
+            old_time_origin
         )
-
-        wait_for_page(driver)
 
     except TimeoutException as exc:
 
-        # If browser-native validation blocks submission,
-        # the original form remains on screen.
         raise AssertionError(
             "The application form was not submitted.\n"
             "Possible reasons: browser validation failure, "
@@ -531,7 +553,8 @@ def fill_valid_application(
     driver,
     tmp_path,
     email=None,
-    name="Mohammad Sami Zaman"
+    name="Mohammad Sami Zaman",
+    phone="01712345678"
 ):
 
     if email is None:
@@ -552,7 +575,7 @@ def fill_valid_application(
     find_field(driver, "phone").clear()
 
     find_field(driver, "phone").send_keys(
-        "01712345678"
+        phone
     )
 
     find_field(driver, "address").clear()
@@ -685,7 +708,7 @@ def test_11_3_invalid_email(
 
 
 # ------------------------------------------------------------
-# 11.4 — Invalid phone numbers
+# 11.4 — Invalid Bangladesh phone numbers
 # ------------------------------------------------------------
 
 @pytest.mark.parametrize(
@@ -696,7 +719,13 @@ def test_11_3_invalid_email(
         "1234567890123456",
         "01712ABC789",
         "123-456-789",
-        "+8801712345678"
+        "0171234567",       # 10 digits
+        "017123456789",     # 12 digits
+        "+880171234567",    # 13 characters
+        "+88017123456789",  # 15 characters
+        "+881712345678",    # Incorrect country prefix
+        "8801712345678",    # Missing plus sign
+        "01712 345678",     # Contains internal space
     ]
 )
 def test_11_4_invalid_phone_numbers(
@@ -738,6 +767,35 @@ def test_11_4_invalid_phone_numbers(
 
 
 # ------------------------------------------------------------
+# 11.4.1 — Valid Bangladesh phone numbers
+# ------------------------------------------------------------
+
+@pytest.mark.parametrize(
+    "valid_phone",
+    [
+        "01712345678",
+        "+8801712345678",
+    ]
+)
+def test_11_4_valid_bangladesh_phone_numbers(
+    driver,
+    open_application_form,
+    tmp_path,
+    valid_phone
+):
+
+    fill_valid_application(
+        driver,
+        tmp_path,
+        phone=valid_phone
+    )
+
+    submit_using_button(driver)
+
+    assert_successful_redirect(driver)
+
+
+# ------------------------------------------------------------
 # 11.5 — Maximum name length
 # ------------------------------------------------------------
 
@@ -758,12 +816,12 @@ def test_11_5_name_maximum_length(
     assert_successful_redirect(driver)
 
 
-
 def test_11_5_name_exceeds_maximum_length(
     driver,
     open_application_form,
     tmp_path
 ):
+
     fill_valid_application(
         driver,
         tmp_path,
@@ -805,9 +863,6 @@ def test_11_5_name_exceeds_maximum_length(
     assert field_error(driver, "name"), (
         "Django accepted a name longer than 150 characters."
     )
-
-
-
 
 
 # ------------------------------------------------------------
@@ -1184,10 +1239,10 @@ def test_11_15_csrf_token_present(
 
 
 # ------------------------------------------------------------
-# 11.15 — Submission without CSRF token
+# 11.16 — Submission without CSRF token
 # ------------------------------------------------------------
 
-def test_11_15_missing_csrf_token_rejected(
+def test_11_16_missing_csrf_token_rejected(
     driver,
     open_application_form,
     tmp_path
@@ -1205,40 +1260,45 @@ def test_11_15_missing_csrf_token_rejected(
 
     actual_path = logical_page_path(driver)
 
+    old_time_origin = driver.execute_script(
+        "return performance.timeOrigin;"
+    )
+
     # Remove only the hidden form token.
     # The CSRF cookie is intentionally left unchanged.
     driver.execute_script("""
-        const token = document.querySelector(
-            "form.application-form "
-            + "input[name='csrfmiddlewaretoken']"
+        const form = arguments[0];
+
+        const token = form.querySelector(
+            "input[name='csrfmiddlewaretoken']"
         );
 
         if (token) {
             token.remove();
         }
 
-        arguments[0].action = new URL(
+        form.action = new URL(
             arguments[1],
             window.location.origin
         ).href;
 
-        arguments[0].submit();
+        form.submit();
     """, form, actual_path)
 
     try:
 
-        WebDriverWait(driver, WAIT_TIME).until(
-            EC.staleness_of(form)
+        wait_for_new_document(
+            driver,
+            old_time_origin
         )
-
-        wait_for_page(driver)
 
     except TimeoutException as exc:
 
         raise AssertionError(
             "The missing-CSRF-token submission did not return "
             "a server response.\n"
-            f"Logical URL: {actual_path}"
+            f"Logical URL: {actual_path}\n"
+            f"Browser URL: {driver.current_url}"
         ) from exc
 
     response = body_text(driver).lower()
